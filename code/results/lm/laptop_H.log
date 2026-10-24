@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12702.21it/s]
+[w0] H FedNova seed 100 hp (1.0, 0.0): F_pi 2.7438  209s
+[w0] H FedNova seed 100 hp (0.3, 0.5): F_pi 2.7617  197s
+[w0] H FedNova seed 100 hp (1.0, 0.5): F_pi 2.7292  197s
+[w0] H FedNova seed 100 hp (0.1, 0.9): F_pi 2.7701  197s

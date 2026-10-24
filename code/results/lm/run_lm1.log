@@ -56,3 +56,6 @@
 [w0] X top-same seed 69 hp (0.3, 0.5): F_pi 2.9840  199s
 Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12165.27it/s]
 Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13311.25it/s]
+[w0] X FedAvg-n seed 60 hp (1.0, 0.0): F_pi 3.2640  212s
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-o6j7bpj1'}
+  warnings.warn(

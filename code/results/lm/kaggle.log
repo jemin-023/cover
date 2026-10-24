@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2700.31it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2778.37it/s]
+[w0] S1 FedNova seed 100 hp (1.0, 0.0): F_pi 2.7754  331s
+[w0] S1 COVER seed 100 hp (1.0, 0.0): F_pi 2.7981  328s
+[w0] S1 FedNova seed 100 hp (0.3, 0.5): F_pi 2.7950  332s
+[w0] S1 COVER seed 100 hp (0.3, 0.5): F_pi 2.8055  332s
+[w0] S1 FedNova seed 100 hp (1.0, 0.5): F_pi 2.7601  332s
+[w0] S1 COVER seed 100 hp (1.0, 0.5): F_pi 2.7850  332s
+[w0] S1 FedNova seed 100 hp (0.1, 0.9): F_pi 2.8073  332s
+[w0] S1 COVER seed 100 hp (0.1, 0.9): F_pi 2.8311  332s
+[w0] S1 FedNova seed 101 hp (1.0, 0.0): F_pi 2.7496  339s
+[w0] S1 COVER seed 101 hp (1.0, 0.0): F_pi 2.8831  340s

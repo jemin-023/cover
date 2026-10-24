@@ -127,7 +127,9 @@ class Fed:
             p.requires_grad_(False)
         assert all(len(b) == 3 for b in self.B), [len(b) for b in self.B]
         self.D = [sum(b.numel() for b in self.B[l]) for l in range(L)]
-        if compile_model:                      # ~1.6x faster steps; one recompile per requires_grad pattern
+        # ~1.6x faster steps; one recompile per requires_grad pattern. FEDLORA_COMPILE=0 on torch 2.11 (Kaggle), whose
+        # guards reuse a graph compiled under another requires_grad pattern ("differentiated tensor not used").
+        if compile_model and os.environ.get("FEDLORA_COMPILE", "1") == "1":
             self.model = torch.compile(self.model)
 
     def ids(self, a):
