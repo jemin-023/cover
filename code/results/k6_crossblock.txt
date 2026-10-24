@@ -1,0 +1,53 @@
+k6_crossblock: borrow a client's lower-layer gradient deviation from its top-layer one
+seeds 0-4 | full-batch GD checkpoints 0/50/200 (lr 0.1, uniform mixture, core rank 8)
+x = top-layer deviation (layer 2, 64 dims), z = layers [0, 1] (128 dims); 4 training clients per held-out h
+relative error ||pred - z_h||^2 / ||z_h||^2   (1.0 = no better than predicting 0)
+
+main table (exactly the h=0..4 protocol; see identity note below)
+ckpt method         err h=4 err all h  lam best   lam LOO
+   0 pool            1.0000    1.0000 - -
+   0 ridge-best      0.0000    0.0002  1.00e-03 -
+   0 ridge-LOO       0.0897    0.0491 -  1.32e-02
+   0 nn-scaled       0.9254    0.9185 - -
+
+  50 pool            1.0000    1.0000 - -
+  50 ridge-best      0.0000    0.0002  1.00e-03 -
+  50 ridge-LOO       0.0883    0.0429 -  1.32e-02
+  50 nn-scaled       0.9216    0.9169 - -
+
+ 200 pool            1.0000    1.0000 - -
+ 200 ridge-best      0.0000    0.0003  1.00e-03 -
+ 200 ridge-LOO       0.1924    0.0718 -  1.58e-02
+ 200 nn-scaled       0.9397    0.9427 - -
+
+lambda columns: geometric mean over the selected lambda (5 seeds x 5 h; lambda units are
+mean_j ||x_j||^2 of the 4 training clients)
+
+per-checkpoint best lambda for ridge-best (min mean test error over 5 seeds x 5 h)
+  ckpt   0: lam 0.001 -> err 0.0002   (0.001:0.0002  0.01:0.0126  0.1:0.1780  1:0.5094  10:0.8707)
+  ckpt  50: lam 0.001 -> err 0.0002   (0.001:0.0002  0.01:0.0137  0.1:0.1801  1:0.5004  10:0.8663)
+  ckpt 200: lam 0.001 -> err 0.0003   (0.001:0.0003  0.01:0.0159  0.1:0.1938  1:0.5121  10:0.8684)
+
+lambda selected by inner LOO on the 4 training clients (counts over 5 seeds x 5 h)
+  ckpt   0: 0.001:7  0.01:9  0.1:8  1:1  10:0
+  ckpt  50: 0.001:6  0.01:11  0.1:7  1:1  10:0
+  ckpt 200: 0.001:6  0.01:10  0.1:8  1:0  10:1
+
+answer: pool predicts 0 and scores exactly 1 by construction; scaled 1-NN stays near 1
+(0.92-0.94): borrowing from the single most similar client fails. ridge h=0..4 is exact by
+the identity sum_k d[k] = 0 (max residual 6.4e-16), so its ~0 rows are arithmetic, not
+transfer. ridge-LOO (fit on 3 of the 4 training clients) is the only non-vacuous
+h=0..4 number; the supplementary table removes the identity from the target entirely.
+
+supplementary: identical 4 training pairs as h=4 (clients 0-3), but the target is a fresh
+full-batch gradient on client 4's test set, so the identity does not apply
+ckpt method              err       lam
+   0 ridge-new        0.2092  1.58e-01
+   0 ridge-new-best   0.1599  3.98e-02
+     per-lambda: 0.001:0.1711  0.01:0.1692  0.1:0.1649  1:0.3392  10:0.8220
+  50 ridge-new        0.1978  1.58e-01
+  50 ridge-new-best   0.1321  6.31e-03
+     per-lambda: 0.001:0.1336  0.01:0.1332  0.1:0.1416  1:0.3471  10:0.8271
+ 200 ridge-new        0.2827  2.51e-01
+ 200 ridge-new-best   0.1290  1.58e-02
+     per-lambda: 0.001:0.1297  0.01:0.1292  0.1:0.1372  1:0.3432  10:0.8261

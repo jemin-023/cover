@@ -1,0 +1,25 @@
+effective objective weight per client (clients 0-4; uniform target = 0.20 each)
+
+== world S2: data shares [0.5  0.2  0.15 0.1  0.05], steps [40 20 10  4  2], weak (top-only) clients [3, 4]
+  FedAvg-n      top block: 0.817 0.133 0.041 0.006 0.001   data-rich client 0: 0.817   weak clients: 0.008
+  FedAvg-n      low block: 0.825 0.134 0.042 0.000 0.000   data-rich client 0: 0.825   weak clients: 0.000
+  FedAvg-unif   top block: 0.624 0.247 0.099 0.022 0.009   data-rich client 0: 0.624   weak clients: 0.030
+  FedAvg-unif   low block: 0.649 0.252 0.099 0.000 0.000   data-rich client 0: 0.649   weak clients: 0.000
+  A5            top block: 0.379 0.301 0.193 0.091 0.036   data-rich client 0: 0.379   weak clients: 0.127
+  A5            low block: 0.437 0.343 0.220 0.000 0.000   data-rich client 0: 0.437   weak clients: 0.000
+  FedNova       top block: 0.292 0.251 0.210 0.141 0.106   data-rich client 0: 0.292   weak clients: 0.247
+  FedNova       low block: 0.394 0.332 0.274 0.000 0.000   data-rich client 0: 0.394   weak clients: 0.000
+  FedNova+deep  top block: 0.303 0.260 0.217 0.131 0.088   data-rich client 0: 0.303   weak clients: 0.219
+  FedNova+deep  low block: 0.303 0.260 0.217 0.131 0.088   data-rich client 0: 0.303   weak clients: 0.219
+
+== world REV: data shares [0.5  0.2  0.15 0.1  0.05], steps [ 2  4 10 20 40], weak (top-only) clients [0, 1]
+  FedAvg-n      top block: 0.032 0.045 0.179 0.331 0.413   data-rich client 0: 0.032   weak clients: 0.077
+  FedAvg-n      low block: 0.000 0.000 0.180 0.353 0.467   data-rich client 0: 0.000   weak clients: 0.000
+  FedAvg-unif   top block: 0.009 0.021 0.099 0.253 0.619   data-rich client 0: 0.009   weak clients: 0.030
+  FedAvg-unif   low block: 0.000 0.000 0.099 0.257 0.644   data-rich client 0: 0.000   weak clients: 0.000
+  A5            top block: 0.168 0.214 0.264 0.224 0.129   data-rich client 0: 0.168   weak clients: 0.382
+  A5            low block: 0.000 0.000 0.409 0.370 0.221   data-rich client 0: 0.000   weak clients: 0.000
+  FedNova       top block: 0.106 0.139 0.210 0.254 0.291   data-rich client 0: 0.106   weak clients: 0.245
+  FedNova       low block: 0.000 0.000 0.273 0.336 0.391   data-rich client 0: 0.000   weak clients: 0.000
+  FedNova+deep  top block: 0.088 0.129 0.217 0.264 0.302   data-rich client 0: 0.088   weak clients: 0.217
+  FedNova+deep  low block: 0.088 0.129 0.217 0.264 0.302   data-rich client 0: 0.088   weak clients: 0.217

@@ -1,0 +1,5 @@
+tuned: {'M|FINAL-OFSg': ['mom', 0.3, 0.5], 'M|FINAL-noCK': ['mom', 0.1, 0.9], 'M|FedNova': ['mom', 0.3, 0.5]}
+  FINAL-OFSg   xent 1.7031 worst 0.3038 mixt 0.4614 c4 0.3209 jitter 0.0093
+  FINAL-noCK   xent 1.6679 worst 0.3024 mixt 0.4798 c4 0.3129 jitter 0.0166
+  FedNova      xent 1.7201 worst 0.3057 mixt 0.4780 c4 0.3109 jitter 0.0163
+  H8': FINAL-OFSg - FINAL-noCK worst +0.0013 ± 0.0230 (5/10)  c4 +0.0079 ± 0.0221 (7/10)  xent +0.0352 ± 0.0516 (3/10)  mixt -0.0184 ± 0.0270 (2/10)  jitter -0.0073 ± 0.0149 (6/10) -> worst-client criterion NOT MET

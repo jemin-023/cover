@@ -1,0 +1,12 @@
+tuned: {'S2|FedNova+deep': ['mom', 0.3, 0.5], 'S2|deep-ckpt': ['mom', 0.3, 0.5], 'S2|FedNova': ['mom', 0.3, 0.5], 'REV|FedNova+deep': ['mom', 0.1, 0.9], 'REV|deep-ckpt': ['mom', 0.1, 0.9], 'REV|FedNova': ['mom', 0.1, 0.5], 'S1|FedNova+deep': ['mom', 0.1, 0.9], 'S1|deep-ckpt': ['mom', 0.3, 0.5], 'S1|FedNova': ['mom', 0.1, 0.9], 'O|FedNova+deep': ['mom', 0.1, 0.9], 'O|deep-ckpt': ['mom', 0.3, 0.5], 'O|FedNova': ['mom', 0.1, 0.9], 'L|FedNova+deep': ['mom', 0.1, 0.9], 'L|deep-ckpt': ['mom', 0.1, 0.9], 'L|FedNova': ['mom', 0.1, 0.9]}
+  S2   deep-ckpt - FedNova: F_pi -0.0632 ± 0.0653 (8/10)  mixt +0.0175 ± 0.0143 (9/10)  worst -0.0102 ± 0.0228 (3/10)  -> met
+       deep - FedNova: F_pi -0.0999 ± 0.0815 (9/10);  deep-ckpt - deep: F_pi +0.0367 ± 0.0286 (0/10)  worst -0.0244 ± 0.0205 (0/10)
+  REV  deep-ckpt - FedNova: F_pi -0.0709 ± 0.0519 (8/10)  mixt +0.0012 ± 0.0133 (6/10)  worst +0.0023 ± 0.0160 (6/10)  -> met
+       deep - FedNova: F_pi -0.0993 ± 0.0419 (10/10);  deep-ckpt - deep: F_pi +0.0284 ± 0.0203 (1/10)  worst +0.0023 ± 0.0184 (4/10)
+  O    deep-ckpt - FedNova: F_pi -0.0771 ± 0.0814 (8/10)  mixt +0.0259 ± 0.0174 (9/10)  worst -0.0119 ± 0.0280 (3/10)  -> met
+       deep - FedNova: F_pi -0.1268 ± 0.1087 (8/10);  deep-ckpt - deep: F_pi +0.0497 ± 0.0358 (0/10)  worst -0.0211 ± 0.0279 (2/10)
+  L    deep-ckpt - FedNova: F_pi -0.0329 ± 0.0738 (9/10)  mixt +0.0083 ± 0.0077 (8/10)  worst +0.0010 ± 0.0140 (5/10)  -> met
+       deep - FedNova: F_pi -0.0401 ± 0.0717 (8/10);  deep-ckpt - deep: F_pi +0.0072 ± 0.0250 (4/10)  worst -0.0009 ± 0.0066 (4/10)
+  S1 worst +0.0035 ± 0.0072 (8/10)
+  S1 mean +0.0034 ± 0.0035 (8/10)
+  H9: MET -> WIN

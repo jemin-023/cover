@@ -1,0 +1,18 @@
+
+=== E6b: heterogeneity, random availability + crashes (T=200, seeds=3) ===
+method        mean acc  worst  acc c4  mean xent  jitter  c4 outage drop   per-client acc
+CHORUS-perRound     0.432  0.327   0.327     2.0037  0.0119               -   [0.430, 0.515, 0.481, 0.410, 0.327]
+CHORUS-noMem     0.445  0.298   0.298     2.0376  0.0441               -   [0.459, 0.531, 0.523, 0.416, 0.298]
+CHORUS           0.432  0.327   0.327     2.0040  0.0119               -   [0.430, 0.514, 0.481, 0.410, 0.327]
+central-pi       0.436  0.359   0.359  (oracle reference)   [0.428, 0.483, 0.476, 0.431, 0.359]
+
+=== E6b: heterogeneity, + client 4 offline rounds 60-110 (T=200, seeds=3) ===
+method        mean acc  worst  acc c4  mean xent  jitter  c4 outage drop   per-client acc
+CHORUS-perRound     0.431  0.336   0.336     2.0006  0.0154           0.079   [0.427, 0.506, 0.470, 0.416, 0.336]
+CHORUS-noMem     0.446  0.302   0.302     2.0130  0.0417           0.031   [0.458, 0.526, 0.522, 0.422, 0.302]
+CHORUS           0.431  0.336   0.336     2.0008  0.0153           0.079   [0.427, 0.505, 0.470, 0.416, 0.336]
+central-pi       0.436  0.359   0.359  (oracle reference)   [0.428, 0.483, 0.476, 0.431, 0.359]
+
+real	2m42.673s
+user	17m11.578s
+sys	0m5.895s

@@ -1,0 +1,14 @@
+reconstruction of the SGD mean gradient from (Adam update, final vhat), per client:
+  cosine 0.985 0.955 0.889 0.868 0.821   relative sq. error 0.031 0.097 0.254 0.309 0.443
+  adam-update cosine with sgd mean: 0.886 0.883 0.831 0.815 0.781
+
+MSE to the round's target (+EMA, beta tuned), ratio to the best cell:
+  adam    FedNova pi-mean   0.5676  (3.25x)
+  adam    inverse-variance  2.0768  (11.90x)
+  adam    EB shrinkage      1.5096  (8.65x)
+  unprec  FedNova pi-mean   0.2092  (1.20x)
+  unprec  inverse-variance  1.4214  (8.15x)
+  unprec  EB shrinkage      0.7956  (4.56x)
+  sgd     FedNova pi-mean   0.1745  (1.00x)
+  sgd     inverse-variance  1.3859  (7.94x)
+  sgd     EB shrinkage      0.7625  (4.37x)

@@ -1,0 +1,20 @@
+world       arm                  gap     slack  resid    cos  F_test   (means over seeds 20-24)
+S2          FedNova        1.433e-01    0.2380   0.65   0.67  2.0691
+S2          FedNova+deep   1.332e-01    0.0957   0.96   0.33  1.9443
+REV         FedNova        1.088e-01    0.1686   0.80   0.66  2.0590
+REV         FedNova+deep   1.857e-01    0.1067   0.72   0.73  1.9200
+O           FedNova        1.202e-01    0.1929   0.72   0.70  2.1508
+O           FedNova+deep   1.939e-01    0.1058   1.16   0.42  1.9737
+L           FedNova        1.743e-01    0.2258   0.46   0.90  2.0769
+L           FedNova+deep   1.554e-01    0.1875   0.56   0.86  2.0118
+S1          FedNova        7.137e-02    0.0695   0.55   0.88  1.1806
+S1          FedNova+deep   4.274e-02    0.0405   0.60   0.84  1.1715
+
+world        realised gain G   slack(top) - slack(deep)   seeds with slack(top) > slack(deep)
+S2          +0.1247           +0.1423                    5/5
+REV         +0.1390           +0.0620                    4/5
+O           +0.1771           +0.0871                    4/5
+L           +0.0652           +0.0383                    3/5
+S1          +0.0091           +0.0290                    5/5
+
+Spearman(slack difference, realised gain) = 0.70; Pearson = 0.63

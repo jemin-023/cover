@@ -1,0 +1,18 @@
+=== E6a: aggregation exactness (FedAvg weights, homogeneous, all present) ===
+ tau method        mean acc  worst acc  rel. agg. error
+   5 FedIT            0.458      0.276           0.0321
+   5 FedEx-LoRA       0.460      0.280           0.0310
+   5 Core             0.447      0.286           0.0000
+     (pretrained base, no fine-tuning: mean acc 0.307)
+  20 FedIT            0.482      0.282           0.0827
+  20 FedEx-LoRA       0.482      0.286           0.0781
+  20 Core             0.452      0.280           0.0000
+     (pretrained base, no fine-tuning: mean acc 0.307)
+  50 FedIT            0.480      0.277           0.1243
+  50 FedEx-LoRA       0.482      0.288           0.1199
+  50 Core             0.458      0.282           0.0000
+     (pretrained base, no fine-tuning: mean acc 0.307)
+
+real	0m34.379s
+user	1m21.243s
+sys	0m0.783s

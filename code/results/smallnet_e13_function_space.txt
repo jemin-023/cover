@@ -1,0 +1,11 @@
+
+=== E6b: heterogeneity, + weak unique client 4 leaves for good at round 15 (T=200, seeds=3) ===
+method        mean acc  worst  acc c4  mean xent  jitter  c4 outage drop   per-client acc
+CHORUS           0.448  0.282   0.282 [xent c4 3.226]     2.0017  0.0129               -   [0.464, 0.527, 0.529, 0.441, 0.282]
+CHORUS-fs        0.415  0.337   0.387 [xent c4 2.121]     1.9794  0.0455               -   [0.387, 0.463, 0.436, 0.399, 0.387]
+FedNova-pi       0.441  0.272   0.272 [xent c4 3.343]     2.0690  0.0420               -   [0.451, 0.520, 0.537, 0.424, 0.272]
+central-pi       0.436  0.359   0.359  (oracle reference)   [0.428, 0.483, 0.476, 0.431, 0.359]
+
+real	1m14.950s
+user	8m29.563s
+sys	0m2.274s

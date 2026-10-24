@@ -1,0 +1,102 @@
+# Final scheme — implementation spec (2026-10-24)
+
+**COVER** (coverage at equal compute) = FFA-LoRA adapters + FedNova-uniform aggregation + a tuned server optimizer +
+**equal-compute full-depth steps for weak devices**. Devices that cannot hold full-depth activations stay top-only by
+use **activation checkpointing** with ≈ 0.34·s full-depth steps at equal expected FLOPs (C3: F_π −0.03 to −0.08,
+8–9/10; worst-client −1 pt for 2-step budgets). Guarded cross-block borrowing for them was tested and is kept only as
+an *experimental* option (it did not reliably help; §3). Math: `02_math/07_coverage_floor.md` (Thm 7.1/7.1′ floor, Thm 7.2 + Prop 7.4 borrowing, Props
+7.3/7.5 equal compute). Reference code (numpy): `code/kill/wp2_scheme.py` (`deep_mem`, `nova_ck_plugin`), on top of
+`code/smallnet.py` (`ADAPTER = "ffa"`). Evidence and every number: `WORKLOG.md` (C2, WP2a, WP2b, WP3), `SUBMISSION.md`.
+
+## 1. Model side (PEFT)
+- Each targeted module gets an FFA-LoRA adapter: `y = W₀x + B(Ax)`. **A (r × n) is frozen** and set once to the top-r
+  right singular vectors of the π-weighted gradient at W₀ (one sketch round; weak devices sketch only the layers they can
+  reach). **B (m × r) is trained, initialised at 0.** The adapter is exactly linear in B, so averaging B is exact: no
+  FedIT cross-term (`02_math/02` Prop 1). In PEFT: `LoraConfig(r=8, target_modules=[...])`, then
+  `lora_A.requires_grad_(False)` and copy the sketch basis into `lora_A.weight`. Small-net evidence that this costs no
+  accuracy: E16 (0.484 vs 0.480 for inexact LoRA at equal size).
+- **Blocks** = one B per layer. A device trains the blocks of layers `≥ lowest_layer`; lower layers run without grad
+  (`torch.no_grad()` or `requires_grad_(False)` on their B).
+
+## 2. Client procedure (per round)
+```
+input  : B-blocks θ_t, config {lowest_layer ℓ, local_steps s, lr η, batch b}
+B ← θ_t
+for i in 1..s (until deadline or crash):
+    sample a minibatch; loss = CE(model(B), batch)
+    backprop to layer ℓ only; B_l ← B_l − η ∇_{B_l} loss  for l ≥ ℓ
+report : for each trained block l, y_l = (θ_t,l − B_l)/(η · i)   (FedNova-normalised: progress per step actually run)
+         metadata: steps run i, trained blocks
+```
+A device that crashes after i ≥ 1 steps still reports `y` (normalised by i). FedNova uses partial work this way;
+FedAvg-style rules drop it.
+
+## 3. Server procedure (per round t)
+```
+configure: for each device k pick (ℓ_k, s_k)
+    strong device              : ℓ = 0,      s = s_k(budget)
+    weak, FLOP-bound           : ℓ = 0,      s = ⌊s_k(budget) · c_top/c_full⌋   (≈ s_k/2 for LoRA, see §5) ← coverage
+    weak, memory-bound         : ℓ = 0 with activation checkpointing, s = ⌊s_k(budget) · c_top/c_ckpt + u⌋, u ~ U(0,1)
+                                 (c_ckpt ≈ c_full + one forward; ≈ 0.34·s_k on the testbed; C3)
+    (fallback if even checkpointed activations do not fit: ℓ = ℓ_k^max, s = s_k, top only)
+aggregate, per block l (DEFAULT):
+    P_l   = devices that reported block l;   ĝ_l = Σ_{P_l} π_k y_{k,l} / Σ_{P_l} π_k          (FedNova, π uniform)
+    server step (FedAvgM): buf_l ← β buf_l − η τ_eff ĝ_l ;  θ_{l} ← θ_l + η_s buf_l          ((η_s, β) tuned)
+aggregate (EXPERIMENTAL worst-client mode, not recommended; `ofs_plugin(ck=True, guard=True)`):
+    μ_l   = precision-weighted mean of offset-corrected reports;  offsets b_{k,l} ← EMA_0.2(y_{k,l} − μ_l)
+    target = μ_l + Σ_k π_k b_{k,l} over every device ever seen (absent devices stay in the objective)
+    for a top-only device w: b_{w,l} := Â_l b_{w,top}, Â_l ridge map fitted on devices with offsets in both blocks,
+        used only while |J| ≥ 3 and its leave-one-device-out R² > 0                               ← guard (Prop 7.4)
+log: per-block objective weights (who the round optimised for), guard decisions, steps run
+```
+Why borrowing is not in the default: on plain FedNova it is inert (|Δ worst| ≤ 0.001; WP2a H6, WP2b world M H8). Inside the
+OFS target it helped the worst client on the core-adapter testbed (+1.0 to +3.4 pts, 8–9/10) at 0.04–0.09 nats of F_π
+(WP2a; the guard removes the REV harm, −1.1 → −0.0 pts). On FFA with a memory-bound device it did not help (worst +0.1,
+F_π +0.035; WP2b H8′). It is kept as an **experimental, not recommended** option.
+Defaults on the testbed: π uniform; r = 8; `τ_eff = Σ π_k τ_k`; local lr 0.15/(1 + t/60); (η_s, β) chosen on held-out
+seeds from {1, 0} ∪ {0.1, 0.3, 1} × {0.5, 0.9}, or server Adam; ridge λ = 0.02·tr(XᵀX)/n; offset EMA 0.2.
+Optional: capped π (`PROJECT_PLAN` §6, γ = 1.5) in place of uniform π (arm FINAL-cap in WP2b).
+
+## 4. Flower mapping (Message API, docs v1.41.x as checked in `01_research/G_tooling_flower_peft.md`)
+| scheme step | Flower |
+|---|---|
+| per-device (ℓ, s) | `configure_train(server_round, arrays, config, grid)` returns one `Message` per node. Its `ConfigRecord` holds `{"lowest_layer": ℓ, "local_steps": s, "lr": η}`; for a FLOP-bound weak node `{"lowest_layer": 0, "local_steps": ⌊s/2⌋}` instead of `{"lowest_layer": ℓ_max, "local_steps": s}` |
+| device class (FLOP- vs memory-bound) | static node property; `context.node_config` or a one-off capability report |
+| client training | `ClientApp` `train` handler: set `requires_grad` on B blocks of layers ≥ ℓ, run s steps, return y in an `ArrayRecord` (only trained blocks) and `{"steps": i, "blocks": [...]}` in a `MetricRecord` |
+| crash / no reply | `Message.has_error()` or no reply before the timeout ⇒ device absent this round (FedNova renormalises over who reported) |
+| aggregation + server momentum (+ experimental borrowing) | `aggregate_train(server_round, replies)` keeps `buf` (and, in worst-client mode, offsets and Â) as strategy state; FedNova + momentum is ~20 lines, the worst-client mode ~50 (`k10_offset.ofs_plugin(ck=True, guard=True)`) |
+| audit | `MetricRecord` from `aggregate_train`: per-block objective weights, guard on/off per block |
+
+## 5. Overhead
+| item | top-only weak device | COVER (FLOP-bound weak device) | COVER (memory-bound weak device) |
+|---|---|---|---|
+| device FLOPs per round | s · c_top | **≈ the same** (⌊s · c_top/c_full⌋ full steps) | same as top-only |
+| step cost model | `c_top ≈ F(1 + k/L)` for top-k of L layers | `c_full ≈ 2F` (frozen W: input-gradient pass ≈ F, adapter grads ≈ 0) | — |
+| uplink floats | B of trained top layers | **B of all layers** (small net: 64 → 1,088; GPT-2 small, r = 8 on c_attn + c_proj: 49k → 295k ≈ 1.2 MB fp32) | unchanged |
+| device activation memory | top k layers | **all L layers** (GPT-2 small, seq 512, batch 4: ≈ 1.4 GB vs ≈ 0.23 GB for k = 2; rough estimate from the s·b·h·(34 + 5as/h) per-layer rule of thumb). Fix: activation checkpointing (≈ +1 forward, so ≈ s/3 steps instead of s/2 at equal FLOPs), or treat the device as memory-bound | unchanged |
+| server memory | buf: Σ_b D_b | same | + one offset per (device, block): K·Σ_b D_b floats (as MIFA) |
+| server compute | O(K·Σ D_b) | same | per lower block: n ridge solves of size n−1 for the guard + one of size n, each n × n plus D_b × D_t products |
+| extra device gradients | 0 | 0 | 0 |
+
+On the small nets c_full/c_top = 12.5k/6.2k = 2.01 (3-layer) and 24.0k/12.0k = 2.005 (6-layer, top-2 weak devices).
+
+## 6. What each requirement maps to (measured numbers in `SUBMISSION.md` §3)
+- **R2 (weak devices contribute):** coverage puts weak devices' data into *every* block. In the lower blocks their
+  objective weight goes from 0 (top-only) to their participation share; see `results/r4_weights.txt`.
+- **R3 (dropout):** partial work is used (FedNova normalisation), and absent devices drop out of the renormalised mean.
+  Server momentum smooths the round-to-round change. This part is inherited from FedNova + momentum, not new.
+- **R4 (no quiet dominance):** step normalisation removes the τ channel, uniform π removes the data channel, and coverage
+  removes the *compute-rich-devices-own-the-lower-layers* channel. The availability channel ρ_k remains: FedNova
+  renormalises over who reported (see `r4_weights.txt`).
+
+---
+
+## Negative result / baseline: CHORUS (kept for the record)
+CHORUS (`02_math/03`, `code/chorus.py`) was the first proposal: empirical-Bayes random-effects pooling of each block,
+with per-client staleness-aware memory and an influence ceiling. Its identities hold (C1–C14, verified), but on the
+small net a tuned FedNova-unif + server momentum **ties it on F_π and beats it on worst-client accuracy by ~2 pts**,
+also under outage and departure (E18, E19, C1). By Thm 7.1 it is coverage-restricted, so it keeps the same floor. It
+stays in `code/` as a baseline (`method="CHORUS"`) and in the WP2b table. Original spec, for reference: client reports
+`y_b = (θ_t,b − S_b)/(ηs)`, split-batch variance `σ²_b`, secant curvature `q_b`; the server calls
+`ChorusAggregator.aggregate(reports, θ_t, eta_eff=η_t τ_eff)` and steps `θ ← θ − η_t τ_eff ĝ`. In Flower: `y` in the
+`ArrayRecord`, `σ², q, steps` in the `MetricRecord`, and memory takes over on `has_error()`.

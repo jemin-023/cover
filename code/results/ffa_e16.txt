@@ -1,0 +1,14 @@
+=== E16: exact adapters at different capacity (FedAvg weights, 60 rounds, 3 seeds) ===
+ tau method     params  mean acc  worst acc
+   5 Core          192     0.449      0.287
+   5 FFA-rand      544     0.420      0.276
+   5 FFA-rand8    1088     0.444      0.281
+   5 FFA-grad     1088     0.469      0.287
+  20 Core          192     0.451      0.277
+  20 FFA-rand      544     0.423      0.280
+  20 FFA-rand8    1088     0.462      0.283
+  20 FFA-grad     1088     0.480      0.282
+  50 Core          192     0.454      0.283
+  50 FFA-rand      544     0.431      0.269
+  50 FFA-rand8    1088     0.471      0.287
+  50 FFA-grad     1088     0.484      0.288

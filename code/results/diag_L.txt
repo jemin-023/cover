@@ -1,0 +1,17 @@
+(a) power of the >= 8/10 bar, C1 seeds 10-19 (FedNova+deep - FedNova, F_pi):
+  S2   mean -0.0791 sd 0.0600 d 1.32 wins 9/10 P(win/seed)~0.91 P(>=8/10)~0.94
+  REV  mean -0.0788 sd 0.0718 d 1.10 wins 8/10 P(win/seed)~0.86 P(>=8/10)~0.85
+  O    mean -0.0854 sd 0.0647 d 1.32 wins 9/10 P(win/seed)~0.91 P(>=8/10)~0.94
+  L    mean -0.0464 sd 0.0594 d 0.78 wins 7/10 P(win/seed)~0.78 P(>=8/10)~0.62
+(b) Thm 7.1 prediction from start-point lower-block gradients (core space, uniform pi):
+  seed 10: |e(012)|^2 0.2652  |e(0123)|^2 0.3495  static ratio L/S2 -0.32  schedule-averaged ratio -0.70  (client 4 share of |e(012)|^2 0.84)
+  seed 11: |e(012)|^2 0.2083  |e(0123)|^2 0.1470  static ratio L/S2 0.29  schedule-averaged ratio 1.01  (client 4 share of |e(012)|^2 0.45)
+  seed 12: |e(012)|^2 0.8645  |e(0123)|^2 0.8278  static ratio L/S2 0.04  schedule-averaged ratio 0.16  (client 4 share of |e(012)|^2 0.61)
+  seed 13: |e(012)|^2 0.5257  |e(0123)|^2 0.1581  static ratio L/S2 0.70  schedule-averaged ratio 0.95  (client 4 share of |e(012)|^2 0.19)
+  seed 14: |e(012)|^2 0.4009  |e(0123)|^2 0.3603  static ratio L/S2 0.10  schedule-averaged ratio 0.28  (client 4 share of |e(012)|^2 0.58)
+  seed 15: |e(012)|^2 0.2157  |e(0123)|^2 0.0970  static ratio L/S2 0.55  schedule-averaged ratio 1.63  (client 4 share of |e(012)|^2 0.29)
+  seed 16: |e(012)|^2 0.4112  |e(0123)|^2 0.1162  static ratio L/S2 0.72  schedule-averaged ratio 0.83  (client 4 share of |e(012)|^2 0.18)
+  seed 17: |e(012)|^2 0.3438  |e(0123)|^2 0.1588  static ratio L/S2 0.54  schedule-averaged ratio 0.93  (client 4 share of |e(012)|^2 0.30)
+  seed 18: |e(012)|^2 1.3744  |e(0123)|^2 0.4630  static ratio L/S2 0.66  schedule-averaged ratio 0.92  (client 4 share of |e(012)|^2 0.22)
+  seed 19: |e(012)|^2 0.2405  |e(0123)|^2 0.1784  static ratio L/S2 0.26  schedule-averaged ratio 0.44  (client 4 share of |e(012)|^2 0.47)
+  mean static ratio 0.35, schedule-averaged 0.65

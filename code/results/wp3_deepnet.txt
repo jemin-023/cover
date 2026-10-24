@@ -1,0 +1,75 @@
+tuning WP3 deeper net dose-response (mean uniform xent on held-out seeds (100, 101, 102)):
+  W0_0 FedNova+deep             -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.2565, mom 0.3/0.5: 1.2874, mom 0.1/0.9: 1.3304)
+  W0_0 FedNova                  -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.2455, mom 0.3/0.5: 1.2759, mom 0.1/0.9: 1.2921)
+  W0_0.15 FedNova+deep             -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.3388, mom 0.3/0.5: 1.3843, mom 0.1/0.9: 1.3944)
+  W0_0.15 FedNova                  -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.3295, mom 0.3/0.5: 1.3580, mom 0.1/0.9: 1.3962)
+  W0_0.4 FedNova+deep             -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.6084, mom 0.1/0.9: 1.6237, mom 0.3/0.5: 1.6281)
+  W0_0.4 FedNova                  -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.6029, mom 0.3/0.5: 1.6484, mom 0.1/0.9: 1.6740)
+  W0.1_0.15 FedNova+deep             -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.4592, mom 0.1/0.9: 1.4768, mom 0.3/0.5: 1.5014)
+  W0.1_0.15 FedNova                  -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.4544, mom 0.3/0.5: 1.4864, mom 0.1/0.9: 1.5012)
+  W0.2_0.15 FedNova+deep             -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.6137, mom 0.3/0.5: 1.6463, mom 0.1/0.9: 1.6577)
+  W0.2_0.15 FedNova                  -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.6288, mom 0.3/0.5: 1.6806, mom 0.1/0.9: 1.6934)
+  W0.3_0.15 FedNova+deep             -> ('mom', 0.1, 0.9)  (top3: mom 0.1/0.9: 1.7493, mom 0.1/0.5: 1.7495, mom 0.3/0.5: 1.7654)
+  W0.3_0.15 FedNova                  -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.7639, mom 0.3/0.5: 1.8173, mom 0.1/0.9: 1.8235)
+  W0.45_0.15 FedNova+deep             -> ('mom', 0.1, 0.9)  (top3: mom 0.1/0.9: 1.8807, mom 0.1/0.5: 1.8872, mom 0.3/0.9: 1.8923)
+  W0.45_0.15 FedNova                  -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.9164, mom 0.1/0.9: 1.9532, mom 0.3/0.5: 1.9532)
+  W0.6_0.15 FedNova+deep             -> ('mom', 0.1, 0.9)  (top3: mom 0.1/0.9: 1.9442, mom 0.3/0.9: 1.9698, mom 0.1/0.5: 1.9701)
+  W0.6_0.15 FedNova                  -> ('mom', 0.1, 0.5)  (top3: mom 0.1/0.5: 1.9894, mom 0.1/0.9: 2.0156, mom 0.3/0.5: 2.0433)
+/home/Jemin/Projects/iitb/code/harness.py:131: RuntimeWarning: Mean of empty slice
+  print(f"{a:24s} " + " ".join(f"{np.nanmean([r[k] for r in R]):7.4f}" for k in KEYS) + "   [" +
+
+=== world W0_0: 10 paired seeds ===
+arm                         mean   worst    mixt    xent  jitter      c4     c4x   odrop   per-client acc
+FedNova+deep              0.5414  0.5277  0.5424  1.2988  0.0040  0.5357  1.3020     nan   [0.544, 0.535, 0.544, 0.548, 0.536]
+FedNova                   0.5406  0.5269  0.5403  1.2934  0.0017  0.5397  1.2947     nan   [0.541, 0.535, 0.543, 0.545, 0.540]
+paired vs FedNova (mean diff ± sd; seeds where the arm is better):
+  FedNova+deep            mean +0.0008±0.0048 (6/10)  worst +0.0008±0.0066 (6/10)  mixt +0.0021±0.0055 (7/10)  xent +0.0054±0.0143 (4/10)  jitter +0.0023±0.0026 (3/10)  c4 -0.0040±0.0077 (3/10)  c4x +0.0073±0.0205 (3/10)
+
+=== world W0_0.15: 10 paired seeds ===
+arm                         mean   worst    mixt    xent  jitter      c4     c4x   odrop   per-client acc
+FedNova+deep              0.5125  0.4779  0.5191  1.3879  0.0073  0.4785  1.5199     nan   [0.524, 0.515, 0.518, 0.528, 0.479]
+FedNova                   0.5127  0.4714  0.5212  1.3854  0.0026  0.4737  1.5373     nan   [0.527, 0.518, 0.515, 0.529, 0.474]
+paired vs FedNova (mean diff ± sd; seeds where the arm is better):
+  FedNova+deep            mean -0.0003±0.0038 (4/10)  worst +0.0066±0.0071 (9/10)  mixt -0.0021±0.0055 (3/10)  xent +0.0025±0.0144 (3/10)  jitter +0.0047±0.0028 (0/10)  c4 +0.0048±0.0077 (8/10)  c4x -0.0173±0.0260 (6/10)
+
+=== world W0_0.4: 10 paired seeds ===
+arm                         mean   worst    mixt    xent  jitter      c4     c4x   odrop   per-client acc
+FedNova+deep              0.4306  0.3464  0.4503  1.6145  0.0102  0.3525  1.8923     nan   [0.465, 0.448, 0.433, 0.454, 0.352]
+FedNova                   0.4304  0.3355  0.4544  1.6170  0.0050  0.3372  1.9441     nan   [0.471, 0.455, 0.441, 0.448, 0.337]
+paired vs FedNova (mean diff ± sd; seeds where the arm is better):
+  FedNova+deep            mean +0.0002±0.0045 (5/10)  worst +0.0109±0.0105 (9/10)  mixt -0.0042±0.0047 (3/10)  xent -0.0025±0.0166 (6/10)  jitter +0.0052±0.0057 (1/10)  c4 +0.0153±0.0065 (10/10)  c4x -0.0518±0.0351 (10/10)
+
+=== world W0.1_0.15: 10 paired seeds ===
+arm                         mean   worst    mixt    xent  jitter      c4     c4x   odrop   per-client acc
+FedNova+deep              0.4886  0.4282  0.5019  1.4615  0.0075  0.4282  1.6941     nan   [0.511, 0.498, 0.499, 0.508, 0.428]
+FedNova                   0.4881  0.4178  0.5040  1.4623  0.0045  0.4178  1.7326     nan   [0.513, 0.504, 0.501, 0.504, 0.418]
+paired vs FedNova (mean diff ± sd; seeds where the arm is better):
+  FedNova+deep            mean +0.0005±0.0035 (5/10)  worst +0.0103±0.0088 (9/10)  mixt -0.0021±0.0048 (4/10)  xent -0.0008±0.0123 (6/10)  jitter +0.0030±0.0046 (1/10)  c4 +0.0103±0.0088 (9/10)  c4x -0.0385±0.0295 (10/10)
+
+=== world W0.2_0.15: 10 paired seeds ===
+arm                         mean   worst    mixt    xent  jitter      c4     c4x   odrop   per-client acc
+FedNova+deep              0.4401  0.3496  0.4600  1.6018  0.0058  0.3496  1.9590     nan   [0.470, 0.461, 0.463, 0.456, 0.350]
+FedNova                   0.4380  0.3316  0.4624  1.6115  0.0030  0.3316  2.0224     nan   [0.475, 0.465, 0.471, 0.447, 0.332]
+paired vs FedNova (mean diff ± sd; seeds where the arm is better):
+  FedNova+deep            mean +0.0022±0.0046 (7/10)  worst +0.0180±0.0089 (10/10)  mixt -0.0024±0.0061 (2/10)  xent -0.0097±0.0126 (9/10)  jitter +0.0028±0.0047 (3/10)  c4 +0.0180±0.0089 (10/10)  c4x -0.0634±0.0318 (10/10)
+
+=== world W0.3_0.15: 10 paired seeds ===
+arm                         mean   worst    mixt    xent  jitter      c4     c4x   odrop   per-client acc
+FedNova+deep              0.3902  0.2866  0.4156  1.7459  0.0151  0.2866  2.1532     nan   [0.430, 0.414, 0.426, 0.394, 0.287]
+FedNova                   0.3905  0.2761  0.4180  1.7480  0.0040  0.2761  2.1905     nan   [0.431, 0.427, 0.433, 0.386, 0.276]
+paired vs FedNova (mean diff ± sd; seeds where the arm is better):
+  FedNova+deep            mean -0.0003±0.0070 (5/10)  worst +0.0106±0.0127 (9/10)  mixt -0.0025±0.0092 (4/10)  xent -0.0021±0.0227 (6/10)  jitter +0.0110±0.0082 (1/10)  c4 +0.0106±0.0127 (9/10)  c4x -0.0373±0.0405 (8/10)
+
+=== world W0.45_0.15: 10 paired seeds ===
+arm                         mean   worst    mixt    xent  jitter      c4     c4x   odrop   per-client acc
+FedNova+deep              0.3380  0.2410  0.3625  1.8458  0.0179  0.2410  2.1830     nan   [0.377, 0.364, 0.369, 0.340, 0.241]
+FedNova                   0.3375  0.2248  0.3677  1.8729  0.0040  0.2248  2.2788     nan   [0.386, 0.367, 0.379, 0.331, 0.225]
+paired vs FedNova (mean diff ± sd; seeds where the arm is better):
+  FedNova+deep            mean +0.0004±0.0101 (5/10)  worst +0.0162±0.0182 (9/10)  mixt -0.0052±0.0117 (4/10)  xent -0.0271±0.0249 (8/10)  jitter +0.0139±0.0128 (1/10)  c4 +0.0162±0.0182 (9/10)  c4x -0.0958±0.0544 (10/10)
+
+=== world W0.6_0.15: 10 paired seeds ===
+arm                         mean   worst    mixt    xent  jitter      c4     c4x   odrop   per-client acc
+FedNova+deep              0.3062  0.2077  0.3295  1.8940  0.0142  0.2146  2.1739     nan   [0.342, 0.337, 0.334, 0.303, 0.215]
+FedNova                   0.3001  0.2024  0.3281  1.9445  0.0077  0.2070  2.2596     nan   [0.347, 0.327, 0.340, 0.280, 0.207]
+paired vs FedNova (mean diff ± sd; seeds where the arm is better):
+  FedNova+deep            mean +0.0061±0.0102 (7/10)  worst +0.0053±0.0256 (6/10)  mixt +0.0014±0.0115 (5/10)  xent -0.0505±0.0228 (10/10)  jitter +0.0065±0.0164 (1/10)  c4 +0.0077±0.0323 (7/10)  c4x -0.0857±0.0448 (10/10)

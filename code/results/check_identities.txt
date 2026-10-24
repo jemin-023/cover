@@ -1,0 +1,16 @@
+[1] ||exact - naive - Cov_p(B,A)||_F = 2.538687055526428e-15
+[2] rho (participation-renormalised share) = [0.7622 0.0594 0.0594 0.0594 0.0594] sum 1.0
+    effective objective weights p~ = [0.9506 0.0124 0.0124 0.0124 0.0124]
+[3] max|EB weights - D&K weights| = 2.7755575615628914e-17
+[4] omega = [0.1462 0.2177 0.2295 0.114  0.2926] sum 1.0
+    omega_0 with s2_0->0 = 0.402847  closed-form ceiling = 0.402847
+[5] MSE naive_pi       = 0.3115
+[5] MSE fixed_effects  = 0.2741
+[5] MSE EB             = 0.2632
+[7] max|omega - factorised form| = 5.551115123125783e-17
+[8] max|omega - QP solution| = 5.551115123125783e-17
+[9] max ratio ||w^p - w^a|| / bound over 2000 random cases = 0.8278 (<= 1 required)
+[10] chi^2(FedAvg effective || uniform pi) = 3.521
+[11] max|excess risk - quadratic form| over 2000 cases = 1.1102230246251565e-15
+[12] max ||omega - pi||_1 / (2 Lambda) over 2000 cases = 0.8444 (<= 1 required)
+[6] Kalman steady P = 0.095125  closed form = 0.095125

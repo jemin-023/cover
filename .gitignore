@@ -1,0 +1,13 @@
+# environments and caches
+.venv-lm/
+__pycache__/
+*.pyc
+
+# dispatcher internals (a git directory of its own)
+.agents/shadow/
+
+# derived third-party text (rebuild with code/lm/prep_data.py)
+code/lm/data/
+
+# per-run adapter checkpoints (large; regenerate with fedlora.py --keep_theta)
+code/results/lm/theta_*.npz

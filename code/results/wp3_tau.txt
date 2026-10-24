@@ -1,0 +1,8 @@
+W0_0        start: tau_low^2 1.841e-03 tau_top^2 1.450e-03  end: tau_low^2 2.740e-04 tau_top^2 2.150e-04
+W0_0.15     start: tau_low^2 2.327e-03 tau_top^2 2.339e-03  end: tau_low^2 4.454e-04 tau_top^2 6.381e-04
+W0_0.4      start: tau_low^2 4.999e-03 tau_top^2 7.036e-03  end: tau_low^2 8.683e-04 tau_top^2 2.395e-03
+W0.1_0.15   start: tau_low^2 2.699e-03 tau_top^2 2.727e-03  end: tau_low^2 4.494e-04 tau_top^2 8.267e-04
+W0.2_0.15   start: tau_low^2 3.197e-03 tau_top^2 3.443e-03  end: tau_low^2 4.914e-04 tau_top^2 9.251e-04
+W0.3_0.15   start: tau_low^2 3.682e-03 tau_top^2 4.308e-03  end: tau_low^2 5.714e-04 tau_top^2 1.211e-03
+W0.45_0.15  start: tau_low^2 4.947e-03 tau_top^2 6.216e-03  end: tau_low^2 6.479e-04 tau_top^2 1.544e-03
+W0.6_0.15   start: tau_low^2 6.304e-03 tau_top^2 8.954e-03  end: tau_low^2 7.171e-04 tau_top^2 2.103e-03
