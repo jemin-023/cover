@@ -21,3 +21,38 @@
 [w0] X top-same seed 100 hp (0.1, 0.9): F_pi 2.9868  196s
 [w0] X top-same seed 101 hp (1.0, 0.0): F_pi 2.9941  201s
 [w0] X top-same seed 101 hp (0.3, 0.5): F_pi 2.9865  202s
+[w0] X top-same seed 101 hp (1.0, 0.5): F_pi 3.0128  201s
+[w0] X top-same seed 101 hp (0.1, 0.9): F_pi 3.0003  201s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13446.19it/s]
+[w0] X FedNova seed 60 hp (0.3, 0.5): F_pi 2.9557  214s
+[w0] X FedNova seed 61 hp (0.3, 0.5): F_pi 2.9857  192s
+[w0] X FedNova seed 62 hp (0.3, 0.5): F_pi 2.9612  202s
+[w0] X FedNova seed 63 hp (0.3, 0.5): F_pi 2.9777  203s
+[w0] X FedNova seed 64 hp (0.3, 0.5): F_pi 2.9742  198s
+[w0] X FedNova seed 65 hp (0.3, 0.5): F_pi 2.9785  198s
+[w0] X FedNova seed 66 hp (0.3, 0.5): F_pi 2.9767  198s
+[w0] X FedNova seed 67 hp (0.3, 0.5): F_pi 2.9957  198s
+[w0] X FedNova seed 68 hp (0.3, 0.5): F_pi 2.9722  198s
+[w0] X FedNova seed 69 hp (0.3, 0.5): F_pi 2.9829  197s
+[w0] X COVER seed 60 hp (0.3, 0.5): F_pi 2.8322  197s
+[w0] X COVER seed 61 hp (0.3, 0.5): F_pi 2.8796  190s
+[w0] X COVER seed 62 hp (0.3, 0.5): F_pi 2.8639  201s
+[w0] X COVER seed 63 hp (0.3, 0.5): F_pi 2.9082  200s
+[w0] X COVER seed 64 hp (0.3, 0.5): F_pi 2.8457  198s
+[w0] X COVER seed 65 hp (0.3, 0.5): F_pi 2.9360  198s
+[w0] X COVER seed 66 hp (0.3, 0.5): F_pi 3.4247  197s
+[w0] X COVER seed 67 hp (0.3, 0.5): F_pi 2.8537  198s
+[w0] X COVER seed 68 hp (0.3, 0.5): F_pi 2.8838  197s
+[w0] X COVER seed 69 hp (0.3, 0.5): F_pi 2.9618  196s
+[w0] X top-same seed 60 hp (0.3, 0.5): F_pi 2.9598  196s
+[w0] X top-same seed 61 hp (0.3, 0.5): F_pi 2.9869  190s
+[w0] X top-same seed 62 hp (0.3, 0.5): F_pi 2.9634  199s
+[w0] X top-same seed 63 hp (0.3, 0.5): F_pi 2.9819  198s
+[w0] X top-same seed 64 hp (0.3, 0.5): F_pi 2.9735  197s
+[w0] X top-same seed 65 hp (0.3, 0.5): F_pi 2.9793  200s
+[w0] X top-same seed 66 hp (0.3, 0.5): F_pi 2.9774  198s
+[w0] X top-same seed 67 hp (0.3, 0.5): F_pi 2.9931  199s
+[w0] X top-same seed 68 hp (0.3, 0.5): F_pi 2.9719  200s
+[w0] X top-same seed 69 hp (0.3, 0.5): F_pi 2.9840  199s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12165.27it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13311.25it/s]

@@ -54,11 +54,41 @@ Ground rules (from the user):
 | C44 | The lower-block slack (Prop 7.6) predicts the gain | ❌ Q2 NOT MET (Spearman −0.02, 6-layer); identity itself holds approx. | WP3b |
 | C46 | Memory-bound devices can get coverage via activation checkpointing at equal expected FLOPs | ✅ **pre-registered H9 MET** (seeds 50–59): F_π −0.03 to −0.08, 8–9/10; but worst-client −1 pt in S2/O (TRADE-OFF on that metric) | C3 |
 | C45 | R2 / R4 measured for the scheme | ✅ R2: weak devices +4.2 pts own accuracy vs +0.8 top-only; R4: data-rich weight 0.82 → 0.30 in every block. R3: inherited | WP2b, R4 |
+| C47 | On GPT-2 small, lower-layer heterogeneity is real: cross-domain τ²_low ≈ 5× τ²_top, ≈ 0 when IID | ✅ Step 0 (X 1.24e-5 vs 2.4e-6; H ≈ X/4; S1 2e-7) | LM1 Step 0 |
+| C48 | Equal-compute coverage lowers F_π on GPT-2 (cross-domain, 10 seeds) | ✅ **pre-registered G1–G3 MET** (9/10 each; weak domains −0.23), ⚠️ fragile mean (1 blow-up, t p 0.5) and strong domains +0.06–0.14 (worst-client worse 10/10) | LM1 X |
+| C49 | FedNova + coverage is stable at LM scale | ❌ short full-depth runs are amplified ≈ τ_eff/τ_k by FedNova; undamped server diverges, damped still blew up on 1/10 seeds | LM1 smoke, X |
 | — | **3-seed numbers were optimistic** | ⚠️ at 10 seeds, worst-client drops for every arm (CHORUS 0.317 → 0.286, A5 0.301 → 0.267); paired gaps shrink. Treat all 3-seed rows above as indicative only | E17 |
 
 ---
 
 ## Session 2026-10-24 (c) — real-scale validation on GPT-2 small (user lifted the no-big-model rule)
+
+### LM1 world X result (seeds 60–69; `results/lm/lm1e_w0.jsonl`, `results/lm/lm1_X_analysis.txt`) → **G1, G2, G3 MET by the pre-registered rule → WIN**, but fragile and a reallocation
+Tuning (seeds 100–101) picked (η_s, β) = (0.3, 0.5) for all three arms. COVER: undamped settings blew up on seed 101
+((1,0) 3.83, (1,0.5) 4.15). CE in nats/token, lower is better; pretrained F_π 3.314.
+
+| arm − FedNova (10 paired seeds) | F_π | weak CE (legal, code) | worst CE | mixture CE | jitter |
+|---|---|---|---|---|---|
+| **COVER** | **−0.037 ± 0.175 (9/10)**, t p 0.5, sign p 0.02, median −0.093 | **−0.229 (9/10)**, p 0.02 | **+0.139 (0/10)** | +0.030 (7/10) | +0.022 |
+| top-same | +0.001 ± 0.002 (3/10) | +0.003 | −0.001 | +0.000 | −0.000 |
+| COVER − top-same | **−0.038 (9/10)** | −0.233 (9/10) | +0.140 (0/10) | | |
+
+Per-client CE, COVER − FedNova: news +0.057 (1/10 better), wiki +0.139 (0/10), dialog +0.078 (0/10),
+**legal −0.304 (9/10), code −0.155 (9/10)**.
+- **G1 MET** (mean < 0, 9/10), **G2 MET** (9/10), **G3 MET** (9/10). By the verdict rule: **WIN**.
+- **The direction transfers to GPT-2.** Coverage gives weak devices a real say. Their domains gain 0.16–0.30 nats,
+  far more than on the small nets.
+- **Not a free gain, unlike the small nets.** Every strong-domain client loses 0.06–0.14 nats on 9–10/10 seeds:
+  the shared lower layers become a compromise across five domains. Worst-client CE (wiki) is worse on 10/10 seeds,
+  and so is worst-client token accuracy (−1.7 pts, 0/10).
+- **Fragile mean.** Seed 66 blew up early (F_π 5.78 at round 10, 3.42 final, jitter 0.135). This is the
+  short-run-amplification instability found in the smoke test, surviving the damped (0.3, 0.5) step. It turns a
+  median gain of −0.093 into a mean of −0.037 (t-test p 0.5). Seed 65 had a smaller early spike (3.34) and recovered.
+- **It is coverage, not step count.** top-same ≡ FedNova to ±0.002: removing 30 % of the weak clients' top-only
+  steps changes nothing, so coverage carries the whole effect (same as small-net C32).
+- Consequence: at LM scale COVER needs a stability fix for short full-depth runs before it is safe to recommend.
+  Candidate (exploratory, not yet run): cap each client's per-block report norm relative to the reporters' median,
+  for all arms. The strong-domain cost is a genuine trade-off of uniform π, to be reported, not fixed away.
 User, 2026-10-24: "its time to break the no big model rule and validate at the scale actually proposed in the PS.
 train gpt 2 or tinyLlama and validate our idea." Hardware: RTX 4050 laptop (6 GB), so GPT-2 small (124M).
 Code: `code/lm/fedlora.py` (harness), `code/lm/prep_data.py` (data), `code/lm/analyze_lm.py` (paired analysis);

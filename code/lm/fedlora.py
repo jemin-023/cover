@@ -60,6 +60,10 @@ def macs_per_token(full, seq=SEQ, d=768, vocab=50257, k=TOP_K):
 
 
 C_RATIO_MACS = macs_per_token(False) / macs_per_token(True)
+# Training autocast: bf16 by default (RTX 4050); FEDLORA_AMP=fp16 on GPUs without bf16 (Kaggle T4), with a fixed loss
+# scale. Paired comparisons are only made between runs on the same hardware and precision.
+AMP_DTYPE = {"bf16": torch.bfloat16, "fp16": torch.float16}[os.environ.get("FEDLORA_AMP", "bf16")]
+LOSS_SCALE = 1024.0 if AMP_DTYPE == torch.float16 else 1.0
 
 
 # ---------------------------------------------------------------- data
@@ -130,9 +134,12 @@ class Fed:
         return torch.from_numpy(a.astype(np.int64)).to(self.dev)
 
     def loss(self, ids):
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=self.amp):
+        """Training loss, multiplied by LOSS_SCALE (1 for bf16; fixed 1024 for fp16 on GPUs without bf16, e.g. T4).
+        Every caller divides the gradients by LOSS_SCALE."""
+        with torch.autocast("cuda", dtype=AMP_DTYPE, enabled=self.amp):
             logits = self.model(input_ids=ids).logits
-        return F.cross_entropy(logits[:, :-1].float().reshape(-1, logits.size(-1)), ids[:, 1:].reshape(-1))
+        ce = F.cross_entropy(logits[:, :-1].float().reshape(-1, logits.size(-1)), ids[:, 1:].reshape(-1))
+        return ce * LOSS_SCALE
 
     def zeros(self):
         return [[torch.zeros_like(b) for b in self.B[l]] for l in range(L)]
@@ -154,7 +161,7 @@ class Fed:
             idx = rng.choice(len(train[k]), N_SKETCH, replace=False)
             gs = torch.autograd.grad(self.loss(self.ids(train[k][idx])), Ws)
             for g, gk in zip(G, gs):
-                g.add_(gk, alpha=PI[k])
+                g.add_(gk, alpha=PI[k] / LOSS_SCALE)
         for w in Ws:
             w.requires_grad_(False)
         it = iter(G)
@@ -173,7 +180,7 @@ class Fed:
         gs = torch.autograd.grad(self.loss(self.ids(data[idx])), tr)
         for b in tr:
             b.requires_grad_(False)
-        return gs
+        return [g / LOSS_SCALE for g in gs]
 
     def local(self, theta, data, steps, lowest, lr, rng):
         """Plain SGD on the B blocks of layers >= lowest. Nothing below `lowest` requires grad, so autograd neither
@@ -187,7 +194,7 @@ class Fed:
             gs = torch.autograd.grad(self.loss(self.ids(data[idx])), tr)
             with torch.no_grad():
                 for b, g in zip(tr, gs):
-                    b.sub_(g, alpha=lr)
+                    b.sub_(g, alpha=lr / LOSS_SCALE)
         for b in tr:
             b.requires_grad_(False)
         raw = {l: [b.detach() - v for b, v in zip(self.B[l], theta[l])] for l in range(lowest, L)}
@@ -411,6 +418,7 @@ def main():
     ap.add_argument("--naive_plain", action="store_true", help="FedAvg-n uses plain averaging (no server tuning)")
     ap.add_argument("--keep_theta", action="store_true")
     ap.add_argument("--theta_tag", default=None)
+    ap.add_argument("--node", default="", help="result-file prefix for another machine, e.g. k0 -> <tag>_wk00.jsonl")
     args = ap.parse_args()
     os.makedirs(RES, exist_ok=True)
 
@@ -457,7 +465,7 @@ def main():
         wid = max(args.worker, 0)
         nw = args.workers
         done = done_keys(args.tag)
-        out = open(os.path.join(RES, f"{args.tag}_w{wid}.jsonl"), "a")
+        out = open(os.path.join(RES, f"{args.tag}_w{args.node}{wid}.jsonl"), "a")
         for i, j in enumerate(jobs_for(args)):
             if i % nw != wid or key(j) in done:
                 continue
