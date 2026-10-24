@@ -57,11 +57,65 @@ Ground rules (from the user):
 | C47 | On GPT-2 small, lower-layer heterogeneity is real: cross-domain τ²_low ≈ 5× τ²_top, ≈ 0 when IID | ✅ Step 0 (X 1.24e-5 vs 2.4e-6; H ≈ X/4; S1 2e-7) | LM1 Step 0 |
 | C48 | Equal-compute coverage lowers F_π on GPT-2 (cross-domain, 10 seeds) | ✅ **pre-registered G1–G3 MET** (9/10 each; weak domains −0.23), ⚠️ fragile mean (1 blow-up, t p 0.5) and strong domains +0.06–0.14 (worst-client worse 10/10) | LM1 X |
 | C49 | FedNova + coverage is stable at LM scale | ❌ short full-depth runs are amplified ≈ τ_eff/τ_k by FedNova; undamped server diverges, damped still blew up on 1/10 seeds | LM1 smoke, X |
+| C50 | Coverage is harmless without lower-layer heterogeneity on GPT-2 | ❌ G4 NOT MET: S1 +0.043 (0/10); H +0.044 (0/10). Cost = forced smaller server step (≈ ⅔) + short-run variance (≈ ⅓), not step count | LM1 S1, H |
+| C51 | Gain grows with lower-layer heterogeneity on GPT-2 | ⚠️ τ ordering ✅; gain X ≫ H ≈ S1 (strict H > S1 fails by 0.001) → a threshold, not a smooth dose | LM1 G5 |
 | — | **3-seed numbers were optimistic** | ⚠️ at 10 seeds, worst-client drops for every arm (CHORUS 0.317 → 0.286, A5 0.301 → 0.267); paired gaps shrink. Treat all 3-seed rows above as indicative only | E17 |
 
 ---
 
 ## Session 2026-10-24 (c) — real-scale validation on GPT-2 small (user lifted the no-big-model rule)
+
+### LM1 SUMMARY (all worlds, 10 confirmatory seeds each; X and H on the laptop, S1 on Kaggle)
+| pre-registered | result |
+|---|---|
+| G1 X: F_π, COVER − FedNova < 0, ≥ 8/10 | ✅ −0.037 (9/10), median −0.093; t p 0.5 (one blow-up) |
+| G2 X: weak clients' CE | ✅ −0.229 (9/10), p 0.02 |
+| G3 X: COVER − top-same | ✅ −0.038 (9/10); top-same ≡ FedNova (±0.002) |
+| **Verdict (G1–G3)** | **WIN in the cross-domain world** |
+| G4 S1: ΔF_π ≤ +0.005 | ❌ +0.043 (0/10, p 3e-9) |
+| G5 dose: τ²_low X > H > S1 | ✅ 1.24e-5 > 3.15e-6 > 2.0e-7 |
+| G5 dose: gain X > H > S1 | ❌ X +0.037 > H −0.044 ≈ S1 −0.043 (H > S1 fails by 0.001) |
+
+**World H** (`lm1_H_analysis.txt`): FedNova tuned to (1, 0.5), mean 2.745; COVER to (0.3, 0.5), 2.784 (its (1,0) and
+(1,0.5) blew up on seed 101: 3.24, 3.44). COVER − FedNova: F_π **+0.044 ± 0.013 (0/10, p 1e-6)**. Every client is
+worse, the weak ones included (+0.049).
+**Naive FedAvg** (data-weighted, plain server, X; 9 seeds on T4, seed 60 on the laptop): F_π ≈ 3.29, barely below
+pretrained 3.314 (FedNova 2.976). The raw 40-step deltas of the data-rich client dominate and overshoot.
+
+**What LM1 says about COVER on a real LM.**
+1. The premise holds. Lower-layer heterogeneity is real and dominant on GPT-2 with cross-domain clients (τ²_low ≈ 5×
+   τ²_top), and coverage turns it into large gains for the weak devices' domains (−0.16 to −0.30 nats, 9/10).
+2. The *gain* is real only above a heterogeneity threshold: X yes; H (¼ of X's τ²) no. Prop 7.3 predicts this
+   structure: a crossover in τ_low².
+3. The *cost* is not the one the theory models. Prop 7.3 prices fewer top-layer steps, which costs nothing here
+   (top-same ≡ FedNova). The real cost is that FedNova amplifies 1–2-step full-depth reports ≈ τ_eff/τ_k into sharp
+   lower layers. COVER then blows up at server steps the baseline uses freely: (1, 0.5) is FedNova's best in H and
+   S1, worth ≈ 0.035. In X, FedNova's own best was the damped step anyway, so COVER paid nothing extra there.
+4. Strong-domain clients lose 0.06–0.14 in X: coverage reallocates shared lower-layer capacity under uniform π. It
+   does not improve every client, as it did on the small nets.
+5. **Cross-hardware check** (X, seed 60 rerun on a T4 in fp16; `results/lm/xhw_wk10.jsonl`):
+   - FedNova: 2.956 on the laptop vs 2.950 on the T4. Precision barely matters for the stable baseline (Δ 0.005).
+   - COVER: 2.832 on the laptop (stable) vs **3.006 on the T4**. It blew up early (4.54 at round 10) and only partly
+     recovered.
+   - So the instability is a **hair-trigger**: the same seed and data blow up or not depending on numerics. X's
+     1-in-10 blow-up rate is a noisy estimate of a probability. The X WIN holds by the pre-registered count but is
+     more fragile than 9/10 suggests.
+6. Next (LM2, proposed): the `-clip` arms (per-block report norm ≤ 2 × median) test whether removing the
+   amplification lets COVER use the large step, which would remove the H/S1 cost and the X blow-up.
+
+### LM1 world S1 (IID) result (Kaggle 2×T4, fp16, no compile; seeds 60–69; `results/lm/lm1e_wk0{0,1}.jsonl`, `lm1_S1_analysis.txt`) → **G4 NOT MET**
+Tuning: FedNova → (1, 0.5), mean 2.747. COVER → (0.3, 0.5), 2.798; COVER's (1, 0.5) blew up on seed 101 (2.876).
+- **COVER − FedNova: F_π +0.043 ± 0.006, 0/10, t p 3e-9** (bar ≤ +0.005). Every client is worse by +0.041 to +0.045,
+  and token accuracy is −0.5 pts.
+- **Diagnosis (descriptive, tuning seeds 100–101).**
+  - At the same (0.3, 0.5) step, COVER − FedNova = +0.016 (2.798 vs 2.782).
+  - FedNova's own gain from the larger step it can afford is −0.035 (2.782 → 2.747).
+  - So ≈ ⅔ of the IID cost is the stability ceiling on COVER's server step, and ≈ ⅓ is plausibly the variance its
+    amplified 1–2-step lower-layer reports add.
+  - Step count is not the cause: top-same ≡ FedNova in X.
+- Consequence: without heterogeneity, unstabilized COVER is **not harmless** on GPT-2. Fixing the short-run
+  amplification is required, not optional. The `-clip` arms (per-block report norm ≤ 2 × the reporters' median,
+  `fedlora.clip_reports`) are implemented for that test (LM2, not yet pre-registered or run).
 
 ### LM1 world X result (seeds 60–69; `results/lm/lm1e_w0.jsonl`, `results/lm/lm1_X_analysis.txt`) → **G1, G2, G3 MET by the pre-registered rule → WIN**, but fragile and a reallocation
 Tuning (seeds 100–101) picked (η_s, β) = (0.3, 0.5) for all three arms. COVER: undamped settings blew up on seed 101

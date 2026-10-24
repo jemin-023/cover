@@ -3,3 +3,37 @@
 [w0] H FedNova seed 100 hp (0.3, 0.5): F_pi 2.7617  197s
 [w0] H FedNova seed 100 hp (1.0, 0.5): F_pi 2.7292  197s
 [w0] H FedNova seed 100 hp (0.1, 0.9): F_pi 2.7701  197s
+[w0] H FedNova seed 101 hp (1.0, 0.0): F_pi 2.7773  201s
+[w0] H FedNova seed 101 hp (0.3, 0.5): F_pi 2.7962  201s
+[w0] H FedNova seed 101 hp (1.0, 0.5): F_pi 2.7603  203s
+[w0] H FedNova seed 101 hp (0.1, 0.9): F_pi 2.8030  202s
+[w0] H COVER seed 100 hp (1.0, 0.0): F_pi 2.7897  197s
+[w0] H COVER seed 100 hp (0.3, 0.5): F_pi 2.7658  197s
+[w0] H COVER seed 100 hp (1.0, 0.5): F_pi 2.7592  197s
+[w0] H COVER seed 100 hp (0.1, 0.9): F_pi 2.7991  197s
+[w0] H COVER seed 101 hp (1.0, 0.0): F_pi 3.2410  202s
+[w0] H COVER seed 101 hp (0.3, 0.5): F_pi 2.8030  202s
+[w0] H COVER seed 101 hp (1.0, 0.5): F_pi 3.4367  202s
+[w0] H COVER seed 101 hp (0.1, 0.9): F_pi 2.8250  202s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13264.89it/s]
+[w0] H FedNova seed 60 hp (1.0, 0.5): F_pi 2.7856  213s
+[w0] H FedNova seed 61 hp (1.0, 0.5): F_pi 2.7518  193s
+[w0] H FedNova seed 62 hp (1.0, 0.5): F_pi 2.7657  203s
+[w0] H FedNova seed 63 hp (1.0, 0.5): F_pi 2.7536  202s
+[w0] H FedNova seed 64 hp (1.0, 0.5): F_pi 2.7459  200s
+[w0] H FedNova seed 65 hp (1.0, 0.5): F_pi 2.7715  199s
+[w0] H FedNova seed 66 hp (1.0, 0.5): F_pi 2.7379  198s
+[w0] H FedNova seed 67 hp (1.0, 0.5): F_pi 2.7588  201s
+[w0] H FedNova seed 68 hp (1.0, 0.5): F_pi 2.7877  200s
+[w0] H FedNova seed 69 hp (1.0, 0.5): F_pi 2.7715  198s
+[w0] H COVER seed 60 hp (0.3, 0.5): F_pi 2.8194  197s
+[w0] H COVER seed 61 hp (0.3, 0.5): F_pi 2.7925  191s
+[w0] H COVER seed 62 hp (0.3, 0.5): F_pi 2.8069  201s
+[w0] H COVER seed 63 hp (0.3, 0.5): F_pi 2.7998  200s
+[w0] H COVER seed 64 hp (0.3, 0.5): F_pi 2.7939  199s
+[w0] H COVER seed 65 hp (0.3, 0.5): F_pi 2.8068  199s
+[w0] H COVER seed 66 hp (0.3, 0.5): F_pi 2.7845  198s
+[w0] H COVER seed 67 hp (0.3, 0.5): F_pi 2.7952  199s
+[w0] H COVER seed 68 hp (0.3, 0.5): F_pi 2.8252  200s
+[w0] H COVER seed 69 hp (0.3, 0.5): F_pi 2.8488  197s
+LAPTOP H DONE

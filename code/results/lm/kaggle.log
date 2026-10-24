@@ -10,3 +10,50 @@
 [w0] S1 COVER seed 100 hp (0.1, 0.9): F_pi 2.8311  332s
 [w0] S1 FedNova seed 101 hp (1.0, 0.0): F_pi 2.7496  339s
 [w0] S1 COVER seed 101 hp (1.0, 0.0): F_pi 2.8831  340s
+[w0] S1 FedNova seed 101 hp (0.3, 0.5): F_pi 2.7685  339s
+[w0] S1 COVER seed 101 hp (0.3, 0.5): F_pi 2.7909  340s
+[w0] S1 FedNova seed 101 hp (1.0, 0.5): F_pi 2.7341  340s
+[w0] S1 COVER seed 101 hp (1.0, 0.5): F_pi 2.8758  340s
+[w0] S1 FedNova seed 101 hp (0.1, 0.9): F_pi 2.7780  340s
+[w0] S1 COVER seed 101 hp (0.1, 0.9): F_pi 2.7988  340s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2895.07it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2767.25it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 3193.51it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2968.25it/s]
+[w0] S1 FedNova seed 60 hp (1.0, 0.5): F_pi 2.7625  335s
+[w0] S1 COVER seed 60 hp (0.3, 0.5): F_pi 2.7919  336s
+[w0] S1 FedNova seed 61 hp (1.0, 0.5): F_pi 2.7604  325s
+[w0] S1 COVER seed 61 hp (0.3, 0.5): F_pi 2.7987  326s
+[w0] S1 FedNova seed 62 hp (1.0, 0.5): F_pi 2.7508  341s
+[w0] S1 COVER seed 62 hp (0.3, 0.5): F_pi 2.7925  342s
+[w0] S1 FedNova seed 63 hp (1.0, 0.5): F_pi 2.7486  340s
+[w0] S1 COVER seed 63 hp (0.3, 0.5): F_pi 2.7974  341s
+[w0] S1 FedNova seed 64 hp (1.0, 0.5): F_pi 2.7269  337s
+[w0] S1 COVER seed 64 hp (0.3, 0.5): F_pi 2.7695  338s
+[w0] S1 FedNova seed 65 hp (1.0, 0.5): F_pi 2.7158  337s
+[w0] S1 COVER seed 65 hp (0.3, 0.5): F_pi 2.7604  338s
+[w0] S1 FedNova seed 66 hp (1.0, 0.5): F_pi 2.6922  336s
+[w0] S1 COVER seed 66 hp (0.3, 0.5): F_pi 2.7416  336s
+[w0] S1 FedNova seed 67 hp (1.0, 0.5): F_pi 2.7485  337s
+[w0] S1 COVER seed 67 hp (0.3, 0.5): F_pi 2.7886  337s
+[w0] S1 FedNova seed 68 hp (1.0, 0.5): F_pi 2.7405  336s
+[w0] S1 COVER seed 68 hp (0.3, 0.5): F_pi 2.7875  337s
+[w0] S1 FedNova seed 69 hp (1.0, 0.5): F_pi 2.7358  334s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 3020.92it/s]
+[w0] S1 COVER seed 69 hp (0.3, 0.5): F_pi 2.7834  335s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2749.05it/s]
+[w0] X FedAvg-n seed 61 hp (1.0, 0.0): F_pi 3.3200  323s
+[w0] X FedAvg-n seed 66 hp (1.0, 0.0): F_pi 3.3140  334s
+[w0] X FedAvg-n seed 62 hp (1.0, 0.0): F_pi 3.2428  339s
+[w0] X FedAvg-n seed 67 hp (1.0, 0.0): F_pi 3.2575  337s
+[w0] X FedAvg-n seed 63 hp (1.0, 0.0): F_pi 3.2838  337s
+[w0] X FedAvg-n seed 68 hp (1.0, 0.0): F_pi 3.2795  335s
+[w0] X FedAvg-n seed 64 hp (1.0, 0.0): F_pi 3.2979  335s
+[w0] X FedAvg-n seed 69 hp (1.0, 0.0): F_pi 3.3431  331s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2828.13it/s]
+[w0] X FedAvg-n seed 65 hp (1.0, 0.0): F_pi 3.3115  331s
+KAGGLE GPU0 FedNova DONE
+[w0] X FedNova seed 60 hp (0.3, 0.5): F_pi 2.9503  336s
+[w0] X COVER seed 60 hp (0.3, 0.5): F_pi 3.0059  336s
+KAGGLE GPU1 COVER DONE
+KAGGLE ALL DONE

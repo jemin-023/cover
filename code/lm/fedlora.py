@@ -223,9 +223,21 @@ class Fed:
 
 
 # ---------------------------------------------------------------- federated loop
+CLIP_KAPPA = 2.0              # "-clip" arms: each client's per-block report norm is capped at KAPPA x the median
+
+
+def clip_reports(ys):
+    """Cap each reporter's block report y_k (list of 3 tensors) at CLIP_KAPPA x the median report norm of the block's
+    reporters, keeping its direction. Guards the server against amplified short-run reports (LM1 smoke test)."""
+    norms = [float(sum((v.float() ** 2).sum() for v in y)) ** 0.5 for y in ys]
+    cap = CLIP_KAPPA * float(np.median(norms))
+    return [[v * min(1.0, cap / max(n, 1e-30)) for v in y] for y, n in zip(ys, norms)]
+
+
 def alloc(arm, k, t, U):
     """(steps, lowest layer) for client k in round t. Weak clients' equal-compute budget uses stochastic rounding
     floor(c*s + u), u ~ U(0,1) shared by every arm, so expected cost equals top-only's exactly."""
+    arm = arm.removesuffix("-clip")
     s, low = int(TAU[k]), LOWEST[k]
     if low == 0 or arm in ("FedNova", "FedAvg-n"):
         return s, low
@@ -271,7 +283,10 @@ def run(fed, pools, world, arm, seed, hp, T, lr0, decay, eval_every=5, keep_thet
                 delta = [sum(float(wi) * raws[k][l][j] for wi, k in zip(w, ks)) for j in range(3)]
             else:
                 w = PI[ks] / PI[ks].sum()
-                delta = [-lr * tau_eff * sum(float(wi) * reps[k][l][j] for wi, k in zip(w, ks)) for j in range(3)]
+                ys = [reps[k][l] for k in ks]
+                if arm.endswith("-clip"):
+                    ys = clip_reports(ys)
+                delta = [-lr * tau_eff * sum(float(wi) * y[j] for wi, y in zip(w, ys)) for j in range(3)]
             for j in range(3):
                 if plain:
                     theta[l][j] += delta[j]

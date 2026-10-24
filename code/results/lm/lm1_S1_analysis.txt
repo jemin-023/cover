@@ -1,0 +1,9 @@
+=== world S1: seeds 60-69 (10) ===
+arm                hp      F_pi  worst CE   weak CE   mixt CE       acc worst acc    jitter   per-client CE c0/c1/c2/c3/c4
+FedNova    (1.0, 0.5)    2.7382    2.7852    2.7356    2.7366    0.4969    0.4896    0.0088   [2.735, 2.731, 2.753, 2.724, 2.747]  n=10
+COVER      (0.3, 0.5)    2.7812    2.8280    2.7793    2.7796    0.4921    0.4846    0.0093   [2.779, 2.772, 2.797, 2.769, 2.789]  n=10
+(base)                   3.3106   [3.310, 3.286, 3.330, 3.307, 3.320]  pretrained
+paired vs FedNova: mean diff ± sd (seeds better / n) [paired t p]
+  COVER      F_pi +0.0430±0.0061 (0/10) [p 3e-09]; worst CE +0.0428±0.0050 (0/10) [p 6e-10]; weak CE +0.0436±0.0063 (0/10) [p 4e-09]
+             mixt CE +0.0430±0.0065 (0/10) [p 6e-09]; acc -0.0048±0.0013 (0/10) [p 1e-06]; worst acc -0.0050±0.0012 (0/10) [p 4e-07]; jitter +0.0006±0.0084 (2/10) [p 0.8]
+             per-client CE diff [+0.0434, +0.0409, +0.0433, +0.0453, +0.0419]  better in [0/10, 0/10, 0/10, 0/10, 0/10]

@@ -27,9 +27,22 @@ On a 3-layer numpy testbed, COVER lowers the target loss in every heterogeneous 
 strongest tuned baseline (pre-registered; 10/10 and 18–20/20 seeds). Mixture accuracy also rises against that baseline;
 naive FedAvg keeps 2–3 more points of mixture accuracy only by serving the data-rich client. On a 6-layer net the gain
 grows with how much the clients differ in the lower layers (up to 0.05 nats), and it is about zero but harmless when they
-differ only on top. COVER does not fix the departure of a device with unique data. Its gain is only as large as the
-lower-layer heterogeneity, which a small net cannot measure for a real LM; Appendix A says how to measure it there
-first.
+differ only on top. COVER does not fix the departure of a device with unique data.
+
+**On GPT-2 small (124M, PEFT FFA-LoRA, 5 clients on 5 text domains; pre-registered LM1, §5.8).**
+- **The premise holds.** Between-client gradient heterogeneity sits mostly in the lower layers: ≈ 5× the top layers'
+  when clients hold different domains, ≈ 0 when they are IID.
+- **In the cross-domain world COVER wins** (pre-registered G1–G3 met).
+  - F_π is lower on 9/10 seeds (median −0.093 nats/token).
+  - The weak devices' domains gain 0.16–0.30 nats.
+  - The gain is coverage, not step count.
+- **It is a reallocation, not a free gain.** The strong devices' domains lose 0.06–0.14 nats.
+- **It fails in the other worlds.** With a quarter of that heterogeneity, or none, COVER is *worse* (+0.04 nats, 0/10).
+- **The cause is a real-scale instability the small nets never showed.** FedNova scales up a weak device's 1–2-step
+  full-depth update ≈ 15×. That destabilises the lower layers, blew up 1 seed of 10, and forces COVER onto a smaller
+  server step than the baseline can use.
+- **Status.** At LM scale COVER is a *conditional* win. It needs that amplification fixed before it is safe to
+  recommend. A stabilised variant (report clipping) is implemented and is the next test.
 
 ## 2. Method (diagram-ready)
 ```
@@ -242,6 +255,64 @@ top-only. So a weak device runs ⌊0.343·s + u⌋ full-depth steps (u uniform),
   drops about 1 pt in S2 and O. For very small budgets this is a worst-client trade-off.
 - Plain deep replicates for the third time on fresh seeds.
 
+### 5.8 Real-model validation: GPT-2 small (pre-registered LM1) → WIN in the cross-domain world; NOT harmless elsewhere
+`code/lm/` (`fedlora.py`, `analyze_lm.py`), `code/results/lm/lm1_{X,H,S1}_analysis.txt`, WORKLOG session
+2026-10-24 (c).
+
+**Setup.**
+- **Model.** GPT-2 small (124M). PEFT LoRA r=8 on c_attn, attn.c_proj and mlp.c_proj of all 12 layers. FFA: A is
+  frozen at a gradient-SVD sketch; B is trained.
+- **Clients.** 5 clients and 128-token blocks, with the small-net budgets, availability and crashes (§5): data
+  2000/800/600/400/200 blocks, local steps 40/20/10/4/2. Weak clients 3 and 4 train the top 2 of 12 layers.
+- **Equal compute.** c = min(analytic MAC ratio 0.704, measured 0.751) = 0.704. COVER's weak clients run
+  ⌊0.704·s + u⌋ full-depth steps.
+- **Worlds.** ρ = the fraction of each client's data from its own domain.
+  - X (ρ = 1): news / wiki / dialog / legal / code, with code on the small, weak, distinct client 4.
+  - H (ρ = 0.5).
+  - S1 (ρ = 0, IID).
+- **Protocol.** Local SGD 0.2/(1 + t/20), 40 rounds. The server optimizer is tuned per (world, arm) on seeds 100–101;
+  fresh seeds 60–69 are used for evaluation. Metric: held-out next-token cross-entropy (nats/token).
+- **Hardware.** X and H on an RTX 4050 (bf16), S1 on Kaggle T4s (fp16). Each world runs entirely on one platform.
+
+**Step 0 (Appendix A's open question).** τ²_low per coordinate:
+
+| world | τ²_low |
+|---|---|
+| X | 1.24e-5, ≈ 5× τ²_top |
+| H | 3.15e-6, ≈ ¼ of X, as mixing predicts |
+| S1 | 2.0e-7, ≈ 0 |
+
+Heterogeneity is largest at layer 0 and decreases steadily toward the top.
+
+| world | COVER − tuned FedNova: F_π | weak clients' CE | strong clients' CE | seeds COVER better |
+|---|---|---|---|---|
+| X | **−0.037** (median −0.093), t p 0.5 | **−0.229** (p 0.02) | +0.06 / +0.14 / +0.08 | **9/10** |
+| H | +0.044 (p 1e-6) | +0.049 | +0.02 to +0.07 | 0/10 |
+| S1 | +0.043 (p 3e-9) | +0.044 | +0.04 | 0/10 |
+
+The step-count control is top-same: top-only training with COVER's step count. It equals FedNova (±0.002). So
+COVER − top-same in X = −0.038 (9/10): the gain is coverage, as on the small nets (C32).
+Naive data-weighted FedAvg stays at F_π ≈ 3.29 (pretrained: 3.31).
+
+**Why COVER fails outside X: short-run amplification.**
+- **Mechanism.** FedNova normalises a report by the client's own step count and rescales it by τ_eff = 15.2. A
+  1–2-step weak client's *raw* gradient therefore enters the server step ≈ 15× amplified. Strong clients' 40-step
+  averages are damped by their own local progress: report norm at layer 0 ≈ 0.06 vs 0.4–2.2.
+- **Why top-only is safe.** Top-only confines these amplified reports to the top 2 layers. Coverage sends them into
+  the lower layers, which are sharper.
+- **Effect on tuning.** Undamped server steps blow COVER up (F_π 3.2–11.5). Tuning therefore gives COVER the damped
+  (0.3, 0.5) in every world.
+- **What it costs.** FedNova's best is the larger (1, 0.5) in H and S1, worth ≈ 0.035 nats; in X its best is the
+  damped step anyway.
+- **Residual instability.** Even damped, COVER blew up on 1 of 10 X seeds.
+- **The trigger is numerical.** Rerunning X seed 60 on a T4 in fp16 moved FedNova by only 0.005 (2.956 → 2.950).
+  The same COVER run blew up there (4.54 at round 10, 3.006 final) but not on the laptop (2.832).
+  So the blow-up rate is a probability, and 1/10 understates the risk.
+
+Read with Prop 7.3, COVER on a real LM wins only above a heterogeneity threshold (between H and X here). The
+dominant cost is not the one the theory models (fewer top steps) but this stability ceiling. Fixing it is the next
+step: per-block report clipping at 2× the reporters' median norm, applied to every arm (implemented, LM2, not yet run).
+
 ## 6. Claims table
 | # | claim | status | evidence |
 |---|---|---|---|
@@ -261,6 +332,9 @@ top-only. So a weak device runs ⌊0.343·s + u⌋ full-depth steps (u uniform),
 | 14 | Coverage's gain scales with lower-layer heterogeneity on a deeper net, vanishes without it, is harmless | measured, all 4 pre-registered criteria MET (Spearman 0.94 dose, 0.81 τ) | WP3; `wp3_analysis.txt` |
 | 15 | R3 (dropout robustness) is a contribution of ours | ❌ no: inherited from FedNova + momentum | WP2b R3 rows |
 | 16 | CHORUS beats a tuned FedNova + momentum | ❌ (ties F_π, loses worst-client) | E18, E19, C1, WP2b |
+| 17 | Lower-layer gradient heterogeneity is real and dominant on GPT-2 with cross-domain clients | measured (τ²_low ≈ 5× τ²_top; ≈ 0 IID) | LM1 Step 0 |
+| 18 | Equal-compute coverage lowers F_π on GPT-2, cross-domain | **measured, pre-registered G1–G3 MET** (9/10; weak domains −0.23); strong domains +0.06–0.14; one blow-up | §5.8, LM1 X |
+| 19 | Coverage is harmless without lower-layer heterogeneity on GPT-2 | ❌ G4 NOT MET (S1 +0.043, H +0.044, 0/10): FedNova's short-run amplification forces a smaller server step | §5.8, LM1 S1/H |
 | 17 | Optimizer-invariant pooling (I4) beats FedNova + momentum | ❌ killed (toy) | K13 |
 | 18 | τ_low² is large enough on real LMs for the gain to matter | **unverified** (no big-model runs) | §8 |
 | 19 | Memory-bound devices can be covered via activation checkpointing at equal expected FLOPs | **measured, pre-registered H9 MET** (F_π −0.03 to −0.08, 8–9/10); worst-client −1 pt in S2/O | C3; `confirm_c3_analysis.txt` |
@@ -276,11 +350,18 @@ No search found a paper that proves the coverage floor or applies borrowing to m
 four 2026-10-24 sweeps). Unverified: FedHera, LOGIT (OpenReview bot wall).
 
 ## 8. Limitations
-1. **Small nets, synthetic heterogeneity.** Every experiment is a numpy MLP (3 or 6 layers, ≤ 10.4k weights). Client
-   differences come from shifted random teachers. The gain is governed by the lower-block heterogeneity τ_low² along
-   training (Thm 7.1, Prop 7.3, WP3). **A small net cannot tell us how large τ_low² is for a pretrained LM on real
-   non-IID text.** If it is small, the floor is small and so is the gain. WP3 shows the gain shrinks with τ_low²;
-   it does not estimate τ_low² for GPT-2.
+**Main open problem: short-run amplification (GPT-2, §5.8).**
+- **What happens.** FedNova rescales a 1–2-step full-depth report ≈ 15×. On a transformer's lower layers this blows
+  COVER up at server steps the baseline uses freely.
+- **What it costs.** ≈ 0.04 nats where heterogeneity is low, and one seed of ten diverged.
+- **Status.** Until a stabiliser (report clipping, LM2) is validated, COVER is only a win when lower-layer
+  heterogeneity is high.
+
+1. **One real model, one task family.** Apart from §5.8 every experiment is a numpy MLP with synthetic teachers.
+   - §5.8 measured τ_low² on GPT-2 small and found it large for cross-domain clients.
+   - It still covers one model (124M), 40 rounds, 5 clients, a causal-LM objective and one domain mix.
+   - It ran in plain PyTorch, not Flower.
+   - Whether the threshold sits at the same heterogeneity for larger models (TinyLlama) or instruction data is untested.
 2. **Where heterogeneity "sits" is not where its gradients sit.** A shift placed only in the top layers creates as much
    lower-block gradient heterogeneity τ_low² as a mid-size lower-layer shift (WP3, world W0_0.4), because label
    differences backpropagate through every layer. Coverage gains nothing there. So τ_low² over-predicts the gain when
@@ -337,8 +418,10 @@ python3 kill/k13_i4_unprecondition.py        # WP6 toy                          
 ```
 Earlier results (E1–E19, K1–K10, C1) reproduce bit for bit with the scripts listed in `code/README.md`.
 
-## Appendix A. Real-model path (PROPOSED, NOT RUN, UNTESTED)
-Nothing in this appendix has been executed. Big-model training was out of scope by rule. API names follow the Flower
+## Appendix A. Real-model path (Step 0 and the PEFT side RUN on GPT-2 small, §5.8; the Flower wiring is NOT run)
+Update 2026-10-25: Step 0 and the PEFT/FFA training loop below were executed on GPT-2 small in plain PyTorch
+(`code/lm/fedlora.py`); results in §5.8. The Flower `configure_train`/`aggregate_train` wiring has still not been
+run. Note §5.8's finding: the FedNova step needs a guard against amplified short full-depth runs. API names follow the Flower
 v1.41 Message API and PEFT as recorded in `01_research/G_tooling_flower_peft.md`; verify them against the installed
 versions before use.
 
