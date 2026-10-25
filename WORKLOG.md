@@ -228,6 +228,12 @@ runs). The remaining Kaggle work is queued on the laptop after its own share (`l
 Precedence, fixed now: for any comparison that Kaggle completes as originally queued, Kaggle's runs are analysed and
 the laptop duplicates are reported only descriptively. The laptop's runs are used only for comparisons Kaggle did not
 complete.
+*Update, 19:15:* the Kaggle session had indeed stopped (the new box has a different IP). A fresh 2×T4 box (same image:
+torch 2.11, transformers 5.20.2, peft 0.21.2 pinned again) received the code, data and every synced result, and
+resumed `kaggle_lm2b.sh`: finished runs are skipped, and new runs append to the same `*_wk*.jsonl` files. The laptop
+contingency was cancelled before any of its runs started. Separately, the laptop's H evaluation stalled at 18:37
+(process at 100 % CPU, 0 % GPU, no error) and was restarted at 19:15; the 3 finished H runs were kept, and the stalled
+one restarted from scratch. A watchdog now restarts the laptop launcher after 20 min without a result.
 
 ---
 

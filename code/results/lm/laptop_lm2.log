@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 4569.16it/s]
+W1025 17:32:00.067000 22685 torch/_inductor/utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+[w0] H FedNova-clip seed 100 hp (1.0, 0.0): F_pi 2.7439  258s
+[w0] H FedNova-clip seed 100 hp (0.3, 0.5): F_pi 2.7618  198s
+[w0] H FedNova-clip seed 100 hp (1.0, 0.5): F_pi 2.7286  198s
+[w0] H FedNova-clip seed 100 hp (0.1, 0.9): F_pi 2.7694  198s
+[w0] H FedNova-clip seed 101 hp (1.0, 0.0): F_pi 2.7774  203s
+[w0] H FedNova-clip seed 101 hp (0.3, 0.5): F_pi 2.7967  203s
+[w0] H FedNova-clip seed 101 hp (1.0, 0.5): F_pi 2.7605  202s
+[w0] H FedNova-clip seed 101 hp (0.1, 0.9): F_pi 2.8039  202s
+[w0] H COVER-clip seed 100 hp (1.0, 0.0): F_pi 2.7551  197s
+[w0] H COVER-clip seed 100 hp (0.3, 0.5): F_pi 2.7649  196s
+[w0] H COVER-clip seed 100 hp (1.0, 0.5): F_pi 2.7506  196s
+[w0] H COVER-clip seed 100 hp (0.1, 0.9): F_pi 2.7840  198s
+[w0] H COVER-clip seed 101 hp (1.0, 0.0): F_pi 2.7914  201s
+[w0] H COVER-clip seed 101 hp (0.3, 0.5): F_pi 2.7977  201s
+[w0] H COVER-clip seed 101 hp (1.0, 0.5): F_pi 2.7799  201s
+[w0] H COVER-clip seed 101 hp (0.1, 0.9): F_pi 2.8072  201s
+SWAP Sun Oct 25 06:26:15 PM IST 2026
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13132.43it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12970.00it/s]
+[w0] H FedNova-clip seed 70 hp (1.0, 0.5): F_pi 2.7372  210s
+[w0] H FedNova-clip seed 71 hp (1.0, 0.5): F_pi 2.7431  203s
+[w0] H FedNova-clip seed 72 hp (1.0, 0.5): F_pi 2.7416  201s
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-ve8hp3mx'}
+  warnings.warn(
+RESTART after stall Sun Oct 25 07:13:41 PM IST 2026
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12770.15it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13058.12it/s]
