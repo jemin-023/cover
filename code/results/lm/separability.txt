@@ -1,0 +1,6 @@
+D2 separability, world X, seed 60, start point; 5 clients x 4 shards; x = top layers 10-11 (half A), z = layers 0-9 (half B)
+within: err (CV lambda) 0.305, noise-corrected 0.168; noise share of baseline 0.164; lambda chosen [0.1]
+        per lambda: 0.001: 0.313/0.178  0.01: 0.311/0.176  0.1: 0.305/0.168  1: 0.346/0.217  10: 0.637/0.566   (err/err_sig)
+new   : err (CV lambda) 0.922, noise-corrected 0.911; noise share of baseline 0.125; lambda chosen [0.001, 0.1]
+        per lambda: 0.001: 0.935/0.925  0.01: 0.932/0.922  0.1: 0.933/0.923  1: 0.968/0.964  10: 0.933/0.924   (err/err_sig)
+

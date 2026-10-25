@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2942.09it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2892.91it/s]
+[w1] X FedNova-clip seed 100 hp (0.3, 0.5): F_pi 2.9911  340s
+[w0] X FedNova-clip seed 100 hp (1.0, 0.0): F_pi 2.9933  362s
+[w1] X FedNova-clip seed 100 hp (0.1, 0.9): F_pi 3.0064  339s
+[w0] X FedNova-clip seed 100 hp (1.0, 0.5): F_pi 2.9993  364s
+[w1] X FedNova-clip seed 101 hp (0.3, 0.5): F_pi 3.0015  347s
+[w0] X FedNova-clip seed 101 hp (1.0, 0.0): F_pi 3.0010  372s
+[w1] X FedNova-clip seed 101 hp (0.1, 0.9): F_pi 3.0114  346s
+[w0] X FedNova-clip seed 101 hp (1.0, 0.5): F_pi 3.0082  373s
+[w1] X COVER-clip seed 100 hp (0.3, 0.5): F_pi 2.9054  339s
+[w0] X COVER-clip seed 100 hp (1.0, 0.0): F_pi 2.8647  365s
+[w1] X COVER-clip seed 100 hp (0.1, 0.9): F_pi 2.9300  339s
+[w0] X COVER-clip seed 100 hp (1.0, 0.5): F_pi 2.8733  364s
+[w1] X COVER-clip seed 101 hp (0.3, 0.5): F_pi 2.8626  347s
+[w0] X COVER-clip seed 101 hp (1.0, 0.0): F_pi 2.8420  373s
+[w1] X COVER-clip seed 101 hp (0.1, 0.9): F_pi 2.8605  352s
+[w0] X COVER-clip seed 101 hp (1.0, 0.5): F_pi 2.8262  379s
+BLOCK DONE Sun Oct 25 10:42:37 UTC 2026
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2501.62it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 3357.29it/s]
+[w1] X FedNova-clip seed 71 hp (0.3, 0.5): F_pi 2.9818  365s
+[w0] X FedNova-clip seed 70 hp (0.3, 0.5): F_pi 2.9862  382s
+[w1] X FedNova-clip seed 73 hp (0.3, 0.5): F_pi 2.9831  353s
+[w0] X FedNova-clip seed 72 hp (0.3, 0.5): F_pi 2.9971  380s
+[w1] X FedNova-clip seed 75 hp (0.3, 0.5): F_pi 2.9724  342s
+[w0] X FedNova-clip seed 74 hp (0.3, 0.5): F_pi 2.9821  364s
