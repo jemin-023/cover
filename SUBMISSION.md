@@ -400,7 +400,31 @@ comparison runs on one platform.
 Arms: FedNova-clip and COVER-clip (tuned), unclipped FedNova (LM1's steps, so clipping cannot handicap the baseline),
 COVER-ckpt-clip (real checkpointing, ⌊0.521·s + u⌋ steps), and a reach-only sketch ablation. Primary criterion: in X,
 COVER-clip beats FedNova-clip on F_π by mean, ≥ 8/10 seeds and a one-sided Wilcoxon p < 0.05. It must also be
-harmless in H and S1 (≤ +0.005 against both baselines) and show no blow-up in 30 runs. Results will be added here.
+harmless in H and S1 (≤ +0.005 against both baselines) and show no blow-up in 30 runs. Analysis:
+`code/lm/analyze_lm2.py` → `results/lm/lm2_analysis.txt`.
+
+**World X (complete, Kaggle T4).** Tuning picked the *undamped* step (1, 0.5) for COVER-clip, where unclipped COVER
+had blown up in LM1; FedNova-clip kept (0.3, 0.5).
+
+| X, 10 paired seeds | COVER-clip − FedNova-clip | COVER-clip − FedNova (unclipped) | LM1: COVER − FedNova |
+|---|---|---|---|
+| F_π | **−0.116** (median −0.155), 9/10, Wilcoxon p 0.042, t p 0.013, 95 % CI [−0.164, −0.038] | **−0.098**, 9/10 | −0.037, 9/10, t p 0.52 |
+| weak clients' CE (legal, code) | **−0.340**, 9/10 | | −0.229 |
+| worst-off client's CE | +0.025, 5/10 | +0.019 | +0.139, 0/10 |
+| strong clients' CE (news / wiki / dialog) | +0.047 / +0.025 / +0.028 | | +0.06 / +0.14 / +0.08 |
+| token accuracy | +1.3 pts, 9/10 | | |
+
+- **M1, M2, M3 met.** Against LM1, COVER's mean gain is about three times larger and now significant. The strong
+  clients' reallocation cost shrinks by about two thirds, and the worst-off client is no longer consistently worse.
+  (LM1 used other seeds and, for X, the laptop GPU, so this comparison is descriptive.)
+- **M5 not met: seed 75 blew up** (F_π 5.83 at round 10, finished +0.21 worse). Clipping at 2× the median report
+  removes most of the amplification but not the hair trigger at the undamped step. Round-to-round jitter is higher
+  than the baseline's (+0.024, 0/10).
+- Clipping costs the baseline a little: unclipped FedNova beats FedNova-clip by 0.018 (10/10), mostly on the weak
+  clients, whose amplified top-layer reports clipping also caps. M2 guards against exactly this, and COVER-clip
+  still wins against the unclipped baseline.
+
+**Worlds S1 and H, COVER-ckpt-clip, sketch ablation:** pending.
 
 ### 5.11 Is GPT-2 heterogeneity block-separable? (D2, exploratory; `code/lm/separability.py`, `results/lm/separability.txt`)
 Thm 7.1s assumes that a client's lower- and top-layer differences are independent. D2 tests that in world X. Each

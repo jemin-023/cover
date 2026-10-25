@@ -217,6 +217,17 @@ over both platforms. Status at the time of this note: X evaluated on 9 of 10 see
 *Amendment, 17:55, before any lm2s run existed:* the sketch ablation is split by seed, 70–74 on the laptop
 (`laptop_lm2b.sh`) and 75–79 on Kaggle (`kaggle_lm2b.sh`). Both arms of each seed run on the same platform, so each
 paired difference stays within one platform. This saves about 25 min of wall clock.
+*Contingency, 18:50, before any of these runs existed:* both Kaggle tunnels went unreachable between 18:21 and 18:26
+(the session probably stopped; unconfirmed). Results synced up to 18:21 are kept (X complete; 11 of 16 S1 tuning
+runs). The remaining Kaggle work is queued on the laptop after its own share (`laptop_lm2c.sh`):
+- S1 re-tuned *and* evaluated on the laptop (tags lm2tL / lm2eL; the 11 partial T4 tuning runs are not used);
+- the unclipped FedNova reference in S1 (lm2eL);
+- sketch seeds 75–79 (lm2s);
+- COVER-ckpt-clip in X *with its own laptop FedNova-clip comparator* (lm2eL), so that M6 pairs within one platform.
+
+Precedence, fixed now: for any comparison that Kaggle completes as originally queued, Kaggle's runs are analysed and
+the laptop duplicates are reported only descriptively. The laptop's runs are used only for comparisons Kaggle did not
+complete.
 
 ---
 

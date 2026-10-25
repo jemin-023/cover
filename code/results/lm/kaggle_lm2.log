@@ -54,3 +54,13 @@ BLOCK DONE Sun Oct 25 10:42:37 UTC 2026
 [w0] X FedNova seed 78 hp (0.3, 0.5): F_pi 2.9626  365s
 Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2972.87it/s]
 [w1] S1 FedNova-clip seed 100 hp (0.3, 0.5): F_pi 2.7950  339s
+[w1] S1 FedNova-clip seed 100 hp (0.1, 0.9): F_pi 2.8074  339s
+[w0] S1 FedNova-clip seed 100 hp (1.0, 0.0): F_pi 2.7754  365s
+[w1] S1 FedNova-clip seed 101 hp (0.3, 0.5): F_pi 2.7686  347s
+[w0] S1 FedNova-clip seed 100 hp (1.0, 0.5): F_pi 2.7605  364s
+[w1] S1 FedNova-clip seed 101 hp (0.1, 0.9): F_pi 2.7781  347s
+[w0] S1 FedNova-clip seed 101 hp (1.0, 0.0): F_pi 2.7495  372s
+[w1] S1 COVER-clip seed 100 hp (0.3, 0.5): F_pi 2.8038  339s
+[w0] S1 FedNova-clip seed 101 hp (1.0, 0.5): F_pi 2.7337  373s
+[w1] S1 COVER-clip seed 100 hp (0.1, 0.9): F_pi 2.8192  339s
+[w0] S1 COVER-clip seed 100 hp (1.0, 0.0): F_pi 2.7903  364s
