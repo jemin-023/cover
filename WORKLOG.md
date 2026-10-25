@@ -214,6 +214,9 @@ next tunnel. Arms, seeds, hyperparameter grid and criteria are unchanged. If Kag
 its launcher is replaced, those runs are discarded unanalysed; the laptop's are the ones analysed. M5 pools blow-ups
 over both platforms. Status at the time of this note: X evaluated on 9 of 10 seeds for COVER-clip, with one blow-up
 (seed 75), so M5 is already not met.
+*Amendment, 17:55, before any lm2s run existed:* the sketch ablation is split by seed, 70–74 on the laptop
+(`laptop_lm2b.sh`) and 75–79 on Kaggle (`kaggle_lm2b.sh`). Both arms of each seed run on the same platform, so each
+paired difference stays within one platform. This saves about 25 min of wall clock.
 
 ---
 

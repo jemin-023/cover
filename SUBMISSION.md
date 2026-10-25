@@ -393,7 +393,10 @@ wall clock. Shape: batch 8 × 128 tokens, the LM1 step.
   a top-only step. A memory-bound device must sketch only the layers it reaches (`--sketch reach`, tested in LM2).
 
 ### 5.10 LM2: report clipping on GPT-2 small (pre-registered 2026-10-25, running)
-Pre-registration: WORKLOG session 2026-10-25, committed before launch (commit 29e2259). Kaggle 2×T4, fresh seeds 70–79.
+Pre-registration: WORKLOG session 2026-10-25, committed before launch (commit 29e2259). Fresh seeds 70–79. X, S1 and
+the checkpointed arm run on Kaggle 2×T4 (fp16). World H and the sketch ablation moved to the laptop RTX 4050 (bf16)
+to finish sooner. That deviation was committed before any of those runs existed (ab865a2), and every arm of each
+comparison runs on one platform.
 Arms: FedNova-clip and COVER-clip (tuned), unclipped FedNova (LM1's steps, so clipping cannot handicap the baseline),
 COVER-ckpt-clip (real checkpointing, ⌊0.521·s + u⌋ steps), and a reach-only sketch ablation. Primary criterion: in X,
 COVER-clip beats FedNova-clip on F_π by mean, ≥ 8/10 seeds and a one-sided Wilcoxon p < 0.05. It must also be

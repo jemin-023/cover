@@ -27,5 +27,6 @@ eval_ref() { echo "--stage eval --tune_tag lm1t --tag lm2e --seeds $SEEDS --worl
 
 block "$(eval_clip X)" "$(eval_ref X)" "$(tune S1)"
 block "$(eval_clip S1)" "$(eval_ref S1)" \
-      "--stage eval --tune_tag lm2t --tag lm2e --seeds $SEEDS --worlds X --arms COVER-ckpt-clip --hp_arm COVER-clip"
+      "--stage eval --tune_tag lm2t --tag lm2e --seeds $SEEDS --worlds X --arms COVER-ckpt-clip --hp_arm COVER-clip" \
+      "--stage eval --tune_tag lm2t --tag lm2s --seeds 75 76 77 78 79 --worlds X $CLIP --sketch reach"
 echo "LM2b ALL DONE $(date)"
