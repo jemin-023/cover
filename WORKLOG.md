@@ -74,6 +74,8 @@ Ground rules (from the user):
 
 ## Session 2026-10-25 — independent audit verified; measured step costs; LM2 (report clipping)
 
+- **BIB CHECK (2026-10-25, `01_research/bib_verification.md`) → WORKED.** 65 of 71 `references.bib` entries checked against arXiv API, proceedings pages and Crossref (DBLP was bot-walled; the 6 already-audited entries skipped): 54 verified, 11 fixed (3 titles, 7 missing or garbled author lists, 1 missing arXiv ID, "verify" notes removed), 0 unverified, 0 not found. All 62 arXiv IDs are real. The ~20 works SUBMISSION §7 and NOVELTY rely on are not in the .bib; their IDs, venues and years were checked in prose and need no change.
+
 ### LM2 RESULT — report clipping on GPT-2 small (fresh seeds 70–79; `results/lm/lm2{t,e,s}_w*.jsonl`, `lm2_analysis.txt`) → **WIN in X only** (M1–M3 MET; M4, M5 NOT MET)
 | pre-registered | result |
 |---|---|
