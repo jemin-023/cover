@@ -11,3 +11,6 @@ code/lm/data/
 
 # per-run adapter checkpoints (large; regenerate with fedlora.py --keep_theta)
 code/results/lm/theta_*.npz
+
+# third-party packages bundled with the 2026-10-25 audit (Windows wheels and binaries)
+AUDIT (2)/AUDIT/_deps/

@@ -1,0 +1,103 @@
+{
+  "worlds": [
+    {
+      "world": "W0_0",
+      "dose_low": 0.0,
+      "dose_top": 0.0,
+      "gain": -0.005376503745473093,
+      "gain_wins": 4,
+      "worst_diff": 0.0008250000000000091,
+      "worst_wins": 6,
+      "tau_low_start": 0.0018408862978137462,
+      "tau_low_end": 0.00027401739540064066
+    },
+    {
+      "world": "W0_0.15",
+      "dose_low": 0.0,
+      "dose_top": 0.15,
+      "gain": -0.002510713487296723,
+      "gain_wins": 3,
+      "worst_diff": 0.006575000000000003,
+      "worst_wins": 9,
+      "tau_low_start": 0.0023271715023288437,
+      "tau_low_end": 0.0004454177316203883
+    },
+    {
+      "world": "W0_0.4",
+      "dose_low": 0.0,
+      "dose_top": 0.4,
+      "gain": 0.0025103682601417933,
+      "gain_wins": 6,
+      "worst_diff": 0.010899999999999996,
+      "worst_wins": 9,
+      "tau_low_start": 0.004999236012312395,
+      "tau_low_end": 0.0008683131474159949
+    },
+    {
+      "world": "W0.1_0.15",
+      "dose_low": 0.1,
+      "dose_top": 0.15,
+      "gain": 0.0007573008370057588,
+      "gain_wins": 6,
+      "worst_diff": 0.010312500000000013,
+      "worst_wins": 9,
+      "tau_low_start": 0.002698515793071312,
+      "tau_low_end": 0.0004493732007695068
+    },
+    {
+      "world": "W0.2_0.15",
+      "dose_low": 0.2,
+      "dose_top": 0.15,
+      "gain": 0.009716410369425188,
+      "gain_wins": 9,
+      "worst_diff": 0.01800000000000001,
+      "worst_wins": 10,
+      "tau_low_start": 0.003197494167994753,
+      "tau_low_end": 0.0004914029464915092
+    },
+    {
+      "world": "W0.3_0.15",
+      "dose_low": 0.3,
+      "dose_top": 0.15,
+      "gain": 0.0020888249145069927,
+      "gain_wins": 6,
+      "worst_diff": 0.010575000000000006,
+      "worst_wins": 9,
+      "tau_low_start": 0.0036818255635291375,
+      "tau_low_end": 0.0005714230649674776
+    },
+    {
+      "world": "W0.45_0.15",
+      "dose_low": 0.45,
+      "dose_top": 0.15,
+      "gain": 0.0270613300264968,
+      "gain_wins": 8,
+      "worst_diff": 0.016212500000000005,
+      "worst_wins": 9,
+      "tau_low_start": 0.004946648789203268,
+      "tau_low_end": 0.000647876805558501
+    },
+    {
+      "world": "W0.6_0.15",
+      "dose_low": 0.6,
+      "dose_top": 0.15,
+      "gain": 0.05053244207353145,
+      "gain_wins": 10,
+      "worst_diff": 0.0053124999999999995,
+      "worst_wins": 6,
+      "tau_low_start": 0.006304446798981786,
+      "tau_low_end": 0.0007170600690716004
+    }
+  ],
+  "spearman_dose_six": 0.942857142857143,
+  "spearman_tau_all": 0.8095238095238096,
+  "spearman_tau_excluding_W0_0_4": 0.9642857142857145,
+  "fit_all_slope_intercept": [
+    51.57592262687636,
+    -0.01818763388847436
+  ],
+  "fit_excluding_W0_0_4_slope_intercept": [
+    117.5461669186495,
+    -0.048642009893329716
+  ]
+}

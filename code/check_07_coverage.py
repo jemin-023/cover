@@ -20,17 +20,26 @@
      the guard: borrowing helps iff R2 > r/(n-1).
 [6]  Thm 7.1': no rule using all reports (nonlinear fits included) beats
      tr Sigma_{b|t} per Out client.
+[1d] (audit 2026-10-25) Non-Gaussian offsets: an unbiased nonlinear estimator beats the full floor of [1] but not
+     its offset part, which needs only independence across clients (Thm 7.1(a) vs (b)).
+[7]  (audit 2026-10-25) Sequential floor, Thm 7.1s: FedNova + heavy ball over several rounds, every estimator measurable
+     in the whole report history (exact Gaussian conditioning, plus a Monte Carlo fit). Block-separable heterogeneity
+     keeps the offset floor for every rule; correlated lower/top offsets lower it to Sigma_{b|t}; per-block
+     (coverage-restricted) rules then leak through the trajectory only when the curvature couples the blocks.
 
 Only numpy is used.  Run with OMP_NUM_THREADS=1:
     cd code && OMP_NUM_THREADS=1 python3 check_07_coverage.py
+Exits with status 1 if any check FAILs.
 """
 
 import os
+import sys
 import numpy as np
 
 NMC = 200_000                    # MC draws for the cheap low-dimensional checks
 RNG = np.random.default_rng(20261022)
 LINES = []
+FAILS = []
 
 
 def fmt(x):
@@ -47,6 +56,8 @@ def emit(name, formula, mc, rel=None, ok=True, status=True, extra=""):
     line = f"{name:<41s} form={fmt(formula):>12s} mc={fmt(mc):>12s} rel={rel_s}{flag}{tail}"
     LINES.append(line)
     print(line, flush=True)
+    if status and not ok:
+        FAILS.append(name)
     return ok
 
 
@@ -289,11 +300,16 @@ def part4():
         mc = hb_stationary(alpha, beta, h, bias, sig2)
         r = rel_err(mc, form)
         emit(f"[4a] HB a={alpha} b={beta} R_HB={r_hb(alpha, beta, h):.4g}", form, mc, r, r < 0.03)
-    # same effective step alpha/(1-beta) = 0.1: R_HB ~ 2/(0.1 h) = 20 whatever beta
+    # same effective step alpha/(1-beta) = 0.1: R_HB = 2/(a_eff h) - (1-beta)/(1+beta), so momentum lengthens the
+    # horizon by less than one round and never past 2/(a_eff h) = 20 (audit A07-P7.5: it does lengthen it)
+    prev = -np.inf
     for beta in (0.0, 0.5, 0.9):
-        emit(f"[4b] a_eff=0.1 b={beta}: R_HB", 20.0, r_hb(0.1 * (1 - beta), beta, 1.0),
-             rel_err(r_hb(0.1 * (1 - beta), beta, 1.0), 20.0), r_hb(0.1 * (1 - beta), beta, 1.0) <= 20.0 + 1e-9,
-             extra="(<= 2/(a_eff h); momentum does not lengthen it)")
+        R = r_hb(0.1 * (1 - beta), beta, 1.0)
+        form = 20.0 - (1 - beta) / (1 + beta)
+        emit(f"[4b] a_eff=0.1 b={beta}: R_HB", form, R, rel_err(R, form),
+             rel_err(R, form) < 1e-12 and R < 20.0 and R > prev and R - r_hb(0.1, 0.0, 1.0) < 1,
+             extra="(= 2/(a_eff h) - (1-b)/(1+b): grows with b by < 1, stays < 20)")
+        prev = R
     # crossover: one weak client (pi = 1 after scaling), D_low = D_top = 1 per coordinate pair
     D_low, D_top, v_low, v_top, tau2_low, s = 1.0, 1.0, 1.0, 1.0, 0.05, 2.0
     Rstar = (2 * D_low * v_low + D_top * v_top) / (s * D_low * tau2_low)
@@ -381,20 +397,113 @@ def part6():
              extra=f"excess {mc / cond - 1:+.2e}")
 
 
+# ----------------------------------------------------------------------------
+# [1d] non-Gaussian offsets: the full floor of [1] needs Gaussianity, its offset part does not
+# ----------------------------------------------------------------------------
+def part1d():
+    K, n, pi = 5, 4, 0.2                                    # one Out client, unit offset variance, mu = 0
+    full, offset = pi ** 2 * (K - n) + (pi * (K - n)) ** 2 / n, pi ** 2 * (K - n)
+    rng = np.random.default_rng(20261025)
+    beta = rng.exponential(1.0, (NMC, K)) - 1.0             # Exp(1) - 1: mean 0, variance 1, skewed
+    mu_hat = beta[:, :n].min(1) + 1 - 1 / n                 # unbiased and location-equivariant: min of n Exp(1) ~ Exp(n)
+    mse = float(np.mean((pi * mu_hat - pi * beta[:, n]) ** 2))
+    form = pi ** 2 / n ** 2 + offset
+    emit("[1d] Exp offsets, min-based mu estimator", form, mse, rel_err(mse, form), rel_err(mse, form) < 0.02)
+    emit("[1d]   is below the full floor of [1]", full, mse, None, mse < full, extra="(the full floor needs Gaussianity)")
+    emit("[1d]   but not below its offset part", offset, mse, None, mse >= offset * (1 - 0.01),
+         extra="(independence across clients suffices)")
+
+
+# ----------------------------------------------------------------------------
+# [7] sequential floor (Thm 7.1s): FedNova + heavy ball over T rounds, conditioning on the whole report history
+# ----------------------------------------------------------------------------
+PI7 = 1 / 3
+
+
+def fed_history(beta, c, T=6, s=3, eta=0.1, eta_s=0.5, mom=0.5):
+    """Clients 0, 1 train both blocks (x lower, z top); client 2 trains z only. F_k = (x^2+z^2)/2 + c x z +
+    beta_k . (x, z), noiseless local GD from the server point, FedNova-uniform mean per block, heavy-ball server,
+    theta_0 = 0. beta: (..., 3, 2). Returns (every report, the covering clients' x-reports, target x-gradient at
+    theta_T). All three are linear in beta."""
+    x = np.zeros(beta.shape[:-2])
+    z, bx, bz = np.zeros_like(x), np.zeros_like(x), np.zeros_like(x)
+    rep_all, rep_low = [], []
+    for _ in range(T):
+        ys = []
+        for k in range(3):
+            lx, lz = x.copy(), z.copy()
+            for _ in range(s):
+                gx, gz = lx + c * lz + beta[..., k, 0], lz + c * lx + beta[..., k, 1]
+                if k < 2:
+                    lx = lx - eta * gx
+                lz = lz - eta * gz
+            ys.append(((x - lx) / (eta * s), (z - lz) / (eta * s)))
+        rep_all += [ys[0][0], ys[0][1], ys[1][0], ys[1][1], ys[2][1]]
+        rep_low += [ys[0][0], ys[1][0]]
+        bx = mom * bx - eta * s * (ys[0][0] + ys[1][0]) / 2
+        bz = mom * bz - eta * s * (ys[0][1] + ys[1][1] + ys[2][1]) / 3
+        x, z = x + eta_s * bx, z + eta_s * bz
+    return np.stack(rep_all, -1), np.stack(rep_low, -1), x + c * z + PI7 * beta[..., :, 0].sum(-1)
+
+
+def cond_mse(Lh, a, S):
+    """Exact Bayes MSE of predicting a.beta from Lh @ beta, beta ~ N(0, S): Gaussian conditioning on the history."""
+    w, V = np.linalg.eigh(S)
+    Rt = V * np.sqrt(np.clip(w, 0, None))                   # beta = Rt u, u ~ N(0, I)
+    M, v = Lh @ Rt, Rt.T @ a
+    U, sv, _ = np.linalg.svd(M.T, full_matrices=False)
+    Q = U[:, sv > 1e-9 * sv.max()]
+    return float(v @ v - np.sum((Q.T @ v) ** 2))
+
+
+def part7():
+    rng = np.random.default_rng(20261025)
+    E = np.eye(6).reshape(6, 3, 2)                          # unit offset vectors -> the linear maps
+    for rho, c in ((0.0, 0.5), (0.8, 0.5), (0.8, 0.0), (1.0, 0.5)):
+        S = np.kron(np.eye(3), np.array([[1.0, rho], [rho, 1.0]]))
+        Ha, Hl, tg = fed_history(E, c)
+        La, Ll, a = Ha, Hl, tg                              # rows = offset coordinates
+        best_all, best_cov = cond_mse(La.T, a, S), cond_mse(Ll.T, a, S)
+        offset, schur = PI7 ** 2, PI7 ** 2 * (1 - rho ** 2)
+        tag = f"rho={rho} c={c}"
+        emit(f"[7] {tag}: any rule, whole history", schur, best_all, rel_err(best_all, schur, 1e-3),
+             rel_err(best_all, schur, 1e-3) < 1e-6, extra="(= pi^2 tr Sigma_{b|t}: attained)")
+        if rho == 0:
+            ok, note = best_cov >= offset * (1 - 1e-9), "separable: floor holds for every rule"
+        elif c == 0:
+            ok, note = rel_err(best_cov, offset) < 1e-6, "per-block rule, block-separable curvature: no leak"
+        else:
+            ok, note = schur - 1e-9 <= best_cov < offset * (1 - 1e-6), "per-block rule leaks via the trajectory"
+        emit(f"[7] {tag}: per-block rule, lower reports only", offset, best_cov, None, ok, extra=f"({note})")
+        if (rho, c) == (0.8, 0.5):                          # Monte Carlo cross-check of the exact conditioning
+            w, V = np.linalg.eigh(S)
+            beta = (rng.normal(size=(NMC, 6)) @ (V * np.sqrt(w)).T).reshape(NMC, 3, 2)
+            Ha, Hl, tg = fed_history(beta, c)
+            h = NMC // 2
+            for name, H, form in (("whole history", Ha, best_all), ("lower reports", Hl, best_cov)):
+                coef = np.linalg.lstsq(H[:h], tg[:h], rcond=None)[0]
+                mc = float(np.mean((H[h:] @ coef - tg[h:]) ** 2))
+                emit(f"[7]   MC least squares, {name}", form, mc, rel_err(mc, form), rel_err(mc, form) < 0.02)
+
+
 def main():
     LINES.append("check_07_coverage.py -- numpy only, 200k MC draws (unless noted)")
     LINES.append("seed=20261022")
     part1()
+    part1d()
     part2()
     part3()
     part4()
     part5()
     part6()
+    part7()
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                        "results", "check_07_coverage.txt")
+    LINES.append(f"FAILED: {', '.join(FAILS)}" if FAILS else "all checks PASS")
     with open(out, "w") as f:
         f.write("\n".join(LINES) + "\n")
-    print(f"\nsaved: {out}")
+    print(f"\n{LINES[-1]}\nsaved: {out}")
+    sys.exit(1 if FAILS else 0)
 
 
 if __name__ == "__main__":

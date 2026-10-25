@@ -1,5 +1,15 @@
 # 06 — Unique data on a weak node that leaves early
 
+> **Audit errata (2026-10-25; `AUDIT (2)/AUDIT/01_math_ledger.md`, IDs A06-*).** Scoped statements that replace the
+> stronger wording below. Taken from the audit's ledger and checked against the derivations here.
+> - **Prop 6.2.** The prediction error is the snapshot estimation error *plus* the integrated Hessian-approximation
+>   error. The displacement-only bound applies only when the stored snapshot gradient is exact.
+> - **Prop 6.3.** For fixed τ², P and κ > 0 with P ≤ τ², `‖θ − θ_snapshot‖ ≤ sqrt(D(τ² − P)/κ)` is sufficient, not
+>   necessary, for ω_k ≥ π_k/2. Changing uncertainty estimates void an unconditional "lifetime" reading.
+> - **§6.9.** Curvature and exit-summary memory worked on the favourable diagonal toy but did not retain the unique
+>   departing domain in the small-net experiments. That does not show such methods can work *only* near diagonal
+>   curvature.
+
 **The case.** Client k holds data nobody else has, runs on weak hardware (few steps, top layers only,
 noisy), and leaves **for good** after a few rounds. The PS demands that "training stays stable when
 devices drop out"; this note asks the harder question: **is k's data still fitted afterwards?**

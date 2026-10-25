@@ -1,5 +1,25 @@
 # 02 — Why naive federated LoRA fails the PS (four "quiet" channels)
 
+> **Audit errata (2026-10-25; `AUDIT (2)/AUDIT/01_math_ledger.md`, IDs A02-*).** Scoped statements that replace the
+> stronger wording below. Taken from the audit's ledger and checked against the derivations here; the p-double-count
+> was confirmed directly.
+> - **Prop 1.** The error is bounded by the product of the factor dispersions and is at most second order in bounded
+>   local updates. Agreement is sufficient, not necessary, for zero error (a shared A with unequal B gives zero), and the
+>   error need not grow monotonically with local work.
+> - **Thm 2.** With ρ_k = E[p_k I_k/Σ_j p_j I_j], the first-order drift is −η Σ_k τ_k ρ_k ∇F_k, so the normalised weights
+>   are ∝ τ_k ρ_k. Writing them as p_k τ_k ρ_k counts p twice. Convergence to this surrogate at a fixed local step is
+>   not established (two scalar quadratics at η = 0.1: actual fixed point 0.5128 vs surrogate 0.5).
+> - **Cor 2a.** Quadratic data weighting holds when τ_k ∝ n_k. The experiments' step budgets are not proportional to
+>   data size, so their dominance is computed from the actual schedule (`r4_weights.txt`).
+> - **Cor 2c.** Norm weighting can amplify clients with large updates, but its coefficient is state-dependent; it is not
+>   the earlier ρ times an independent factor.
+> - **Cor 2d.** Top-only clients have zero *direct* coefficient in a lower-block FedNova average. That alone does not
+>   prove impossibility for every server rule (see `07`, Thm 7.1s and Remark 7.1b) or convergence to one objective.
+> - **Prop 3.** FedAvg weights coincide with inverse-variance weights if v_k ∝ 1/(n_k τ_k): a statistical analogy in the
+>   full-participation first-order approximation, not something FedAvg enforces.
+> - **Prop 4.** The one-step removal identity needs a nonempty remaining reporting set. Persistent heterogeneity creates
+>   participation noise, but its absolute size need not persist under decaying steps.
+
 All numerical claims are reproduced by `code/check_identities.py` (results in `code/results/`).
 
 ---

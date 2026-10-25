@@ -1,9 +1,10 @@
-# Final scheme — implementation spec (2026-10-24)
+# Final scheme — implementation spec (2026-10-24; costs and overhead revised 2026-10-25)
 
 **COVER** (coverage at equal compute) = FFA-LoRA adapters + FedNova-uniform aggregation + a tuned server optimizer +
 **equal-compute full-depth steps for weak devices**. Devices that cannot hold full-depth activations stay top-only by
-use **activation checkpointing** with ≈ 0.34·s full-depth steps at equal expected FLOPs (C3: F_π −0.03 to −0.08,
-8–9/10; worst-client −1 pt for 2-step budgets). Guarded cross-block borrowing for them was tested and is kept only as
+use **activation checkpointing** with ⌊c_ck·s + u⌋ full-depth steps at equal expected FLOPs: c_ck = 0.521 on GPT-2
+small (measured; checkpointed full depth needs less activation memory than top-only there), 0.343 in the small-net cost
+model (C3, step budget simulated: F_π −0.03 to −0.08, 8–9/10; worst-client −1 pt for 2-step budgets). Guarded cross-block borrowing for them was tested and is kept only as
 an *experimental* option (it did not reliably help; §3). Math: `02_math/07_coverage_floor.md` (Thm 7.1/7.1′ floor, Thm 7.2 + Prop 7.4 borrowing, Props
 7.3/7.5 equal compute). Reference code (numpy): `code/kill/wp2_scheme.py` (`deep_mem`, `nova_ck_plugin`), on top of
 `code/smallnet.py` (`ADAPTER = "ffa"`). Evidence and every number: `WORKLOG.md` (C2, WP2a, WP2b, WP3), `SUBMISSION.md`.
@@ -13,8 +14,10 @@ an *experimental* option (it did not reliably help; §3). Math: `02_math/07_cove
   right singular vectors of the π-weighted gradient at W₀ (one sketch round; weak devices sketch only the layers they can
   reach). **B (m × r) is trained, initialised at 0.** The adapter is exactly linear in B, so averaging B is exact: no
   FedIT cross-term (`02_math/02` Prop 1). In PEFT: `LoraConfig(r=8, target_modules=[...])`, then
-  `lora_A.requires_grad_(False)` and copy the sketch basis into `lora_A.weight`. Small-net evidence that this costs no
-  accuracy: E16 (0.484 vs 0.480 for inexact LoRA at equal size).
+  `lora_A.requires_grad_(False)` and copy the sketch basis into `lora_A.weight`. Small-net evidence on capacity:
+  E16 (0.484 vs 0.480 for inexact LoRA at equal size). That is one small comparison, not a guarantee: a frozen A
+  cannot represent later updates outside its row space. (LM1's code sketched all layers on every client;
+  `fedlora.py --sketch reach` implements the reachable-layers rule, tested in LM2.)
 - **Blocks** = one B per layer. A device trains the blocks of layers `≥ lowest_layer`; lower layers run without grad
   (`torch.no_grad()` or `requires_grad_(False)` on their B).
 
@@ -37,7 +40,8 @@ configure: for each device k pick (ℓ_k, s_k)
     strong device              : ℓ = 0,      s = s_k(budget)
     weak, FLOP-bound           : ℓ = 0,      s = ⌊s_k(budget) · c_top/c_full⌋   (≈ s_k/2 for LoRA, see §5) ← coverage
     weak, memory-bound         : ℓ = 0 with activation checkpointing, s = ⌊s_k(budget) · c_top/c_ckpt + u⌋, u ~ U(0,1)
-                                 (c_ckpt ≈ c_full + one forward; ≈ 0.34·s_k on the testbed; C3)
+                                 (c_ckpt ≈ c_full + one forward of the blocks: 0.521·s_k on GPT-2 small,
+                                  measured; ≈ 0.34·s_k in the testbed's cost model, C3)
     (fallback if even checkpointed activations do not fit: ℓ = ℓ_k^max, s = s_k, top only)
 aggregate, per block l (DEFAULT):
     P_l   = devices that reported block l;   ĝ_l = Σ_{P_l} π_k y_{k,l} / Σ_{P_l} π_k          (FedNova, π uniform)
@@ -62,23 +66,30 @@ Optional: capped π (`PROJECT_PLAN` §6, γ = 1.5) in place of uniform π (arm F
 |---|---|
 | per-device (ℓ, s) | `configure_train(server_round, arrays, config, grid)` returns one `Message` per node. Its `ConfigRecord` holds `{"lowest_layer": ℓ, "local_steps": s, "lr": η}`; for a FLOP-bound weak node `{"lowest_layer": 0, "local_steps": ⌊s/2⌋}` instead of `{"lowest_layer": ℓ_max, "local_steps": s}` |
 | device class (FLOP- vs memory-bound) | static node property; `context.node_config` or a one-off capability report |
-| client training | `ClientApp` `train` handler: set `requires_grad` on B blocks of layers ≥ ℓ, run s steps, return y in an `ArrayRecord` (only trained blocks) and `{"steps": i, "blocks": [...]}` in a `MetricRecord` |
+| client training | `ClientApp` `train` handler: set `requires_grad` on B blocks of layers ≥ ℓ, run s steps, return y in an `ArrayRecord` (only trained blocks) and `{"steps": i, "blocks": [layer indices]}` in a `MetricRecord` (numeric ids; string names need a `ConfigRecord`) |
 | crash / no reply | `Message.has_error()` or no reply before the timeout ⇒ device absent this round (FedNova renormalises over who reported) |
 | aggregation + server momentum (+ experimental borrowing) | `aggregate_train(server_round, replies)` keeps `buf` (and, in worst-client mode, offsets and Â) as strategy state; FedNova + momentum is ~20 lines, the worst-client mode ~50 (`k10_offset.ofs_plugin(ck=True, guard=True)`) |
 | audit | `MetricRecord` from `aggregate_train`: per-block objective weights, guard on/off per block |
 
 ## 5. Overhead
-| item | top-only weak device | COVER (FLOP-bound weak device) | COVER (memory-bound weak device) |
-|---|---|---|---|
-| device FLOPs per round | s · c_top | **≈ the same** (⌊s · c_top/c_full⌋ full steps) | same as top-only |
-| step cost model | `c_top ≈ F(1 + k/L)` for top-k of L layers | `c_full ≈ 2F` (frozen W: input-gradient pass ≈ F, adapter grads ≈ 0) | — |
-| uplink floats | B of trained top layers | **B of all layers** (small net: 64 → 1,088; GPT-2 small, r = 8 on c_attn + c_proj: 49k → 295k ≈ 1.2 MB fp32) | unchanged |
-| device activation memory | top k layers | **all L layers** (GPT-2 small, seq 512, batch 4: ≈ 1.4 GB vs ≈ 0.23 GB for k = 2; rough estimate from the s·b·h·(34 + 5as/h) per-layer rule of thumb). Fix: activation checkpointing (≈ +1 forward, so ≈ s/3 steps instead of s/2 at equal FLOPs), or treat the device as memory-bound | unchanged |
-| server memory | buf: Σ_b D_b | same | + one offset per (device, block): K·Σ_b D_b floats (as MIFA) |
-| server compute | O(K·Σ D_b) | same | per lower block: n ridge solves of size n−1 for the guard + one of size n, each n × n plus D_b × D_t products |
-| extra device gradients | 0 | 0 | 0 |
+*Revised 2026-10-25 (audit D-payload, D-cost, D-memory, D-server): GPT-2 numbers are now measured
+(`code/lm/bench_cost.py`, `results/lm/bench_cost.jsonl`, Kaggle T4, batch 8 × 128). The memory-bound column used to
+describe borrowing; it now describes checkpointing, and borrowing has its own column.*
 
-On the small nets c_full/c_top = 12.5k/6.2k = 2.01 (3-layer) and 24.0k/12.0k = 2.005 (6-layer, top-2 weak devices).
+| item | top-only weak device | COVER (FLOP-bound weak device) | COVER (memory-bound weak device: checkpointing) | optional borrowing (not recommended) |
+|---|---|---|---|---|
+| device FLOPs per round | s · c_top | **the same** (⌊c·s + u⌋ full steps, c = c_top/c_full) | **the same** (⌊c_ck·s + u⌋ checkpointed full steps, c_ck = c_top/c_ckpt) | same as top-only |
+| step cost | GPT-2 small: 366 GFLOP | 523 GFLOP → c = 0.700 measured (analytic 0.704; body-only model `F(1 + k/L)` vs `2F` gives 0.58 because it omits the LM head) | 704 GFLOP → c_ck = 0.521 | — |
+| uplink floats | B of trained top layers | **B of all layers** (small net: 64 → 1,088; GPT-2 small, r = 8 on c_attn, attn.c_proj and mlp.c_proj: 61,440 → 368,640, 1.47 MB fp32) | same as FLOP-bound | unchanged |
+| device activation memory (GPT-2 small, measured peak above the model) | +797 MiB (batch 8 × 128); +1.5 GB (4 × 512) | **+1518 MiB**; +2.8 GB (4 × 512) | **+742 MiB**: below top-only, since the 50k-vocab logits dominate; +1.4 GB (4 × 512) | unchanged |
+| server memory | buf: Σ_b D_b | same | same | + one offset per (device, block): K·Σ_b D_b floats (as MIFA) |
+| server compute | linear aggregation over received blocks, O(K·Σ D_b) | same | same | per lower block: n ridge solves of size n−1 for the guard + one of size n, each n × n plus D_b × D_t products |
+| extra device gradients | FFA sketch once per run (≈ 1.2 full steps, dense weight gradients, +1.6 GB at 8 × 128) | same | same, restricted to reachable layers (`--sketch reach`) | same |
+
+On the small nets the analytic cost model gives c_full/c_top = 12.5k/6.2k = 2.01 (3-layer) and 24.0k/12.0k = 2.005
+(6-layer, top-2 weak devices); the numpy code itself forms dense gradients, so it is not a cost measurement. The
+small-net checkpointing budget (C3) used 6.2k/18.1k = 0.343. Diagnostic passes in the numpy harness (split-batch
+variance, secant) are measurement overhead of the CHORUS-era code, not part of COVER.
 
 ## 6. What each requirement maps to (measured numbers in `SUBMISSION.md` §3)
 - **R2 (weak devices contribute):** coverage puts weak devices' data into *every* block. In the lower blocks their

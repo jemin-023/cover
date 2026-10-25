@@ -5,24 +5,25 @@ meaningfully (R2), training survives dropout (R3), and a data-rich device can't 
 
 **Hand-over document: `SUBMISSION.md`.** Lab notebook with every number and the claims scoreboard: `WORKLOG.md`.
 
-## Status (2026-10-24)
+## Status (2026-10-25)
 - **Proposed scheme: COVER** = FFA-LoRA (frozen gradient-SVD A, train B) + FedNova-uniform aggregation + a tuned server
   optimizer + **equal-compute full-depth steps for weak devices**; memory-bound devices use activation checkpointing
-  (≈ 0.34·s full-depth steps). Cross-block borrowing was tested and is not recommended: it is optimal in theory, but
-  inert or adapter-dependent in practice. Spec:
-  `03_design/algorithm_spec.md`.
-- **Theory** (`02_math/07_coverage_floor.md`, checks `code/check_07_coverage.py`, all PASS):
-  - the coverage floor (Thm 7.1): no rule that fuses a block only from the clients that train it can fit weak devices'
-    data in the lower layers, including FedNova + momentum/Adam;
-  - its all-rules version (Thm 7.1′);
+  (0.52·s full-depth steps on GPT-2, measured). Cross-block borrowing was tested and is not recommended: it is optimal
+  in theory, but inert or adapter-dependent in practice. Spec: `03_design/algorithm_spec.md`.
+- **Theory** (`02_math/07_coverage_floor.md`, checks `code/check_07_coverage.py`, all PASS; revised 2026-10-25 after an
+  independent audit, `AUDIT (2)/`):
+  - the coverage floor at a fixed θ (Thm 7.1): a rule that fuses a block only from the clients that train it cannot
+    fit weak devices' data in the lower layers (offset part for any estimator; with the mean, Gaussian minimax);
+  - through training (Thm 7.1s): under block-separable heterogeneity, no rule at all can, at any round, whatever the
+    server optimizer. Without separability a per-block rule can leak information through the trajectory (Remark 7.1b);
+  - its all-rules version (Thm 7.1′), conditioning on every block the client trains;
   - borrowing (Thm 7.2) with a finite-sample guard (Prop 7.4);
   - the equal-compute crossover with the correct heavy-ball horizon (Props 7.3, 7.5).
-- **Experiments** (numpy, small nets, 10–20 paired fresh seeds, pre-registered): see `SUBMISSION.md` §5 and WORKLOG
-  (C2, WP2a, WP2b, WP3).
+- **Experiments**: numpy small nets (10–20 paired seeds, pre-registered; `SUBMISSION.md` §5.1–5.7) and GPT-2 small
+  with PEFT FFA-LoRA (LM1 §5.8: a conditional win; measured step cost §5.9; LM2, report clipping, running §5.10).
 - **CHORUS** (the 2026-10-21 proposal, empirical-Bayes aggregation with memory) is a negative result: a tuned
   FedNova + server momentum ties or beats it (E18, E19, C1). It remains a baseline (`02_math/03`, `code/chorus.py`).
-- No large-model training (user rule). The GPT-2 + PEFT + Flower path is written up as *proposed, untested*
-  (`SUBMISSION.md` Appendix A).
+- The Flower wiring (`SUBMISSION.md` Appendix A) is proposed and untested; the GPT-2 runs use plain PyTorch.
 
 ## Start here
 1. `SUBMISSION.md`: summary, method, R2/R3/R4 numbers, theorems, results, claims, novelty, limitations, how to reproduce.
@@ -38,7 +39,10 @@ meaningfully (R2), training survives dropout (R3), and a data-rich device can't 
 03_design/       algorithm_spec.md (COVER: client/server, Flower + PEFT mapping, overhead) · experiment_plan.md
 code/            smallnet.py (3-layer net) · deepnet.py (6-layer net) · harness.py (worlds, tuning, paired seeds)
                  kill/ (confirm_c2.py, wp2_scheme.py, analyze*.py, ...) · check_07_coverage.py · results/
+                 lm/ (GPT-2: fedlora.py harness, bench_cost.py, analyze_lm.py, Kaggle launchers)
+AUDIT (2)/       a teammate's independent audit (2026-10-25); verified findings are folded into SUBMISSION and 07
 WORKLOG.md       running lab notebook (newest first)
 SUBMISSION.md    the single document to hand over
 ```
-Setup: Python 3 + numpy only (`code/README.md`).
+Setup: Python 3 + numpy for the small nets (`code/README.md`); `.venv-lm` (torch, transformers 5.20.2, peft 0.21.2)
+for `code/lm/`.

@@ -1,4 +1,5 @@
-"""Numerical checks of the closed-form claims used in the CHORUS derivation."""
+"""Numerical checks of the closed-form claims used in the CHORUS derivation. Exits with status 1 if one fails."""
+import sys
 import itertools
 import numpy as np
 
@@ -141,3 +142,19 @@ for _ in range(10000):
     Pp = P + Q
     P = Pp * s2m / (Pp + s2m)
 print("[6] Kalman steady P =", round(P, 6), " closed form =", round((-Q + np.sqrt(Q * Q + 4 * Q * s2m)) / 2, 6))
+
+# Exit status (audit 2026-10-25: the script used to print without ever failing). Each check tests its finite
+# numerical example only; [2] and [10] are descriptive. [5] compares three linear rules, not every estimator.
+fails = [name for name, ok in (
+    ("[1]", np.linalg.norm(exact - naive - cov) < 1e-10),
+    ("[3]", np.abs(eb - dk).max() < 1e-10),
+    ("[4]", abs(om_big[0] - ceiling) < 1e-6),
+    ("[5]", err["EB"] <= min(err["naive_pi"], err["fixed_effects"])),
+    ("[6]", abs(P - (-Q + np.sqrt(Q * Q + 4 * Q * s2m)) / 2) < 1e-6),
+    ("[7]", np.abs(fact - om).max() < 1e-10),
+    ("[8]", np.abs(sol - om).max() < 1e-10),
+    ("[9]", worst <= 1),
+    ("[11]", worst11 < 1e-10),
+    ("[12]", worst12 <= 1)) if not ok]
+print("FAILED: " + ", ".join(fails) if fails else "all checks PASS")
+sys.exit(1 if fails else 0)

@@ -1,0 +1,28 @@
+{
+  "seed": 20261025,
+  "n_covering": 4,
+  "K": 5,
+  "pi": "uniform 1/5",
+  "offset_variance": 1,
+  "claimed_floor_exact": "1/20",
+  "claimed_floor": 0.05,
+  "exponential_risk_exact": "17/400",
+  "exponential_risk": 0.0425,
+  "relative_violation": 0.15,
+  "exponential_mc_mu_3": {
+    "draws": 300000,
+    "mse": 0.04212293549381414,
+    "mc_standard_error": 0.00020723174728492404
+  },
+  "gaussian_pointwise_risk_exact": "1/25",
+  "gaussian_pointwise_mc_mu_0": {
+    "draws": 300000,
+    "mse": 0.04001232154731444,
+    "mc_standard_error": 0.00010287785090698464
+  },
+  "nonuniform_two_missing_claimed": "7/50",
+  "nonuniform_two_missing_actual": "11/100",
+  "n_1_edge_case": "equal, as expected",
+  "out_empty_edge_case": "observed target is exact; both risks zero",
+  "conclusion": "The stated moment-only any-estimator bound is false. The Gaussian conditional posterior-risk version survives."
+}

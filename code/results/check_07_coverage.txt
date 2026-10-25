@@ -12,15 +12,18 @@ seed=20261022
 [1b] renorm K=4 n=1 uniform               form=     1.48361 mc=     1.48576 rel=1.450e-03  PASS
 [1b] inequality renorm>=floor, 2000 cases form=       floor mc=+0.00e+00 rel rel=      n/a  PASS  (n=1 ties; n>1 min +6.38e-10)
 [1c] noise var 0.5: MSE >= floor          form=     0.52027 mc=     0.68863 rel=      n/a  PASS  gap=0.168
+[1d] Exp offsets, min-based mu estimator  form=      0.0425 mc=   0.0424431 rel=1.339e-03  PASS
+[1d]   is below the full floor of [1]     form=        0.05 mc=   0.0424431 rel=      n/a  PASS  (the full floor needs Gaussianity)
+[1d]   but not below its offset part      form=        0.04 mc=   0.0424431 rel=      n/a  PASS  (independence across clients suffices)
 [2a] r=3 no-borrow                        form=     0.31472 mc=    0.312489 rel=7.088e-03  PASS
-[2a] r=3 borrow                           form= 9.33866e-17 mc=  4.2298e-31 rel=2.967e-04  PASS
-[2]  r=3 R2=1-ratio                       form=           1 mc=           1 rel=3.331e-16  PASS
-[2b] r=3 200 perturbations >= oracle      form= 9.33866e-17 mc=  0.00471023 rel=      n/a  PASS  min excess +4.71e-03
-[2c] r=3  n_fit=3   plugin_MSE=0.085784  oracle_MSE=9.34e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.273
-[2c] r=3  n_fit=5   plugin_MSE=0.0201678  oracle_MSE=9.34e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.064
-[2c] r=3  n_fit=10  plugin_MSE=0.00262275  oracle_MSE=9.34e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.008
-[2c] r=3  n_fit=50  plugin_MSE=4.54262e-05  oracle_MSE=9.34e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.000
-[2c] r=3  n_fit=500 plugin_MSE=3.75573e-07  oracle_MSE=9.34e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.000
+[2a] r=3 borrow                           form= 7.82264e-17 mc= 4.15071e-31 rel=2.486e-04  PASS
+[2]  r=3 R2=1-ratio                       form=           1 mc=           1 rel=2.220e-16  PASS
+[2b] r=3 200 perturbations >= oracle      form= 7.82264e-17 mc=  0.00471023 rel=      n/a  PASS  min excess +4.71e-03
+[2c] r=3  n_fit=3   plugin_MSE=0.085784  oracle_MSE=7.82e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.273
+[2c] r=3  n_fit=5   plugin_MSE=0.0201678  oracle_MSE=7.82e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.064
+[2c] r=3  n_fit=10  plugin_MSE=0.00262275  oracle_MSE=7.82e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.008
+[2c] r=3  n_fit=50  plugin_MSE=4.54262e-05  oracle_MSE=7.82e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.000
+[2c] r=3  n_fit=500 plugin_MSE=3.75573e-07  oracle_MSE=7.82e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.000
 [2a] r=16 no-borrow                       form=     1.49519 mc=     1.49358 rel=1.082e-03  PASS
 [2a] r=16 borrow                          form=    0.883263 mc=    0.882136 rel=1.275e-03  PASS
 [2]  r=16 R2=1-ratio                      form=    0.409265 mc=     0.40938 rel=2.792e-04  PASS
@@ -43,9 +46,9 @@ seed=20261022
 [4a] HB a=0.005 b=0.9 R_HB=39.95          form=   0.0275329 mc=   0.0275841 rel=1.856e-03  PASS
 [4a] HB a=0.2 b=0.5 R_HB=4.667            form=    0.216786 mc=    0.216738 rel=2.197e-04  PASS
 [4a] HB a=0.5 b=0.0 R_HB=3                form=    0.335833 mc=    0.335824 rel=2.734e-05  PASS
-[4b] a_eff=0.1 b=0.0: R_HB                form=          20 mc=          19 rel=5.000e-02  PASS  (<= 2/(a_eff h); momentum does not lengthen it)
-[4b] a_eff=0.1 b=0.5: R_HB                form=          20 mc=     19.6667 rel=1.667e-02  PASS  (<= 2/(a_eff h); momentum does not lengthen it)
-[4b] a_eff=0.1 b=0.9: R_HB                form=          20 mc=     19.9474 rel=2.632e-03  PASS  (<= 2/(a_eff h); momentum does not lengthen it)
+[4b] a_eff=0.1 b=0.0: R_HB                form=          19 mc=          19 rel=1.870e-16  PASS  (= 2/(a_eff h) - (1-b)/(1+b): grows with b by < 1, stays < 20)
+[4b] a_eff=0.1 b=0.5: R_HB                form=     19.6667 mc=     19.6667 rel=1.806e-16  PASS  (= 2/(a_eff h) - (1-b)/(1+b): grows with b by < 1, stays < 20)
+[4b] a_eff=0.1 b=0.9: R_HB                form=     19.9474 mc=     19.9474 rel=0.000e+00  PASS  (= 2/(a_eff h) - (1-b)/(1+b): grows with b by < 1, stays < 20)
 [4c] crossover R* (same formula, R = R_HB) form=          30 mc=         n/a rel=      n/a  PASS
 [4c] a=0.4 b=0.5 R_HB=2.167               form=    top<full mc=    top<full rel=      n/a  PASS  MSE top 0.2806 full 0.9232
 [4c] a=0.2 b=0.0 R_HB=9                   form=    top<full mc=    top<full rel=      n/a  PASS  MSE top 0.1056 full 0.2221
@@ -66,3 +69,14 @@ seed=20261022
 [6] nonlinear rule, feature degree 1      form=    0.882466 mc=    0.881898 rel=      n/a  PASS  excess -6.43e-04
 [6] nonlinear rule, feature degree 2      form=    0.882466 mc=    0.881924 rel=      n/a  PASS  excess -6.14e-04
 [6] nonlinear rule, feature degree 3      form=    0.882466 mc=     0.88193 rel=      n/a  PASS  excess -6.07e-04
+[7] rho=0.0 c=0.5: any rule, whole history form=    0.111111 mc=    0.111111 rel=2.498e-16  PASS  (= pi^2 tr Sigma_{b|t}: attained)
+[7] rho=0.0 c=0.5: per-block rule, lower reports only form=    0.111111 mc=    0.111309 rel=      n/a  PASS  (separable: floor holds for every rule)
+[7] rho=0.8 c=0.5: any rule, whole history form=        0.04 mc=        0.04 rel=8.674e-16  PASS  (= pi^2 tr Sigma_{b|t}: attained)
+[7] rho=0.8 c=0.5: per-block rule, lower reports only form=    0.111111 mc=   0.0672597 rel=      n/a  PASS  (per-block rule leaks via the trajectory)
+[7]   MC least squares, whole history     form=        0.04 mc=   0.0399824 rel=4.407e-04  PASS
+[7]   MC least squares, lower reports     form=   0.0672597 mc=   0.0671086 rel=2.247e-03  PASS
+[7] rho=0.8 c=0.0: any rule, whole history form=        0.04 mc=        0.04 rel=1.735e-16  PASS  (= pi^2 tr Sigma_{b|t}: attained)
+[7] rho=0.8 c=0.0: per-block rule, lower reports only form=    0.111111 mc=    0.111111 rel=      n/a  PASS  (per-block rule, block-separable curvature: no leak)
+[7] rho=1.0 c=0.5: any rule, whole history form=           0 mc= 2.77556e-17 rel=2.776e-14  PASS  (= pi^2 tr Sigma_{b|t}: attained)
+[7] rho=1.0 c=0.5: per-block rule, lower reports only form=    0.111111 mc=-1.38778e-17 rel=      n/a  PASS  (per-block rule leaks via the trajectory)
+all checks PASS

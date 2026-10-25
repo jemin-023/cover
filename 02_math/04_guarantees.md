@@ -1,5 +1,24 @@
 # 04 — Guarantees
 
+> **Audit errata (2026-10-25; `AUDIT (2)/AUDIT/01_math_ledger.md`, IDs A04-*).** Scoped statements that replace the
+> stronger wording below (CHORUS is a negative result; this note is a record). Taken from the audit's ledger and checked
+> against the derivations here.
+> - **Thm 1.** The ceiling is conditional on a fixed positive τ² and the other inputs. Recovering π requires every
+>   v_k/τ² → 0 and every target client represented; learning-rate decay alone does not guarantee it.
+> - **Thm 2.** The Gaussian posterior mean is MMSE. With moments only, ω is optimal among fixed linear unbiased rules,
+>   with excess risk (a − ω)ᵀ(τ²I + diag v)(a − ω).
+> - **Thm 3(c).** The mismatch bound vanishes if every target client is represented and max_k v_k/τ² → 0; v_k → 0 alone
+>   does not suffice without controlling τ² and implementation floors.
+> - **Thm 4.** The perturbation bound applies when one variance and its measurement change with the other inputs fixed
+>   and τ² > 0. Stationarity alone does not make report noise vanish.
+> - **Thm 5.** A conditional convergence sketch for predictable coefficients with explicitly bounded bias, variance
+>   and drift. These conditions are not proved for the implemented plug-in memory estimator, so no convergence theorem
+>   for that implementation is claimed.
+> - **Prop 6.** The normalised innovation has expectation 1 under independent unbiased errors and calibrated variances.
+>   Departures from 1 diagnose model mismatch, not a specific cause such as dishonesty.
+> - **Prop 7.** The memoryless estimator can be computed from secure sums (reporter counts and precision moments
+>   included). That is not a secure-aggregation implementation of the full per-client-memory algorithm.
+
 Notation from `01_setup.md`; aggregation rule from `03_chorus.md` (Thm 3.1). Statements marked
 **[verified]** have a numerical check in `code/check_identities.py`. **[sketch]** marks a proof that
 follows standard arguments but has not been written out line by line.

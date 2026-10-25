@@ -1,5 +1,11 @@
 # PROJECT_PLAN.md
 
+> **Audit note (2026-10-25; `AUDIT (2)/AUDIT/01_math_ledger.md`, AP-cap).** For positive p and γ ≥ 1 the capped weight
+> vector c_i = min(κ, λ p_i) is unique, but the multiplier λ need not be (γ = 1). §6/§10.3 apply the cap to each
+> reporting set. The small-net harness tested a variant: it caps the population weights once (`harness.py`,
+> `cap_weights(N_FRAC, 1.5)`), and FedNova then renormalises over whoever reported. The A5 results (WORKLOG E14,
+> WP2b) are for that variant. The worked examples in §13.1 check out.
+
 # Balanced Federated LoRA: Capped, Step-Normalized Aggregation for Weak and Unevenly Provisioned Clients
 
 **Theme:** Efficient AI at Scale

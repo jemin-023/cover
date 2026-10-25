@@ -1,5 +1,27 @@
 # 03 — CHORUS: derivation
 
+> **Audit errata (2026-10-25; `AUDIT (2)/AUDIT/01_math_ledger.md`, IDs A03-*).** CHORUS is a negative result (E18,
+> E19, C1), so this note is kept as a record, with these scoped statements replacing the stronger wording. Taken from
+> the audit's ledger and checked against the derivations here.
+> - **§1, gradient-SVD basis.** A shared basis gives exact matrix aggregation and a good initial rank-r projection of
+>   the sketched gradient. There is no general no-accuracy-loss guarantee: a later gradient orthogonal to A has zero
+>   projection. E16 is one small capacity comparison.
+> - **Thm 3.1.** For known independent Gaussian random effects and noise, the estimator is the proper conditional
+>   posterior mean under a flat location prior. Under second moments alone it is the best linear unbiased predictor
+>   with fixed weights, not MMSE over all estimators.
+> - **Cor 3.3.** The influence ceiling holds with the other inputs and τ² > 0 fixed. It need not be strictly below 1
+>   (K = 1), and it gives no robustness when a client can move the estimated hyperparameters.
+> - **Cor 3.4.** Under the matching random-effects model the personalised optimal estimates have the same shrinkage
+>   form, and their π-weighted average is the target EB estimate. Coalition stability of personalised model sharing
+>   does not carry over to one shared aggregate.
+> - **§4, memory.** The Joseph update is exact for independent unbiased linear noise. In training, q × displacement is
+>   a drift-uncertainty heuristic; its calibration and cross-block error correlations are unvalidated.
+> - **Lemma 5.1.** The exact noise factor in a stable scalar quadratic is ηh/(2 − ηh), ≈ ηh/2 for small ηh. Using it for
+>   nonlinear staleness-aware aggregation is heuristic.
+> - **§6, τ² estimator.** The untruncated method-of-moments estimator uses the DerSimonian–Laird denominator; positive-part
+>   clipping biases it. With equal variances and independent Gaussian coordinates its relative SD is
+>   sqrt(2/[D(K − 1)])·(1 + v/τ²), so precision depends on the noise, not on dimension alone.
+
 **CHORUS** = **C**onstitution-weighted **H**ierarchical **O**nline **R**andom-effects aggregation with
 **U**ncertainty and **S**taleness.
 

@@ -1,5 +1,15 @@
 # Novelty record (updated 2026-10-24; sources S1–S11 in this folder)
 
+> **Audit note (2026-10-25; `AUDIT (2)/AUDIT/06_literature_claims.md`, L01–L15).** The named works are related-work
+> leads. Their exact metadata and how closely each mechanism matches ours are not all verified here. No exact match
+> was found in the primary sources inspected, but this is not an exhaustive priority clearance. The contribution is
+> stated within the corrected theory (`02_math/07`, revised 2026-10-25: the sequential floor now needs block-separable
+> heterogeneity) and the demonstrated experiments. Corrections the audit makes to individual rows: SA-FL is a
+> worst-case PAC limitation for never-participating clients, not "every absent client is unpredictable";
+> TimelyFL's scheduler already prefers full depth while cutting local epochs, but we found no controlled test of
+> our equal-budget s-versus-c·s comparison there; DepthFL's final venue is unverified; cite FedPLT's 2026 preprint
+> separately from its PIMRC 2025 predecessor.
+
 **Search record.** S1–S7 (2026-10-22): 6 agents + 1 arXiv-API sweep, abstracts mostly. **S8–S11 (2026-10-24):**
 four opencode workers (nemotron-3-ultra-free), read-only.
 - S8: full texts of EmbracingFL, FedPLT, InCo, LEFF.
