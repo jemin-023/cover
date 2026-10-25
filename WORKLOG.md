@@ -63,6 +63,63 @@ Ground rules (from the user):
 
 ---
 
+## Session 2026-10-25 — independent audit verified; measured step costs; LM2 (report clipping)
+
+### Setup facts measured before the LM2 pre-registration (Kaggle 2×T4, fp16 autocast, no compile)
+- **Step cost, executed** (`code/lm/bench_cost.py` → `results/lm/bench_cost.{jsonl,log}`; torch FlopCounterMode,
+  peak memory above the resident model, median wall clock; batch 8 × 128 = the LM1 step):
+
+  | step | GFLOP | peak activation memory | ms (T4 fp16) |
+  |---|---|---|---|
+  | top-only (top 2 of 12 layers) | 366 | +797 MiB | 58.7 |
+  | full depth | 523 | +1518 MiB | 89.8 |
+  | full depth + activation checkpointing (all 12 blocks) | 704 | +742 MiB | 119.5 |
+  | FFA sketch, one client (dense base-weight gradient, once per run) | 639 | +1608 MiB | 95.9 |
+
+  Ratios: top/full FLOPs **0.700** (analytic 0.704), wall clock 0.654 (T4) vs 0.751 (laptop, LM1). top/ckpt FLOPs
+  **0.521**, wall clock 0.491. At batch 4 × 512 (the shape of the old rule-of-thumb): top +1503, full +2791, ckpt
+  +1400 MiB (rule of thumb: 0.23 vs 1.4 GB). The 50k-vocab logits dominate top-only memory, so checkpointed full depth
+  needs *less* activation memory than a top-only step.
+- **Smoke test** (throwaway seed 999, T = 4): COVER-ckpt-clip with real checkpointing and with checkpointing disabled
+  give identical F_π (|Δ| = 0.0). `--sketch reach` runs. Two workers on one T4 take 172 s each for a run that takes
+  75 s alone, so one worker per GPU.
+- No run on seeds 70–79 existed when the protocol below was fixed.
+
+### PRE-REGISTRATION — LM2, report clipping on GPT-2 small (written 2026-10-25 before any LM2 run; committed before launch)
+**Question.** LM1: FedNova amplifies 1–2-step full-depth reports ≈ τ_eff/τ_k ≈ 15×. That forced COVER onto a damped
+server step (H, S1: +0.04 nats, 0/10) and blew up 1/10 X seeds. Does capping each reporter's per-block report norm at
+2× the median norm of the block's reporters (`fedlora.clip_reports`) remove that cost?
+**Testbed.** As LM1 (model, adapters, 5 clients, data, budgets, availability, crashes, T = 40, local lr 0.2/(1+t/20),
+server grid {(1,0), (0.3,0.5), (1,0.5), (0.1,0.9)} tuned per (world, arm) on seeds 100–101 by mean F_π, metric).
+Changed: every run on Kaggle T4s, fp16 autocast with fixed loss scale, no compile; COVER's c = 0.704 as in LM1.
+**Arms.**
+- FedNova-clip, COVER-clip: tuned (tag lm2t).
+- FedNova (unclipped): LM1's tuned steps, not re-tuned (X (0.3,0.5); H, S1 (1,0.5)). It guards against clipping
+  handicapping the baseline.
+- COVER-ckpt-clip (X only): weak clients run ⌊0.521·s + u⌋ full-depth steps with real activation checkpointing of all
+  12 blocks: FLOP-equal to s top-only steps, measured above (wall-clock-equal on a T4 would be 0.491). Uses
+  COVER-clip's tuned X step.
+- Sketch ablation (X only, tag lm2s): FedNova-clip and COVER-clip with `--sketch reach`: weak clients contribute only
+  their top 2 layers to the FFA sketch, so the lower-layer bases come from clients 0–2. Uses the lm2t X steps.
+**Confirmatory seeds 70–79** (fresh). Order: tune X → eval X → tune S1 → eval S1 → tune H → eval H → ckpt → sketch.
+Δ = COVER-clip − comparator, paired over the 10 seeds, nats/token. Diverged runs count as losses.
+- **M1 (primary, X).** Δ vs FedNova-clip on F_π: mean < 0, ≥ 8/10 seeds better, **and** one-sided paired Wilcoxon
+  signed-rank p < 0.05. (LM1's G1 had a count rule only; the audit asked for significance too.)
+- **M2 (strongest baseline, X).** Δ vs unclipped FedNova on F_π: mean < 0 with ≥ 8/10.
+- **M3 (R2, X).** Weak clients' CE (mean of clients 3, 4), Δ vs FedNova-clip: mean < 0 with ≥ 8/10.
+- **M4 (harmless where LM1 failed).** S1 and H: Δ on F_π vs FedNova-clip and vs FedNova, mean ≤ +0.005 in each of
+  the four comparisons.
+- **M5 (stable).** No blow-up in the 30 COVER-clip evaluation runs. Blow-up = any recorded evaluation with F_π above
+  that seed's pretrained F_π.
+- **Verdict.** WIN if M1–M5 all hold. If M1–M3 hold but M4 or M5 does not: WIN in X only, as LM1.
+- **Secondary, reported separately.** M6: COVER-ckpt-clip − FedNova-clip in X, mean < 0 with ≥ 8/10. M7 (lm2s):
+  COVER-clip − FedNova-clip in X with the reach sketch, mean < 0 with ≥ 8/10.
+- Descriptive only: per-client, worst-client (LM1: worse 10/10) and mixture CE, token accuracy, jitter, the tuned
+  steps (can COVER-clip use the undamped ones?), paired t p and a seed bootstrap 95 % interval for every Δ.
+- Not tested: outage/departure worlds, TinyLlama, Flower.
+
+---
+
 ## Session 2026-10-24 (c) — real-scale validation on GPT-2 small (user lifted the no-big-model rule)
 
 ### LM1 SUMMARY (all worlds, 10 confirmatory seeds each; X and H on the laptop, S1 on Kaggle)

@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2644.22it/s]
+
+Tesla T4 fp16 batch 8 seq 128 (resident 479 MiB)
+  top       366.3 GFLOP  peak +    797 MiB     58.7 ms
+  full      523.3 GFLOP  peak +   1518 MiB     89.8 ms
+  ckpt      703.6 GFLOP  peak +    742 MiB    119.5 ms
+  sketch    638.5 GFLOP  peak +   1608 MiB     95.9 ms
+  top/full_flops 0.700  top/full_ms 0.654  top/ckpt_flops 0.521  top/ckpt_ms 0.491  full/ckpt_flops 0.744  full/ckpt_ms 0.752
+  analytic MAC top/full 0.704
+
+Tesla T4 fp16 batch 4 seq 512 (resident 479 MiB)
+  top       773.6 GFLOP  peak +   1503 MiB    115.8 ms
+  full     1148.1 GFLOP  peak +   2791 MiB    181.1 ms
+  ckpt     1537.6 GFLOP  peak +   1400 MiB    237.4 ms
+  sketch   1378.5 GFLOP  peak +   2967 MiB    191.5 ms
+  top/full_flops 0.674  top/full_ms 0.639  top/ckpt_flops 0.503  top/ckpt_ms 0.488  full/ckpt_flops 0.747  full/ckpt_ms 0.763
+  analytic MAC top/full 0.704
+
+Tesla T4 fp16 batch 8 seq 512 (resident 479 MiB)
+  top      1547.2 GFLOP  peak +   2908 MiB    228.8 ms
+  full     2296.1 GFLOP  peak +   5339 MiB    358.3 ms
+  ckpt     3075.3 GFLOP  peak +   2726 MiB    471.5 ms
+  sketch   2757.0 GFLOP  peak +   5698 MiB    383.7 ms
+  top/full_flops 0.674  top/full_ms 0.639  top/ckpt_flops 0.503  top/ckpt_ms 0.485  full/ckpt_flops 0.747  full/ckpt_ms 0.760
+  analytic MAC top/full 0.704
+
+Tesla T4 fp32 batch 8 seq 128 (resident 479 MiB)
+  top       366.3 GFLOP  peak +    730 MiB    137.0 ms
+  full      523.3 GFLOP  peak +   1456 MiB    215.2 ms
+  ckpt      703.6 GFLOP  peak +    697 MiB    293.7 ms
+  sketch    638.5 GFLOP  peak +   1635 MiB    256.3 ms
+  top/full_flops 0.700  top/full_ms 0.637  top/ckpt_flops 0.521  top/ckpt_ms 0.467  full/ckpt_flops 0.744  full/ckpt_ms 0.733
+  analytic MAC top/full 0.704
+
+Tesla T4 fp32 batch 4 seq 512 (resident 479 MiB)
+  top       773.6 GFLOP  peak +   1465 MiB    302.7 ms
+  full     1148.1 GFLOP  peak +   2908 MiB    484.4 ms
+  ckpt     1537.6 GFLOP  peak +   1399 MiB    689.8 ms
+  sketch   1378.5 GFLOP  peak +   3266 MiB    599.9 ms
+  top/full_flops 0.674  top/full_ms 0.625  top/ckpt_flops 0.503  top/ckpt_ms 0.439  full/ckpt_flops 0.747  full/ckpt_ms 0.702
+  analytic MAC top/full 0.704
+
+Tesla T4 fp32 batch 8 seq 512 (resident 479 MiB)
+  top      1547.2 GFLOP  peak +   2931 MiB    695.5 ms
+  full     2296.1 GFLOP  peak +   5818 MiB   1014.9 ms
+  ckpt     3075.3 GFLOP  peak +   2798 MiB   1326.0 ms
+  sketch   2757.0 GFLOP  peak +   6533 MiB   1153.2 ms
+  top/full_flops 0.674  top/full_ms 0.685  top/ckpt_flops 0.503  top/ckpt_ms 0.525  full/ckpt_flops 0.747  full/ckpt_ms 0.765
+  analytic MAC top/full 0.704

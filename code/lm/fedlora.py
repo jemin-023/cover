@@ -18,16 +18,21 @@ CLI (run from the project root with .venv-lm/bin/python):
   code/lm/fedlora.py tau --worlds X H S1 --seeds 100 101
   code/lm/fedlora.py pilot --lr0 0.3 1 3 ...    local-lr pilot on FedNova, world X, tuning seed 100
   code/lm/fedlora.py run --stage tune|eval --arms ... --worlds ... --seeds ... --tag NAME [--workers N]
+Arms: FedNova, COVER, top-same, FedAvg-n, COVER-ckpt (weak clients: floor(C_RATIO_CKPT*s+u) full-depth steps with
+  activation checkpointing); suffix "-clip" caps reports (clip_reports). --sketch reach: weak clients sketch only the
+  layers they reach (LM2). Step costs measured: code/lm/bench_cost.py.
 """
 import os
 import sys
 import json
 import time
 import argparse
+import functools
 import subprocess
 import numpy as np
 import torch
 import torch.nn.functional as F
+import torch.utils.checkpoint
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
@@ -60,6 +65,9 @@ def macs_per_token(full, seq=SEQ, d=768, vocab=50257, k=TOP_K):
 
 
 C_RATIO_MACS = macs_per_token(False) / macs_per_token(True)
+# top-only / checkpointed-full-depth executed FLOPs, measured by bench_cost.py (FlopCounterMode, batch 8 x 128, T4;
+# results/lm/bench_cost.jsonl). The "COVER-ckpt" arm runs floor(C_RATIO_CKPT * s + u) checkpointed full-depth steps.
+C_RATIO_CKPT = 0.521
 # Training autocast: bf16 by default (RTX 4050); FEDLORA_AMP=fp16 on GPUs without bf16 (Kaggle T4), with a fixed loss
 # scale. Paired comparisons are only made between runs on the same hardware and precision.
 AMP_DTYPE = {"bf16": torch.bfloat16, "fp16": torch.float16}[os.environ.get("FEDLORA_AMP", "bf16")]
@@ -152,21 +160,25 @@ class Fed:
                 for b, v in zip(self.B[l], theta[l]):
                     b.copy_(v)
 
-    def set_sketch(self, train, rng):
-        """A <- top-R input-space singular vectors of the pi-weighted base-weight gradient (B = 0)."""
+    def set_sketch(self, train, rng, reach=False):
+        """A <- top-R input-space singular vectors of the pi-weighted base-weight gradient (B = 0).
+        reach=False (LM1): every client contributes a full-depth gradient. reach=True: a weak client contributes only
+        the layers it can backprop to (>= LOWEST[k]), so lower-layer bases come from the strong clients alone."""
         self.set(self.zeros())
-        Ws = [w for l in range(L) for w in self.W[l]]
-        for w in Ws:
-            w.requires_grad_(True)
-        G = [torch.zeros_like(w) for w in Ws]
+        G = [[torch.zeros_like(w) for w in self.W[l]] for l in range(L)]
         for k in range(K):
             idx = rng.choice(len(train[k]), N_SKETCH, replace=False)
-            gs = torch.autograd.grad(self.loss(self.ids(train[k][idx])), Ws)
-            for g, gk in zip(G, gs):
-                g.add_(gk, alpha=PI[k] / LOSS_SCALE)
-        for w in Ws:
-            w.requires_grad_(False)
-        it = iter(G)
+            lo = LOWEST[k] if reach else 0
+            Ws = [w for l in range(lo, L) for w in self.W[l]]
+            for w in Ws:
+                w.requires_grad_(True)
+            gs = iter(torch.autograd.grad(self.loss(self.ids(train[k][idx])), Ws))
+            for w in Ws:
+                w.requires_grad_(False)
+            for l in range(lo, L):
+                for g in G[l]:
+                    g.add_(next(gs), alpha=PI[k] / LOSS_SCALE)
+        it = iter([g for l in range(L) for g in G[l]])
         with torch.no_grad():
             for l in range(L):
                 for a in self.A[l]:
@@ -184,19 +196,22 @@ class Fed:
             b.requires_grad_(False)
         return [g / LOSS_SCALE for g in gs]
 
-    def local(self, theta, data, steps, lowest, lr, rng):
+    def local(self, theta, data, steps, lowest, lr, rng, ckpt=False):
         """Plain SGD on the B blocks of layers >= lowest. Nothing below `lowest` requires grad, so autograd neither
-        stores those activations nor backpropagates through them. Returns FedNova reports y and raw deltas."""
+        stores those activations nor backpropagates through them. ckpt: activation checkpointing of every block
+        (the memory-bound device's full-depth step). Returns FedNova reports y and raw deltas."""
         self.set(theta)
         tr = [b for l in range(lowest, L) for b in self.B[l]]
         for b in tr:
             b.requires_grad_(True)
+        set_checkpointing(self, ckpt)
         for _ in range(steps):
             idx = rng.integers(0, len(data), BATCH)
             gs = torch.autograd.grad(self.loss(self.ids(data[idx])), tr)
             with torch.no_grad():
                 for b, g in zip(tr, gs):
                     b.sub_(g, alpha=lr / LOSS_SCALE)
+        set_checkpointing(self, False)
         for b in tr:
             b.requires_grad_(False)
         raw = {l: [b.detach() - v for b, v in zip(self.B[l], theta[l])] for l in range(lowest, L)}
@@ -222,6 +237,21 @@ class Fed:
         return ce, acc
 
 
+def _ckpt_forward(f, *a, **kw):
+    return torch.utils.checkpoint.checkpoint(f, *a, use_reentrant=False, **kw)
+
+
+def set_checkpointing(fed, on):
+    """Wrap (or unwrap) every GPT-2 block's forward in non-reentrant activation checkpointing."""
+    for blk in getattr(fed.model, "_orig_mod", fed.model).base_model.model.transformer.h:
+        if on and "_plain_forward" not in blk.__dict__:
+            blk._plain_forward = blk.forward
+            blk.forward = functools.partial(_ckpt_forward, blk._plain_forward)
+        elif not on and "_plain_forward" in blk.__dict__:
+            blk.forward = blk._plain_forward
+            del blk._plain_forward
+
+
 # ---------------------------------------------------------------- federated loop
 CLIP_KAPPA = 2.0              # "-clip" arms: each client's per-block report norm is capped at KAPPA x the median
 
@@ -241,14 +271,17 @@ def alloc(arm, k, t, U):
     s, low = int(TAU[k]), LOWEST[k]
     if low == 0 or arm in ("FedNova", "FedAvg-n"):
         return s, low
+    if arm == "COVER-ckpt":
+        return int(C_RATIO_CKPT * s + U[t, k]), 0
     eq = int(C_RATIO * s + U[t, k])
     return {"COVER": (eq, 0), "top-same": (eq, low), "NoWeak": (0, low), "full-same": (s, 0)}[arm]
 
 
-def run(fed, pools, world, arm, seed, hp, T, lr0, decay, eval_every=5, keep_theta=False, dense_eval=False):
+def run(fed, pools, world, arm, seed, hp, T, lr0, decay, eval_every=5, keep_theta=False, dense_eval=False,
+        sketch="all"):
     t0 = time.time()
     train, test = make_world(pools, WORLDS[world], seed)
-    fed.set_sketch(train, np.random.default_rng([seed, 2]))
+    fed.set_sketch(train, np.random.default_rng([seed, 2]), reach=sketch == "reach")
     srng = np.random.default_rng(seed)
     present = srng.random((T, K)) < AVAIL
     drop, frac = srng.random((T, K)) < MIDDROP, srng.random((T, K))
@@ -273,7 +306,9 @@ def run(fed, pools, world, arm, seed, hp, T, lr0, decay, eval_every=5, keep_thet
                 if steps == 0 or arm == "FedAvg-n":
                     continue
             steps_log[t, k] = steps
-            reps[k], raws[k] = fed.local(theta, train[k], steps, low, lr, np.random.default_rng([seed, t, k, 7]))
+            ckpt = arm.removesuffix("-clip") == "COVER-ckpt" and LOWEST[k] > 0
+            reps[k], raws[k] = fed.local(theta, train[k], steps, low, lr, np.random.default_rng([seed, t, k, 7]),
+                                         ckpt=ckpt)
         for l in range(L):
             ks = [k for k in reps if l in reps[k]]
             if not ks:
@@ -302,7 +337,7 @@ def run(fed, pools, world, arm, seed, hp, T, lr0, decay, eval_every=5, keep_thet
     ce = np.array([h[1] for h in hist[-4:]])
     acc = np.array([h[2] for h in hist[-4:]])
     pc, pa = ce.mean(0), acc.mean(0)
-    out = dict(world=world, arm=arm, seed=seed, hp=list(hp), T=T, lr0=lr0, decay=decay,
+    out = dict(world=world, arm=arm, seed=seed, hp=list(hp), T=T, lr0=lr0, decay=decay, sketch=sketch,
                pc=pc.tolist(), pacc=pa.tolist(), xent=float(pc.mean()), worst=float(pc.max()),
                weak=float(pc[3:].mean()), mixt=float(pc @ N_FRAC), acc=float(pa.mean()), worst_acc=float(pa.min()),
                jitter=float(ce.mean(1).std()), base_pc=ce0, base_acc=acc0, steps=steps_log.sum(0).tolist(),
@@ -377,7 +412,7 @@ def jobs_for(args):
             elif args.stage == "tune":
                 grid = [tuple(h) for h in MOM_GRID]
             else:
-                grid = [tuple(picks[f"{w}|{a}"])]
+                grid = [tuple(picks[f"{w}|{args.hp_arm or a}"])]
             for sd in args.seeds:
                 for hp in grid:
                     J.append((w, a, sd, hp))
@@ -433,6 +468,9 @@ def main():
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--worker", type=int, default=-1)
     ap.add_argument("--naive_plain", action="store_true", help="FedAvg-n uses plain averaging (no server tuning)")
+    ap.add_argument("--hp_arm", default=None, help="eval: use this arm's tuned (eta_s, beta) instead of the arm's own")
+    ap.add_argument("--sketch", choices=["all", "reach"], default="all",
+                    help="reach: weak clients sketch only the layers they can backprop to")
     ap.add_argument("--keep_theta", action="store_true")
     ap.add_argument("--theta_tag", default=None)
     ap.add_argument("--node", default="", help="result-file prefix for another machine, e.g. k0 -> <tag>_wk00.jsonl")
@@ -487,7 +525,8 @@ def main():
             if i % nw != wid or key(j) in done:
                 continue
             w, a, sd, hp = j
-            r = run(fed, pools, w, a, sd, hp, args.T, args.lr0[0], args.decay, keep_theta=args.keep_theta)
+            r = run(fed, pools, w, a, sd, hp, args.T, args.lr0[0], args.decay, keep_theta=args.keep_theta,
+                    sketch=args.sketch)
             if r is None:
                 r = dict(world=w, arm=a, seed=sd, hp=list(hp), ok=False, xent=float("inf"))
             th = r.pop("_theta", None)
