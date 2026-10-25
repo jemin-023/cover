@@ -53,8 +53,12 @@ differ only on top. COVER does not fix the departure of a device with unique dat
 - **The cause is a real-scale instability the small nets never showed.** FedNova scales up a weak device's 1–2-step
   full-depth update ≈ 15×. That destabilises the lower layers, blew up 1 seed of 10, and forces COVER onto a smaller
   server step than the baseline can use.
-- **Status.** At LM scale COVER is a *conditional* win. It needs that amplification fixed before it is safe to
-  recommend. A stabilised variant (report clipping) is pre-registered as LM2 and running (§5.10).
+- **Report clipping fixes most of it (LM2, pre-registered, fresh seeds, §5.10).** Capping each report at 2× the
+  median lets COVER use the undamped server step. In X the gain grows to −0.116 nats (9/10 seeds, Wilcoxon p 0.04,
+  t p 0.01), and the strong domains' cost shrinks to +0.03–0.05. But 1 seed in 10 still blew up. Where heterogeneity
+  is low (H) or absent (S1), COVER still costs +0.02–0.025 nats (0/10).
+- **Status.** At LM scale COVER is a *conditional* win: switch it on when the Step-0 measurement shows large
+  lower-layer heterogeneity, not by default.
 
 ## 2. Method (diagram-ready)
 ```
@@ -424,7 +428,26 @@ had blown up in LM1; FedNova-clip kept (0.3, 0.5).
   clients, whose amplified top-layer reports clipping also caps. M2 guards against exactly this, and COVER-clip
   still wins against the unclipped baseline.
 
-**Worlds S1 and H, COVER-ckpt-clip, sketch ablation:** pending.
+**Worlds S1 (Kaggle) and H (laptop): COVER is still not harmless (M4 not met).** Every arm in both worlds tuned to
+the undamped step (1, 0.5): clipping removed the step-size ceiling that made up about ⅔ of LM1's cost.
+
+| 10 paired seeds | COVER-clip − FedNova-clip | COVER-clip − FedNova | LM1: COVER − FedNova |
+|---|---|---|---|
+| S1 (IID), F_π | +0.025, 0/10 (t p 3e-5) | +0.024, 0/10 | +0.043, 0/10 |
+| H (ρ = 0.5), F_π | +0.024, 0/10 (t p 0.002) | +0.021, 0/10 | +0.044, 0/10 |
+| H, weak clients' CE | +0.026, 1/10 | | +0.049 |
+
+- Clipping roughly halves COVER's cost where there is little lower-layer heterogeneity to remove, but the bar was
+  ≤ +0.005, and every client is worse, the weak ones included. What is left is the extra noise that 1–2-step
+  full-depth reports put into the lower layers (top-same ≡ FedNova in LM1, so fewer top steps are not the cause).
+- **M5:** 1 blow-up in 30 COVER-clip runs (X, seed 75), none in the 60 FedNova runs.
+
+**Verdict (pre-registered rule): WIN in X only** (M1–M3 met; M4, M5 not met). That is the same outcome as LM1 (a
+win in X, not harmless elsewhere), but with a 3× larger, significant gain in X and a much smaller reallocation
+cost.
+**Reading.** On GPT-2, COVER pays where lower-layer heterogeneity is large (X) and costs ≈ 0.02 nats where it is
+not. So it should be switched on per deployment by the Step-0 measurement of τ²_low (Appendix A), not by default. The
+residual 1-in-10 blow-up rate at the undamped step is the remaining stability problem.
 
 ### 5.11 Is GPT-2 heterogeneity block-separable? (D2, exploratory; `code/lm/separability.py`, `results/lm/separability.txt`)
 Thm 7.1s assumes that a client's lower- and top-layer differences are independent. D2 tests that in world X. Each
@@ -475,7 +498,7 @@ minibatch noise:
 | 20 | Optimizer-invariant pooling (I4) beats FedNova + momentum | ❌ killed (toy) | K13 |
 | 21 | Memory-bound devices can be covered via activation checkpointing at equal expected FLOPs | testbed: step budget simulated, **pre-registered H9 MET** (F_π −0.03 to −0.08, 8–9/10; worst-client −1 pt in S2/O). GPT-2: memory and cost **measured** (fits wherever top-only fits; 0.52·s steps); in training: LM2 | C3; §5.9; `confirm_c3_analysis.txt`, `bench_cost.jsonl` |
 | 22 | Equal compute holds in executed FLOPs on GPT-2 | **measured** (top/full 0.700 vs 0.704 allocated) | §5.9 |
-| 23 | Report clipping removes COVER's LM-scale instability | ⏳ LM2 running (pre-registered) | §5.10 |
+| 23 | Report clipping removes COVER's LM-scale instability | ⚠️ **partly** (LM2, pre-registered): unlocks the undamped step, X gain −0.116 (9/10, Wilcoxon p 0.04; M1–M3 MET); still 1/10 blow-up (M5 ❌) and +0.02–0.025 in H/S1 (M4 ❌) → WIN in X only | §5.10 |
 
 ## 7. Novelty (`01_research/sweep/NOVELTY.md`; search logs S1–S11)
 | claim | closest prior | exact difference | risk |
@@ -490,12 +513,16 @@ wall), DepthFL's final venue. Most `references.bib` metadata has not been checke
 bibliography inventory).
 
 ## 8. Limitations
-**Main open problem: short-run amplification (GPT-2, §5.8).**
+**Main open problem: short-run amplification (GPT-2, §5.8, §5.10).**
 - **What happens.** FedNova rescales a 1–2-step full-depth report ≈ 15×. On a transformer's lower layers this blows
   COVER up at server steps the baseline uses freely.
-- **What it costs.** ≈ 0.04 nats where heterogeneity is low, and one seed of ten diverged.
-- **Status.** Until a stabiliser (report clipping, LM2) is validated, COVER is only a win when lower-layer
-  heterogeneity is high.
+- **What clipping fixed (LM2).** Capping reports at 2× the median lets COVER use the undamped step, which triples its
+  gain in X and halves its cost elsewhere.
+- **What is left.** +0.02–0.025 nats where heterogeneity is low (every client worse), and 1 blow-up in 30 runs at
+  the undamped step. Candidates, untested: a tighter cap, clipping only the reports of 1–2-step clients, or
+  pooling a weak client's steps over two rounds before it reports.
+- **Status.** COVER is a win when lower-layer heterogeneity is high. Gate it per deployment with the Step-0 τ²_low
+  measurement.
 
 1. **One real model, one task family.** Apart from §5.8 every experiment is a numpy MLP with synthetic teachers.
    - §5.8 measured τ_low² on GPT-2 small and found it large for cross-domain clients.

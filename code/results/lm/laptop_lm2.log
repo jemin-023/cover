@@ -27,3 +27,38 @@ SWAP Sun Oct 25 06:26:15 PM IST 2026
 RESTART after stall Sun Oct 25 07:13:41 PM IST 2026
 Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12770.15it/s]
 Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13058.12it/s]
+[w0] H FedNova-clip seed 73 hp (1.0, 0.5): F_pi 2.7702  208s
+[w0] H FedNova-clip seed 74 hp (1.0, 0.5): F_pi 2.7605  195s
+[w0] H FedNova-clip seed 75 hp (1.0, 0.5): F_pi 2.7619  196s
+[w0] H FedNova-clip seed 76 hp (1.0, 0.5): F_pi 2.7554  204s
+[w0] H FedNova-clip seed 77 hp (1.0, 0.5): F_pi 2.7374  206s
+[w0] H FedNova-clip seed 78 hp (1.0, 0.5): F_pi 2.7549  198s
+[w0] H FedNova-clip seed 79 hp (1.0, 0.5): F_pi 2.7499  200s
+[w0] H COVER-clip seed 70 hp (1.0, 0.5): F_pi 2.7562  199s
+[w0] H COVER-clip seed 71 hp (1.0, 0.5): F_pi 2.7462  205s
+[w0] H COVER-clip seed 72 hp (1.0, 0.5): F_pi 2.7620  202s
+[w0] H COVER-clip seed 73 hp (1.0, 0.5): F_pi 2.7988  195s
+[w0] H COVER-clip seed 74 hp (1.0, 0.5): F_pi 2.7703  195s
+[w0] H COVER-clip seed 75 hp (1.0, 0.5): F_pi 2.8240  196s
+[w0] H COVER-clip seed 76 hp (1.0, 0.5): F_pi 2.7932  204s
+[w0] H COVER-clip seed 77 hp (1.0, 0.5): F_pi 2.7550  206s
+[w0] H COVER-clip seed 78 hp (1.0, 0.5): F_pi 2.7631  197s
+[w0] H COVER-clip seed 79 hp (1.0, 0.5): F_pi 2.7784  199s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14658.13it/s]
+[w0] H FedNova seed 70 hp (1.0, 0.5): F_pi 2.7396  213s
+[w0] H FedNova seed 71 hp (1.0, 0.5): F_pi 2.7428  204s
+[w0] H FedNova seed 72 hp (1.0, 0.5): F_pi 2.7420  202s
+[w0] H FedNova seed 73 hp (1.0, 0.5): F_pi 2.7747  196s
+[w0] H FedNova seed 74 hp (1.0, 0.5): F_pi 2.7627  196s
+[w0] H FedNova seed 75 hp (1.0, 0.5): F_pi 2.7618  196s
+[w0] H FedNova seed 76 hp (1.0, 0.5): F_pi 2.7559  204s
+[w0] H FedNova seed 77 hp (1.0, 0.5): F_pi 2.7374  204s
+[w0] H FedNova seed 78 hp (1.0, 0.5): F_pi 2.7547  197s
+[w0] H FedNova seed 79 hp (1.0, 0.5): F_pi 2.7662  199s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14992.68it/s]
+W1025 20:44:36.512000 40308 torch/_inductor/utils.py:1806] [0/1] Not enough SMs to use max_autotune_gemm mode
+[w0] X FedNova-clip seed 70 hp (0.3, 0.5): F_pi 2.9869  224s
+[w0] X FedNova-clip seed 71 hp (0.3, 0.5): F_pi 2.9767  205s
+[w0] X FedNova-clip seed 72 hp (0.3, 0.5): F_pi 2.9885  203s
+[w0] X FedNova-clip seed 73 hp (0.3, 0.5): F_pi 2.9835  196s
+[w0] X FedNova-clip seed 74 hp (0.3, 0.5): F_pi 2.9758  196s

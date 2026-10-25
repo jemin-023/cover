@@ -64,13 +64,39 @@ Ground rules (from the user):
 | C52 | The coverage floor holds *through training* for every per-block rule (old Cor 7.1a) | ❌ **WRONG** (audit A07-C7.1a): the trajectory leaks Out clients' information when curvature and offsets couple the blocks ([7]: 0.067 vs 0.111) | Remark 7.1b, [7] |
 | C53 | Under block-separable heterogeneity, *every* rule keeps the offset floor at every round (Thm 7.1s) | **proved** 2026-10-25; [7] verified (0.1111 attained; ρ = 0.8 → Σ_{b\|t} floor 0.04 attained) | `02_math/07`, [7] |
 | C54 | Equal compute holds on GPT-2 in executed FLOPs; checkpointing fits where top-only fits | ✅ measured: top/full 0.700 (0.704 allocated), top/ckpt 0.521, ckpt memory +742 vs top +797 MiB (T4, 8 × 128) | `bench_cost.py` |
-| C55 | Report clipping removes COVER's LM-scale instability (harmless in H/S1, no blow-ups) | ⏳ LM2 pre-registered and running (seeds 70–79) | LM2 |
+| C55 | Report clipping removes COVER's LM-scale instability (harmless in H/S1, no blow-ups) | ⚠️ **partly** — LM2 WIN in X only: X −0.116 (9/10, Wilcoxon p 0.04) ✅; H/S1 +0.02–0.025 (0/10) ❌; 1 blow-up in 30 ❌ | LM2 |
 | C56 | GPT-2 cross-domain heterogeneity is block-separable (Thm 7.1s's assumption) | ❌ measured: top-layer offsets predict 83–92 % of lower-layer offsets within a domain; ✅ but ≈ 0 for an unseen domain (residual ≥ 0.91) — exploratory, 3 runs | D2 |
 | — | **3-seed numbers were optimistic** | ⚠️ at 10 seeds, worst-client drops for every arm (CHORUS 0.317 → 0.286, A5 0.301 → 0.267); paired gaps shrink. Treat all 3-seed rows above as indicative only | E17 |
 
 ---
 
 ## Session 2026-10-25 — independent audit verified; measured step costs; LM2 (report clipping)
+
+### LM2 RESULT — report clipping on GPT-2 small (fresh seeds 70–79; `results/lm/lm2{t,e,s}_w*.jsonl`, `lm2_analysis.txt`) → **WIN in X only** (M1–M3 MET; M4, M5 NOT MET)
+| pre-registered | result |
+|---|---|
+| M1 X: COVER-clip − FedNova-clip, mean < 0, ≥ 8/10, Wilcoxon p < 0.05 | ✅ −0.116 (median −0.155), 9/10, Wilcoxon p 0.042, t p 0.013, 95 % CI [−0.164, −0.038] |
+| M2 X: vs unclipped FedNova | ✅ −0.098, 9/10 |
+| M3 X: weak clients' CE | ✅ −0.340, 9/10 |
+| M4 S1, H: ≤ +0.005 vs both baselines | ❌ S1 +0.025 / +0.024; H +0.024 / +0.021 (0/10 everywhere) |
+| M5 no blow-up in 30 COVER-clip runs | ❌ 1 (X, seed 75: F_π 5.83 at round 10, final +0.21) |
+| M6 X: COVER-ckpt-clip − FedNova-clip | ⏳ |
+| M7 X: reach-only sketch, COVER-clip − FedNova-clip | ⏳ |
+
+- **What clipping did.** Tuning gave COVER-clip the undamped step (1, 0.5) in every world, where unclipped COVER
+  had blown up in LM1. In X the mean gain is 3× LM1's and significant, the strong domains lose only +0.03–0.05 (LM1
+  +0.06–0.14), and the worst-off client is no longer consistently worse (+0.025, 5/10; LM1 +0.139, 0/10). Token
+  accuracy is +1.3 pts (9/10). Jitter is higher (+0.024, 0/10).
+- **What it did not do.** In H and S1 COVER is still worse for every client, the weak ones included, by about half
+  of LM1's cost. With every arm at the same undamped step, the remainder is the noise of 1–2-step full-depth reports
+  in the lower layers, not the step-size ceiling. And the undamped step still blows up about 1 run in 30.
+- **Clipping costs the baseline a little.** Unclipped FedNova beats FedNova-clip by 0.018 in X (10/10), mostly on the
+  weak clients; M2 holds anyway.
+- **Consequence.** On GPT-2, COVER is a conditional win: gate it with the Step-0 τ²_low measurement. Next candidates
+  for the residual cost (not run): a tighter cap, clipping only the short runs, or pooling a weak client's steps
+  over two rounds before it reports.
+- Platforms: X and S1 on Kaggle T4s (S1 partly on a second box after the first session stopped), H on the laptop;
+  every comparison within one platform (deviation note above).
 
 ### D2 — is GPT-2 client heterogeneity block-separable, as Thm 7.1s assumes? (exploratory; `code/lm/separability.py`, `results/lm/separability.{txt,jsonl}`, Kaggle CPU) → **NO** within a domain; the cross-block link does **not** transfer to an unseen domain
 Each X client's training data was split into 4 shards (20 pseudo-clients). Full-depth B-gradients were averaged over
