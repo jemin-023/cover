@@ -4,3 +4,15 @@ within: err (CV lambda) 0.305, noise-corrected 0.168; noise share of baseline 0.
 new   : err (CV lambda) 0.922, noise-corrected 0.911; noise share of baseline 0.125; lambda chosen [0.001, 0.1]
         per lambda: 0.001: 0.935/0.925  0.01: 0.932/0.922  0.1: 0.933/0.923  1: 0.968/0.964  10: 0.933/0.924   (err/err_sig)
 
+D2 separability, world X, seed 61, at start; 5 clients x 4 shards; x = top layers 10-11 (half A), z = layers 0-9 (half B)
+within: err (CV lambda) 0.339, noise-corrected 0.151; noise share of baseline 0.222; lambda chosen [0.1]
+        per lambda: 0.001: 0.352/0.167  0.01: 0.350/0.164  0.1: 0.339/0.151  1: 0.368/0.188  10: 0.649/0.549   (err/err_sig)
+new   : err (CV lambda) 1.194, noise-corrected 1.234; noise share of baseline 0.169; lambda chosen [0.01, 0.1, 1.0]
+        per lambda: 0.001: 1.267/1.321  0.01: 1.250/1.301  0.1: 1.156/1.187  1: 1.030/1.036  10: 0.948/0.937   (err/err_sig)
+
+D2 separability, world X, seed 60, at theta_lm1e_X_FedNova_60.npz; 5 clients x 4 shards; x = top layers 10-11 (half A), z = layers 0-9 (half B)
+within: err (CV lambda) 0.206, noise-corrected 0.076; noise share of baseline 0.141; lambda chosen [0.1]
+        per lambda: 0.001: 0.214/0.086  0.01: 0.212/0.083  0.1: 0.206/0.076  1: 0.266/0.146  10: 0.561/0.489   (err/err_sig)
+new   : err (CV lambda) 0.940, noise-corrected 0.933; noise share of baseline 0.104; lambda chosen [0.1]
+        per lambda: 0.001: 0.961/0.956  0.01: 0.951/0.946  0.1: 0.940/0.933  1: 0.959/0.954  10: 0.927/0.918   (err/err_sig)
+

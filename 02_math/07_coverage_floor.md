@@ -326,9 +326,12 @@ on the net, **[heuristic]**.
 - Thm 7.1 is a statement about the *random-effects* model. If lower-layer offsets are tiny (τ_low² ≈ 0), the floor
   is tiny and so is the gain. On the small net, the gain is large in F_π (K1) but small in worst-client accuracy.
 - Thm 7.1s needs block-separable heterogeneity, and Thm 7.1′'s training-time version needs linear tilts with Gaussian
-  offsets. Whether real LoRA gradients are close to either is untested. The GPT-2 τ² measurements are per block, not
-  cross-block, and neither theorem says what happens when curvature and offsets couple the blocks strongly
-  (Remark 7.1b).
+  offsets. **Measured on GPT-2 (D2, `code/lm/separability.py`): cross-domain heterogeneity is not separable.** Within
+  a domain, a pseudo-client's top-layer offset predicts 83–92 % of its lower-layer offset, so Thm 7.1s does not cover
+  that world. The link is domain-specific, though: for a domain no other pseudo-client holds, the fitted map predicts
+  nothing (residual ≥ 0.91). For the unique-domain weak device the floor is therefore practically intact, but on
+  empirical grounds (no transfer from 4 other domains, Prop 7.4's interpolation regime), not by Thm 7.1s. Neither
+  theorem says what happens when curvature and offsets couple the blocks strongly (Remark 7.1b).
 - Borrowing hurt in REV (K10). There the "weak" devices are the data-rich clients, so predicting their lower blocks
   replaces real coverage by others with an imperfect prediction. The cross-fitted guard of Prop 7.4 is implemented in
   `kill/k10_offset.py` and `kill/wp2_scheme.py`; its test is WP2a in WORKLOG.

@@ -65,11 +65,39 @@ Ground rules (from the user):
 | C53 | Under block-separable heterogeneity, *every* rule keeps the offset floor at every round (Thm 7.1s) | **proved** 2026-10-25; [7] verified (0.1111 attained; ρ = 0.8 → Σ_{b\|t} floor 0.04 attained) | `02_math/07`, [7] |
 | C54 | Equal compute holds on GPT-2 in executed FLOPs; checkpointing fits where top-only fits | ✅ measured: top/full 0.700 (0.704 allocated), top/ckpt 0.521, ckpt memory +742 vs top +797 MiB (T4, 8 × 128) | `bench_cost.py` |
 | C55 | Report clipping removes COVER's LM-scale instability (harmless in H/S1, no blow-ups) | ⏳ LM2 pre-registered and running (seeds 70–79) | LM2 |
+| C56 | GPT-2 cross-domain heterogeneity is block-separable (Thm 7.1s's assumption) | ❌ measured: top-layer offsets predict 83–92 % of lower-layer offsets within a domain; ✅ but ≈ 0 for an unseen domain (residual ≥ 0.91) — exploratory, 3 runs | D2 |
 | — | **3-seed numbers were optimistic** | ⚠️ at 10 seeds, worst-client drops for every arm (CHORUS 0.317 → 0.286, A5 0.301 → 0.267); paired gaps shrink. Treat all 3-seed rows above as indicative only | E17 |
 
 ---
 
 ## Session 2026-10-25 — independent audit verified; measured step costs; LM2 (report clipping)
+
+### D2 — is GPT-2 client heterogeneity block-separable, as Thm 7.1s assumes? (exploratory; `code/lm/separability.py`, `results/lm/separability.{txt,jsonl}`, Kaggle CPU) → **NO** within a domain; the cross-block link does **not** transfer to an unseen domain
+Each X client's training data was split into 4 shards (20 pseudo-clients). Full-depth B-gradients were averaged over
+two disjoint halves of each shard's minibatches (3 × 8 blocks each). The question: does a pseudo-client's top-layer
+offset (layers 10–11, half A) predict its lower-layer offset (layers 0–9, half B), by kernel ridge across
+pseudo-clients with λ from inner leave-one-out? Error is relative to predicting the fitting mean. "Noise-corrected"
+removes half B's estimated minibatch-noise trace from both terms. Noise in x (half A) only attenuates the fit, so the
+predictable share is if anything understated.
+
+| run | own domain in the fit (hold out 1 shard) | unseen domain (hold out its 4 shards) |
+|---|---|---|
+| seed 60, start point (B = 0) | 0.305 raw / **0.168** corrected | 0.922 / 0.911 |
+| seed 61, start point | 0.339 / **0.151** | 1.194 / 1.234 (worse than the mean; best λ in hindsight 0.948) |
+| seed 60, end of LM1's FedNova run | 0.206 / **0.076** | 0.940 / 0.933 |
+
+- **Not block-separable.** When its domain is represented, 83–92 % of a shard's lower-layer offset is predictable from
+  its top-layer offset. Client differences on GPT-2 are driven by the domain, which shows in every layer. Thm 7.1s's
+  assumption therefore fails in the cross-domain world, and its "every rule" floor does not apply there as stated.
+  Thm 7.1′ applies (Gaussian model): with the cross-block covariance known, the floor per Out client would be only
+  ≈ 8–17 % of the offset part.
+- **But the link is domain-specific.** For a domain no other pseudo-client holds, the fitted map predicts nothing (residual
+  ≥ 0.91). A weak device with unique data — the case coverage targets — cannot be served by cross-block prediction
+  from the other devices. This matches Prop 7.4's interpolation regime (few distinct domains, high-rank heterogeneity)
+  and the WP2 finding that borrowing was inert.
+- **What changes.** The practical barrier for a unique-domain device is non-transferability, an empirical fact
+  measured here, rather than the separability theorem. SUBMISSION §1, §4, §5.11, §8 and `07` §7.6 now say so. Limits:
+  one world, two seeds, start and one end point, 4 shards per client, the top 2 layers as "top".
 
 ### AUDIT — a teammate's independent audit (`AUDIT (2)/`, 79-claim ledger) → verified; MIXED (most findings true, a few outdated or overstated)
 The audit read the repository *before* commit d9504fc (its source manifest has no `lm1e_wk00/wk10` files). Each

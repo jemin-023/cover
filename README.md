@@ -15,7 +15,9 @@ meaningfully (R2), training survives dropout (R3), and a data-rich device can't 
   - the coverage floor at a fixed θ (Thm 7.1): a rule that fuses a block only from the clients that train it cannot
     fit weak devices' data in the lower layers (offset part for any estimator; with the mean, Gaussian minimax);
   - through training (Thm 7.1s): under block-separable heterogeneity, no rule at all can, at any round, whatever the
-    server optimizer. Without separability a per-block rule can leak information through the trajectory (Remark 7.1b);
+    server optimizer. Without separability a per-block rule can leak information through the trajectory (Remark 7.1b).
+    On GPT-2, cross-domain heterogeneity is not separable, but the cross-block link does not transfer to an unseen
+    domain (D2, `SUBMISSION.md` §5.11);
   - its all-rules version (Thm 7.1′), conditioning on every block the client trains;
   - borrowing (Thm 7.2) with a finite-sample guard (Prop 7.4);
   - the equal-compute crossover with the correct heavy-ball horizon (Props 7.3, 7.5).

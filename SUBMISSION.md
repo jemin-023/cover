@@ -17,7 +17,11 @@ layers. Its data then never reaches the lower layers. We prove that, when the cl
 anything it receives, at any round. That covers FedAvg, FedNova, MIFA, our own earlier CHORUS, any server momentum or
 Adam, and even rules that mix information across layers: all keep an error floor in the lower layers (Thm 7.1s). When
 the differences are correlated across layers, cross-layer information can recover part of it; that is the borrowing
-escape (Thm 7.1′, 7.2). This explains why every aggregation rule we tried (CHORUS, MIFA, IPW, doubly robust,
+escape (Thm 7.1′, 7.2). On GPT-2 with cross-domain clients they *are* correlated: a client's top-layer difference
+predicts 83–92 % of its lower-layer one when its domain also appears elsewhere (§5.11). So the separability theorem
+does not apply there as stated. But the link is domain-specific: for a device whose domain no other device holds, the
+top layers predict nothing usable about the lower ones (residual ≥ 0.91). For the weak device with unique data, the
+case coverage targets, the floor is practically intact. This explains why every aggregation rule we tried (CHORUS, MIFA, IPW, doubly robust,
 offset-corrected) only ties a well-tuned FedNova + momentum. The fix
 is not a new average; it is a different use of the same compute. **A weak device runs fewer local steps, but
 through all layers**, at the same FLOPs: on GPT-2 small a top-only FFA-LoRA step costs 0.700 of a full-depth one in
@@ -125,7 +129,9 @@ and Thm 7.1/7.1′ were overstated. What follows is the corrected set.*
   No Gaussianity is needed. *Sketch:* by induction the whole history is independent of the Out clients' lower-layer
   perturbations, which have mean zero. Without separability, a per-block rule can learn about Out clients through the
   trajectory when curvature couples the blocks (the audit's counterexample, Remark 7.1b; check [7] measures 0.067
-  against the per-block floor 0.111).
+  against the per-block floor 0.111). **Measured on GPT-2 (D2, §5.11): cross-domain heterogeneity is not separable**,
+  so this theorem is a statement about the separable case; on GPT-2 the practical barrier is that the cross-block link
+  does not transfer to an unseen domain.
 - **Thm 7.1′ (floor for every rule) [proved; verified [6], [7]].** Gaussian offsets: any rule using *all* reports
   satisfies `≥ Σ_{Out} π_k² tr Σ_{b|O_k}`, conditioning on every block O_k that client k trains. For top-only weak
   devices that is `tr(Σ_{bb} − Σ_{bt}Σ_{tt}^+Σ_{tb})`. It holds at a fixed θ, and through training for linear-tilt
@@ -260,7 +266,7 @@ layers 0–3 and `dose_top` in layers 4–5. Weak devices train the top two laye
 - The gains are about 3× smaller than on the 3-layer net. A top-only shift creates lower-block gradient heterogeneity
   that coverage cannot remove (W0_0.4), so τ_low² alone over-predicts.
 
-### 5.6 The floor in loss units (Prop 7.6, WP3b) → identity holds approximately; the slack does NOT predict the gain
+### 5.6 The floor in loss units (Prop 7.6, WP3b) → gradients only roughly aligned with the identity; the slack does NOT predict the gain
 `results/floor_slack_{small,deep}.txt`.
 - At the end of top-only training, the lower-block gradient of F_π points roughly along the out-of-coverage clients'
   gradient (cosine 0.66–0.92), the direction Prop 7.6's identity gives. The relative residual is 0.38–0.80, so the
@@ -393,13 +399,35 @@ COVER-ckpt-clip (real checkpointing, ⌊0.521·s + u⌋ steps), and a reach-only
 COVER-clip beats FedNova-clip on F_π by mean, ≥ 8/10 seeds and a one-sided Wilcoxon p < 0.05. It must also be
 harmless in H and S1 (≤ +0.005 against both baselines) and show no blow-up in 30 runs. Results will be added here.
 
+### 5.11 Is GPT-2 heterogeneity block-separable? (D2, exploratory; `code/lm/separability.py`, `results/lm/separability.txt`)
+Thm 7.1s assumes that a client's lower- and top-layer differences are independent. D2 tests that in world X. Each
+client's data is split into 4 shards (20 pseudo-clients), and kernel ridge across pseudo-clients predicts a shard's
+lower-layer gradient offset (layers 0–9) from its top-layer offset (layers 10–11). The two come from disjoint
+minibatches, so sampling noise cannot link them. Residual error, relative to predicting the mean, after removing
+minibatch noise:
+
+| run | own domain also in the fit | unseen domain |
+|---|---|---|
+| seed 60, start point | 0.17 | 0.91 |
+| seed 61, start point | 0.15 | ≥ 0.94 |
+| seed 60, end of LM1's FedNova run | 0.08 | 0.93 |
+
+- **Not separable.** Within a domain, 83–92 % of the lower-layer offset is predictable from the top-layer one: the
+  domain shows in every layer. Thm 7.1s does not cover this world. Thm 7.1′ does, and with the cross-block
+  covariance known, its oracle floor would be small (≈ 8–17 % of the offset part).
+- **Not transferable.** For a domain no other client holds, the fitted map predicts nothing. That is the weak device
+  with unique data (code in X), so cross-block prediction cannot stand in for coverage there. It also explains why
+  borrowing was inert in WP2 (Prop 7.4: few distinct domains, high-rank heterogeneity).
+- **Scope.** One world, two seeds, the start point and one trained point, 4 shards per client. Pseudo-clients that
+  share a domain are a stand-in for "another client with similar data".
+
 ## 6. Claims table
 | # | claim | status | evidence |
 |---|---|---|---|
 | 1 | FedAvg's first-order effective objective weights ∝ τ_k ρ_k, ρ_k = E[p_k I_k / Σ_j p_j I_j] (≈ quadratic in data share when τ_k ∝ n_k) | proved (first order; convergence at fixed η not claimed); verified | `02_math/02` Thm 2; E1, E3 |
 | 2 | Top-only training gives strong devices 100 % of the lower-block objective (5th quiet channel) | proved (direct per-block coefficient); measured | `02` Cor 2d; `results/r4_weights.txt` |
 | 3 | Coverage floor at a fixed θ for every coverage-restricted rule: offset part for any estimator; with the mean, Gaussian minimax | proved; verified [1a–d] | `02_math/07` Thm 7.1; `check_07_coverage.txt` |
-| 3s | Floor through training for **every** rule (any history, any server optimizer) under block-separable heterogeneity | proved 2026-10-25; verified [7] | Thm 7.1s |
+| 3s | Floor through training for **every** rule (any history, any server optimizer) under block-separable heterogeneity | proved 2026-10-25; verified [7]. The assumption **fails** on GPT-2 cross-domain clients (D2), where the cross-block link exists within a domain but does not transfer to an unseen one | Thm 7.1s; §5.11 |
 | 3x | ~~FedNova + momentum keeps the floor through training, for every per-block rule, with no further assumption~~ | ❌ **withdrawn** (audit counterexample: the trajectory leaks Out clients' information when curvature and offsets couple the blocks) | Remark 7.1b; [7] |
 | 4 | Floor for every rule given the allocation: Σ_Out π² tr Σ_{b\|O_k}, conditioning on every block client k trains (= Σ_{b\|t} for top-only devices) | proved (Gaussian; fixed θ, or linear tilts through training); verified [6], [7] | Thm 7.1′ |
 | 5 | Borrowing attains Thm 7.1′, cutting the floor by (1 − R²) | proved (known Σ); verified [2a,b] | Thm 7.2 |
@@ -480,10 +508,10 @@ bibliography inventory).
 10. **Very small budgets.** A device with a 2-step budget gets 1 full-depth step. A mid-round crash then leaves it 0
     steps, so it loses the whole round (`r4_weights.txt`: its top-block weight falls from 0.106 to 0.088). The deep arm
     also has higher round-to-round jitter in every world (C2, WP2b, WP3).
-11. **The theory's assumptions are untested on real gradients.** The floors assume random-effects offsets (Thm 7.1),
-    block-separable heterogeneity (Thm 7.1s) or Gaussian linear tilts (Thm 7.1′ through training), and Prop 7.6 needs
-    smoothness/PL. None of these has been checked on GPT-2 gradients, which were measured only per block (τ²). The
-    numerical checks test the closed forms on the stated models, not the models.
+11. **The theory's assumptions mostly untested on real gradients, and one fails.** The floors assume random-effects
+    offsets (Thm 7.1), block-separable heterogeneity (Thm 7.1s) or Gaussian linear tilts (Thm 7.1′ through training),
+    and Prop 7.6 needs smoothness/PL. Separability was measured on GPT-2 and fails for cross-domain clients (§5.11);
+    the others are unchecked. The numerical checks test the closed forms on the stated models, not the models.
 12. **Historical reproducibility.** The later experiments (C1 on) keep per-seed JSON. Most of E1–E16 kept only rounded
     summaries, so they can be checked seed by seed only by rerunning their (deterministic) scripts.
 

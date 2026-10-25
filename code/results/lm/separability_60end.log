@@ -1,0 +1,26 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11414.54it/s]
+  client 0 shard 0: |x| 2.592e-01 |z| 1.620e+00 noise trace 5.089e-01
+  client 0 shard 1: |x| 2.375e-01 |z| 1.286e+00 noise trace 4.518e-01
+  client 0 shard 2: |x| 2.663e-01 |z| 1.204e+00 noise trace 6.273e-01
+  client 0 shard 3: |x| 2.515e-01 |z| 1.388e+00 noise trace 4.695e-01
+  client 1 shard 0: |x| 4.461e-01 |z| 1.858e+00 noise trace 5.660e-01
+  client 1 shard 1: |x| 4.702e-01 |z| 1.878e+00 noise trace 5.120e-01
+  client 1 shard 2: |x| 4.619e-01 |z| 1.904e+00 noise trace 5.566e-01
+  client 1 shard 3: |x| 4.977e-01 |z| 1.879e+00 noise trace 7.454e-01
+  client 2 shard 0: |x| 4.204e-01 |z| 1.962e+00 noise trace 4.681e-01
+  client 2 shard 1: |x| 3.797e-01 |z| 2.798e+00 noise trace 6.409e-01
+  client 2 shard 2: |x| 3.894e-01 |z| 2.164e+00 noise trace 5.268e-01
+  client 2 shard 3: |x| 4.093e-01 |z| 2.034e+00 noise trace 3.561e-01
+  client 3 shard 0: |x| 7.150e-01 |z| 3.891e+00 noise trace 2.696e+00
+  client 3 shard 1: |x| 7.731e-01 |z| 3.315e+00 noise trace 1.504e+00
+  client 3 shard 2: |x| 8.275e-01 |z| 3.327e+00 noise trace 1.448e+00
+  client 3 shard 3: |x| 7.952e-01 |z| 3.519e+00 noise trace 2.246e+00
+  client 4 shard 0: |x| 1.298e+00 |z| 5.506e+00 noise trace 3.417e+00
+  client 4 shard 1: |x| 1.099e+00 |z| 5.915e+00 noise trace 1.538e+00
+  client 4 shard 2: |x| 1.071e+00 |z| 6.476e+00 noise trace 3.123e+00
+  client 4 shard 3: |x| 1.246e+00 |z| 5.483e+00 noise trace 1.962e+00
+D2 separability, world X, seed 60, at theta_lm1e_X_FedNova_60.npz; 5 clients x 4 shards; x = top layers 10-11 (half A), z = layers 0-9 (half B)
+within: err (CV lambda) 0.206, noise-corrected 0.076; noise share of baseline 0.141; lambda chosen [0.1]
+        per lambda: 0.001: 0.214/0.086  0.01: 0.212/0.083  0.1: 0.206/0.076  1: 0.266/0.146  10: 0.561/0.489   (err/err_sig)
+new   : err (CV lambda) 0.940, noise-corrected 0.933; noise share of baseline 0.104; lambda chosen [0.1]
+        per lambda: 0.001: 0.961/0.956  0.01: 0.951/0.946  0.1: 0.940/0.933  1: 0.959/0.954  10: 0.927/0.918   (err/err_sig)
