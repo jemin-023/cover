@@ -77,11 +77,25 @@ def blowups(by, arm, worlds=("X", "H", "S1")):
     return bad, n
 
 
+def complete(tab, world, arms):
+    return all((world, a, s) in tab for a in arms for s in SEEDS)
+
+
 def main():
-    e, sk = table("lm2e"), table("lm2s")
+    e, sk, eL = table("lm2e"), table("lm2s"), table("lm2eL")
     C, FC, F0 = "COVER-clip", "FedNova-clip", "FedNova"
     res = {}
     print("LM2 — pre-registered criteria (seeds 70-79)\n")
+    # Precedence fixed in WORKLOG (contingency, 18:50): a world's runs come from lm2e (as queued) when complete there,
+    # otherwise from the laptop contingency lm2eL; never mixed within a world.
+    for w in ("X", "H", "S1"):
+        if not complete(e, w, (C, FC, F0)) and any(k[0] == w for k in eL):
+            e = {k: v for k, v in e.items() if k[0] != w}
+            e.update({k: v for k, v in eL.items() if k[0] == w and k[1] in (C, FC, F0)})
+            print(f"world {w}: laptop contingency runs (lm2eL)")
+    ck = e if complete(e, "X", ("COVER-ckpt-clip",)) else eL
+    if ck is eL and eL:
+        print("M6: laptop contingency runs (lm2eL), with their own FedNova-clip comparator")
     for w in ("X", "H", "S1"):
         hp = {a: e[(w, a, SEEDS[0])]["hp"] for a in (C, FC, F0) if (w, a, SEEDS[0]) in e}
         print(f"tuned (eta_s, beta) {w}: {hp}")
@@ -121,7 +135,7 @@ def main():
     print(f"\nVERDICT: {verdict}")
 
     print("\nsecondary")
-    d = paired(e, "X", "COVER-ckpt-clip", FC)
+    d = paired(ck, "X", "COVER-ckpt-clip", FC)
     print(f"M6 X F_pi COVER-ckpt-clip - {FC}: {describe(d)}  -> {'MET' if mean_wins(d) else 'NOT MET'}")
     d = paired(sk, "X", C, FC)
     print(f"M7 X F_pi {C} - {FC}, reach sketch: {describe(d)}  -> {'MET' if mean_wins(d) else 'NOT MET'}")
@@ -134,6 +148,9 @@ def main():
                 print(f"  {w} worst CE {C} - {b}: {describe(d)}")
     print("\n--- analyze_lm tables, reference FedNova-clip (lm2e) ---")
     analyze_lm.main(["lm2e"], FC)
+    if eL:
+        print("\n--- laptop contingency runs (lm2eL) ---")
+        analyze_lm.main(["lm2eL"], FC)
     if sk:
         print("\n--- reach-sketch ablation (lm2s) ---")
         analyze_lm.main(["lm2s"], FC)
