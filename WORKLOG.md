@@ -205,6 +205,16 @@ Changed: every run on Kaggle T4s, fp16 autocast with fixed loss scale, no compil
   steps (can COVER-clip use the undamped ones?), paired t p and a seed bootstrap 95 % interval for every Δ.
 - Not tested: outage/departure worlds, TinyLlama, Flower.
 
+**Protocol deviation (2026-10-25 17:35, before any H or lm2s run existed; user asked to use the laptop to finish
+sooner).** World H (tuning, both clip arms, the unclipped FedNova reference) and the sketch ablation (lm2s) move to the
+laptop RTX 4050 (bf16 autocast, torch.compile), launcher `code/lm/laptop_lm2.sh`, result files `*_wL0.jsonl`. Every
+arm of each comparison stays on one platform, as in LM1 (whose H also ran on the laptop). X, S1 and COVER-ckpt-clip
+stay on the Kaggle T4s, whose launcher is replaced by `kaggle_lm2b.sh` (the same stages without H and lm2s) at the
+next tunnel. Arms, seeds, hyperparameter grid and criteria are unchanged. If Kaggle starts any H or lm2s run before
+its launcher is replaced, those runs are discarded unanalysed; the laptop's are the ones analysed. M5 pools blow-ups
+over both platforms. Status at the time of this note: X evaluated on 9 of 10 seeds for COVER-clip, with one blow-up
+(seed 75), so M5 is already not met.
+
 ---
 
 ## Session 2026-10-24 (c) — real-scale validation on GPT-2 small (user lifted the no-big-model rule)
