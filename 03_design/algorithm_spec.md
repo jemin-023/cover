@@ -17,7 +17,10 @@ an *experimental* option (it did not reliably help; §3). Math: `02_math/07_cove
   `lora_A.requires_grad_(False)` and copy the sketch basis into `lora_A.weight`. Small-net evidence on capacity:
   E16 (0.484 vs 0.480 for inexact LoRA at equal size). That is one small comparison, not a guarantee: a frozen A
   cannot represent later updates outside its row space. (LM1's code sketched all layers on every client;
-  `fedlora.py --sketch reach` implements the reachable-layers rule, tested in LM2.)
+  `fedlora.py --sketch reach` implements the reachable-layers rule; with it COVER-clip won 10/10 in LM2.)
+- **Stabiliser (GPT-2).** Cap each reporter's per-block report norm at 2× the median of that block's reporters
+  (`fedlora.clip_reports`, the "-clip" arms of LM2). It lets COVER use the undamped server step, but 1 in 30 runs
+  still blew up, and the checkpointed variant 3 in 10.
 - **Blocks** = one B per layer. A device trains the blocks of layers `≥ lowest_layer`; lower layers run without grad
   (`torch.no_grad()` or `requires_grad_(False)` on their B).
 

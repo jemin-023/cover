@@ -55,3 +55,19 @@ BLOCK DONE Sun Oct 25 13:59:29 UTC 2026
 [w1] X COVER-ckpt-clip seed 75 hp (1.0, 0.5): F_pi 6.2387  363s
 [w0] X COVER-ckpt-clip seed 76 hp (1.0, 0.5): F_pi 2.9037  371s
 [w1] X COVER-ckpt-clip seed 77 hp (1.0, 0.5): F_pi 2.8204  378s
+[w0] X COVER-ckpt-clip seed 78 hp (1.0, 0.5): F_pi 2.8076  360s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2971.27it/s]
+[w1] X COVER-ckpt-clip seed 79 hp (1.0, 0.5): F_pi 3.0593  369s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2552.52it/s]
+[w0] X FedNova-clip seed 75 hp (0.3, 0.5): F_pi 2.9552  356s
+[w1] X FedNova-clip seed 76 hp (0.3, 0.5): F_pi 2.9660  373s
+[w0] X FedNova-clip seed 77 hp (0.3, 0.5): F_pi 2.9795  372s
+[w1] X FedNova-clip seed 78 hp (0.3, 0.5): F_pi 2.9713  365s
+[w0] X FedNova-clip seed 79 hp (0.3, 0.5): F_pi 2.9631  363s
+[w1] X COVER-clip seed 75 hp (1.0, 0.5): F_pi 2.8894  362s
+[w0] X COVER-clip seed 76 hp (1.0, 0.5): F_pi 2.8321  370s
+[w1] X COVER-clip seed 77 hp (1.0, 0.5): F_pi 2.8122  377s
+[w0] X COVER-clip seed 78 hp (1.0, 0.5): F_pi 2.8058  360s
+[w1] X COVER-clip seed 79 hp (1.0, 0.5): F_pi 2.8408  369s
+BLOCK DONE Sun Oct 25 16:33:32 UTC 2026
+LM2b ALL DONE Sun Oct 25 16:33:32 UTC 2026

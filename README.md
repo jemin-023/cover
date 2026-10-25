@@ -22,7 +22,8 @@ meaningfully (R2), training survives dropout (R3), and a data-rich device can't 
   - borrowing (Thm 7.2) with a finite-sample guard (Prop 7.4);
   - the equal-compute crossover with the correct heavy-ball horizon (Props 7.3, 7.5).
 - **Experiments**: numpy small nets (10–20 paired seeds, pre-registered; `SUBMISSION.md` §5.1–5.7) and GPT-2 small
-  with PEFT FFA-LoRA (LM1 §5.8: a conditional win; measured step cost §5.9; LM2, report clipping, running §5.10).
+  with PEFT FFA-LoRA (LM1 §5.8: a conditional win; measured step cost §5.9; LM2 §5.10, report clipping: a
+  significant win in the cross-domain world, −0.116 nats 9/10, still ≈ +0.02 where heterogeneity is low).
 - **CHORUS** (the 2026-10-21 proposal, empirical-Bayes aggregation with memory) is a negative result: a tuned
   FedNova + server momentum ties or beats it (E18, E19, C1). It remains a baseline (`02_math/03`, `code/chorus.py`).
 - The Flower wiring (`SUBMISSION.md` Appendix A) is proposed and untested; the GPT-2 runs use plain PyTorch.

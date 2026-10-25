@@ -29,7 +29,8 @@ executed FLOPs (measured, §5.9), so 0.70·s full-depth steps cost what s top-on
 around it). Devices that cannot hold full-depth activations can use activation checkpointing. On GPT-2 small it
 needs *less* activation memory than a top-only step, at 0.52 of the steps for equal FLOPs (measured, §5.9). On the
 testbed, the corresponding step budget also wins on the target loss, at a small worst-client cost when budgets are
-tiny (§5.7). We also tested
+tiny (§5.7). In GPT-2 training it helped on 7 of 10 seeds but blew up on 3, because its very short full-depth bursts
+are the most amplified (§5.10). We also tested
 letting the server **predict** their missing lower-layer update from their top-layer update, the theoretically optimal
 escape. With a cross-fitted guard it no longer hurts, but it did not reliably help, so it is not part of the scheme.
 
@@ -56,7 +57,8 @@ differ only on top. COVER does not fix the departure of a device with unique dat
 - **Report clipping fixes most of it (LM2, pre-registered, fresh seeds, §5.10).** Capping each report at 2× the
   median lets COVER use the undamped server step. In X the gain grows to −0.116 nats (9/10 seeds, Wilcoxon p 0.04,
   t p 0.01), and the strong domains' cost shrinks to +0.03–0.05. But 1 seed in 10 still blew up. Where heterogeneity
-  is low (H) or absent (S1), COVER still costs +0.02–0.025 nats (0/10).
+  is low (H) or absent (S1), COVER still costs +0.02–0.025 nats (0/10). With the honest sketch (weak devices sketch
+  only the layers they reach) X wins 10/10. The checkpointed, memory-bound variant blew up on 3 of 10 seeds.
 - **Status.** At LM scale COVER is a *conditional* win: switch it on when the Step-0 measurement shows large
   lower-layer heterogeneity, not by default.
 
@@ -315,7 +317,8 @@ separate question, measured on GPT-2 in §5.9.
   frozen at a gradient-SVD sketch; B is trained.
 - **Sketch caveat (found by the audit).** In LM1 the sketch takes one full-depth gradient of 8 blocks from *every*
   client, weak ones included: a one-off ≈ 1.2 full-step cost, the same A for both arms, but a full backward that a
-  top-only device is assumed unable to do. LM2 also runs a sketch restricted to the layers each device reaches.
+  top-only device is assumed unable to do. LM2 repeated X with a sketch restricted to the layers each device reaches,
+  and COVER-clip won 10/10 (§5.10). The caveat does not drive the result.
 - **Clients.** 5 clients and 128-token blocks, with the small-net budgets, availability and crashes (§5): data
   2000/800/600/400/200 blocks, local steps 40/20/10/4/2. Weak clients 3 and 4 train the top 2 of 12 layers.
 - **Equal compute.** c = min(analytic MAC ratio 0.704, measured laptop wall clock 0.751) = 0.704. COVER's weak clients
@@ -394,9 +397,12 @@ wall clock. Shape: batch 8 × 128 tokens, the LM1 step.
   checkpointed +1.4 GB, against the rule of thumb's 0.23 and 1.4 GB. Full depth costs 1.9× top-only's activation
   memory, not 6×.
 - **The sketch is not free.** It costs ≈ 1.2 full steps once per run, and its dense gradients need more memory than
-  a top-only step. A memory-bound device must sketch only the layers it reaches (`--sketch reach`, tested in LM2).
+  a top-only step. A memory-bound device must sketch only the layers it reaches (`--sketch reach`; LM2 shows the
+  result holds with it, §5.10).
+- **Feasible is not the same as stable.** In training (LM2), the checkpointed variant's even shorter full-depth bursts
+  blew up on 3 of 10 seeds (§5.10).
 
-### 5.10 LM2: report clipping on GPT-2 small (pre-registered 2026-10-25, running)
+### 5.10 LM2: report clipping on GPT-2 small (pre-registered 2026-10-25) → **WIN in X only**; honest sketch 10/10; checkpointed variant unstable
 Pre-registration: WORKLOG session 2026-10-25, committed before launch (commit 29e2259). Fresh seeds 70–79. X, S1 and
 the checkpointed arm run on Kaggle 2×T4 (fp16). World H and the sketch ablation moved to the laptop RTX 4050 (bf16)
 to finish sooner. That deviation was committed before any of those runs existed (ab865a2), and every arm of each
@@ -441,6 +447,18 @@ the undamped step (1, 0.5): clipping removed the step-size ceiling that made up 
   ≤ +0.005, and every client is worse, the weak ones included. What is left is the extra noise that 1–2-step
   full-depth reports put into the lower layers (top-same ≡ FedNova in LM1, so fewer top steps are not the cause).
 - **M5:** 1 blow-up in 30 COVER-clip runs (X, seed 75), none in the 60 FedNova runs.
+
+**Secondary arms (X, 10 paired seeds against FedNova-clip):**
+
+| arm | ΔF_π | seeds better | blow-ups | reading |
+|---|---|---|---|---|
+| COVER-clip with the reach-only sketch (weak devices sketch only their top 2 layers) | **−0.142**, t p 3e-7, 95 % CI [−0.159, −0.121] | **10/10** | 0 (seed 75 spiked to 3.51 and recovered) | **M7 met.** The honest sketch costs nothing; the result holds without weak clients' full-depth gradients |
+| COVER-ckpt-clip (real activation checkpointing, ⌊0.521·s + u⌋ steps) | +0.257 mean, median **−0.116** | 7/10 | 3 (seeds 73, 75, 79) | **M6 not met.** On the 7 stable seeds it nearly matches COVER-clip |
+
+The checkpointed arm runs the shortest full-depth bursts: a 2-step device mostly makes 1 step. Those are exactly the
+reports FedNova amplifies most. It also reused COVER-clip's undamped step instead of being tuned. So on GPT-2,
+memory-bound coverage is feasible in memory and FLOPs (§5.9) and works when it is stable, but it is the least stable
+variant. It needs the stabiliser more than plain COVER does.
 
 **Verdict (pre-registered rule): WIN in X only** (M1–M3 met; M4, M5 not met). That is the same outcome as LM1 (a
 win in X, not harmless elsewhere), but with a 3× larger, significant gain in X and a much smaller reallocation
@@ -496,7 +514,8 @@ minibatch noise:
 | 18 | Equal-compute coverage lowers F_π on GPT-2, cross-domain | **measured, pre-registered G1–G3 MET** by the count rule (9/10, sign p 0.011; weak domains −0.23); mean −0.037 not significant (t p 0.52, one blow-up); strong domains +0.06–0.14, worst client worse 10/10 | §5.8, LM1 X |
 | 19 | Coverage is harmless without lower-layer heterogeneity on GPT-2 | ❌ G4 NOT MET (S1 +0.043, H +0.044, 0/10): FedNova's short-run amplification forces a smaller server step | §5.8, LM1 S1/H |
 | 20 | Optimizer-invariant pooling (I4) beats FedNova + momentum | ❌ killed (toy) | K13 |
-| 21 | Memory-bound devices can be covered via activation checkpointing at equal expected FLOPs | testbed: step budget simulated, **pre-registered H9 MET** (F_π −0.03 to −0.08, 8–9/10; worst-client −1 pt in S2/O). GPT-2: memory and cost **measured** (fits wherever top-only fits; 0.52·s steps); in training: LM2 | C3; §5.9; `confirm_c3_analysis.txt`, `bench_cost.jsonl` |
+| 21 | Memory-bound devices can be covered via activation checkpointing at equal expected FLOPs | testbed: step budget simulated, **pre-registered H9 MET** (F_π −0.03 to −0.08, 8–9/10; worst-client −1 pt in S2/O). GPT-2: memory and cost **measured** (fits wherever top-only fits; 0.52·s steps). In training (LM2 M6) ❌ NOT MET: median −0.116, 7/10, but 3/10 blow-ups (shortest bursts, most amplified) | C3; §5.9, §5.10; `confirm_c3_analysis.txt`, `bench_cost.jsonl` |
+| 24 | COVER's GPT-2 gain does not depend on weak clients' full-depth sketch gradients | ✅ LM2 M7 MET: reach-only sketch −0.142, 10/10 | §5.10 |
 | 22 | Equal compute holds in executed FLOPs on GPT-2 | **measured** (top/full 0.700 vs 0.704 allocated) | §5.9 |
 | 23 | Report clipping removes COVER's LM-scale instability | ⚠️ **partly** (LM2, pre-registered): unlocks the undamped step, X gain −0.116 (9/10, Wilcoxon p 0.04; M1–M3 MET); still 1/10 blow-up (M5 ❌) and +0.02–0.025 in H/S1 (M4 ❌) → WIN in X only | §5.10 |
 
