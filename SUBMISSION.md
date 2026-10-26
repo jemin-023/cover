@@ -1,7 +1,7 @@
 # COVER: cheap federated LoRA where weak devices reach every layer
 *Theme 1 / Problem 1, "Cheap fine-tuning across weak, scattered devices". Submission package, 2026-10-24; revised
 2026-10-25 after an independent audit (`AUDIT (2)/`; what changed: WORKLOG session 2026-10-25).*
-Every number below traces to a file in `code/results/` and an entry in `WORKLOG.md` (session 2026-10-24 unless noted).
+Revised 2026-10-26 against the independent audit. Later results are independently reducible from stored records; some historical E2–E16 statistics lack per-seed artifacts. See `AUDIT_FIXES.md` for the applied corrections and unresolved evidence limits.
 Tags: **[proved]**, **[verified]** (numerical check of a closed form), **[measured]** (small-net experiment),
 **[heuristic]**, **[conjecture]**.
 
@@ -11,28 +11,9 @@ that (R2) low-power devices meaningfully contribute, (R3) training survives devi
 data-rich device cannot quietly dominate. Minimum viable: 3–5 simulated nodes with different data and compute; show
 convergence. Stretch: dropout, and a smarter aggregation than naive averaging.
 
-**Plain-language summary.** In federated LoRA, a weak device can usually afford to backpropagate only through the top
-layers. Its data then never reaches the lower layers. We prove that, when the clients' differences are block-separable
-(a client's lower-layer and top-layer differences are independent), **no aggregation rule can repair this** from
-anything it receives, at any round. That covers FedAvg, FedNova, MIFA, our own earlier CHORUS, any server momentum or
-Adam, and even rules that mix information across layers: all keep an error floor in the lower layers (Thm 7.1s). When
-the differences are correlated across layers, cross-layer information can recover part of it; that is the borrowing
-escape (Thm 7.1′, 7.2). On GPT-2 with cross-domain clients they *are* correlated: a client's top-layer difference
-predicts 83–92 % of its lower-layer one when its domain also appears elsewhere (§5.11). So the separability theorem
-does not apply there as stated. But the link is domain-specific: for a device whose domain no other device holds, the
-top layers predict nothing usable about the lower ones (residual ≥ 0.91). For the weak device with unique data, the
-case coverage targets, the floor is practically intact. This explains why every aggregation rule we tried (CHORUS, MIFA, IPW, doubly robust,
-offset-corrected) only ties a well-tuned FedNova + momentum. The fix
-is not a new average; it is a different use of the same compute. **A weak device runs fewer local steps, but
-through all layers**, at the same FLOPs: on GPT-2 small a top-only FFA-LoRA step costs 0.700 of a full-depth one in
-executed FLOPs (measured, §5.9), so 0.70·s full-depth steps cost what s top-only steps do. We call this COVER (FFA-LoRA adapters, FedNova weighting and server momentum
-around it). Devices that cannot hold full-depth activations can use activation checkpointing. On GPT-2 small it
-needs *less* activation memory than a top-only step, at 0.52 of the steps for equal FLOPs (measured, §5.9). On the
-testbed, the corresponding step budget also wins on the target loss, at a small worst-client cost when budgets are
-tiny (§5.7). In GPT-2 training it helped on 7 of 10 seeds but blew up on 3, because its very short full-depth bursts
-are the most amplified (§5.10). We also tested
-letting the server **predict** their missing lower-layer update from their top-layer update, the theoretically optimal
-escape. With a cross-fitted guard it no longer hurts, but it did not reliably help, so it is not part of the scheme.
+**Plain-language summary.** Top-only training gives a weak client's data no direct lower-layer gradient report. Under independent block-separable random perturbations, independent initialization, and reports generated only by the allowed gradient oracles and exogenous randomness, Theorem 7.1s bounds how well any server rule can estimate the target gradient from that transcript. The bound depends on the perturbation variance at the current iterate; a positive time-uniform floor needs a positive variance lower bound along training. These assumptions have not been established for GPT-2. D2 observes cross-block predictability within domains and poor transfer of the tested predictor to held-out domains; it neither measures a Gaussian oracle floor nor rules out other predictors.
+
+**COVER reallocates a weak client's budget to fewer full-depth steps.** This removes the missing-observation term in the model when all target clients report each block; it does not remove every noise, bias or loss term. On the measured GPT-2 T4 configuration top/full FLOPs=.699915. The implemented allocator uses .703546, approximately .52% above planned equality before crashes and setup overhead. Checkpointing has ratio .520569 and lower incremental peak allocated memory in that configuration. This is not a guarantee for every device. The small-net checkpointing experiment simulates a step budget; actual GPT-2 checkpointed training fails M6, with three blow-ups in ten runs. Borrowing is optimal under known-moment Gaussian assumptions (or among linear predictors under second moments), but its implemented guard is heuristic and the recorded training benefit is unreliable.
 
 On a 3-layer numpy testbed, COVER lowers the target loss in every heterogeneous world, by 0.11–0.16 nats against the
 strongest tuned baseline (pre-registered; 10/10 and 18–20/20 seeds). Mixture accuracy also rises against that baseline;
@@ -59,8 +40,7 @@ differ only on top. COVER does not fix the departure of a device with unique dat
   t p 0.01), and the strong domains' cost shrinks to +0.03–0.05. But 1 seed in 10 still blew up. Where heterogeneity
   is low (H) or absent (S1), COVER still costs +0.02–0.025 nats (0/10). With the honest sketch (weak devices sketch
   only the layers they reach) X wins 10/10. The checkpointed, memory-bound variant blew up on 3 of 10 seeds.
-- **Status.** At LM scale COVER is a *conditional* win: switch it on when the Step-0 measurement shows large
-  lower-layer heterogeneity, not by default.
+- **Status.** Step-0 heterogeneity is an exploratory screening diagnostic. A deployment switch or threshold requires independent validation against cost, domain harms and instability; the current evidence supports conditional X-world gains only.
 
 ## 2. Method (diagram-ready)
 ```
@@ -82,6 +62,10 @@ round t →  │ configure_train: per device k                        │
            │ server heavy-ball: buf ← β buf − ητ ĝ; θ ← θ + η_s buf │
            └──────────────────────────────────────────────────────┘
 ```
+For LM2 -clip arms, first cap each reporter’s layer-block norm at twice the median norm among that layer’s reporters, preserving direction; then apply the displayed FedNova average and server momentum.
+
+The diagram describes expected planned work under a chosen cost ratio; it is not an exact realized-compute identity.
+
 Full spec, Flower/PEFT mapping and overhead: `03_design/algorithm_spec.md`. Cross-block borrowing (predicting a
 top-only device's lower-layer update) is **not** in the recommended scheme. It is the tight escape from the floor in
 theory (Thm 7.2, 7.1′), but in practice it was inert on plain FedNova, and with an OFS memory it helped the worst client
@@ -102,6 +86,8 @@ noted. "FedNova" = the strongest tuned baseline: FedNova-uniform + server moment
 | **R4** data-rich device can't quietly dominate | data-rich client's objective weight (target 0.20) | 0.29 top / 0.39 lower | **0.30 in every block** | 0.82 |
 | | its accuracy vs the worst client's (gap) | 0.503 vs 0.306 (0.20) | 0.522 vs 0.320 (0.20) | 0.619 vs 0.282 (**0.34**) |
 | overall | target loss F_π (uniform mean cross-entropy) | 1.720 | **1.556** (−0.164, 10/10) | 2.176 |
+
+The participation-model coefficients are about 0.82 for naive FedAvg, 0.29 top/0.39 lower for top-only FedNova, and 0.30 in each block for COVER. They describe the modeled aggregation schedule rather than a measured scalar neural objective.
 
 **Plainly:**
 - **R2 is our contribution.** Coverage turns the weak devices' participation from nearly cosmetic into a real gain.
@@ -130,9 +116,9 @@ and Thm 7.1/7.1′ were overstated. What follows is the corrected set.*
   server optimizer (heavy ball, Adam, Yogi, LAMB). *Sketch:* Out clients' offsets are independent of everything
   observed, so their best predictor is 0. The common part is estimated from n_b clients. Both risks add.
 - **Thm 7.1s (the floor through training) [proved; verified [7]].** If each client's deviation from the shared loss is
-  block-separable (independent lower- and top-layer parts), then at every round, **any** rule using everything the
+  block-separable (independent lower- and top-layer parts), with independent initialization and reports restricted to permitted gradient oracles plus exogenous randomness, then at every round, **any** rule using everything the
   server has received (all blocks, all rounds, any optimizer) has `E‖ĝ_{b,t} − g_{π,b}(θ_t)‖² ≥ Σ_{Out} π_k² E tr Σ_{bb}(θ_t)`.
-  No Gaussianity is needed. *Sketch:* by induction the whole history is independent of the Out clients' lower-layer
+  No Gaussianity is needed. A positive time-uniform floor also requires covariance bounded away from zero along the trajectory. *Sketch:* by induction the whole history is independent of the Out clients' lower-layer
   perturbations, which have mean zero. Without separability, a per-block rule can learn about Out clients through the
   trajectory when curvature couples the blocks (the audit's counterexample, Remark 7.1b; check [7] measures 0.067
   against the per-block floor 0.111). **Measured on GPT-2 (D2, §5.11): cross-domain heterogeneity is not separable**,
@@ -141,26 +127,27 @@ and Thm 7.1/7.1′ were overstated. What follows is the corrected set.*
 - **Thm 7.1′ (floor for every rule) [proved; verified [6], [7]].** Gaussian offsets: any rule using *all* reports
   satisfies `≥ Σ_{Out} π_k² tr Σ_{b|O_k}`, conditioning on every block O_k that client k trains. For top-only weak
   devices that is `tr(Σ_{bb} − Σ_{bt}Σ_{tt}^+Σ_{tb})`. It holds at a fixed θ, and through training for linear-tilt
-  heterogeneity. *Sketch:* total-variance inequality plus Gaussian conditioning on the observed blocks. Hence
+  heterogeneity with the same exogenous oracle and initialization assumptions. *Sketch:* total-variance inequality plus Gaussian conditioning on the observed blocks. Hence
   cross-block information can help only through the cross-covariance, and with Σ_{bt} = 0 nothing beats the offset
   floor. Not vacuous: borrowing and coverage escape it.
 - **Thm 7.2 (borrowing) [proved for known Σ; verified [2a], [2b]].** Predicting `β̂_{k,b} = Σ_{bt}Σ_{tt}^+ β_{k,t}`
   attains Thm 7.1′, cutting the offset floor by (1 − R_b²). It is optimal among linear and (Gaussian) all predictors.
 - **Prop 7.4 (finite-n plug-in; guard) [proved by reduction to Belkin–Hsu–Xu 2020 Thm 1; verified [5a], [5b]].** Rank-r
   offsets, min-norm least squares on n fitting clients: risk `(1 − R²)·(n − 1)/(n − r − 1)·tr Σ_bb` for n ≥ r + 2, and
-  an interpolation peak near n ≈ r. Borrowing beats not borrowing iff `R² > r/(n − 1)`. The cross-fitted R² > 0 guard is
-  its finite-sample test.
+  an infinite interpolation peak near n ≈ r only with positive residual noise; noiseless risk is zero for n≥r. Borrowing beats not borrowing iff `R² > r/(n − 1)`. The selected centered-ridge cross-validation guard is a heuristic, not this population test.
 - **Props 7.3 + 7.5 (equal compute; heavy-ball horizon) [proved; verified [3], [4a]–[4c]].** Trade s top-only steps for
   s/2 full-depth steps. Full depth wins iff the averaging horizon `R > R* = (2D_low v_low + D_top v_top)/(s D_low τ_low²)`.
   For our FedAvgM-style server, `R_HB = (1−β)(2(1+β) − αh)/(αh(1+β)) ≈ 2/(α_eff h)`, and the bias shift b/h does not
   depend on (α, β). Momentum *at a fixed effective step* lengthens the horizon by less than one round
   (`R_HB = 2/(α_eff h) − (1−β)/(1+β)`); a small effective step and lr decay are what make it long. (This corrects our
   own 2026-10-22 claim.) For a general cost ratio c = c_top/c_full the crossover is
-  `R* = [D_low v_low + (1−c) D_top v_top]/(c s D_low τ_low²)`.
+  `R* = [D_low v_low + (1−c) D_top v_top]/(c s D_low τ_low²)`. This is a stationary equal-curvature proxy, not a transient convergence guarantee under learning-rate decay.
 - **Prop 7.6 (loss units) [proved under smoothness/PL].** At a fixed point of the full-participation mean field of
   top-only FedNova, `∇_low F_π = Π_out ∇_low F_Out` exactly. So re-fitting only the lower layers would still gain at
   least `Π_out²‖∇_low F_Out‖²/(2L)` nats. Measured: the gradients point roughly along the identity (cos 0.66–0.92,
   relative residual 0.38–0.80), and the training-set slack is not a usable predictor of the gain (§5.6).
+
+At a full-participation mean-field fixed point, ∇_bFπ=Π_out∇_bF_Out. L-smoothness and a finite lower infimum give ||∇_lowFπ||²/(2L)≤Δ_low; a lower-block PL inequality additionally gives Δ_low≤||∇_lowFπ||²/(2μ). Full coverage implies stationarity, not zero global slack unless PL or another global-optimality condition holds. At fixed θ, E||∇F_Out||²=||μ||²+trΣ sum_Out π²/Π_out²; an adaptive fixed point needs a separate conditional calculation.
 
 ## 5. Main results
 Testbed: numpy MLP 16-64-64-8 with exact adapters, 5 clients (data 2000/800/600/400/200; local steps 40/20/10/4/2;
@@ -181,7 +168,7 @@ own run time is not the cost being equalised.)
 | world | ΔF_π (deep − FedNova), 20 seeds | Δ mixture acc | Δ worst-client acc |
 |---|---|---|---|
 | S2 | **−0.105 ± 0.078 (19/20)** | +0.010 | **+0.013 (19/20)** |
-| REV | **−0.140 ± 0.072 (20/20)** | +0.009 | −0.002 (10/20) |
+| REV | **−0.139490 ± 0.072 (20/20)** | +0.009 | −0.002 (10/20) |
 | O | **−0.118 ± 0.121 (19/20)** | +0.010 | **+0.014 (17/20)** |
 | L | **−0.064 ± 0.056 (18/20)** | +0.007 | +0.006 (13/20) |
 | S1 (IID) | −0.007 (13/20) | +0.002 | +0.002 (harmless) |
@@ -202,6 +189,8 @@ power. On C2's fresh seeds L passes (8/10, and 18/20). Every client's cross-entr
 world, and the weak clients' improves most.
 
 ### 5.2 Guarded cross-block borrowing (WP2a, seeds 40–49) → guard WORKS; borrowing is a TRADE-OFF that does not transfer
+The displayed differences are COVER minus comparator. COVER improves F_pi over the listed baseline methods in S2, REV, O and L; its capped-pi variant is better in REV. H5 and H7 meet their recorded rules, while H6, H8 and H8′ do not.
+
 `results/wp2_guard_analysis.txt`. Borrowing on top of OFS (keep every client ever seen in the target; predict a
 top-only client's lower-block offset with a ridge map), with and without the cross-fitted R² > 0 guard:
 
@@ -222,7 +211,7 @@ optimizer. ΔF_π is COVER − arm (negative = COVER better), with the number of
 
 | arm | F_π S2 | F_π REV | F_π O | F_π L | worst S2 | mixt S2 | ΔF_π vs COVER, all four worlds |
 |---|---|---|---|---|---|---|---|
-| **COVER (FINAL)** | **1.556** | 1.727 | **1.561** | **1.682** | **0.320** | 0.499 | — |
+| **COVER (FINAL)** | **1.556** | 1.727 | **1.561** | **1.681482** | **0.320** | 0.499 | — |
 | FedNova-unif + momentum (top-only) | 1.720 | 1.881 | 1.717 | 1.794 | 0.306 | 0.478 | −0.11 to −0.16 (10/10 each) |
 | CHORUS + momentum | 1.710 | 1.874 | 1.716 | 1.809 | 0.310 | 0.473 | −0.13 to −0.15 (10/10) |
 | MIFA + momentum | 1.711 | 1.866 | 1.710 | 1.801 | 0.312 | 0.460 | −0.12 to −0.15 (10/10) |
@@ -251,6 +240,8 @@ OFS-based worst-client mode of §5.2 was also tested here (pre-registered H8′)
 activation checkpointing: §5.7 tests its step budget on the testbed, and §5.9 measures its memory and cost on GPT-2.
 
 ### 5.5 Does it matter on a deeper net? Dose-response in lower-layer heterogeneity (WP3) → all pre-registered criteria MET
+On the eight tested worlds, the measured gain has Spearman correlation 0.943 with lower-layer dose over the six fixed-top-dose worlds, and 0.810 with measured lower-gradient variance across all eight worlds. The descriptive fit is G=-0.01819+51.58 tau_low^2; neither its zero crossing nor monotonic improvement is a validated deployment threshold.
+
 `results/wp3_analysis.txt`. A 6-layer MLP (10.4k weights, FFA adapters). Client teachers are shifted by `dose_low` in
 layers 0–3 and `dose_top` in layers 4–5. Weak devices train the top two layers. G = gain of coverage in F_π (nats),
 10 paired seeds.
@@ -273,6 +264,8 @@ layers 0–3 and `dose_top` in layers 4–5. Weak devices train the top two laye
   that coverage cannot remove (W0_0.4), so τ_low² alone over-predicts.
 
 ### 5.6 The floor in loss units (Prop 7.6, WP3b) → gradients only roughly aligned with the identity; the slack does NOT predict the gain
+The finite-refit training slack does not predict realized test-loss gain (deep-net Spearman −0.02381); residual ratios .38–.80 indicate only rough fixed-point alignment, not verification of the exact identity at these iterates.
+
 `results/floor_slack_{small,deep}.txt`.
 - At the end of top-only training, the lower-block gradient of F_π points roughly along the out-of-coverage clients'
   gradient (cosine 0.66–0.92), the direction Prop 7.6's identity gives. The relative residual is 0.38–0.80, so the
@@ -287,6 +280,8 @@ layers 0–3 and `dose_top` in layers 4–5. Weak devices train the top two laye
   measured afterwards on GPT-2 small (§5.8, Step 0).
 
 ### 5.7 Memory-bound devices: the checkpointing step budget (C3, fresh seeds 50–59) → pre-registered H9 **MET**
+The simulated C3 reduced-step arm meets H9 by its mean/win-count rule, not by uniform significance. Worst-client accuracy falls about one point in S2/O. Actual GPT-2 checkpointing is measured separately; its LM2 M6 training result fails the mean/win criterion.
+
 `results/confirm_c3_analysis.txt`. In the analytic cost model, a checkpointed full-depth step costs ≈ 18.1k MAC/sample
 (one extra forward) vs 6.2k top-only. So a weak device runs ⌊0.343·s + u⌋ full-depth steps (u uniform), with equal
 *expected* cost. The testbed does not execute checkpointing. It does not need to for the training result:
@@ -376,7 +371,7 @@ step: per-block report clipping at 2× the reporters' median norm, applied to ev
 
 ### 5.9 Measured step cost on GPT-2 small (`code/lm/bench_cost.py`, `results/lm/bench_cost.{jsonl,log}`)
 The allocations above rest on cost models. Measured on a Kaggle T4 (fp16 autocast): executed FLOPs from torch's
-FlopCounterMode (it also counts the recomputed forward), peak activation memory above the resident model, and median
+FlopCounterMode (it also counts the recomputed forward), peak allocated CUDA memory above the resident baseline (including temporary tensors and gradients), and median
 wall clock. Shape: batch 8 × 128 tokens, the LM1 step.
 
 | step | GFLOP | peak activation memory | ms |
@@ -386,13 +381,9 @@ wall clock. Shape: batch 8 × 128 tokens, the LM1 step.
 | full depth + activation checkpointing of all 12 blocks | 704 | **+742 MiB** | 119.5 |
 | FFA sketch, one client (dense base-weight gradient, once per run) | 639 | +1608 MiB | 95.9 |
 
-- **Equal compute holds in FLOPs.** top/full = 0.700 executed, against the analytic 0.704 that LM1 allocated. Wall
-  clock is hardware-dependent: 0.654 on the T4, 0.751 on the laptop GPU.
-- **Checkpointing is cheaper than the small-net model said, and fits.** top/ckpt = 0.521 in FLOPs (0.491 wall clock),
-  so a memory-bound device gets ⌊0.52·s + u⌋ full-depth steps, not 0.34·s. Checkpointed full depth needs *less*
-  activation memory than a top-only step: with a 50k vocabulary the logits dominate, and checkpointing frees the top
-  layers' activations as well. Any device that can run top-only can therefore be covered. Checkpointing does not change
-  the arithmetic either: in a smoke test (seed 999) checkpointed and plain runs gave identical F_π.
+- **Cost accounting.** At batch 8×128 on the measured T4 setup, the dominant-operation FLOP counter gives top/full=.699915. The .703546 allocation is about .52% above equality before crash rounding. Actual total work also depends on completed steps, sketch overhead and diagnostics. The small-net comparison uses an analytic cost budget.
+- **Checkpointing scope.** C3 validates the simulated .343-step allocator, not a checkpoint engine. On the measured GPT-2 configuration, real checkpointing has top/ckpt FLOPs .520569 and a lower measured peak; LM2 M6 nevertheless fails its mean/win criterion with three blow-ups. On the measured GPT-2 configurations, checkpointed full-depth steps have lower incremental peak allocated CUDA memory than top-only steps. Other devices require a configuration-specific end-to-end memory check, including sketch/setup and persistent state.
+
 - **The old memory rule of thumb was wrong.** At batch 4 × 512 the measured figures are top +1.5 GB, full +2.8 GB and
   checkpointed +1.4 GB, against the rule of thumb's 0.23 and 1.4 GB. Full depth costs 1.9× top-only's activation
   memory, not 6×.
@@ -403,10 +394,8 @@ wall clock. Shape: batch 8 × 128 tokens, the LM1 step.
   blew up on 3 of 10 seeds (§5.10).
 
 ### 5.10 LM2: report clipping on GPT-2 small (pre-registered 2026-10-25) → **WIN in X only**; honest sketch 10/10; checkpointed variant unstable
-Pre-registration: WORKLOG session 2026-10-25, committed before launch (commit 7848265). Fresh seeds 70–79. X, S1 and
-the checkpointed arm run on Kaggle 2×T4 (fp16). World H and the sketch ablation moved to the laptop RTX 4050 (bf16)
-to finish sooner. That deviation was committed before any of those runs existed (31a0c3e), and every arm of each
-comparison runs on one platform.
+Protocol: WORKLOG session 2026-10-25, commit 7848265. LM2 criteria and platform deviations precede the corresponding retained result commits in the supplied Git history. The actual launch times are not independently authenticated. Sketch pairs70–74 use the laptop and75–79 Kaggle, with both arms of each seed on the same platform. X/S1 and checkpointing use Kaggle T4 fp16; H uses the laptop. The reach-sketch comparison uses laptop seeds70–74 and Kaggle seeds75–79, with matched hardware within each pair. It shows COVER-clip beats its reach-sketch baseline10/10; it does not isolate a zero causal performance cost versus the all-sketch protocol.
+
 Arms: FedNova-clip and COVER-clip (tuned), unclipped FedNova (LM1's steps, so clipping cannot handicap the baseline),
 COVER-ckpt-clip (real checkpointing, ⌊0.521·s + u⌋ steps), and a reach-only sketch ablation. Primary criterion: in X,
 COVER-clip beats FedNova-clip on F_π by mean, ≥ 8/10 seeds and a one-sided Wilcoxon p < 0.05. It must also be
@@ -439,8 +428,8 @@ the undamped step (1, 0.5): clipping removed the step-size ceiling that made up 
 
 | 10 paired seeds | COVER-clip − FedNova-clip | COVER-clip − FedNova | LM1: COVER − FedNova |
 |---|---|---|---|
-| S1 (IID), F_π | +0.025, 0/10 (t p 3e-5) | +0.024, 0/10 | +0.043, 0/10 |
-| H (ρ = 0.5), F_π | +0.024, 0/10 (t p 0.002) | +0.021, 0/10 | +0.044, 0/10 |
+| S1 (IID), F_π | +0.024991, 0/10 (t p 3e-5) | +0.021703, 0/10 | +0.043, 0/10 |
+| H (ρ = 0.5), F_π | +0.023490, 0/10 (t p 0.002) | +0.021, 0/10 | +0.044, 0/10 |
 | H, weak clients' CE | +0.026, 1/10 | | +0.049 |
 
 - Clipping roughly halves COVER's cost where there is little lower-layer heterogeneity to remove, but the bar was
@@ -452,7 +441,7 @@ the undamped step (1, 0.5): clipping removed the step-size ceiling that made up 
 
 | arm | ΔF_π | seeds better | blow-ups | reading |
 |---|---|---|---|---|
-| COVER-clip with the reach-only sketch (weak devices sketch only their top 2 layers) | **−0.142**, t p 3e-7, 95 % CI [−0.159, −0.121] | **10/10** | 0 (seed 75 spiked to 3.51 and recovered) | **M7 met.** The honest sketch costs nothing; the result holds without weak clients' full-depth gradients |
+| COVER-clip with the reach-only sketch (weak devices sketch only their top 2 layers) | **−0.142**, t p 3e-7, 95 % CI [−0.159, −0.121] | **10/10** | 1/10 (seed 75 crossed the pretrained-loss threshold and recovered) | **M7 met.** M7 is a final-metric win; it does not establish zero instability or zero causal performance cost versus all-sketch |
 | COVER-ckpt-clip (real activation checkpointing, ⌊0.521·s + u⌋ steps) | +0.257 mean, median **−0.116** | 7/10 | 3 (seeds 73, 75, 79) | **M6 not met.** On the 7 stable seeds it nearly matches COVER-clip |
 
 The checkpointed arm runs the shortest full-depth bursts: a 2-step device mostly makes 1 step. Those are exactly the
@@ -461,11 +450,8 @@ memory-bound coverage is feasible in memory and FLOPs (§5.9) and works when it 
 variant. It needs the stabiliser more than plain COVER does.
 
 **Verdict (pre-registered rule): WIN in X only** (M1–M3 met; M4, M5 not met). That is the same outcome as LM1 (a
-win in X, not harmless elsewhere), but with a 3× larger, significant gain in X and a much smaller reallocation
-cost.
-**Reading.** On GPT-2, COVER pays where lower-layer heterogeneity is large (X) and costs ≈ 0.02 nats where it is
-not. So it should be switched on per deployment by the Step-0 measurement of τ²_low (Appendix A), not by default. The
-residual 1-in-10 blow-up rate at the undamped step is the remaining stability problem.
+win in X, not harmless elsewhere), with a descriptively larger mean gain in X. The protocols, seeds and some platforms differ, so the ratio to LM1 does not isolate clipping causally.
+Step-0 heterogeneity is an exploratory screening diagnostic. A deployment switch or threshold requires independent validation against cost, domain harms and instability; the current evidence supports conditional X-world gains only. The main clipped arm still has one threshold blow-up in 30 runs; the reach-sketch arm has one in ten.
 
 ### 5.11 Is GPT-2 heterogeneity block-separable? (D2, exploratory; `code/lm/separability.py`, `results/lm/separability.txt`)
 Thm 7.1s assumes that a client's lower- and top-layer differences are independent. D2 tests that in world X. Each
@@ -477,17 +463,14 @@ minibatch noise:
 | run | own domain also in the fit | unseen domain |
 |---|---|---|
 | seed 60, start point | 0.17 | 0.91 |
-| seed 61, start point | 0.15 | ≥ 0.94 |
+| seed 61, start point | 0.15 | 1.23 |
 | seed 60, end of LM1's FedNova run | 0.08 | 0.93 |
 
-- **Not separable.** Within a domain, 83–92 % of the lower-layer offset is predictable from the top-layer one: the
-  domain shows in every layer. Thm 7.1s does not cover this world. Thm 7.1′ does, and with the cross-block
-  covariance known, its oracle floor would be small (≈ 8–17 % of the offset part).
-- **Not transferable.** For a domain no other client holds, the fitted map predicts nothing. That is the weak device
-  with unique data (code in X), so cross-block prediction cannot stand in for coverage there. It also explains why
-  borrowing was inert in WP2 (Prop 7.4: few distinct domains, high-rank heterogeneity).
-- **Scope.** One world, two seeds, the start point and one trained point, 4 shards per client. Pseudo-clients that
-  share a domain are a stand-in for "another client with similar data".
+D2 finds strong empirical cross-block predictability when a domain is represented in the fit and little or negative transfer for held-out domains in these three diagnostics. It does not validate the Gaussian or linear-tilt assumptions of Theorem7.1′, measure its oracle floor, or exclude other predictors. The practical coverage explanation remains empirical.
+
+The retained D2 summaries reproduce the displayed algebraic noise correction. Independent reconstruction of the underlying ridge predictions is unavailable because gradient/fold sufficient statistics were not retained.
+
+Scope: three exploratory diagnostics, two seeds, one domain mix. Twenty shards share five domains; they are not twenty independent domains. The noise-corrected ratios are estimated held-out prediction errors, not population Schur complements.
 
 ## 6. Claims table
 | # | claim | status | evidence |
@@ -495,7 +478,7 @@ minibatch noise:
 | 1 | FedAvg's first-order effective objective weights ∝ τ_k ρ_k, ρ_k = E[p_k I_k / Σ_j p_j I_j] (≈ quadratic in data share when τ_k ∝ n_k) | proved (first order; convergence at fixed η not claimed); verified | `02_math/02` Thm 2; E1, E3 |
 | 2 | Top-only training gives strong devices 100 % of the lower-block objective (5th quiet channel) | proved (direct per-block coefficient); measured | `02` Cor 2d; `results/r4_weights.txt` |
 | 3 | Coverage floor at a fixed θ for every coverage-restricted rule: offset part for any estimator; with the mean, Gaussian minimax | proved; verified [1a–d] | `02_math/07` Thm 7.1; `check_07_coverage.txt` |
-| 3s | Floor through training for **every** rule (any history, any server optimizer) under block-separable heterogeneity | proved 2026-10-25; verified [7]. The assumption **fails** on GPT-2 cross-domain clients (D2), where the cross-block link exists within a domain but does not transfer to an unseen one | Thm 7.1s; §5.11 |
+| 3s | Floor through training for **every** rule (any history, any server optimizer) under block-separable heterogeneity and exogenous allowed-oracle/initialization assumptions | proved 2026-10-25; verified [7]. The assumption **fails** on GPT-2 cross-domain clients (D2), where the cross-block link exists within a domain but does not transfer to an unseen one | Thm 7.1s; §5.11 |
 | 3x | ~~FedNova + momentum keeps the floor through training, for every per-block rule, with no further assumption~~ | ❌ **withdrawn** (audit counterexample: the trajectory leaks Out clients' information when curvature and offsets couple the blocks) | Remark 7.1b; [7] |
 | 4 | Floor for every rule given the allocation: Σ_Out π² tr Σ_{b\|O_k}, conditioning on every block client k trains (= Σ_{b\|t} for top-only devices) | proved (Gaussian; fixed θ, or linear tilts through training); verified [6], [7] | Thm 7.1′ |
 | 5 | Borrowing attains Thm 7.1′, cutting the floor by (1 − R²) | proved (known Σ); verified [2a,b] | Thm 7.2 |
@@ -504,7 +487,7 @@ minibatch noise:
 | 8 | Slack identity at the top-only fixed point (loss-unit floor) | proved (smoothness/PL, full-participation mean field); measured gradients only roughly aligned (cos 0.66–0.92, residual 0.38–0.80); as a *predictor* of the gain ❌ (Q2 NOT MET) | Prop 7.6; WP3b; `results/floor_slack_*.txt` |
 | 9 | Equal-cost coverage lowers F_π in every heterogeneous world (3-layer testbed, analytic FFA cost model) | **measured, pre-registered WIN** (20 seeds, 20/20, p = 5.5e-8) | C2; `confirm_c2_analysis.txt` |
 | 10 | The gain is coverage, not step count or extra compute | measured (controls, 20/20 each) | C2 K-a, K-b, K-c |
-| 11 | The whole scheme beats every baseline on F_π (S2/REV/O/L), mixture up vs FedNova | **measured, pre-registered H7 MET** (10/10 each) | WP2b; `wp2_table_analysis.txt` |
+| 11 | COVER beats the listed baseline methods on F_π (S2/REV/O/L); its capped-π variant is better in REV; mixture up vs FedNova | **measured, pre-registered H7 MET** (10/10 each) | WP2b; `wp2_table_analysis.txt` |
 | 12 | Guard removes borrowing's REV harm and keeps its worst-client gain | measured, H5 MET on the core testbed; still a TRADE-OFF on F_π; does **not** transfer to FFA + memory-bound device (H8′ NOT MET) | WP2a, WP2b M2 |
 | 13 | Borrowing on plain FedNova helps (H6, H8) | ❌ NO BENEFIT (inert) | WP2a, WP2b world M |
 | 14 | Coverage's gain scales with lower-layer heterogeneity on a deeper net, vanishes without it, is harmless | measured, all 4 pre-registered criteria MET (Spearman 0.94 dose, 0.81 τ) | WP3; `wp3_analysis.txt` |
@@ -514,21 +497,21 @@ minibatch noise:
 | 18 | Equal-compute coverage lowers F_π on GPT-2, cross-domain | **measured, pre-registered G1–G3 MET** by the count rule (9/10, sign p 0.011; weak domains −0.23); mean −0.037 not significant (t p 0.52, one blow-up); strong domains +0.06–0.14, worst client worse 10/10 | §5.8, LM1 X |
 | 19 | Coverage is harmless without lower-layer heterogeneity on GPT-2 | ❌ G4 NOT MET (S1 +0.043, H +0.044, 0/10): FedNova's short-run amplification forces a smaller server step | §5.8, LM1 S1/H |
 | 20 | Optimizer-invariant pooling (I4) beats FedNova + momentum | ❌ killed (toy) | K13 |
-| 21 | Memory-bound devices can be covered via activation checkpointing at equal expected FLOPs | testbed: step budget simulated, **pre-registered H9 MET** (F_π −0.03 to −0.08, 8–9/10; worst-client −1 pt in S2/O). GPT-2: memory and cost **measured** (fits wherever top-only fits; 0.52·s steps). In training (LM2 M6) ❌ NOT MET: median −0.116, 7/10, but 3/10 blow-ups (shortest bursts, most amplified) | C3; §5.9, §5.10; `confirm_c3_analysis.txt`, `bench_cost.jsonl` |
+| 21 | Memory-bound devices can be covered via activation checkpointing at equal expected FLOPs | testbed: step budget simulated, **pre-registered H9 MET** (F_π −0.03 to −0.08, 8–9/10; worst-client −1 pt in S2/O). GPT-2: memory and cost **measured** (lower incremental peak on the measured configuration; 0.52·s steps). In training (LM2 M6) ❌ NOT MET: median −0.116, 7/10, but 3/10 blow-ups (shortest bursts, most amplified) | C3; §5.9, §5.10; `confirm_c3_analysis.txt`, `bench_cost.jsonl` |
 | 24 | COVER's GPT-2 gain does not depend on weak clients' full-depth sketch gradients | ✅ LM2 M7 MET: reach-only sketch −0.142, 10/10 | §5.10 |
-| 22 | Equal compute holds in executed FLOPs on GPT-2 | **measured** (top/full 0.700 vs 0.704 allocated) | §5.9 |
+| 22 | Planned compute approximately matches the measured GPT-2 ratio | **measured** (top/full .699915 vs .703546 allocated; .52% excess before crashes/setup) | §5.9 |
 | 23 | Report clipping removes COVER's LM-scale instability | ⚠️ **partly** (LM2, pre-registered): unlocks the undamped step, X gain −0.116 (9/10, Wilcoxon p 0.04; M1–M3 MET); still 1/10 blow-up (M5 ❌) and +0.02–0.025 in H/S1 (M4 ❌) → WIN in X only | §5.10 |
 
 ## 7. Novelty (`01_research/sweep/NOVELTY.md`; search logs S1–S11)
 | claim | closest prior | exact difference | risk |
 |---|---|---|---|
 | Coverage floor, Thm 7.1/7.1s/7.1′ | EmbracingFL (2406.15125) Thm 1: an upper bound with a 14/(3s)σ̄_y² floor for its own method; LEFF (NeurIPS'25) Δ̄² floor; Every Parameter Matters (NeurIPS'23) min-coverage rate; SA-FL (ICML'24): a worst-case PAC limit for clients that never participate | a *lower* bound at block level with the weak client partially observed: at a fixed θ for per-block rules (offset part distribution-free, mean part Gaussian minimax); through training for every rule under block-separable heterogeneity (7.1s); the all-rules Gaussian version conditions on every block the client trains | medium (the proofs are elementary) |
-| Cross-block borrowing, Thm 7.2 | multivariate meta-analysis "borrowing of strength" (Riley 2009; Jackson et al. 2011, 2017; Copas et al. 2018); InCo (ICLR'24, intra-model gradient mixing); DepthFL (self-distillation) | the classical estimator applied to a *missing parameter block of a participating client*, fitted across full-depth clients, with tightness (Thm 7.1′) and a finite-sample guard | medium |
+| Cross-block borrowing, Thm 7.2 | multivariate meta-analysis "borrowing of strength" (Riley 2009; Jackson et al. 2011, 2017; Copas et al. 2018); InCo (ICLR'24, intra-model gradient mixing); DepthFL (self-distillation) | the classical estimator applied to a *missing parameter block of a participating client*, fitted across full-depth clients, with model-conditional tightness (Thm 7.1′); the empirical guard is heuristic | medium |
 | Finite-n formula, Prop 7.4 | Breiman–Freedman 1983; Belkin–Hsu–Xu 2020 | the formula is theirs; ours is the reduction and the "borrow iff R² > r/(n−1)" guard | high (formula), low-medium (guard) |
-| Equal-compute crossover, Props 7.3/7.5 | FedPLT, LEFF (≈2× backward cost models, no trade-off); **TimelyFL (2304.06947): its scheduler already cuts local epochs to 1 before cutting depth, a heuristic with no theory or test** | closed-form crossover tied to the server's horizon, a floor theorem explaining why depth should win, and a pre-registered equal-FLOP test | medium-high |
+| Equal-compute crossover, Props 7.3/7.5 | FedPLT uses explicit configuration-dependent costs; LEFF discusses efficiency versus approximation error. TimelyFL (2304.06947) evaluates a scheduler that prefers depth while reducing epochs; no controlled test of our exact s-versus-s/2 comparison was identified | closed-form crossover tied to the server's horizon, a floor theorem explaining why depth should win, and a pre-registered equal-FLOP test | medium-high |
 No search found a paper that proves the coverage floor or applies borrowing to missing blocks (STOP FLAG none in all
 four 2026-10-24 sweeps). This is not an exhaustive priority clearance. Unverified: FedHera, LOGIT (OpenReview bot
-wall), DepthFL's final venue. Most `references.bib` metadata has not been checked against the publisher (audit,
+wall). DepthFL is confirmed at ICLR 2023. Most `references.bib` metadata has not been independently confirmed against the publisher (audit,
 bibliography inventory).
 
 ## 8. Limitations
@@ -540,10 +523,9 @@ bibliography inventory).
 - **What is left.** +0.02–0.025 nats where heterogeneity is low (every client worse), and 1 blow-up in 30 runs at
   the undamped step. Candidates, untested: a tighter cap, clipping only the reports of 1–2-step clients, or
   pooling a weak client's steps over two rounds before it reports.
-- **Status.** COVER is a win when lower-layer heterogeneity is high. Gate it per deployment with the Step-0 τ²_low
-  measurement.
+- **Status.** Step-0 heterogeneity is an exploratory screening diagnostic. A deployment switch or threshold requires independent validation against cost, domain harms and instability; the current evidence supports conditional X-world gains only.
 
-1. **One real model, one task family.** Apart from §5.8 every experiment is a numpy MLP with synthetic teachers.
+1. **One real model, one task family.** Sections 5.8–5.11 concern GPT-2; the earlier training testbeds are numpy MLPs with synthetic teachers.
    - §5.8 measured τ_low² on GPT-2 small and found it large for cross-domain clients.
    - It still covers one model (124M), 40 rounds, 5 clients, a causal-LM objective and one domain mix.
    - It ran in plain PyTorch, not Flower.
@@ -557,8 +539,7 @@ bibliography inventory).
 3. **Borrowing is optimal in theory and unreliable in practice.** Thm 7.2 makes it the tight escape when coverage is
    impossible, and the lower-block offsets are predictable (K6: 1 − R² = 0.09–0.19). But it moved nothing on plain FedNova.
    With an OFS memory it helped the worst client on one adapter (core: +1–3 pts at an F_π cost) and not on the other (FFA,
-   world M). The guard removes harm but cannot create gain. Memory-bound devices are better served by activation
-   checkpointing (§5.7).
+   world M). The guard removes harm but cannot create gain. Checkpointing has measured memory benefits, but its GPT-2 M6 criterion fails; superiority on memory-bound deployments is unestablished.
 4. **Memory cost of coverage.** Full-depth steps need more activation memory (GPT-2 small, measured, batch 8 × 128:
    +1.5 GB vs +0.8 GB top-only; batch 4 × 512: +2.8 vs +1.5 GB; §5.9). Activation checkpointing brings it below
    top-only (+0.74 GB) at 0.52·s steps for equal FLOPs. The step-budget effect on training is tested on the testbed
@@ -566,7 +547,7 @@ bibliography inventory).
    kernels and memory overheads. Uplink grows from the top blocks to all blocks (GPT-2 small, r = 8 on three modules per
    layer: 61,440 → 368,640 floats, 1.47 MB in fp32, per round).
 5. **Departure of a device with unique data is unsolved.** After it leaves, it is outside every block in every
-   allocation (Thm 7.1 applies to it with Out = everyone). Coverage helps the remaining clients and, on average, the
+   allocation (that client is in Out_b for each block). Pre-departure history can remain informative, so the static theorem alone does not prove a sequential departure floor. Coverage helps the remaining clients and, on average, the
    departed one (C2), but it cannot keep its domain fitted; the one method that did (function-space exit memory, E13)
    is not novel (FedRevive) and costs other clients 4–8 pts.
 6. **R3 is mostly inherited.** Using partial work (FedNova normalisation) and smoothing the server step (momentum) are
@@ -585,8 +566,7 @@ bibliography inventory).
     offsets (Thm 7.1), block-separable heterogeneity (Thm 7.1s) or Gaussian linear tilts (Thm 7.1′ through training),
     and Prop 7.6 needs smoothness/PL. Separability was measured on GPT-2 and fails for cross-domain clients (§5.11);
     the others are unchecked. The numerical checks test the closed forms on the stated models, not the models.
-12. **Historical reproducibility.** The later experiments (C1 on) keep per-seed JSON. Most of E1–E16 kept only rounded
-    summaries, so they can be checked seed by seed only by rerunning their (deterministic) scripts.
+12. **Historical reproducibility.** The later experiments (C1 on) keep per-seed JSON. Most of E2–E16 kept only rounded summaries. Some original numerical diagnostics are missing; rerunning would produce new evidence rather than independently recover the historical run.
 
 ## 9. How to reproduce
 Requirements: Python 3 (tested 3.14) and numpy (tested 2.5.4); nothing else. 12 CPU cores assumed; scripts use
@@ -618,6 +598,8 @@ GPT-2 (§5.8–5.10) needs `.venv-lm` (torch, transformers 5.20.2, peft 0.21.2) 
 .venv-lm/bin/python code/lm/bench_cost.py          # §5.9 step cost (FLOPs, memory, time) -> results/lm/bench_cost.jsonl
 bash code/lm/kaggle_lm2.sh                         # LM2 on 2 GPUs (fp16), resumable -> results/lm/lm2{t,e,s}_wk*.jsonl
 ```
+
+This is a proposed Flower Message-API mapping. Numeric layer IDs fit MetricRecord; string names require configuration metadata. Pin Flower/PEFT versions and run an equivalence test before claiming deployed integration.
 
 ## Appendix A. Real-model path (Step 0 and the PEFT side RUN on GPT-2 small, §5.8; the Flower wiring is NOT run)
 Update 2026-10-25: Step 0 and the PEFT/FFA training loop below were executed on GPT-2 small in plain PyTorch
@@ -670,8 +652,7 @@ held-out log-loss (F_π = their mean), worst-node and mixture accuracy or perple
 
 **Untested risks.**
 - (a) τ_low² on a pretrained LM may be small, in which case the gain is small (WP3 measures how gain scales with it).
-- (b) Activation memory: measured on a T4, checkpointed full depth fits wherever top-only fits (0.52·s steps at equal
-  FLOPs, §5.9). Other devices (phones, NPUs) have other kernels and overheads.
+- (b) Memory: checkpointed full depth has lower incremental peak allocated memory on the tested T4 configurations (§5.9). End-to-end fit, including persistent state and sketch setup, must be checked per device and configuration.
 - (c) LoRA with plain SGD needs its own lr range.
 - (d) The gradient-SVD sketch round costs ≈ 1.2 full-depth steps per device and more memory than a top-only step (dense
   weight gradients, §5.9). A memory-bound device must sketch only the layers it reaches.

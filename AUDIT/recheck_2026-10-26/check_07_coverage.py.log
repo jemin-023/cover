@@ -1,0 +1,82 @@
+[1a] floor K=5 n=2 dirichlet              form=    0.339306 mc=    0.338257 rel=3.089e-03  PASS
+[1b] renorm K=5 n=2 dirichlet             form=    0.391756 mc=    0.391708 rel=1.218e-04  PASS
+[1a] floor K=5 n=3 dirichlet              form=    0.197849 mc=    0.198404 rel=2.798e-03  PASS
+[1b] renorm K=5 n=3 dirichlet             form=    0.213933 mc=    0.214054 rel=5.633e-04  PASS
+[1a] floor K=4 n=1 dirichlet              form=      1.3473 mc=     1.35108 rel=2.801e-03  PASS
+[1b] renorm K=4 n=1 dirichlet             form=      1.3473 mc=     1.35108 rel=2.801e-03  PASS
+[1a] floor K=4 n=2 dirichlet              form=     1.65531 mc=     1.65453 rel=4.725e-04  PASS
+[1b] renorm K=4 n=2 dirichlet             form=     1.89701 mc=     1.89605 rel=5.076e-04  PASS
+[1a] floor K=4 n=1 uniform                form=     1.48361 mc=     1.48576 rel=1.450e-03  PASS
+[1b] renorm K=4 n=1 uniform               form=     1.48361 mc=     1.48576 rel=1.450e-03  PASS
+[1b] inequality renorm>=floor, 2000 cases form=       floor mc=+0.00e+00 rel rel=      n/a  PASS  (n=1 ties; n>1 min +6.38e-10)
+[1c] noise var 0.5: MSE >= floor          form=     0.52027 mc=     0.68863 rel=      n/a  PASS  gap=0.168
+[1d] Exp offsets, min-based mu estimator  form=      0.0425 mc=   0.0424431 rel=1.339e-03  PASS
+[1d]   is below the full floor of [1]     form=        0.05 mc=   0.0424431 rel=      n/a  PASS  (the full floor needs Gaussianity)
+[1d]   but not below its offset part      form=        0.04 mc=   0.0424431 rel=      n/a  PASS  (independence across clients suffices)
+[2a] r=3 no-borrow                        form=     0.31472 mc=    0.312489 rel=7.088e-03  PASS
+[2a] r=3 borrow                           form= 4.72997e-17 mc= 4.14845e-31 rel=1.503e-04  PASS
+[2]  r=3 R2=1-ratio                       form=           1 mc=           1 rel=1.110e-16  PASS
+[2b] r=3 200 perturbations >= oracle      form= 4.72997e-17 mc=  0.00471023 rel=      n/a  PASS  min excess +4.71e-03
+[2c] r=3  n_fit=3   plugin_MSE=0.085784  oracle_MSE=4.73e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.273
+[2c] r=3  n_fit=5   plugin_MSE=0.0201678  oracle_MSE=4.73e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.064
+[2c] r=3  n_fit=10  plugin_MSE=0.00262275  oracle_MSE=4.73e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.008
+[2c] r=3  n_fit=50  plugin_MSE=4.54262e-05  oracle_MSE=4.73e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.000
+[2c] r=3  n_fit=500 plugin_MSE=3.75573e-07  oracle_MSE=4.73e-17  ratio_to_oracle=inf(oracle=0)  plugin/no_borrow=0.000
+[2a] r=16 no-borrow                       form=     1.49519 mc=     1.49358 rel=1.082e-03  PASS
+[2a] r=16 borrow                          form=    0.883263 mc=    0.882136 rel=1.275e-03  PASS
+[2]  r=16 R2=1-ratio                      form=    0.409265 mc=     0.40938 rel=2.792e-04  PASS
+[2b] r=16 200 perturbations >= oracle     form=    0.883263 mc=    0.937953 rel=      n/a  PASS  min excess +5.47e-02
+[2c] r=16 n_fit=3   plugin_MSE=2.3648  oracle_MSE=0.883  ratio_to_oracle=2.677  plugin/no_borrow=1.582
+[2c] r=16 n_fit=5   plugin_MSE=3.24669  oracle_MSE=0.883  ratio_to_oracle=3.676  plugin/no_borrow=2.171
+[2c] r=16 n_fit=10  plugin_MSE=2.09515  oracle_MSE=0.883  ratio_to_oracle=2.372  plugin/no_borrow=1.401
+[2c] r=16 n_fit=50  plugin_MSE=1.00489  oracle_MSE=0.883  ratio_to_oracle=1.138  plugin/no_borrow=0.672
+[2c] r=16 n_fit=500 plugin_MSE=0.894009  oracle_MSE=0.883  ratio_to_oracle=1.012  plugin/no_borrow=0.598
+[3] closed-form crossover R*              form=          30 mc=         n/a rel=      n/a  PASS  (full better iff R > R*)
+[3] beta=0.00 R=1                         form=top 35.2 full 128 mc=top 35.21 full 128 rel=2.260e-04  PASS  top<full
+[3] beta=0.50 R=3                         form=top 13.87 full 42.67 mc=top 13.86 full 42.73 rel=1.399e-03  PASS  top<full
+[3] beta=0.80 R=9                         form=top 6.756 full 14.22 mc=top 6.748 full 14.24 rel=1.142e-03  PASS  top<full
+[3] beta=0.90 R=19                        form=top 4.884 full 6.737 mc=top 4.881 full 6.747 rel=1.462e-03  PASS  top<full
+[3] beta=0.95 R=39                        form=top 4.021 full 3.282 mc=top 4.017 full 3.281 rel=8.488e-04  PASS  full<top
+[3] beta=0.99 R=199                       form=top 3.361 full 0.6432 mc=top 3.363 full 0.6467 rel=5.435e-03  PASS  full<top
+[4a] HB a=0.05 b=0.0 R_HB=39              form=    0.028141 mc=   0.0281918 rel=1.799e-03  PASS
+[4a] HB a=0.05 b=0.5 R_HB=19.67           form=   0.0533475 mc=    0.053368 rel=3.852e-04  PASS
+[4a] HB a=0.05 b=0.9 R_HB=3.947           form=    0.255833 mc=    0.256244 rel=1.601e-03  PASS
+[4a] HB a=0.005 b=0.9 R_HB=39.95          form=   0.0275329 mc=   0.0275841 rel=1.856e-03  PASS
+[4a] HB a=0.2 b=0.5 R_HB=4.667            form=    0.216786 mc=    0.216738 rel=2.197e-04  PASS
+[4a] HB a=0.5 b=0.0 R_HB=3                form=    0.335833 mc=    0.335824 rel=2.734e-05  PASS
+[4b] a_eff=0.1 b=0.0: R_HB                form=          19 mc=          19 rel=1.870e-16  PASS  (= 2/(a_eff h) - (1-b)/(1+b): grows with b by < 1, stays < 20)
+[4b] a_eff=0.1 b=0.5: R_HB                form=     19.6667 mc=     19.6667 rel=1.806e-16  PASS  (= 2/(a_eff h) - (1-b)/(1+b): grows with b by < 1, stays < 20)
+[4b] a_eff=0.1 b=0.9: R_HB                form=     19.9474 mc=     19.9474 rel=0.000e+00  PASS  (= 2/(a_eff h) - (1-b)/(1+b): grows with b by < 1, stays < 20)
+[4c] crossover R* (same formula, R = R_HB) form=          30 mc=         n/a rel=      n/a  PASS
+[4c] a=0.4 b=0.5 R_HB=2.167               form=    top<full mc=    top<full rel=      n/a  PASS  MSE top 0.2806 full 0.9232
+[4c] a=0.2 b=0.0 R_HB=9                   form=    top<full mc=    top<full rel=      n/a  PASS  MSE top 0.1056 full 0.2221
+[4c] a=0.08 b=0.0 R_HB=24                 form=    top<full mc=    top<full rel=      n/a  PASS  MSE top 0.07086 full 0.08326
+[4c] a=0.05 b=0.0 R_HB=39                 form=    full<top mc=    full<top rel=      n/a  PASS  MSE top 0.06283 full 0.05123
+[4c] a=0.02 b=0.9 R_HB=9.947              form=    top<full mc=    top<full rel=      n/a  PASS  MSE top 0.1002 full 0.201
+[4c] a=0.005 b=0.9 R_HB=39.95             form=    full<top mc=    full<top rel=      n/a  PASS  MSE top 0.06251 full 0.04993
+[4c] a=0.002 b=0.9 R_HB=99.95             form=    full<top mc=    full<top rel=      n/a  PASS  MSE top 0.05503 full 0.02001
+[5a] n=2 r=6 |B|^2(1-n/r)+tr(Se)(r-1)/(r-n-1) form=     22.4224 mc=     22.4746 rel=2.322e-03  PASS  no-borrow 26.88; borrow helps: True
+[5a] n=3 r=6 |B|^2(1-n/r)+tr(Se)(r-1)/(r-n-1) form=     22.4418 mc=     22.6092 rel=7.404e-03  PASS  no-borrow 26.88; borrow helps: True
+[5a] n=4 r=6 |B|^2(1-n/r)+tr(Se)(r-1)/(r-n-1) form=     29.9612 mc=     30.4809 rel=1.705e-02  PASS  no-borrow 26.88; borrow helps: False
+[5a] n=8 r=6 (1-R2)(n-1)/(n-r-1)          form=        31.5 mc=     31.7124 rel=6.699e-03  PASS  no-borrow 26.88; borrow helps: False
+[5a] n=10 r=6 (1-R2)(n-1)/(n-r-1)         form=        13.5 mc=     13.5631 rel=4.653e-03  PASS  no-borrow 26.88; borrow helps: True
+[5a] n=12 r=6 (1-R2)(n-1)/(n-r-1)         form=         9.9 mc=     9.84945 rel=5.106e-03  PASS  no-borrow 26.88; borrow helps: True
+[5a] n=30 r=6 (1-R2)(n-1)/(n-r-1)         form=     5.67391 mc=     5.67203 rel=3.324e-04  PASS  no-borrow 26.88; borrow helps: True
+[5b] borrow iff R2 > r/(n-1) (2000 cases) form=           0 mc=           0 rel=      n/a  PASS  mismatches
+[6] all-rules floor tr Sigma_{b|t} (oracle linear) form=    0.882466 mc=    0.881888 rel=      n/a  PASS
+[6] nonlinear rule, feature degree 1      form=    0.882466 mc=    0.881898 rel=      n/a  PASS  excess -6.43e-04
+[6] nonlinear rule, feature degree 2      form=    0.882466 mc=    0.881924 rel=      n/a  PASS  excess -6.14e-04
+[6] nonlinear rule, feature degree 3      form=    0.882466 mc=     0.88193 rel=      n/a  PASS  excess -6.07e-04
+[7] rho=0.0 c=0.5: any rule, whole history form=    0.111111 mc=    0.111111 rel=1.249e-16  PASS  (= pi^2 tr Sigma_{b|t}: attained)
+[7] rho=0.0 c=0.5: per-block rule, lower reports only form=    0.111111 mc=    0.111309 rel=      n/a  PASS  (separable: floor holds for every rule)
+[7] rho=0.8 c=0.5: any rule, whole history form=        0.04 mc=        0.04 rel=5.204e-16  PASS  (= pi^2 tr Sigma_{b|t}: attained)
+[7] rho=0.8 c=0.5: per-block rule, lower reports only form=    0.111111 mc=   0.0672597 rel=      n/a  PASS  (per-block rule leaks via the trajectory)
+[7]   MC least squares, whole history     form=        0.04 mc=   0.0399824 rel=4.407e-04  PASS
+[7]   MC least squares, lower reports     form=   0.0672597 mc=   0.0671086 rel=2.247e-03  PASS
+[7] rho=0.8 c=0.0: any rule, whole history form=        0.04 mc=        0.04 rel=8.674e-16  PASS  (= pi^2 tr Sigma_{b|t}: attained)
+[7] rho=0.8 c=0.0: per-block rule, lower reports only form=    0.111111 mc=    0.111111 rel=      n/a  PASS  (per-block rule, block-separable curvature: no leak)
+[7] rho=1.0 c=0.5: any rule, whole history form=           0 mc=-9.71445e-17 rel=9.714e-14  PASS  (= pi^2 tr Sigma_{b|t}: attained)
+[7] rho=1.0 c=0.5: per-block rule, lower reports only form=    0.111111 mc= 1.38778e-17 rel=      n/a  PASS  (per-block rule leaks via the trajectory)
+
+all checks PASS
+saved: C:\Users\TARUN\Downloads\iitb-cover-fedlora-main\iitb-cover-fedlora-main\AUDIT\recheck_2026-10-26\scripts\results\check_07_coverage.txt

@@ -58,10 +58,10 @@ Theorem 7.1′ below shows that (i) gains *only* through cross-block correlation
 observing more. Being in 𝒞_cov is a barrier at a fixed θ. Across rounds it is not one by itself: θ_t depends on the
 reports of every block, so later block-b reports can carry information about Out clients through curvature that
 couples the blocks (Remark 7.1b). The results that hold through training (Thm 7.1s, 7.1′) therefore assume
-block-separable heterogeneity or linear tilts.
+block-separable heterogeneity or linear tilts, and the exogenous observation model stated below.
 
 ## 7.2 Theorem 7.1 (coverage floor, at a fixed θ) [proved; numerically verified [1a]–[1d]]
-Fix θ and the allocation. Let ĝ_b be any estimator of g_{π,b} that is a measurable function of the covering clients'
+Fix θ and the allocation. Assume n_b≥1 (if no client reports, an unrestricted unknown mean has infinite minimax risk). Let ĝ_b be any estimator of g_{π,b} that is a measurable function of the covering clients'
 block-b reports (any number of them, noisy or noiseless) and of randomness independent of the offsets.
 
 **(a) Offset part, any distribution.** If the offsets are independent across clients with mean 0 and covariance
@@ -91,7 +91,7 @@ covariance, with risk `Π_out² tr Σ_{bb}/n_b`. ∎
 `F_k(θ) = F(θ) + h_k(θ)` with F shared and a **block-separable** perturbation `h_k(θ) = Σ_b h_{k,b}(θ_b)`: the random
 functions h_{k,b} are independent across clients and across blocks, with `E ∇h_{k,b}(x) = 0` and
 `Cov ∇h_{k,b}(x) = Σ_{bb}(x)` at every fixed x. Run any federated procedure in which client k evaluates gradients only
-of the blocks it trains (C_k fixed; local steps, learning rates, crashes and minibatch noise arbitrary). Let ĝ_{b,t} be
+of the blocks it trains (C_k fixed). Initialization and F are independent of the perturbations. Reports, local choices, participation and noise are measurable functions only of the permitted gradient-oracle transcript and exogenous randomness independent of unobserved perturbations. No private-loss values, data-dependent initialization/sketches or other side channels may reveal unobserved perturbations. Let ĝ_{b,t} be
 any function of everything the server has received up to round t, from every block and round, and of its own coins.
 Then at every round t
 ```
@@ -104,10 +104,9 @@ W. Write `g_{π,b}(θ_t) = A_t + S_t`, with `A_t = ∇_b F(θ_t) + Σ_{N_b} π_k
 `S_t = Σ_{Out_b} π_k ∇h_{k,b}(θ_{t,b})`. Given W, S_t has mean 0 and second moment Σ_Out π_k² tr Σ_{bb}(θ_{t,b}). So the
 cross term vanishes and `E‖ĝ_{b,t} − g_{π,b}(θ_t)‖² = E‖ĝ_{b,t} − A_t‖² + E‖S_t‖²`. ∎
 
-Reading: under separable heterogeneity the offset part of Thm 7.1 is a floor for **every** rule, per-block or not, at
-every round. It holds whatever the server optimizer (heavy ball, Adam), T, local steps or batch size, and needs no
-Gaussianity. Only a change of allocation (coverage) removes it. Linear tilts `h_{k,b}(x) = β_{k,b}·x` with
-independent blocks are the special case Σ_{bt} = 0 of the random-effects model.
+The missing-client term persists at each iterate to the extent that Σ_bb(θ_tb) remains positive. A positive time-uniform floor requires a positive lower bound along the trajectory. Coverage removes this term; it need not be the only way the term becomes zero.
+
+Under the exogenous observation model this offset bound applies to every permitted server rule. Linear tilts with independent blocks give constant covariance as a special case; real data-dependent initialization requires a separate argument.
 
 **Corollary 7.1a (FedNova + momentum) [restated 2026-10-25].** Under the assumptions of Thm 7.1s, FedNova + heavy-ball
 momentum (or server Adam) with top-only weak devices keeps the offset floor in every lower block at every round, for
@@ -118,7 +117,7 @@ penalty:
 D_b τ_b² ( Σ_{Out} π_k² + Π_out² Σ_{N_b}(π_k/Π_{N_b})² )   ≥   floor of Thm 7.1(b)        ([1b]: Σ x_k² ≥ 1/n for Σ x_k = 1).
 ```
 
-In mean-field terms (full participation; with random availability the weights become ∝ π_k ρ_k, Thm 2 of `02`), its
+In mean-field terms (full participation; with random availability use expected normalized reporter weights ρ_k, which already include π_k; the full update needs E[τ_eff times the normalized coefficient]), its
 expected block-b direction is `Σ_{N_b} (π_k/Π_{N_b}) ∇_b F_k`. A limit point θ° of that mean field therefore satisfies
 `∇_b F_π(θ°) = Π_out (∇_b F_{Out}(θ°) − ∇_b F_{N_b}(θ°))` in the lower blocks: generically nonzero. This complements
 EmbracingFL (Lee et al. 2024), which proves an *upper* bound containing such a floor for its own method only.
@@ -140,7 +139,7 @@ WP3b: measured gradients point roughly along the identity (cos 0.66–0.92, rela
 training-set slack does not predict the realised gain, since it is dominated by optimisation backlog; see WORKLOG].**
 Take the mean field of FedNova with top-only weak devices: for each lower block b the expected
 direction is `∇_b F_N(θ) = Σ_{N_b} w_k ∇_b F_k(θ)`, with w = π renormalised over N_b. (With random availability,
-w_k ∝ π_k ρ_k: Thm 2 of `02`, and the identity below gains a reweighting term.) At any fixed point θ° of this mean
+use expected normalized reporter coefficients; ρ already contains π, and the full update includes its joint factor τ_eff. The identity below assumes full participation.) At any fixed point θ° of this mean
 field, `∇_b F_N(θ°) = 0`, hence exactly
 
 ```
@@ -157,10 +156,9 @@ Then the **lower-block slack**, `Δ_low(θ°) := F_π(θ°) − inf_{θ_low} F_�
 *Proof.* The identity follows from `F_π = Π_N F_N + Π_out F_Out` and `∇F_N(θ°) = 0`. The lower bound is the descent
 lemma, `inf F ≤ F(θ − ∇F/L) ≤ F(θ) − ‖∇F‖²/(2L)`; the upper bound is the PL inequality. ∎ Reading: top-only
 FedNova stops at a point where re-fitting only the lower layers to the full objective would still gain at least
-`Π_out²‖∇F_Out‖²/(2L)` nats. Under the random-effects model, `E‖∇_low F_Out‖²` is the offset part of Thm 7.1 divided
-by Π_out². Coverage (every client in N_b) makes the identity read `∇_b F_π(θ°) = 0`, so the slack vanishes at its
-fixed point. **Measurable on any deployment:** Δ_low and the stationarity gap can be computed wherever F_π can be
-evaluated, i.e. on the testbed and on held-out client data.
+`Π_out²‖∇F_Out‖²/(2L)` nats. At a full-participation mean-field fixed point, ∇_bFπ=Π_out∇_bF_Out. L-smoothness and a finite lower infimum give ||∇_lowFπ||²/(2L)≤Δ_low; a lower-block PL inequality additionally gives Δ_low≤||∇_lowFπ||²/(2μ). Full coverage implies stationarity, not zero global slack unless PL or another global-optimality condition holds. At fixed θ, E||∇F_Out||²=||μ||²+trΣ sum_Out π²/Π_out²; an adaptive fixed point needs a separate conditional calculation.
+
+A finite refit's achieved improvement is a lower bound on the true global slack Δ_low; it does not compute the global infimum. When Π_out=0, use ∇_low F_π=0 directly without defining F_Out or dividing by Π_out.
 
 **Theorem 7.1′ (the floor for every rule, given the allocation) [proved; numerically verified [6], [7]].** Gaussian
 offsets, β_k iid N(0, Σ), and the means known (the case most favourable to the rule). Let O_k be the set of blocks
@@ -172,7 +170,7 @@ E‖ĝ_b − g_{π,b}‖²  ≥  Σ_{k∈Out_b} π_k² · tr Σ_{b|O_k}.
   For a top-only weak device, O_k = {t} and the bound reads `Σ_Out π_k² tr(Σ_{bb} − Σ_{bt}Σ_{tt}^+Σ_{tb})`. That is the
   case throughout this project.
 - *Through training*, the same bound holds at every round for any rule using the whole history when the heterogeneity
-  is a linear tilt, `F_k(θ) = F(θ) + β_k·θ`. Check [7] attains it in every case it runs.
+  is a linear tilt, `F_k(θ) = F(θ) + β_k·θ`, with the same independent initialization and exogenous allowed-oracle/no-side-information conditions as Thm 7.1s. Check [7] attains it in every case it runs.
 
 CK with the oracle map attains the bound (Thm 7.2). In particular, if Σ_{bO_k} = 0, no rule of any kind beats the offset
 part `Σ_Out π_k² tr Σ_{bb}` of Thm 7.1. Cross-block rules (class (i) above) gain exactly the factor (1 − R_b²) and
@@ -195,17 +193,16 @@ coverage (class (ii)) always. **A natural rule that looks like an escape but is 
 server. It is formally outside 𝒞_cov, but the bound in Thm 7.1′ still applies to it. A scalar shared across blocks
 carries no information about Out clients' lower-block offsets beyond what Σ_{bt} carries.
 
-**What is new relative to known impossibilities.** SA-FL (Yang et al., ICML'24) shows that a client that *never*
-participates is unlearnable. Here the weak client *does* participate, in the top block. Theorem 7.1 is a
+**What is new relative to known impossibilities.** SA-FL (Yang et al., ICML'24) establishes a worst-case PAC limitation under incomplete client participation and studies server assistance. Here the weak client *does* participate, in the top block. Theorem 7.1 is a
 block-level statement about rules that discard that cross-block information, and Theorem 7.2 shows the
 information is worth something.
 
 ## 7.3 Theorem 7.2 (cross-block borrowing) [proved for known Σ; numerically verified [2], [2b]]
-Let a weak client k ∈ Out_b report its top block, so its offset `β_{k,t}` is observable in the limit of many
-rounds. Assume μ_b is known, to isolate the offset term. CK leaves the μ-estimation term `Π_out² tr Σ_{bb}/n_b` of
-Thm 7.1 unchanged, because it still estimates μ_b by ḡ_{N_b}. (A rule that knew μ_t, or estimated it from all K
-clients, could shrink that term too: residualising the covering clients' lower blocks on their top blocks estimates
-μ_b with covariance Σ_{b|t}/n_b instead of Σ_{bb}/n_b. Not implemented.) Predicting `β̂_{k,b} = A_b β_{k,t}` with
+Let a weak client k ∈ Out_b have observable top offset β_{k,t}. Assume known means to isolate the offset term. With known μ_t, residualization gives covariance Σ_b|t/n. If μ_t is estimated by the mean of the K observed top reports, the estimator mean_N(g_b)−A[mean_N(g_t)−mean_K(g_t)] instead has covariance Σ_b|t/n + AΣ_tt Aᵀ/K. The implemented CK risk with estimated means needs its own joint-error calculation.
+
+With known top offsets, common known covariance and independent clients, A=Σ_btΣ_tt^+ is the best linear predictor. Under joint Gaussianity it is the conditional mean among all predictors. Its offset risk is sum_Out π² trΣ_b|t. Mean estimation, noisy reports and fitting A are separate sources of error.
+
+Predicting `β̂_{k,b} = A_b β_{k,t}` with
 `A_b = Σ_{bt} Σ_{tt}^+` gives
 
 ```
@@ -224,10 +221,7 @@ convex in A with minimiser `Σ_{bt}Σ_{tt}^+` ([2b]). ∎
 **Plug-in.** A_b is unknown. The server estimates it by ridge regression, using the clients that cover both
 blocks as samples of (β_t, β_b) pairs: `Â_b = Z(XᵀX + λI)^{-1}Xᵀ` in dual form, with X, Z the stacked offset
 estimates. When client heterogeneity is low-rank (rank r), a few clients suffice once n ≳ r ([2c]).
-**[measured]** On the small net (K6), fitting on 3 clients and predicting client 4 by leave-one-out, `1 − R²` was
-0.09–0.19. On fresh full-batch gradients from client 4's domain it was 0.20–0.28 with the cross-validated λ
-(0.13–0.16 with the best λ in hindsight, which is not a usable number). So in this diagnostic borrowing removed about
-**72–80 %** of the offset floor on fresh draws, at zero device cost.
+K6 reports held-out prediction error ratios about .20–.28 with the stated fresh guard and .13–.16 under hindsight tuning. These estimates are not measurements of the population Gaussian Schur-complement floor: offsets are empirically centered, means and maps are estimated, and selection changes risk.
 
 **Proposition 7.4 (finite-n plug-in borrowing) [proved by reduction to a classical result; numerically verified [5a],
 [5b]].** Rank-r heterogeneity: top offsets `x = Φu` with Φ ∈ ℝ^{D_t×r} of orthonormal columns, `u ~ N(0, I_r)`, and
@@ -238,7 +232,8 @@ client's block offset as `Â x₀`. Its risk is
 ```
 n ≥ r + 2:   E‖z₀ − Âx₀‖²  =  (1 − R²) tr Σ_bb · (n − 1)/(n − r − 1)  =  (1 − R²)(1 + r/(n − r − 1)) tr Σ_bb
 n ≤ r − 2:   E‖z₀ − Âx₀‖²  =  ‖B‖_F² (1 − n/r)  +  tr Σ_e (r − 1)/(r − n − 1)
-r − 1 ≤ n ≤ r + 1:  +∞  (interpolation peak)
+r − 1 ≤ n ≤ r + 1:  +∞ only if tr Σ_e > 0 (positive-noise interpolation peak)
+Σ_e = 0: risk = ‖B‖_F²(1−n/r) for n<r; risk = 0 for n≥r
 ```
 
 *Proof.* For n ≥ r, `X = ΦU` with U of full row rank, so `X^+ x₀ = U^+ u₀`: the min-norm map is OLS in the latent
@@ -246,11 +241,7 @@ coordinates, found automatically. Then `z₀ − Âx₀ = e₀ − E Uᵀ(UUᵀ)
 Wishart) gives the first line. The case n ≤ r − 2 is Belkin, Hsu and Xu (2020, Thm 1) with p = r features.
 Rotation invariance gives `E P_U = (n/r)I`, and `E (UᵀU)^{-1} = I_n/(r−n−1)` handles the noise term. ∎ The first line is
 the conjectured form `(1 − R²)(1 + O(r/n))`, now exact. **Consequence (the guard):** for n ≥ r + 2, borrowing beats not
-borrowing iff `R² > r/(n − 1)` ([5b], 2000 random cases, 0 mismatches). The server knows neither r nor R². Leave-one-
-client-out cross-fitting estimates the out-of-sample risk with n − 1 fitting clients, so "**cross-fitted R² > 0**" is the
-finite-sample version of this test. It is slightly conservative, because the risk falls with n. **[conjecture, not
-proved]:** with noisy top offsets (x not exactly rank r), ridge rather than min-norm is needed, and the same guard still
-applies.
+borrowing iff `R² > r/(n − 1)` ([5b], 2000 random cases, 0 mismatches). The server knows neither r nor R². Centered ridge regression with a selected leave-one-client-out score is a heuristic guard, not the exact population threshold above. Mean estimation, λ selection, dependent folds and noisy predictors require their own risk analysis. The threshold is exact only in the stated Gaussian OLS population model.
 
 ## 7.4 Proposition 7.3 (coverage at equal compute) [proved, elementary; numerically verified [3]]
 A weak client with budget for s top-only steps per round can instead run s/2 full-depth steps (backprop to the bottom
@@ -265,7 +256,7 @@ full:      2 (D_low v_low + D_top v_top)/(sR)           (noise only)
 ⇒ full depth is better iff  R  >  R* := (2 D_low v_low + D_top v_top) / (s D_low τ_low²).
 ```
 
-Any averaging horizon beyond R* makes coverage strictly better. For a general cost ratio c = c_top/c_full (c s
+Within this stationary proxy and equal-curvature model, an averaging horizon beyond R* makes coverage strictly better. For a general cost ratio c = c_top/c_full (c s
 full-depth steps), the threshold is `R* = [D_low v_low + (1 − c) D_top v_top]/(c s D_low τ_low²)`. **[measured]** K1:
 F_π −0.09 to −0.13 nats in every world, 9–10/10 seeds, at equal cost in the analytic model.
 
@@ -301,7 +292,7 @@ sides, R_HB from 2 to 100, with β ∈ {0, 0.5, 0.9}. What sets R_HB:
   momentum *shortens* it by about the factor (1 − β). This is not uniform over the stability region: at αh = 1.5,
   β 0 → 0.2 raises R_HB from 0.33 to 0.40.
 - **Learning-rate decay.** Our local step decays as η/(1 + t/60), so R_HB grows during training. Late in training
-  coverage is always the better allocation whenever τ_low² > 0.
+  the stationary proxy favors coverage if its other inputs stay fixed and τ_low²>0; this is not a transient convergence guarantee for a decaying-step run.
 
 Revised reading of K1/C1: the reallocation pays because the effective step is small late in training. The
 tuned (η_s, β) = (0.1, 0.9) has α_eff equal to plain FedNova's (η_s/(1 − β) = 1). **[proved]** for the quadratic model;
@@ -310,13 +301,12 @@ on the net, **[heuristic]**.
 ## 7.5 Protocol (PEFT + Flower) and overhead
 - **Coverage ("deep").** The server's `configure_train` sends each weak device `{lowest_layer: 0, local_steps:
   ⌊s/2⌋}` instead of `{lowest_layer: t, local_steps: s}`. In PEFT, all FFA-LoRA B-blocks become trainable on that
-  client. Uplink grows from the top block to all blocks (FFA-LoRA: m·r floats per block). Device compute is
-  unchanged by construction (in executed FLOPs on GPT-2 small: top/full 0.700 measured vs the 0.704 allocated). Device
+  client. Uplink grows from the top block to all blocks (FFA-LoRA: m·r floats per block). Expected planned compute is matched in the chosen cost model. Measured top/full=.699915 versus allocated .703546 means about .52% excess before crash effects and setup overhead. Device
   **memory** for activations grows to full depth (GPT-2 small, batch 8 × 128: +1518 vs +797 MiB). Where memory, not
   FLOPs, is the binding constraint, use activation checkpointing. Measured on GPT-2 small, checkpointing all 12 blocks
   costs top/ckpt = 0.521 in executed FLOPs and needs *less* activation memory than a top-only step (+742 vs +797 MiB;
-  the 50k-vocab logits dominate both). So ⌊0.52·s⌋ checkpointed full-depth steps fit any device that can run
-  top-only (`code/lm/bench_cost.py`, `results/lm/bench_cost.jsonl`).
+  the 50k-vocab logits dominate both). On the measured GPT-2 configurations, checkpointed full-depth steps have lower incremental peak allocated CUDA memory than top-only steps. Other devices require a configuration-specific end-to-end memory check, including sketch/setup and persistent state.
+
 - **Borrowing (CK).** Server-only. Uplink is unchanged (weak devices already send the top block). Server memory:
   one offset per (client, block), `K·Σ_b D_b` floats, the same as MIFA. Server compute per lower block per round:
   one n×n solve and one `D_b × D_t` product per weak client. In a Flower `Strategy.aggregate_train`, about 40 lines
@@ -326,12 +316,8 @@ on the net, **[heuristic]**.
 - Thm 7.1 is a statement about the *random-effects* model. If lower-layer offsets are tiny (τ_low² ≈ 0), the floor
   is tiny and so is the gain. On the small net, the gain is large in F_π (K1) but small in worst-client accuracy.
 - Thm 7.1s needs block-separable heterogeneity, and Thm 7.1′'s training-time version needs linear tilts with Gaussian
-  offsets. **Measured on GPT-2 (D2, `code/lm/separability.py`): cross-domain heterogeneity is not separable.** Within
-  a domain, a pseudo-client's top-layer offset predicts 83–92 % of its lower-layer offset, so Thm 7.1s does not cover
-  that world. The link is domain-specific, though: for a domain no other pseudo-client holds, the fitted map predicts
-  nothing (residual ≥ 0.91). For the unique-domain weak device the floor is therefore practically intact, but on
-  empirical grounds (no transfer from 4 other domains, Prop 7.4's interpolation regime), not by Thm 7.1s. Neither
-  theorem says what happens when curvature and offsets couple the blocks strongly (Remark 7.1b).
+  offsets and an exogenous allowed-oracle history. D2 finds strong empirical cross-block predictability when a domain is represented in the fit and little or negative transfer for held-out domains in these three diagnostics. It does not validate the Gaussian or linear-tilt assumptions of Theorem7.1′, measure its oracle floor, or exclude other predictors. The practical coverage explanation remains empirical. The retained D2 summaries reproduce the displayed algebraic noise correction. Independent reconstruction of the underlying ridge predictions is unavailable because gradient/fold sufficient statistics were not retained.
+
 - Borrowing hurt in REV (K10). There the "weak" devices are the data-rich clients, so predicting their lower blocks
   replaces real coverage by others with an imperfect prediction. The cross-fitted guard of Prop 7.4 is implemented in
   `kill/k10_offset.py` and `kill/wp2_scheme.py`; its test is WP2a in WORKLOG.

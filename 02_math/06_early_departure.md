@@ -1,14 +1,5 @@
 # 06 — Unique data on a weak node that leaves early
 
-> **Audit errata (2026-10-25; `AUDIT (2)/AUDIT/01_math_ledger.md`, IDs A06-*).** Scoped statements that replace the
-> stronger wording below. Taken from the audit's ledger and checked against the derivations here.
-> - **Prop 6.2.** The prediction error is the snapshot estimation error *plus* the integrated Hessian-approximation
->   error. The displacement-only bound applies only when the stored snapshot gradient is exact.
-> - **Prop 6.3.** For fixed τ², P and κ > 0 with P ≤ τ², `‖θ − θ_snapshot‖ ≤ sqrt(D(τ² − P)/κ)` is sufficient, not
->   necessary, for ω_k ≥ π_k/2. Changing uncertainty estimates void an unconditional "lifetime" reading.
-> - **§6.9.** Curvature and exit-summary memory worked on the favourable diagonal toy but did not retain the unique
->   departing domain in the small-net experiments. That does not show such methods can work *only* near diagonal
->   curvature.
 
 **The case.** Client k holds data nobody else has, runs on weak hardware (few steps, top layers only,
 noisy), and leaves **for good** after a few rounds. The PS demands that "training stays stable when
@@ -61,27 +52,22 @@ the part of the curvature along the client's path that diag(h) does not explain.
 d_k(θ) = r_k ‖θ − θ̃_k‖² / D             (staleness variance; was q_k‖θ − θ̃_k‖²/D)
 ```
 
-**Proposition 6.2 (error of the two memories).** With `H̄ = ∫₀¹ ∇²F_k(θ̃ + s(θ−θ̃))ds`:
-- first-order: `∇F_k(θ) − m_k = H̄(θ − θ̃)`, so `‖·‖ ≤ L‖θ − θ̃‖`;
-- second-order: `∇F_k(θ) − ĝ_k(θ) = (H̄ − diag h)(θ − θ̃)`, so
-  `‖·‖ ≤ (‖∇²F_k(θ̃) − diag h‖ + L₂‖θ − θ̃‖/2)·‖θ − θ̃‖` (L₂ = Hessian Lipschitz constant).
-
-The diagonal model removes the error from the diagonal of the Hessian. It is exact for diagonal quadratics
-and helps most when the Hessian is diagonally dominant in the core coordinates. Orthonormal SVD-aligned
-bases plausibly push it that way, but that is **conjecture, untested**.
-
-**Proposition 6.3 (protected radius).** For a departed client with post-update variance P,
-`λ_k(θ) = τ²/(τ² + P + κ‖θ − θ̃‖²/D)`, with κ = q (first order) or r (second order). Its vote stays
-≥ half of π_k while
+**Proposition 6.2 (memory error including snapshot uncertainty).** Put δ=θ−θ̃ and e₀=∇F_k(θ̃)−m_k. The fundamental theorem of calculus gives
 
 ```
-‖θ − θ̃_k‖² ≤ D (τ² − P) / κ.
+∇F_k(θ) − m_k = e₀ + H̄δ
+∇F_k(θ) − ĝ_k(θ) = e₀ + (H̄ − diag h)δ.
 ```
 
-So second-order memory enlarges the radius in which a departed client is still represented by
-**√(q/r)**. When r ≪ q (curvature mostly diagonal), the client is effectively never forgotten; when the diagonal
-model is poor (r ≈ q), it degrades gracefully to the first-order behaviour. The client measures r
-itself, so this switch is automatic and needs no tuning.
+Thus the first-order norm is at most ‖e₀‖+L‖δ‖; with an L₂-Lipschitz Hessian the second-order norm is at most
+`‖e₀‖ + (‖∇²F_k(θ̃)−diag h‖ + L₂‖δ‖/2)‖δ‖`.
+The displacement-only bounds require an exact snapshot. Diagonal quadratics remove curvature approximation error, but not snapshot error.
+
+**Proposition 6.3 (sufficient protected radius).** For fixed τ²,P and κ>0 with P≤τ²,
+`λ_k=τ²/(τ²+P+κ‖δ‖²/D)`. Since ω_k≥π_kλ_k, solving λ_k≥1/2 gives
+`‖δ‖≤sqrt(D(τ²−P)/κ)`. This is sufficient, not necessary: the pooled component can also protect ω_k.
+For the same P and τ², replacing positive q by positive r scales this sufficient radius by sqrt(q/r).
+Changing estimates of P,τ² or κ invalidate an unconditional lifetime interpretation. If κ=0 and P≤τ² the bound holds at every displacement; P>τ² yields no radius from this argument.
 
 ## 6.4 Getting more information out *before* it leaves (policy layer)
 1. **Exit summary.** A device that knows it is leaving (battery, unplugging, user opt-out) uploads one last
@@ -148,4 +134,4 @@ the constitution is now actually enforced for the departed client.
 `03_chorus.md`.** It keeps the departed node's data better than FedAvg/FedNova and avoids MIFA's collapse, but it
 still loses most of the fit, and Thm 1's floor decays. The remedy that works on the small net is a
 **function-space exit summary** plus the server acting as a virtual client, at the costs listed in §6.8.
-Curvature-corrected memory only works when the Hessian is near-diagonal (toy).
+Curvature and exit-summary memory worked on the favorable diagonal toy but did not retain the unique departing domain in the recorded small-net experiments. These results do not establish that such methods can work only near diagonal curvature.

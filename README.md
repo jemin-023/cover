@@ -5,34 +5,20 @@ meaningfully (R2), training survives dropout (R3), and a data-rich device can't 
 
 **Hand-over document: `SUBMISSION.md`.** Lab notebook with every number and the claims scoreboard: `WORKLOG.md`.
 
-## Status (2026-10-25)
-- **Proposed scheme: COVER** = FFA-LoRA (frozen gradient-SVD A, train B) + FedNova-uniform aggregation + a tuned server
-  optimizer + **equal-compute full-depth steps for weak devices**; memory-bound devices use activation checkpointing
-  (0.52·s full-depth steps on GPT-2, measured). Cross-block borrowing was tested and is not recommended: it is optimal
-  in theory, but inert or adapter-dependent in practice. Spec: `03_design/algorithm_spec.md`.
-- **Theory** (`02_math/07_coverage_floor.md`, checks `code/check_07_coverage.py`, all PASS; revised 2026-10-25 after an
-  independent audit, `AUDIT (2)/`):
-  - the coverage floor at a fixed θ (Thm 7.1): a rule that fuses a block only from the clients that train it cannot
-    fit weak devices' data in the lower layers (offset part for any estimator; with the mean, Gaussian minimax);
-  - through training (Thm 7.1s): under block-separable heterogeneity, no rule at all can, at any round, whatever the
-    server optimizer. Without separability a per-block rule can leak information through the trajectory (Remark 7.1b).
-    On GPT-2, cross-domain heterogeneity is not separable, but the cross-block link does not transfer to an unseen
-    domain (D2, `SUBMISSION.md` §5.11);
-  - its all-rules version (Thm 7.1′), conditioning on every block the client trains;
-  - borrowing (Thm 7.2) with a finite-sample guard (Prop 7.4);
-  - the equal-compute crossover with the correct heavy-ball horizon (Props 7.3, 7.5).
-- **Experiments**: numpy small nets (10–20 paired seeds, pre-registered; `SUBMISSION.md` §5.1–5.7) and GPT-2 small
-  with PEFT FFA-LoRA (LM1 §5.8: a conditional win; measured step cost §5.9; LM2 §5.10, report clipping: a
-  significant win in the cross-domain world, −0.116 nats 9/10, still ≈ +0.02 where heterogeneity is low).
-- **CHORUS** (the 2026-10-21 proposal, empirical-Bayes aggregation with memory) is a negative result: a tuned
-  FedNova + server momentum ties or beats it (E18, E19, C1). It remains a baseline (`02_math/03`, `code/chorus.py`).
-- The Flower wiring (`SUBMISSION.md` Appendix A) is proposed and untested; the GPT-2 runs use plain PyTorch.
+## Status (2026-10-26, audit corrections applied)
+- COVER uses FFA-LoRA, FedNova-uniform aggregation and a tuned server optimizer, reallocating weak-device work to full-depth steps under a cost model. LM2 clips each layer-block report at twice the reporter median norm before aggregation.
+- The static floor separates a distribution-free independent-offset bound from a Gaussian minimax mean-estimation term. Sequential results require independent/exogenous allowed-gradient observations and initialization, plus block-separable perturbations or Gaussian linear tilts as specified in `02_math/07_coverage_floor.md`. A positive time-uniform floor needs a positive covariance lower bound along the trajectory. These are conditional results, not a universal GPT-2 impossibility theorem.
+- Stored LM2 X results reproduce: mean difference −0.115863 nats, 9/10 wins, paired t p=.012937. M1–M3 and M7 pass; M4–M6 fail. S1/H worsen. Reach-sketch wins 10/10 on the final metric but has one threshold blow-up (seed 75); checkpointing has three in ten.
+- Step-0 heterogeneity is exploratory, not a validated deployment switch. D2 shows poor transfer of the tested predictor across held-out domains; it does not establish an oracle floor or exclude other predictors. Its underlying gradient/fold data were not retained.
+- Measured T4 top/full FLOPs=.699915 versus .703546 allocated (about .52% excess before crashes/setup). Checkpointed full depth has lower incremental peak memory in the measured configurations, not a guarantee for every device. Its GPT-2 training result is unstable.
+- CHORUS remains a negative result against tuned FedNova. Flower wiring is proposed and untested.
+- `AUDIT_FIXES.md` records applied corrections, validation, and unresolved evidence. The independent audit is in [`AUDIT/recheck_2026-10-26/`](AUDIT/recheck_2026-10-26/CURRENT_STATUS.md); its original verdicts describe the pre-fix commit.
 
 ## Start here
 1. `SUBMISSION.md`: summary, method, R2/R3/R4 numbers, theorems, results, claims, novelty, limitations, how to reproduce.
 2. `WORKLOG.md`: what worked and what didn't, newest first.
 3. `02_math/07_coverage_floor.md` (current theory) and `02_math/02_failure_modes.md` (quiet dominance: FedAvg's effective
-   weights are ≈ quadratic in data share).
+   weights are quadratic in data share only when local steps are proportional to data size).
 
 ## Layout
 ```

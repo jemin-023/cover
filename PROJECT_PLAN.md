@@ -166,10 +166,12 @@ Notation, for round t. S is the set of clients that report. For client i in S: n
 **Step 2: cap.** Let `κ = γ / |S|` with `γ ≥ 1`. Define
 
 ```
-c_i = min(λ · p_i , κ),   where λ ≥ 0 is the unique scale with  Σ_{i∈S} c_i = 1
+c_i = min(λ · p_i , κ),   where λ ≥ 0 is a scale satisfying  Σ_{i∈S} c_i = 1
 ```
 
 Equivalent iterative description: clip every client above κ to κ, redistribute the removed weight proportionally among unclipped clients, and repeat until nobody exceeds κ (at most |S| passes). Existence: |S|·κ = γ ≥ 1, so a solution always exists, including under dropout. (A *fixed* cap such as "30%" would be infeasible with fewer than 4 reporters, which is why γ is relative.)
+
+For positive p and gamma>=1 the capped weight vector is unique. The multiplier need not be unique when gamma=1. Apply the cap to the specified reporting set; pre-capping the full population and renormalizing later is a different rule.
 
 **Step 3: normalized update.**
 

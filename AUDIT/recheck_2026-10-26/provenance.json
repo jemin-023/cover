@@ -1,0 +1,19 @@
+{
+  "remote": "https://github.com/jemin-023/iitb-cover-fedlora",
+  "head": "5bbb1ae2357adb14e6724356566a4c43f96995ca",
+  "retrieval": "Fresh clone under AUDIT because the original downloaded directory has no .git; originals preserved.",
+  "log": "5bbb1ae 2026-10-25T22:44:41+05:30 Verify references.bib against primary sources: 54 verified, 11 fixed, 0 not found\nc99eb20 2026-10-25T22:25:04+05:30 Hand-off for the next session: run COVER through Flower with an equivalence test against LM2\n851c5e8 2026-10-25T22:13:46+05:30 SUBMISSION 5.10: update pre-registration and deviation commit hashes after message cleanup\n172a38d 2026-10-25T22:06:36+05:30 LM2 complete: WIN in X only; honest sketch 10/10 (M7 met); checkpointed variant 3/10 blow-ups (M6 not met)\nbeb5a8e 2026-10-25T21:30:19+05:30 LM2: laptop share complete (H, sketch seeds 70-74); checkpointed arm 8/10 on Kaggle\n25199b5 2026-10-25T21:01:53+05:30 LM2: X, S1, H complete â€” WIN in X only (M1-M3 met; M4, M5 not met); write-up drafted\nf60f910 2026-10-25T19:14:25+05:30 LM2: Kaggle resumed on a fresh box, contingency cancelled unused; laptop stall restarted\nc06d430 2026-10-25T18:43:43+05:30 analyze_lm2: apply the contingency precedence rule (lm2e when complete, else lm2eL; never mixed per world)\nfaa6278 2026-10-25T18:42:52+05:30 LM2 contingency: Kaggle unreachable since 18:26; queue its remaining work on the laptop\nf9a7107 2026-10-25T17:50:29+05:30 LM2 world X complete (Kaggle): M1-M3 met, one blow-up (M5 not met); H tuning under way\nd3a9e61 2026-10-25T17:49:02+05:30 LM2: split the sketch ablation by seed across laptop and Kaggle; tunnel renewal script\n31a0c3e 2026-10-25T17:31:42+05:30 LM2 protocol deviation: world H and the sketch ablation move to the laptop GPU\nea2e604 2026-10-25T17:03:52+05:30 D2 replicated: GPT-2 cross-domain heterogeneity is not block-separable, but does not transfer\n492f120 2026-10-25T16:34:38+05:30 D2 separability diagnostic (GPT-2, world X, seed 60, start point) and LM2 tuning results\nb6c8064 2026-10-25T15:40:18+05:30 Verify and fold in the independent audit; sequential coverage floor under separability\n7848265 2026-10-25T15:21:46+05:30 LM2 pre-registration (report clipping, seeds 70-79) and measured GPT-2 step costs\nd9504fc 2026-10-25T02:47:43+05:30 LM1 complete on GPT-2 small: X win (G1-G3), S1/H not harmless (G4, G5 fail)\n0c00a09 2026-10-25T01:00:11+05:30 LM1 progress: worlds S1 (Kaggle 2xT4) and H (laptop) tuning under way\n5586c14 2026-10-25T00:17:50+05:30 LM1 world X on GPT-2 small: pre-registered G1-G3 met, with caveats\nf964e10 2026-10-24T22:32:41+05:30 COVER: federated LoRA where weak devices reach every layer\n",
+  "lm2_result_history": "172a38d 2026-10-25T22:06:36+05:30 LM2 complete: WIN in X only; honest sketch 10/10 (M7 met); checkpointed variant 3/10 blow-ups (M6 not met)\nbeb5a8e 2026-10-25T21:30:19+05:30 LM2: laptop share complete (H, sketch seeds 70-74); checkpointed arm 8/10 on Kaggle\n25199b5 2026-10-25T21:01:53+05:30 LM2: X, S1, H complete â€” WIN in X only (M1-M3 met; M4, M5 not met); write-up drafted\nf9a7107 2026-10-25T17:50:29+05:30 LM2 world X complete (Kaggle): M1-M3 met, one blow-up (M5 not met); H tuning under way\n31a0c3e 2026-10-25T17:31:42+05:30 LM2 protocol deviation: world H and the sketch ablation move to the laptop GPU\n",
+  "7848265": {
+    "snapshot": "prereg_7848265.md",
+    "ancestor_of_head": true
+  },
+  "31a0c3e": {
+    "snapshot": "prereg_31a0c3e.md",
+    "ancestor_of_head": true
+  },
+  "d3a9e61": {
+    "snapshot": "prereg_d3a9e61.md",
+    "ancestor_of_head": true
+  }
+}

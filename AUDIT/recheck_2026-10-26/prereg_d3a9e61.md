@@ -1,0 +1,1418 @@
+# WORKLOG — what worked, what didn't
+
+Running lab notebook. **Newest entry on top.** Every entry: what was tried → result (numbers) →
+verdict (WORKED / DIDN'T / MIXED) → what it changes. Raw outputs live in `code/results/`.
+
+Ground rules (from the user):
+- Until 2026-10-24: no big-model training; toy problems and small nets only. Lifted on 2026-10-24 for real-scale
+  validation on GPT-2 small (sessions 2026-10-24 (c) and 2026-10-25). The laptop GPU stays free; LM runs go to Kaggle.
+- The math is the deliverable; experiments only need to confirm or refute it.
+- From 2026-10-25: every pre-registration is committed to git before its run is launched.
+
+---
+
+## Scoreboard (current state of each claim)
+
+| # | Claim | Status | Evidence |
+|---|-------|--------|----------|
+| C1 | FedAvg-LoRA error = weighted cross-covariance `Σ p_k (B_k−B̄)(A_k−Ā)` | ✅ verified (exact identity) | E1 |
+| C2 | "Quiet dominance": FedAvg effective weights ∝ `τ_k ρ_k` (ρ_k already contains p_k; the old `p_k τ_k ρ_k` counted p twice — audit A02-T2) (≈ quadratic in data share when τ_k ∝ n_k) | ✅ verified analytically + in toy (0.82 weight from 0.50 data); first order only | E1, E3 |
+| C3 | Uniform weights alone do **not** fix dominance (step-count bias remains) | ✅ toy: FedAvg-unif still gives 0.62 to the strong client | E3 |
+| C4 | EB weights = Donahue–Kleinberg fine-grained optimal weights | ✅ exact (1e-17) | E1 |
+| C5 | Influence ceiling: a client's weight saturates as its data → ∞ | ✅ closed form matches (0.4028) | E1 |
+| C6 | EB is MMSE for the π-target under the hierarchical model | ✅ for the *Gaussian* model (posterior mean, flat prior); with moments only it is the best linear unbiased rule (audit A03-T3.1, A04-T2). Monte Carlo: 0.263 vs 0.274 (fixed effects) vs 0.312 (naive) | E1 |
+| C7 | Memory is essential (without it, participation bias returns) | ✅ toy: CHORUS-noMem ≈ FedNova-π (dist 1.25 vs 1.21); small net: worst 0.298 vs 0.327, xent 2.038 vs 2.004 | E3, E5, E8 |
+| C8 | CHORUS hits the target weights π and beats MIFA on accuracy + stability | ✅ toy v3: dist 0.269 vs 0.353, jitter 0.059 vs 0.258, fitted weights ≈ π | E5 |
+| C9 | Staleness-aware memory reduces outage shock vs MIFA | ✅ toy v3: 0.82 vs 3.38 (late), 2.72 vs 4.10 (early) | E5 |
+| C10 | Optimizer-aware noise factor `c = η_eff μ/2` improves on per-round EB | ⚠️ **not shown** — tied on the toy; on the small net c saturates at 1, so the test is vacuous | E5, E8 |
+| C11 | Departed clients are forgotten gracefully | ❌ **not observed** — slow late-stage motion keeps stale memory accurate, so CHORUS behaves like MIFA (2.46 vs 2.53 to the remaining-client target) | E5 |
+| C12a | FedIT error grows with local steps on a nonlinear net | ✅ 3.2% → 8.3% → 12.4% (τ = 5/20/50) | E6a |
+| C12b | Exact aggregation improves accuracy | ❌ not on the small net (FedEx ≈ FedIT); core trails LoRA r=4 on capacity. **Capacity gap closed** by FFA-grad (B trainable, A = gradient-SVD basis): exact *and* ≥ FedIT (0.484 vs 0.480 at τ=50) | E6a, E16 |
+| C12c | CHORUS beats baselines on the target objective on a nonlinear net | ⚠️ **superseded by C22**: ✅ vs baselines *without* a server optimizer (best xent, worst-client acc, jitter; E6b, 3 seeds). Against FedNova + tuned server momentum it only ties on xent and loses worst-client | E6b, E18 |
+| C13 | Influence factorisation / ceiling / BLUP form / dropout perturbation bound | ✅ exact (1e-17) and bound ratio ≤ 0.83 | E7 |
+| C14 | Excess-risk identity; misweighting ≤ 2 × delegated mass | ✅ 1e-15; ratio ≤ 0.84 | E9 |
+| C15 | Non-convex convergence with a vanishing floor (Thm 5) | ⚠️ proof sketch only, not checked line by line | — |
+| C16 | Weak node with **unique** data leaving **early for good** keeps its data fitted | ❌ plain CHORUS (0.282 vs 0.327 had it stayed); MIFA catastrophic. ❌ curvature memory, ❌ Laplace exit summary on the small net (✅ only on the diagonal toy). ⚠️ per-client τ_k² is a trade-off. ✅ **function-space exit memory** (0.387, best F_π), at a cost to others (−4 to −8 pts), privacy and exit compute | E10–E13 |
+| C17 | CHORUS's gain comes from the estimator, not just the constitution | ⚠️ holds only with plain SGD at both ends: same capped π, CHORUS beats A5 (10 paired seeds, S2: worst +0.006 8/10, xent −0.060 9/10, jitter −0.024 9/10; 3-seed E14 gap was larger). Against A5 + server momentum: worst +0.011 (9/10) but mixture −0.008 (0/10) | E14, E17, E18 |
+| C18 | Fairness-oriented aggregation is harmless when clients are IID | ✅ all 9 arms within 0.6 pts (seed sd ≈ 1 pt); CHORUS has the lowest jitter. **3 seeds only**, no server-optimizer arms | E14 (S1) |
+| C19 | Step normalisation always helps the weak | ❌ **reversed compute** (data-rich client = weakest device): FedAvg's compute bias accidentally rebalances, and step-norm (A4/A5) *cuts* worst-client acc 0.365 → 0.300 | E14 (REV) |
+| C20 | CHORUS's advantage survives a local Adam solver | ❌ **mostly not**: Adam erases update magnitude (sign-like steps), FedNova's noise problem disappears, CHORUS ≈ FedNova-unif (10 seeds: all paired diffs within noise) | E15, E17 |
+| C21 | Local SGD + server Adam rescues CHORUS | ❌ server Adam **hurts** CHORUS (xent +0.06 to +0.09, 10/10 seeds) but **rescues the baselines** (FedNova jitter 0.256 → 0.026). Best-vs-best: CHORUS (SGD/SGD) still has the lowest F_π (−0.04 to −0.05, 9–10/10) but *loses* worst-client acc (−1.2 to −1.6 pts) and jitter to FedNova + server Adam | E17 |
+| C22 | CHORUS beats a properly tuned simple baseline on the small net | ❌ **not in steady state.** FedNova + server momentum (β 0.5, tuned on held-out seeds) ties CHORUS on F_π (S2 +0.010, REV −0.002) and beats it on worst-client acc by ~2 pts (S2 2/10, REV 0/10 seeds for CHORUS). Still untested: long outages and departure, where CHORUS's memory differs most from momentum | E18 |
+| C23–C31 | coverage floor, borrowing, equal-compute coverage; CHORUS/IPW/DR/OFS negatives | see *Session 2026-10-22 (b) summary* below | `02_math/07`, K1–K10, E19, C1 |
+| C28′ | Equal-FLOP full-depth steps lower F_π in every heterogeneous world (supersedes C28) | ✅ **pre-registered WIN** on fresh seeds 20–39: cross-world −0.107, 20/20, t p 5.5e-8; every world ≥ 18/20; mixture up; S1 harmless | C2 |
+| C32 | The gain is coverage, not step count or extra compute | ✅ deep beats top-half (same steps) 20/20 and top-double (2× compute) 20/20; full depth at 2× compute adds only −0.005 | C2 K-a/b/c |
+| C33 | Why C1 missed in L | ✅ diagnosed: smaller real effect (one weak client left to cover), bar had 62 % power; C2 meets it | D1, C2 |
+| C34 | Thm 7.1′ all-rules floor; precise lower-bound class | **proved** after the 2026-10-25 fix: condition on *every* block the Out client trains (Σ_{b\|O_k}); top-only devices unchanged. Holds through training for Gaussian linear tilts. [6], [7] verified | WP4, audit |
+| C35 | Finite-n plug-in borrowing risk (1−R²)(n−1)/(n−r−1); guard "borrow iff R² > r/(n−1)" | **proved** (reduction to Belkin–Hsu–Xu); [5] verified | WP4 |
+| C36 | Heavy-ball horizon R_HB; crossover at R_HB = R*; at fixed α_eff momentum lengthens R by < 1 round (R = 2/(α_eff h) − (1−β)/(1+β); "does not lengthen" was wrong, audit A07-P7.5) | **proved**; [4] verified; **corrects** the 2026-10-22 "momentum makes R large" claim | WP4 |
+| C37 | Top-only training gives the compute-rich devices the whole lower-block objective (5th quiet channel) | ✅ measured (S2: client 0 0.39, weak 0 in lower blocks; deep: weak 0.22 everywhere) | R4 |
+| C38 | Optimizer-invariant pooling (I4) beats FedNova + momentum | ❌ KILLED (toy K13) | WP6 |
+| C39 | The whole scheme (FFA + FedNova-unif + momentum + deep) beats the tuned FedNova baseline on F_π in every heterogeneous world, mixture up | ✅ **pre-registered H7 MET**: −0.11 to −0.16, 10/10 each; also beats CHORUS, MIFA, A5, FedAdam, naive FedAvg 10/10 | WP2b |
+| C40 | Guard (cross-fitted R² > 0) removes borrowing's REV harm, keeps its worst-client gain | ✅ H5 MET on the core testbed; arm remains a TRADE-OFF (F_π +0.04–0.09) | WP2a |
+| C41 | Borrowing on plain FedNova helps (incl. memory-bound device) | ❌ NO BENEFIT (H6, H8): inert | WP2a, WP2b M |
+| C42 | Guarded OFS borrowing helps a memory-bound device on the FFA adapter | ❌ H8′ NOT MET (worst +0.1, F_π +0.035) → borrowing dropped from the scheme | WP2b M2 |
+| C43 | Coverage gain grows with lower-layer heterogeneity on a 6-layer net, vanishes and is harmless without it | ✅ pre-registered P1–P4 MET (Spearman 0.94 dose, 0.81 τ_low²); magnitude ≈ ⅓ of the 3-layer net's | WP3 |
+| C44 | The lower-block slack (Prop 7.6) predicts the gain | ❌ Q2 NOT MET (Spearman −0.02, 6-layer); identity itself only roughly aligned (cos 0.66–0.92, residual 0.38–0.80) | WP3b |
+| C46 | Memory-bound devices can get coverage via activation checkpointing at equal expected FLOPs | ✅ **pre-registered H9 MET** (seeds 50–59): F_π −0.03 to −0.08, 8–9/10; but worst-client −1 pt in S2/O (TRADE-OFF on that metric). C3 *simulates* the step budget (checkpointing changes no arithmetic: identical F_π on GPT-2); memory and cost measured on GPT-2 (C53) | C3 |
+| C45 | R2 / R4 measured for the scheme | ✅ R2: weak devices +4.2 pts own accuracy vs +0.8 top-only; R4: data-rich weight 0.82 → 0.30 in every block. R3: inherited | WP2b, R4 |
+| C47 | On GPT-2 small, lower-layer heterogeneity is real: cross-domain τ²_low ≈ 5× τ²_top, ≈ 0 when IID | ✅ Step 0 (X 1.24e-5 vs 2.4e-6; H ≈ X/4; S1 2e-7) | LM1 Step 0 |
+| C48 | Equal-compute coverage lowers F_π on GPT-2 (cross-domain, 10 seeds) | ✅ **pre-registered G1–G3 MET** by the count rule (9/10 each, sign p 0.011, Wilcoxon p 0.042; weak domains −0.23), ⚠️ mean not significant (−0.037, t p 0.52: seed 66 blew up) and strong domains +0.06–0.14 (worst-client worse 10/10) | LM1 X |
+| C49 | FedNova + coverage is stable at LM scale | ❌ short full-depth runs are amplified ≈ τ_eff/τ_k by FedNova; undamped server diverges, damped still blew up on 1/10 seeds | LM1 smoke, X |
+| C50 | Coverage is harmless without lower-layer heterogeneity on GPT-2 | ❌ G4 NOT MET: S1 +0.043 (0/10); H +0.044 (0/10). Cost = forced smaller server step (≈ ⅔) + short-run variance (≈ ⅓), not step count | LM1 S1, H |
+| C51 | Gain grows with lower-layer heterogeneity on GPT-2 | ⚠️ τ ordering ✅; gain X ≫ H ≈ S1 (strict H > S1 fails by 0.001) → a threshold, not a smooth dose | LM1 G5 |
+| C52 | The coverage floor holds *through training* for every per-block rule (old Cor 7.1a) | ❌ **WRONG** (audit A07-C7.1a): the trajectory leaks Out clients' information when curvature and offsets couple the blocks ([7]: 0.067 vs 0.111) | Remark 7.1b, [7] |
+| C53 | Under block-separable heterogeneity, *every* rule keeps the offset floor at every round (Thm 7.1s) | **proved** 2026-10-25; [7] verified (0.1111 attained; ρ = 0.8 → Σ_{b\|t} floor 0.04 attained) | `02_math/07`, [7] |
+| C54 | Equal compute holds on GPT-2 in executed FLOPs; checkpointing fits where top-only fits | ✅ measured: top/full 0.700 (0.704 allocated), top/ckpt 0.521, ckpt memory +742 vs top +797 MiB (T4, 8 × 128) | `bench_cost.py` |
+| C55 | Report clipping removes COVER's LM-scale instability (harmless in H/S1, no blow-ups) | ⏳ LM2 pre-registered and running (seeds 70–79) | LM2 |
+| C56 | GPT-2 cross-domain heterogeneity is block-separable (Thm 7.1s's assumption) | ❌ measured: top-layer offsets predict 83–92 % of lower-layer offsets within a domain; ✅ but ≈ 0 for an unseen domain (residual ≥ 0.91) — exploratory, 3 runs | D2 |
+| — | **3-seed numbers were optimistic** | ⚠️ at 10 seeds, worst-client drops for every arm (CHORUS 0.317 → 0.286, A5 0.301 → 0.267); paired gaps shrink. Treat all 3-seed rows above as indicative only | E17 |
+
+---
+
+## Session 2026-10-25 — independent audit verified; measured step costs; LM2 (report clipping)
+
+### D2 — is GPT-2 client heterogeneity block-separable, as Thm 7.1s assumes? (exploratory; `code/lm/separability.py`, `results/lm/separability.{txt,jsonl}`, Kaggle CPU) → **NO** within a domain; the cross-block link does **not** transfer to an unseen domain
+Each X client's training data was split into 4 shards (20 pseudo-clients). Full-depth B-gradients were averaged over
+two disjoint halves of each shard's minibatches (3 × 8 blocks each). The question: does a pseudo-client's top-layer
+offset (layers 10–11, half A) predict its lower-layer offset (layers 0–9, half B), by kernel ridge across
+pseudo-clients with λ from inner leave-one-out? Error is relative to predicting the fitting mean. "Noise-corrected"
+removes half B's estimated minibatch-noise trace from both terms. Noise in x (half A) only attenuates the fit, so the
+predictable share is if anything understated.
+
+| run | own domain in the fit (hold out 1 shard) | unseen domain (hold out its 4 shards) |
+|---|---|---|
+| seed 60, start point (B = 0) | 0.305 raw / **0.168** corrected | 0.922 / 0.911 |
+| seed 61, start point | 0.339 / **0.151** | 1.194 / 1.234 (worse than the mean; best λ in hindsight 0.948) |
+| seed 60, end of LM1's FedNova run | 0.206 / **0.076** | 0.940 / 0.933 |
+
+- **Not block-separable.** When its domain is represented, 83–92 % of a shard's lower-layer offset is predictable from
+  its top-layer offset. Client differences on GPT-2 are driven by the domain, which shows in every layer. Thm 7.1s's
+  assumption therefore fails in the cross-domain world, and its "every rule" floor does not apply there as stated.
+  Thm 7.1′ applies (Gaussian model): with the cross-block covariance known, the floor per Out client would be only
+  ≈ 8–17 % of the offset part.
+- **But the link is domain-specific.** For a domain no other pseudo-client holds, the fitted map predicts nothing (residual
+  ≥ 0.91). A weak device with unique data — the case coverage targets — cannot be served by cross-block prediction
+  from the other devices. This matches Prop 7.4's interpolation regime (few distinct domains, high-rank heterogeneity)
+  and the WP2 finding that borrowing was inert.
+- **What changes.** The practical barrier for a unique-domain device is non-transferability, an empirical fact
+  measured here, rather than the separability theorem. SUBMISSION §1, §4, §5.11, §8 and `07` §7.6 now say so. Limits:
+  one world, two seeds, start and one end point, 4 shards per client, the top 2 layers as "top".
+
+### AUDIT — a teammate's independent audit (`AUDIT (2)/`, 79-claim ledger) → verified; MIXED (most findings true, a few outdated or overstated)
+The audit read the repository *before* commit d9504fc (its source manifest has no `lm1e_wk00/wk10` files). Each
+finding below was re-derived and reproduced with independent code (scratchpad `verify_audit.py`, then checks
+[1d] and [7]) before anything was changed. Nothing from the audit's `_deps` or scripts was executed.
+
+**True, and changes the headline**
+- **Cor 7.1a (floor through training for every per-block rule) is WRONG.** The audit's two-client quadratic recovers
+  the Out client's lower gradient exactly from lower-block reports (reproduced: squared error 1.6e-30 against a
+  static floor of 0.5). It needs offsets correlated across blocks *and* curvature coupling them. **Replaced** by
+  Thm 7.1s: under block-separable heterogeneity, *every* rule (any history, any optimizer) keeps the offset floor at
+  every round. That is a stronger statement than the old one, under a stated assumption, and needs no Gaussianity.
+  [7] confirms both sides: with ρ = 0 every rule stays at 0.1111; with ρ = 0.8 and c = 0.5 a per-block rule leaks to
+  0.067 and any rule reaches the Schur floor 0.040; with c = 0 the per-block rule stays at 0.111.
+- **Thm 7.1 "any estimator" needs Gaussianity** (reproduced: Exp(1)−1 offsets, an unbiased min-based estimator at
+  0.0425 against 0.05). Split: the offset part holds for any estimator under independence alone (0.0425 ≥ 0.04); the
+  mean part is a Gaussian minimax / flat-prior statement, or best-linear-unbiased otherwise.
+- **Thm 7.1′ ignored blocks the Out client does observe** (reproduced in principle: 0.2525 → 0.0025 when a middle
+  block is observed; the audit's own figure, 0.005, did not reproduce under the obvious parameterisation, but the
+  direction does). Fixed to condition on every block O_k the client trains; unchanged for top-only devices.
+- **C3 never executed checkpointing; equal FLOPs and the memory figures were cost models.** Now measured on GPT-2
+  (setup facts below): equal compute holds in executed FLOPs (0.700 vs 0.704), checkpointing costs 0.521 (not 0.343)
+  and fits wherever top-only fits. The memory rule of thumb was wrong (full depth 1.9× top-only, not 6×).
+
+**True, numbers and wording** (all fixed in SUBMISSION, `07`, `algorithm_spec`, README)
+- GPT-2 payload 61,440 → 368,640 floats, not 49k → 295k ("c_proj" matches both projections; `fedlora.py` asserts 3).
+- §3 accuracy gaps 0.20, not 0.22 (0.503 − 0.306 = 0.197; 0.522 − 0.320 = 0.202).
+- Claims row 1 / C2 counted p twice (ρ already contains p).
+- WP3: worst-client accuracy is +0.1 to +1.8 pts; the unique weak device itself loses 0.4 pts (3/10) in IID.
+- Prop 7.6: "identity holds approximately" overstated (relative residual 0.38–0.80).
+- K6: "72–91 %" mixed in an oracle-λ number; fresh draws with the cross-validated λ give 72–80 %.
+- Prop 7.5: at fixed α_eff, momentum *does* lengthen R_HB, by < 1 round (19 → 19.95). `07`'s bound R ≤ 2/(α_eff h) was
+  right; the paraphrase "does not lengthen" in SUBMISSION/C36 was wrong. A wording fix, not the S1 the audit rated it.
+- Overhead table: the memory-bound column still described borrowing; the sketch is not "0 extra gradients".
+- LM1 sketch: weak clients gave full-depth gradients to the FFA sketch, contradicting Appendix A. Same A for both arms,
+  so the comparison is paired, but it is a full backward a top-only device "cannot" do. Tested in LM2 (`--sketch reach`).
+- LM1 statistics: the G1 count rule is met (sign p 0.011, Wilcoxon p 0.042) but the mean is not significant
+  (t p 0.52, seed 66). C3: L's one-sided t p 0.096; S2/REV/O sign p 0.055. Labels were per the rule; now reported.
+- Stale text: "no large-model training" (README, WORKLOG ground rules), claims row "τ_low² unverified (no big-model
+  runs)", duplicate claim numbers 17–19, §5.6 "Not shown".
+- `check_identities.py` and `check_07_coverage.py` never exited non-zero on a FAIL. Both now do; [4b] now tests the
+  corrected horizon statement instead of the vacuous ≤ 20.
+
+**Outdated or overstated in the audit**
+- "H/S1 LM1 confirmatory training not completed": outdated. All 10 seeds × both arms are in `lm1e_wk00/wk10.jsonl`.
+- "Equal FLOPs not demonstrated" (D-cost) was right at the time; it now holds to 0.6 % on GPT-2.
+- The audit's replacement for Cor 7.1a ("drop the sequential floor") was more conservative than needed: Thm 7.1s
+  restores it under a stated assumption.
+
+**Accepted, not fixable after the fact**: the historical timing of pre-registrations cannot be authenticated (rule
+from now on: commit before launch); most E1–E16 kept rounded summaries only. **Not acted on**: ~20 imprecision
+findings in the CHORUS-era notes `02`–`06` (a dead method) get an errata block in each note instead of a rewrite.
+Bibliography metadata (65 entries unverified by the audit) is still unverified.
+
+### Setup facts measured before the LM2 pre-registration (Kaggle 2×T4, fp16 autocast, no compile)
+- **Step cost, executed** (`code/lm/bench_cost.py` → `results/lm/bench_cost.{jsonl,log}`; torch FlopCounterMode,
+  peak memory above the resident model, median wall clock; batch 8 × 128 = the LM1 step):
+
+  | step | GFLOP | peak activation memory | ms (T4 fp16) |
+  |---|---|---|---|
+  | top-only (top 2 of 12 layers) | 366 | +797 MiB | 58.7 |
+  | full depth | 523 | +1518 MiB | 89.8 |
+  | full depth + activation checkpointing (all 12 blocks) | 704 | +742 MiB | 119.5 |
+  | FFA sketch, one client (dense base-weight gradient, once per run) | 639 | +1608 MiB | 95.9 |
+
+  Ratios: top/full FLOPs **0.700** (analytic 0.704), wall clock 0.654 (T4) vs 0.751 (laptop, LM1). top/ckpt FLOPs
+  **0.521**, wall clock 0.491. At batch 4 × 512 (the shape of the old rule-of-thumb): top +1503, full +2791, ckpt
+  +1400 MiB (rule of thumb: 0.23 vs 1.4 GB). The 50k-vocab logits dominate top-only memory, so checkpointed full depth
+  needs *less* activation memory than a top-only step.
+- **Smoke test** (throwaway seed 999, T = 4): COVER-ckpt-clip with real checkpointing and with checkpointing disabled
+  give identical F_π (|Δ| = 0.0). `--sketch reach` runs. Two workers on one T4 take 172 s each for a run that takes
+  75 s alone, so one worker per GPU.
+- No run on seeds 70–79 existed when the protocol below was fixed.
+
+### PRE-REGISTRATION — LM2, report clipping on GPT-2 small (written 2026-10-25 before any LM2 run; committed before launch)
+**Question.** LM1: FedNova amplifies 1–2-step full-depth reports ≈ τ_eff/τ_k ≈ 15×. That forced COVER onto a damped
+server step (H, S1: +0.04 nats, 0/10) and blew up 1/10 X seeds. Does capping each reporter's per-block report norm at
+2× the median norm of the block's reporters (`fedlora.clip_reports`) remove that cost?
+**Testbed.** As LM1 (model, adapters, 5 clients, data, budgets, availability, crashes, T = 40, local lr 0.2/(1+t/20),
+server grid {(1,0), (0.3,0.5), (1,0.5), (0.1,0.9)} tuned per (world, arm) on seeds 100–101 by mean F_π, metric).
+Changed: every run on Kaggle T4s, fp16 autocast with fixed loss scale, no compile; COVER's c = 0.704 as in LM1.
+**Arms.**
+- FedNova-clip, COVER-clip: tuned (tag lm2t).
+- FedNova (unclipped): LM1's tuned steps, not re-tuned (X (0.3,0.5); H, S1 (1,0.5)). It guards against clipping
+  handicapping the baseline.
+- COVER-ckpt-clip (X only): weak clients run ⌊0.521·s + u⌋ full-depth steps with real activation checkpointing of all
+  12 blocks: FLOP-equal to s top-only steps, measured above (wall-clock-equal on a T4 would be 0.491). Uses
+  COVER-clip's tuned X step.
+- Sketch ablation (X only, tag lm2s): FedNova-clip and COVER-clip with `--sketch reach`: weak clients contribute only
+  their top 2 layers to the FFA sketch, so the lower-layer bases come from clients 0–2. Uses the lm2t X steps.
+**Confirmatory seeds 70–79** (fresh). Order: tune X → eval X → tune S1 → eval S1 → tune H → eval H → ckpt → sketch.
+Δ = COVER-clip − comparator, paired over the 10 seeds, nats/token. Diverged runs count as losses.
+- **M1 (primary, X).** Δ vs FedNova-clip on F_π: mean < 0, ≥ 8/10 seeds better, **and** one-sided paired Wilcoxon
+  signed-rank p < 0.05. (LM1's G1 had a count rule only; the audit asked for significance too.)
+- **M2 (strongest baseline, X).** Δ vs unclipped FedNova on F_π: mean < 0 with ≥ 8/10.
+- **M3 (R2, X).** Weak clients' CE (mean of clients 3, 4), Δ vs FedNova-clip: mean < 0 with ≥ 8/10.
+- **M4 (harmless where LM1 failed).** S1 and H: Δ on F_π vs FedNova-clip and vs FedNova, mean ≤ +0.005 in each of
+  the four comparisons.
+- **M5 (stable).** No blow-up in the 30 COVER-clip evaluation runs. Blow-up = any recorded evaluation with F_π above
+  that seed's pretrained F_π.
+- **Verdict.** WIN if M1–M5 all hold. If M1–M3 hold but M4 or M5 does not: WIN in X only, as LM1.
+- **Secondary, reported separately.** M6: COVER-ckpt-clip − FedNova-clip in X, mean < 0 with ≥ 8/10. M7 (lm2s):
+  COVER-clip − FedNova-clip in X with the reach sketch, mean < 0 with ≥ 8/10.
+- Descriptive only: per-client, worst-client (LM1: worse 10/10) and mixture CE, token accuracy, jitter, the tuned
+  steps (can COVER-clip use the undamped ones?), paired t p and a seed bootstrap 95 % interval for every Δ.
+- Not tested: outage/departure worlds, TinyLlama, Flower.
+
+**Protocol deviation (2026-10-25 17:35, before any H or lm2s run existed; user asked to use the laptop to finish
+sooner).** World H (tuning, both clip arms, the unclipped FedNova reference) and the sketch ablation (lm2s) move to the
+laptop RTX 4050 (bf16 autocast, torch.compile), launcher `code/lm/laptop_lm2.sh`, result files `*_wL0.jsonl`. Every
+arm of each comparison stays on one platform, as in LM1 (whose H also ran on the laptop). X, S1 and COVER-ckpt-clip
+stay on the Kaggle T4s, whose launcher is replaced by `kaggle_lm2b.sh` (the same stages without H and lm2s) at the
+next tunnel. Arms, seeds, hyperparameter grid and criteria are unchanged. If Kaggle starts any H or lm2s run before
+its launcher is replaced, those runs are discarded unanalysed; the laptop's are the ones analysed. M5 pools blow-ups
+over both platforms. Status at the time of this note: X evaluated on 9 of 10 seeds for COVER-clip, with one blow-up
+(seed 75), so M5 is already not met.
+*Amendment, 17:55, before any lm2s run existed:* the sketch ablation is split by seed, 70–74 on the laptop
+(`laptop_lm2b.sh`) and 75–79 on Kaggle (`kaggle_lm2b.sh`). Both arms of each seed run on the same platform, so each
+paired difference stays within one platform. This saves about 25 min of wall clock.
+
+---
+
+## Session 2026-10-24 (c) — real-scale validation on GPT-2 small (user lifted the no-big-model rule)
+
+### LM1 SUMMARY (all worlds, 10 confirmatory seeds each; X and H on the laptop, S1 on Kaggle)
+| pre-registered | result |
+|---|---|
+| G1 X: F_π, COVER − FedNova < 0, ≥ 8/10 | ✅ −0.037 (9/10), median −0.093; t p 0.5 (one blow-up) |
+| G2 X: weak clients' CE | ✅ −0.229 (9/10), p 0.02 |
+| G3 X: COVER − top-same | ✅ −0.038 (9/10); top-same ≡ FedNova (±0.002) |
+| **Verdict (G1–G3)** | **WIN in the cross-domain world** |
+| G4 S1: ΔF_π ≤ +0.005 | ❌ +0.043 (0/10, p 3e-9) |
+| G5 dose: τ²_low X > H > S1 | ✅ 1.24e-5 > 3.15e-6 > 2.0e-7 |
+| G5 dose: gain X > H > S1 | ❌ X +0.037 > H −0.044 ≈ S1 −0.043 (H > S1 fails by 0.001) |
+
+**World H** (`lm1_H_analysis.txt`): FedNova tuned to (1, 0.5), mean 2.745; COVER to (0.3, 0.5), 2.784 (its (1,0) and
+(1,0.5) blew up on seed 101: 3.24, 3.44). COVER − FedNova: F_π **+0.044 ± 0.013 (0/10, p 1e-6)**. Every client is
+worse, the weak ones included (+0.049).
+**Naive FedAvg** (data-weighted, plain server, X; 9 seeds on T4, seed 60 on the laptop): F_π ≈ 3.29, barely below
+pretrained 3.314 (FedNova 2.976). The raw 40-step deltas of the data-rich client dominate and overshoot.
+
+**What LM1 says about COVER on a real LM.**
+1. The premise holds. Lower-layer heterogeneity is real and dominant on GPT-2 with cross-domain clients (τ²_low ≈ 5×
+   τ²_top), and coverage turns it into large gains for the weak devices' domains (−0.16 to −0.30 nats, 9/10).
+2. The *gain* is real only above a heterogeneity threshold: X yes; H (¼ of X's τ²) no. Prop 7.3 predicts this
+   structure: a crossover in τ_low².
+3. The *cost* is not the one the theory models. Prop 7.3 prices fewer top-layer steps, which costs nothing here
+   (top-same ≡ FedNova). The real cost is that FedNova amplifies 1–2-step full-depth reports ≈ τ_eff/τ_k into sharp
+   lower layers. COVER then blows up at server steps the baseline uses freely: (1, 0.5) is FedNova's best in H and
+   S1, worth ≈ 0.035. In X, FedNova's own best was the damped step anyway, so COVER paid nothing extra there.
+4. Strong-domain clients lose 0.06–0.14 in X: coverage reallocates shared lower-layer capacity under uniform π. It
+   does not improve every client, as it did on the small nets.
+5. **Cross-hardware check** (X, seed 60 rerun on a T4 in fp16; `results/lm/xhw_wk10.jsonl`):
+   - FedNova: 2.956 on the laptop vs 2.950 on the T4. Precision barely matters for the stable baseline (Δ 0.005).
+   - COVER: 2.832 on the laptop (stable) vs **3.006 on the T4**. It blew up early (4.54 at round 10) and only partly
+     recovered.
+   - So the instability is a **hair-trigger**: the same seed and data blow up or not depending on numerics. X's
+     1-in-10 blow-up rate is a noisy estimate of a probability. The X WIN holds by the pre-registered count but is
+     more fragile than 9/10 suggests.
+6. Next (LM2, proposed): the `-clip` arms (per-block report norm ≤ 2 × median) test whether removing the
+   amplification lets COVER use the large step, which would remove the H/S1 cost and the X blow-up.
+
+### LM1 world S1 (IID) result (Kaggle 2×T4, fp16, no compile; seeds 60–69; `results/lm/lm1e_wk0{0,1}.jsonl`, `lm1_S1_analysis.txt`) → **G4 NOT MET**
+Tuning: FedNova → (1, 0.5), mean 2.747. COVER → (0.3, 0.5), 2.798; COVER's (1, 0.5) blew up on seed 101 (2.876).
+- **COVER − FedNova: F_π +0.043 ± 0.006, 0/10, t p 3e-9** (bar ≤ +0.005). Every client is worse by +0.041 to +0.045,
+  and token accuracy is −0.5 pts.
+- **Diagnosis (descriptive, tuning seeds 100–101).**
+  - At the same (0.3, 0.5) step, COVER − FedNova = +0.016 (2.798 vs 2.782).
+  - FedNova's own gain from the larger step it can afford is −0.035 (2.782 → 2.747).
+  - So ≈ ⅔ of the IID cost is the stability ceiling on COVER's server step, and ≈ ⅓ is plausibly the variance its
+    amplified 1–2-step lower-layer reports add.
+  - Step count is not the cause: top-same ≡ FedNova in X.
+- Consequence: without heterogeneity, unstabilized COVER is **not harmless** on GPT-2. Fixing the short-run
+  amplification is required, not optional. The `-clip` arms (per-block report norm ≤ 2 × the reporters' median,
+  `fedlora.clip_reports`) are implemented for that test (LM2, not yet pre-registered or run).
+
+### LM1 world X result (seeds 60–69; `results/lm/lm1e_w0.jsonl`, `results/lm/lm1_X_analysis.txt`) → **G1, G2, G3 MET by the pre-registered rule → WIN**, but fragile and a reallocation
+Tuning (seeds 100–101) picked (η_s, β) = (0.3, 0.5) for all three arms. COVER: undamped settings blew up on seed 101
+((1,0) 3.83, (1,0.5) 4.15). CE in nats/token, lower is better; pretrained F_π 3.314.
+
+| arm − FedNova (10 paired seeds) | F_π | weak CE (legal, code) | worst CE | mixture CE | jitter |
+|---|---|---|---|---|---|
+| **COVER** | **−0.037 ± 0.175 (9/10)**, t p 0.5, sign p 0.02, median −0.093 | **−0.229 (9/10)**, p 0.02 | **+0.139 (0/10)** | +0.030 (7/10) | +0.022 |
+| top-same | +0.001 ± 0.002 (3/10) | +0.003 | −0.001 | +0.000 | −0.000 |
+| COVER − top-same | **−0.038 (9/10)** | −0.233 (9/10) | +0.140 (0/10) | | |
+
+Per-client CE, COVER − FedNova: news +0.057 (1/10 better), wiki +0.139 (0/10), dialog +0.078 (0/10),
+**legal −0.304 (9/10), code −0.155 (9/10)**.
+- **G1 MET** (mean < 0, 9/10), **G2 MET** (9/10), **G3 MET** (9/10). By the verdict rule: **WIN**.
+- **The direction transfers to GPT-2.** Coverage gives weak devices a real say. Their domains gain 0.16–0.30 nats,
+  far more than on the small nets.
+- **Not a free gain, unlike the small nets.** Every strong-domain client loses 0.06–0.14 nats on 9–10/10 seeds:
+  the shared lower layers become a compromise across five domains. Worst-client CE (wiki) is worse on 10/10 seeds,
+  and so is worst-client token accuracy (−1.7 pts, 0/10).
+- **Fragile mean.** Seed 66 blew up early (F_π 5.78 at round 10, 3.42 final, jitter 0.135). This is the
+  short-run-amplification instability found in the smoke test, surviving the damped (0.3, 0.5) step. It turns a
+  median gain of −0.093 into a mean of −0.037 (t-test p 0.5). Seed 65 had a smaller early spike (3.34) and recovered.
+- **It is coverage, not step count.** top-same ≡ FedNova to ±0.002: removing 30 % of the weak clients' top-only
+  steps changes nothing, so coverage carries the whole effect (same as small-net C32).
+- Consequence: at LM scale COVER needs a stability fix for short full-depth runs before it is safe to recommend.
+  Candidate (exploratory, not yet run): cap each client's per-block report norm relative to the reporters' median,
+  for all arms. The strong-domain cost is a genuine trade-off of uniform π, to be reported, not fixed away.
+User, 2026-10-24: "its time to break the no big model rule and validate at the scale actually proposed in the PS.
+train gpt 2 or tinyLlama and validate our idea." Hardware: RTX 4050 laptop (6 GB), so GPT-2 small (124M).
+Code: `code/lm/fedlora.py` (harness), `code/lm/prep_data.py` (data), `code/lm/analyze_lm.py` (paired analysis);
+env `.venv-lm` (torch 2.14.1+cu130, transformers 5.20.2, peft 0.21.2); raw results `code/results/lm/`.
+
+### Setup facts measured before the pre-registration
+- **Data** (`prep_data.py`): 5 domains streamed from the HF hub, packed into 128-token GPT-2 blocks, split at the document
+  level: news (cc_news), wiki (wikitext-103), dialog (dialogsum), legal (billsum), code (codeparrot-clean-valid,
+  minified/data files dropped). 2,400 train + 300 test blocks each.
+- **Step cost** (`fedlora.py bench`, fp32 weights + bf16 autocast + torch.compile, batch 8 × 128): top-2-of-12 layers
+  43.6 ms, full depth 58.1 ms → wall-clock ratio 0.751; analytic MAC ratio 0.704 (the LM head's input-gradient is
+  paid by both arms). Peak memory 1.29 vs 2.02 GB (uncompiled): autograd does stop at layer 10 in top-only steps.
+  Two GPU workers in parallel each run 2.1× slower → one worker.
+- **Local-lr probe** (40 SGD steps, one client, seed 100): lr 0.1 works, 0.3 marginal, ≥ 1 diverges.
+- **Pilot** (FedNova top-only, world X, tuning seed 100, plain server, T=60, decay 20; `results/lm/pilot_p1.jsonl`):
+  F_π 2.980 / 2.970 / **2.965** at lr0 0.05 / 0.1 / 0.2 (pretrained 3.297). Curves are flat after round ~30. No COVER
+  run had been made on any seed when the protocol below was fixed.
+
+### PRE-REGISTRATION — LM1, equal-compute coverage on GPT-2 small (written before any COVER run)
+**Testbed.** GPT-2 small, PEFT LoRA r=8 (α=8) on c_attn, attn.c_proj, mlp.c_proj of all 12 layers. FFA-LoRA: A frozen
+at the top-8 input-space singular vectors of the π-weighted base-weight gradient (8 blocks per client, B=0), same A for
+every arm of a seed; B trained from 0 (368,640 parameters). Block = one layer's three B matrices. 5 clients as in the
+small-net protocol: 2000/800/600/400/200 train blocks, 200 test blocks each, local budgets 40/20/10/4/2 SGD steps of
+batch 8, availability 1/.9/.8/.6/.5, mid-round crash 0/5/10/30/30 % (partial work reported; FedAvg drops it). Weak
+clients 3, 4 train the top 2 layers only in top-only arms. Local lr 0.2/(1 + t/20), **T = 40 rounds**. Server:
+per-block FedNova-uniform mean over the clients that trained the block, then heavy ball (η_s, β) from
+{(1,0), (0.3,0.5), (1,0.5), (0.1,0.9)}, tuned per (world, arm) on seeds 100, 101 (mean F_π). Metric: per-client
+held-out next-token cross-entropy (nats/token), mean of the last 4 evals (rounds 25–40); F_π = uniform mean.
+**Worlds.** ρ = fraction of each client's train and test data from its own domain, rest from the 5-domain mixture.
+X ρ=1 (client k = news/wiki/dialog/legal/code; client 4, weak and small, holds code) · H ρ=0.5 · S1 ρ=0 (IID).
+**Equal compute.** c = min(analytic 0.704, measured 0.751) = **0.704**, the choice that gives COVER fewer steps. A
+weak client runs ⌊0.704·s + u⌋ steps (u ~ U(0,1) per round and client, shared across arms), so its expected cost
+equals s top-only steps.
+**Arms.** FedNova (reference: weak clients top-only, s steps) · **COVER** (weak clients full depth, ⌊c·s+u⌋ steps) ·
+top-same (top-only, ⌊c·s+u⌋ steps: COVER's step count without coverage; X only) · FedAvg-n (data-weighted FedAvg,
+top-only, plain server, no tuning; X only, context).
+**Confirmatory seeds 60–69** (fresh; tuning 100–101). Run order: Step 0 → X (tune, eval) → FedAvg-n → H, S1.
+- **G1 (primary).** X: COVER − FedNova on F_π, mean < 0 with ≥ 8/10 seeds better.
+- **G2 (R2).** X: weak clients' CE (mean of clients 3, 4), COVER − FedNova, mean < 0 with ≥ 8/10.
+- **G3 (it is coverage, not step count).** X: COVER − top-same on F_π, mean < 0 with ≥ 8/10.
+- **G4 (harmless without heterogeneity).** S1: COVER − FedNova on F_π, mean ≤ +0.005 nats/token.
+- **G5 (dose).** Mean gain −ΔF_π ordered X > H > S1; Step-0 τ_low² (layers 0–9, at the start point, seeds 60–69)
+  ordered X > H > S1.
+- **Verdict rule.** WIN if G1–G3 hold; G4 and G5 are reported separately. Descriptive only: per-client CE, worst-client
+  CE, mixture CE, token accuracy, jitter, τ² at the end of FedNova training, FedAvg-n.
+- **Not tested here:** outage/departure worlds (R3 is inherited), memory-bound devices (checkpointing), TinyLlama.
+- **Diverged runs** (non-finite CE) count as losses for that arm in the win counts.
+
+**Pre-run finding (smoke test, throwaway seed 999; no protocol change).** COVER with an *undamped* server step blows
+up on GPT-2 (world H: F_π 3.34 → 8.2 in 5 rounds; world X: 11.5 at round 5 with (1,0) and (1,0.5)). Cause, traced per
+client: FedNova scales a client's per-step report by τ_eff = 15.2, so a 1–2-step weak client's *raw* gradient enters
+the server step ≈ 15× amplified. Strong clients' 40-step averages are damped by their own local progress (|y| ≈ 0.06 at
+layer 0 vs 0.41–2.2 for the weak clients). Top-only confines the amplified reports to the top 2 layers, which tolerate
+them; coverage sends them into the sharper lower layers. The pre-registered grid already contains damped settings: X,
+seed 999, F_π at rounds 5/10/15 is COVER (0.3,0.5) 3.44/3.04/2.90 and (0.1,0.9) 3.21/3.09/3.00, vs FedNova
+2.96–3.08 for every setting. So tuning handles it and the protocol stays as written. **Caveat for the write-up: at
+LM scale COVER needs a damped server step; the small nets never showed this.**
+
+---
+
+## Session 2026-10-24 — closing the gaps for a submission package (`NEXT_SESSION_PROMPT_2.md`, WP1–WP7)
+
+### SESSION SUMMARY (final)
+**Bar.**
+- (1) Theorem the strong baseline provably fails: ✅. Thm 7.1, now with a precise class, Thm 7.1′ (all rules), Prop 7.4
+  (finite-n borrowing + guard), Prop 7.5 (heavy-ball horizon, correcting our own earlier claim) and Prop 7.6 (loss
+  units).
+- (2) Novelty: ⚠️ medium. No prior proof of the floor and no prior borrowing for missing blocks across 4 new sweeps. But
+  the proofs are elementary, borrowing is classical statistics, and TimelyFL already prefers depth over local epochs as
+  a heuristic.
+- (3) Implementable with stated overhead: ✅ (`03_design/algorithm_spec.md`).
+- (4) **Pre-registered 10/20-seed win: ✅**.
+  - C2: −0.107 nats across worlds, 20/20, p = 5.5e-8; every world ≥ 18/20; controls prove it is coverage.
+  - WP2b H7: the whole scheme vs FedNova, 10/10 in all four heterogeneous worlds, and lower F_π than every baseline.
+  - WP3: the dose-response holds on a deeper net.
+  - C3 (seeds 50–59): coverage via activation checkpointing also wins on F_π for memory-bound devices (H9), at a
+    −1 pt worst-client cost for 2-step budgets. Deep replicates a third time.
+
+**What failed or was demoted.**
+- Borrowing on plain FedNova is inert (H6, H8 NO BENEFIT).
+- Guarded OFS borrowing is a worst-client TRADE-OFF on the core testbed (H5 met; F_π +0.04–0.09) and does not transfer
+  to the FFA adapter with a memory-bound device (H8′ NOT MET). Borrowing is therefore dropped from the scheme and kept as
+  theory.
+- The loss-unit slack (Prop 7.6) does not predict the gain (WP3b Q2 NOT MET).
+- An early claim was wrong: "momentum makes R large" (corrected by Prop 7.5).
+- So was a pilot claim: "start-point τ_low² barely moves" (corrected in `07` §7.6).
+- R3 is inherited, not ours. Idea I4 is killed. The departure of a unique client is still unsolved.
+- How large τ_low² is on a real LM is unverified (no big-model runs).
+
+**Headline.** In federated LoRA, weak devices that train only the top layers leave a floor that no aggregation rule
+can remove. Spending the same FLOPs on half as many full-depth steps removes it. On the testbeds that lowers the
+target loss by 0.11–0.16 nats (3-layer) and up to 0.05 nats (6-layer, growing with lower-layer heterogeneity),
+against the strongest tuned baseline.
+Code changes this session (none alter earlier runs: E17–E19, K1–K10 and C1 reproduce bit for bit): `harness.run` also
+stores per-client cross-entropy `pcx`; `smallnet.e6b` skips a client whose `alloc` returns 0 steps (no existing alloc
+does).
+
+### C3 — coverage with activation checkpointing at equal expected FLOPs (fresh seeds 50–59; `kill/confirm_c3_ckpt.py`, `results/confirm_c3_ckpt.{txt,json}`, analysis `results/confirm_c3_analysis.txt`) → **H9 MET (WIN by the pre-registered rule)**; worst-client TRADE-OFF in S2/O
+| world | deep-ckpt − FedNova: F_π | mixt | worst | deep − FedNova: F_π (replication) | deep-ckpt − deep: F_π |
+|---|---|---|---|---|---|
+| S2 | **−0.063 ± 0.065 (8/10)** | +0.018 (9/10) | **−0.010 (3/10)** | −0.100 (9/10) | +0.037 (0/10) |
+| REV | **−0.071 ± 0.052 (8/10)** | +0.001 | +0.002 | −0.099 (10/10) | +0.028 (1/10) |
+| O | **−0.077 ± 0.081 (8/10)** | +0.026 (9/10) | **−0.012 (3/10)** | −0.127 (8/10) | +0.050 (0/10) |
+| L | **−0.033 ± 0.074 (9/10)** | +0.008 (8/10) | +0.001 | −0.040 (8/10) | +0.007 |
+| S1 | worst +0.004, mean +0.003 (harmless) | | | | |
+
+- **H9 MET.** A memory-bound device can still get coverage with checkpointing at equal expected FLOPs: F_π −0.03 to
+  −0.08 (8–9/10 in every world), mixture up.
+- **Not in the criterion, reported:** worst-client accuracy *falls* by about 1 pt in S2 and O (3/10). At
+  ⌊0.343·2 + u⌋ steps, the 2-step unique client 4 skips about 31 % of its rounds, so it is fitted less. Against plain
+  deep, checkpointing costs 0.03–0.05 nats of F_π and 2 pts of worst-client accuracy in S2/O.
+- **Third replication of deep** on fresh seeds (50–59): −0.04 to −0.13, 8–10/10.
+- Consequence: for memory-bound devices, **checkpointed coverage is the recommended path for F_π**. For a very small
+  step budget it is a worst-client trade-off. Borrowing (C42) remains not recommended.
+
+### PRE-REGISTRATION — C3, coverage with activation checkpointing at equal expected FLOPs (written before running; `kill/confirm_c3_ckpt.py`)
+Motivation: memory-bound devices (limitation 4; borrowing failed for them). With checkpointing, a full-depth step costs
+about one extra forward: 12.5k + 5.6k = 18.1k MAC/sample vs 6.2k top-only, ratio 0.343. Arm **deep-ckpt**: a weak device
+runs ⌊0.343·s + u⌋ full-depth steps, with u ~ U(0,1) drawn deterministically per (round, client), so expected FLOPs
+equal top-only's exactly. 0 steps means it skips the round. Fresh seeds **50–59**, tuning on 100–102, worlds S2, REV,
+S1, O, L, core adapter (C2's testbed). Arms: FedNova (ref), FedNova+deep, deep-ckpt.
+- **H9.** deep-ckpt − FedNova: F_π mean < 0 with ≥ 8/10 wins in each of S2, REV, O, L, and mixture mean ≥ −0.005 in
+  each. S1 |worst|, |mean| ≤ 0.01. WIN if all hold.
+- **Descriptive.** deep-ckpt − deep (the price of checkpointing at equal FLOPs).
+
+### WP3b — the floor in loss units (Prop 7.6) (`kill/floor_slack.py`, `results/floor_slack_{small,deep}.{txt,json}`) → identity CONFIRMED approx.; Q1 MET (6-layer) / NOT MET (3-layer, L 3/5); **Q2 NOT MET**: the slack does not predict the gain
+Means over seeds 20–24; slack = F_π(train) decrease from re-optimising only the lower blocks (300 backtracking GD steps).
+
+| testbed | slack(top-only) | slack(deep) | seeds slack(top) > slack(deep), per world | cos(∇_low F_π, ∇_low F_Out), top-only |
+|---|---|---|---|---|
+| 3-layer, S2 / REV / O / L / S1 | 0.24 / 0.17 / 0.19 / 0.23 / 0.07 | 0.10 / 0.11 / 0.11 / 0.19 / 0.04 | 5, 4, 4, **3**, 5 of 5 | 0.67 / 0.66 / 0.70 / 0.90 / 0.88 |
+| 6-layer, 8 worlds | 0.19–0.22 | 0.08–0.12 | 4–5 of 5 in every world | 0.85–0.92 |
+
+- **Prop 7.6's identity holds approximately** at the end of top-only training: the lower-block gradient of F_π points
+  along ∇F_Out (cos 0.66–0.92). Neither arm is at a fixed point, though (residual 0.4–0.8).
+- **Q1:** MET on the 6-layer net. NOT MET on the 3-layer net (L 3/5 against ≥ 4/5).
+- **Q2 NOT MET.** Spearman(slack(top) − slack(deep), realised gain): 6-layer **−0.02** (8 worlds), 3-layer 0.70
+  (5 worlds, descriptive). On the 6-layer net the slack difference is about 0.09 nats in *every* world, IID included,
+  where the test gain is 0.
+- **Why (heuristic).** Top-only feeds the lower blocks only 3 of 5 clients' updates. They end less optimised on the
+  training data whatever the heterogeneity, and the train-set slack measures that optimisation backlog. It does not
+  measure heterogeneity that coverage can remove (and in IID, finishing that optimisation does not help the test loss).
+- **Consequence.** Prop 7.6 stays proved as a statement about fixed points, but the slack is **not** a usable predictor
+  of the gain. The measured τ_low² (WP3, Spearman 0.81–0.96) is the better one. SUBMISSION and `07` are corrected.
+
+### WP2b world M, worst-client mode (`kill/wp2_scheme.py m2`, `results/wp2_table_M2.{txt,json}`, `wp2_table_M2_analysis.txt`) → H8′ NOT MET (NO BENEFIT, with a cost)
+FINAL-OFSg (deep for client 3 + guarded OFS+CK) − FINAL-noCK, seeds 40–49, FFA:
+- worst +0.001 (5/10), client 4 +0.008 (7/10), **F_π +0.035 (3/10), mixture −0.018 (2/10)**, jitter −0.007.
+- The worst-client gain of guarded OFS+CK on the core-adapter testbed (WP2a: +1.0 to +3.4 pts) **does not transfer**
+  to the FFA adapter with a memory-bound device. The worst client here is not client 4.
+- **Consequence: borrowing is removed from the recommended scheme.** It stays as theory: Thm 7.2 / 7.1′ (the floor's
+  tightness), Prop 7.4 (finite-n). The evidence is mixed: K6 shows lower-block offsets are predictable (1 − R² =
+  0.09–0.19); C1 and WP2a show worst-client gains on the core testbed at an F_π price; WP2b shows no gain on FFA, with or
+  without OFS.
+
+### WP3 — does the floor matter on a deeper net? dose-response (`deepnet.py run|tau`, `results/wp3_{deepnet,tau}.{txt,json}`, analysis `kill/analyze_wp3.py` → `results/wp3_analysis.txt`) → **all four pre-registered criteria MET**; the gain is smaller than on the 3-layer net
+6-layer MLP 16-48×5-8, FFA adapters, weak clients 3 and 4 train the top two layers. Momentum grid tuned on 100–102;
+seeds 20–29. G = F_π(FedNova top-only) − F_π(deep), positive = coverage helps.
+
+| world (dose_low_dose_top) | G | worst diff | mixt diff | τ_low² start / end (top-only run) | τ_top² end |
+|---|---|---|---|---|---|
+| W0_0 (IID + shared shift) | −0.005 (4/10) | +0.001 | +0.002 | 1.8e-3 / 2.7e-4 | 2.2e-4 |
+| W0_0.15 (top-only differs) | −0.003 (3/10) | +0.007 (9/10) | −0.002 | 2.3e-3 / 4.5e-4 | 6.4e-4 |
+| W0_0.4 (top-only, strong) | +0.003 (6/10) | **+0.011 (9/10)** | −0.004 | 5.0e-3 / 8.7e-4 | 2.4e-3 |
+| W0.1_0.15 | +0.001 (6/10) | +0.010 (9/10) | −0.002 | 2.7e-3 / 4.5e-4 | 8.3e-4 |
+| W0.2_0.15 | +0.010 (9/10) | **+0.018 (10/10)** | −0.002 | 3.2e-3 / 4.9e-4 | 9.3e-4 |
+| W0.3_0.15 | +0.002 (6/10) | +0.011 (9/10) | −0.003 | 3.7e-3 / 5.7e-4 | 1.2e-3 |
+| W0.45_0.15 | **+0.027 (8/10)** | +0.016 (9/10) | −0.005 | 4.9e-3 / 6.5e-4 | 1.5e-3 |
+| W0.6_0.15 | **+0.051 (10/10)** | +0.005 | +0.001 | 6.3e-3 / 7.2e-4 | 2.1e-3 |
+
+- **P1 MET.** Spearman(dose_low, G) = 0.94 over the dose_top = 0.15 series, monotone except W0.3. Spearman(τ_low² at
+  end, G) = 0.81 over all 8 worlds, against a 0.8 bar; with start-point τ it is 0.88. Linear fit
+  G = −0.018 + 51.6·τ_low²(end): the gain turns positive above τ_low² ≈ 3.5e-4. Below that, halving the top steps costs
+  a little, as Prop 7.3's noise term predicts.
+- **P2 MET** (harmless where there is no lower-layer heterogeneity): |ΔF_π| ≤ 0.005 and worst ≥ +0.001 in W0_0,
+  W0_0.15, W0_0.4. **P3 MET** (W0.6: 10/10). **P4 MET** (G(IID) = −0.005 ≤ 0.25·G(W0.6)).
+- **What WP3 shows beyond the criteria.**
+  - **W0_0.4 is the outlier.** A top-only shift creates lower-block τ_low² as large as dose 0.45, but gives no F_π
+    gain. Without it, Spearman(τ_low², G) = 0.96. Gradient heterogeneity that originates on top is not removable by
+    re-fitting the lower layers. This motivates WP3b's slack measure.
+  - The **unique weak client** (client 4) gains in every world, even the top-only ones: worst/c4 +0.5 to +1.8 pts,
+    9–10/10; its xent −0.02 to −0.10, 8–10/10. The others lose a little mixture accuracy (−0.2 to −0.5 pts). Coverage
+    re-balances who the lower layers serve, even where F_π does not move.
+  - **The deep arm has higher jitter in every world** (0–3/10).
+  - **Magnitude.** The largest gain here (0.05 nats) is about a third of the 3-layer net's (0.11–0.16). Lower-layer
+    heterogeneity is a smaller share of the total in this world family.
+- **What it does and does not tell us about real LMs.**
+  - Does: the gain follows lower-layer heterogeneity, vanishes without it, is harmless there, and helps the unique
+    weak client regardless.
+  - Does not: tell us how large lower-layer heterogeneity is in a pretrained LM on real non-IID text. That needs one
+    measurement on a real model, e.g. the slack of Prop 7.6 on held-out client data. Nor does it tell us whether
+    attention-LoRA shares the MLP's structure.
+
+### WP2b world M — client 4 memory-bound (cannot go full depth) (`results/wp2_table_M.json`, `wp2_table_analysis.txt`) → H8 NOT MET (as predicted after WP2a)
+Means over seeds 40–49, FFA:
+
+| arm | F_π | worst | mixt |
+|---|---|---|---|
+| FINAL (deep for client 3, guarded NovaCK for 4) | 1.664 | 0.302 | 0.480 |
+| FINAL-noCK | 1.668 | 0.302 | 0.480 |
+| NovaCKg | 1.721 | 0.305 | 0.477 |
+| FedNova | 1.720 | 0.306 | 0.478 |
+| MIFA | 1.711 | 0.312 | 0.460 |
+| CHORUS | 1.710 | 0.310 | 0.473 |
+
+- **H8 NOT MET.** FINAL − FINAL-noCK: worst −0.000 (4/10), F_π −0.004 (5/10). Guarded FedNova-based borrowing is inert
+  for the memory-bound device, as WP2a's H6 predicted.
+- Coverage of the one FLOP-bound weak device still gives FINAL − FedNova F_π −0.057 (9/10), about a third of the gain
+  when both weak devices go deep (−0.164). This fits Thm 7.1: one of the two Out clients remains.
+- Consequence: **the default scheme for memory-bound devices is plain top-only** (borrowing on FedNova does nothing).
+  The only borrowing that moves the worst client is the OFS-based worst-client mode (WP2a; tested in M as H8′, pending).
+
+### WP2b — the final scheme as one system vs every baseline (FFA adapter, fresh seeds 40–49; `kill/wp2_scheme.py table`, `results/wp2_table.{txt,json}`, analysis `results/wp2_table_analysis.txt`) → **H7 MET**
+FINAL = FFA-LoRA + FedNova-unif + tuned server optimizer + deep; guarded borrowing is inert here, because every weak
+device can go deep. Each arm's server optimizer is tuned on 100–102; "naive" arms have none. Means over 10 seeds:
+
+| world | arm | F_π | worst | mixt | jitter |
+|---|---|---|---|---|---|
+| S2 | **FINAL** | **1.556** | **0.320** | 0.499 | 0.011 |
+| S2 | FedNova + mom (top-only) | 1.720 | 0.306 | 0.478 | 0.016 |
+| S2 | CHORUS / MIFA | 1.710 / 1.711 | 0.310 / 0.312 | 0.473 / 0.460 | 0.007 / 0.006 |
+| S2 | A5 cap + step-norm + mom | 1.754 | 0.292 | 0.502 | 0.006 |
+| S2 | FedAdam | 2.069 | 0.283 | 0.532 | 0.004 |
+| S2 | FedAvg-unif naive | 1.913 | 0.292 | 0.526 | 0.019 |
+| S2 | FedAvg-n naive | 2.176 | 0.282 | 0.532 | 0.027 |
+| S2 | FINAL-cap | 1.638 | 0.305 | 0.514 | 0.020 |
+| S2 | NoWeak (weak devices excluded) | 1.847 | 0.283 | 0.503 | 0.004 |
+| REV | FINAL / FedNova / best other | 1.727 / 1.881 / MIFA 1.866 | 0.327 / 0.326 / 0.322 | 0.463 / 0.443 / 0.444 | 0.028 / 0.007 / 0.001 |
+| REV | FINAL-cap | **1.640** | 0.307 | 0.481 | 0.017 |
+| O | FINAL / FedNova / best other | **1.561** / 1.717 / MIFA 1.710 | 0.319 / 0.307 / 0.312 | 0.500 / 0.482 / 0.476 | 0.012 / 0.012 / 0.003 |
+| L | FINAL / FedNova / best other | **1.682** / 1.794 / MIFA 1.801 | 0.286 / 0.280 / **0.298** | 0.510 / 0.496 / 0.459 | 0.022 / 0.018 / 0.004 |
+| S1 | FINAL / FedNova | 0.959 / 0.969 | 0.656 / 0.650 | 0.666 / 0.663 | 0.006 / 0.003 |
+
+- **H7 MET.** FINAL − FedNova F_π: S2 −0.164, REV −0.154, O −0.156, L −0.113, **all 10/10**. Mixture +0.014 to
+  +0.021 (9–10/10). S1 harmless (worst +0.006, mean +0.003).
+- **FINAL beats every baseline on F_π, 10/10, in every heterogeneous world.** This includes CHORUS (−0.13 to −0.15),
+  MIFA (−0.12 to −0.15), A5 (−0.13 to −0.20) and FedAdam (−0.38 to −0.51).
+  - The one exception is **FINAL-cap in REV** (+0.087, 0/10): there a data-tilted capped π is better for the uniform
+    objective, since the data-rich client is also the weak one. In S2/O/L, FINAL-cap is 0.06–0.09 worse.
+- **Worst client.** FINAL − FedNova +1.4 (7/10) S2, +0.1 REV, +1.1 (6/10) O, +0.7 L. FINAL − A5 +2.8 S2, +2.3 REV
+  (10/10). FINAL − naive FedAvg-n +3.8 (10/10) S2. In L, MIFA keeps the worst (= departed) client better: FINAL − MIFA
+  −1.2 pts (2/10), though MIFA pays −5.1 pts of mixture.
+- **Mixture.** The naive FedAvg arms and FedAdam beat FINAL on mixture by 2.3–3.4 pts in S2/O/L: they serve the
+  data-rich client 0 (0.62 vs 0.52 accuracy). That is the dominance R4 forbids, so it is not counted as a loss.
+- **Jitter.** FINAL's REV jitter is higher (0.028 vs 0.007; 0/10). Same sign as C1/C2. Reported, not in a criterion.
+- **R2 (measured).** Weak devices' own accuracy: FINAL 0.405 vs FedNova 0.371 vs NoWeak 0.363 (S2). Participating
+  top-only buys them +0.8 pts; participating with coverage, +4.2 pts. F_π gain of having the weak devices at all:
+  top-only 0.127 nats (NoWeak − FedNova); with coverage **0.291** nats (NoWeak − FINAL, 10/10).
+- **R3 (measured; mostly inherited).** Outage (O): F_π O − S2 on the same seeds is +0.005 for FINAL and −0.003 for
+  FedNova. The outage barely moves either. Client 4's outage drop is 0.057 for FINAL vs 0.042 for FedNova (from a higher
+  pre-outage level) and 0.018 for MIFA. Departure (L): the departed client's acc +0.7 pts and xent −0.156 (9/10) vs
+  FedNova. **No R3 mechanism of our own:** stability under dropout comes from FedNova's normalisation of partial work and
+  from momentum.
+- **R4 (measured).** Best − worst client gap (S2): FINAL 0.220, FedNova 0.216, A5 0.255, FedAvg-unif naive 0.291,
+  FedAvg-n naive 0.337. Data-rich client 0's accuracy: FedAvg-n naive 0.619 vs FINAL 0.522. Objective weight
+  (`r4_weights.txt`): client 0 goes from 0.82 (FedAvg-n) to 0.30 (FINAL), in every block.
+
+### PRE-REGISTRATION — WP3b, the floor in loss units (Prop 7.6; written before WP3 or any slack result exists)
+`kill/floor_slack.py deep|small`. Rerun the tuned top-only and deep arms (seeds 20–24; 6-layer WP3 worlds and 3-layer
+C2 worlds), keep the final adapters, and measure on the training sets: the lower-block stationarity gap ‖∇_low F_π‖²,
+and the lower-block slack Δ_low (F_π decrease from re-optimising only the lower blocks, 300 backtracking GD steps).
+This is a mechanism measurement on existing evaluation seeds, not a new efficacy claim.
+- **Q1 (Prop 7.6).** In every heterogeneous world, slack(top-only) > slack(deep) on ≥ 4/5 seeds. At the end of top-only
+  training, cos(∇_low F_π, ∇_low F_Out) > 0.5 (the identity ∇_low F_π = Π_out ∇_low F_Out, approximately).
+- **Q2 (the floor predicts the gain).** Across worlds, Spearman(slack(top) − slack(deep), realised test gain G) ≥ 0.7
+  on the 6-layer worlds (8 points). Reported for the 3-layer worlds too (5 points, descriptive).
+
+### PRE-REGISTRATION addendum — world M, worst-client mode (written after WP2a, before any world-M result exists)
+WP2a showed that FedNova-based borrowing is inert, so H8 (FINAL = deep + NovaCKg in M) is expected to fail; it stays
+as registered. Added arm **FINAL-OFSg** = deep for FLOP-bound weak devices + guarded OFS+CK aggregation (FFA adapter,
+world M, seeds 40–49, tuned on 100–102; `python kill/wp2_scheme.py m2`).
+- **H8′:** FINAL-OFSg − FINAL-noCK: worst-client mean ≥ +0.01 with ≥ 8/10 wins. Also report F_π and mixture, where a
+  cost is expected from WP2a (+0.04 to +0.09). If seen, label TRADE-OFF, not WIN.
+
+### WP2a — guarded borrowing (fresh seeds 40–49, core adapter; `kill/wp2_scheme.py guard`, `results/wp2_guard.{txt,json}`, analysis `results/wp2_guard_analysis.txt`) → H5 MET as written (guard removes REV harm) but the arm stays a TRADE-OFF on F_π; H6 NO BENEFIT
+Paired vs FedNova (tuned), 10 seeds:
+
+| arm − FedNova | S2 worst | O worst | L worst | REV worst | F_π S2 / REV / O / L | L mixt |
+|---|---|---|---|---|---|---|
+| OFS+CK (C1's arm) | +0.013 (7/10) | +0.011 (8/10) | +0.029 (8/10) | **−0.011 (3/10)** | +0.095 / +0.115 / +0.094 / +0.112 | −0.024 (0/10) |
+| **OFS+CKg (guarded)** | **+0.014 (8/10)** | **+0.010 (9/10)** | **+0.034 (8/10)** | **−0.000 (3/10)** | +0.075 / +0.043 / +0.086 / +0.084 (1–3/10) | −0.022 (0/10) |
+| OFS alone (attribution) | +0.011 (9/10) | −0.001 (6/10) | +0.034 (8/10) | −0.008 (4/10) | +0.063 / +0.014 / +0.044 / +0.075 | −0.030 (1/10) |
+| NovaCK (FedNova + borrowing) | +0.001 | +0.001 | +0.001 | −0.000 | +0.008 / −0.000 / +0.003 / −0.001 | +0.000 |
+| NovaCKg (guarded) | +0.000 | +0.000 | −0.000 | −0.000 | +0.003 / −0.000 / +0.004 / −0.001 | +0.000 |
+
+- **H5 MET by its pre-registered rule.** The guard keeps the worst-client gain (≥ +0.01, ≥ 8/10 in S2/O/L) and removes
+  REV's worst-client harm (−0.011 → −0.000). It also cuts REV's F_π cost from +0.115 to +0.043. My informal
+  expectation before the run was that it would *not* (the seed-100 diagnostic had the guard on in 93 % of REV rounds).
+  That expectation was not pre-registered, and it was wrong.
+- **But the arm remains a worst-client vs F_π TRADE-OFF.** F_π cost +0.04 to +0.09 (1–3/10 seeds), mixture −2.2 pts in
+  L. H5 had no F_π guardrail, mirroring H3, which was labelled TRADE-OFF a priori for exactly this cost.
+- **Attribution.** OFS alone in REV: worst −0.008 (4/10). That is just above the pre-registered −0.01 threshold, so
+  "not explained by OFS alone" by the rule. In magnitude, though, most of the unguarded harm (−0.011) is already there
+  without borrowing.
+- **H6 NO BENEFIT.** Borrowing on plain FedNova (no memory of absent clients) is inert: |Δworst| ≤ 0.001, |ΔF_π| ≤ 0.008,
+  guarded or not. Borrowing moves the worst client only together with OFS's "every client ever seen stays in the
+  target" memory. Compared with OFS alone, CK adds +0.3 / +1.1 / 0.0 / +0.8 pts worst (S2/O/L/REV) and costs extra F_π
+  (+0.01 to +0.04).
+- **Consequence for the final scheme.** The FedNova-based borrowing planned for memory-bound devices (NovaCKg) is
+  expected to do nothing in world M (WP2b H8). The guarded OFS+CK stays available as an *optional worst-client mode*
+  with a stated F_π price. It is not part of the default.
+
+### C2 — CONFIRMATORY RESULT (fresh seeds 20–39; `kill/confirm_c2.py`, `results/confirm_c2.{txt,json}`, analysis `kill/analyze_c2.py` → `results/confirm_c2_analysis.txt`) → **pre-registered WIN**
+Paired vs FedNova-unif top-only, each arm with its own tuned server optimizer. FedNova and deep chose the same optimizer
+in L, O and S1, and different ones in S2 (0.3/0.5 both) and REV (deep 0.1/0.9 vs 0.1/0.5).
+
+| world | deep − FedNova, F_π (seeds 20–29) | F_π (seeds 20–39) | mixt (20) | worst (20) |
+|---|---|---|---|---|
+| S2 | −0.125 ± 0.096 (9/10) | **−0.105 ± 0.078 (19/20)** | +0.010 (15/20) | **+0.013 (19/20)** |
+| REV | −0.162 ± 0.062 (10/10) | **−0.140 ± 0.072 (20/20)** | +0.009 (15/20) | −0.002 (10/20) |
+| O | −0.119 ± 0.163 (9/10) | **−0.118 ± 0.121 (19/20)** | +0.010 (14/20) | **+0.014 (17/20)** |
+| L | −0.042 ± 0.044 (**8/10**) | **−0.064 ± 0.056 (18/20)** | +0.007 (16/20) | +0.006 (13/20) |
+| S1 (IID) | worst +0.001, mean +0.002 (harmless) | −0.007 (13/20) | +0.002 | +0.002 |
+
+- **H1r MET** in every world (L 8/10 this time). **H1-20 MET** (L 18/20). **H1-comb MET**: per-seed cross-world mean
+  −0.107 ± 0.058, 20/20 negative, t p = 5.5e-8.
+- **Controls (20 seeds, cross-world).**
+  - K-a deep − top-half (same step count, no coverage): −0.115, 20/20 → MET.
+  - K-b deep − top-double (half the compute of top-double): −0.092, 20/20 → MET.
+  - K-c top-half − FedNova +0.008 (halving the steps alone slightly hurts). top-double − FedNova −0.015: more top-only
+    compute buys little, as Thm 7.1 predicts.
+  - K-c full-same − deep −0.005 (13/20): doubling the compute on top of coverage adds almost nothing.
+- **Stop triggers not fired** (X1: top-half gets −7 % of deep's gain; X2: top-double is 0.092 worse than deep). **The
+  gain is coverage, not step count or extra compute.**
+- Per-client cross-entropy improves for **every client in every heterogeneous world**, most for the weak clients
+  (S2: client 3 −0.17, client 4 −0.10). In L the departed client also improves on average (−0.08). D1's three bad
+  seeds were seed-specific, not systematic.
+- Effect size is larger than in C1 (−0.107 vs about −0.072 pooled). C1's 7/10 in L was the low-power miss D1 predicted,
+  not a sign that the effect is absent. The D1 prediction "L is again the smallest effect" held (L/S2 = 0.61).
+- **Label: WIN (pre-registered rule).** Worst-client in REV is flat (−0.002, 10/20). This was not part of the criterion,
+  and it is reported here.
+
+### R4 — whose objective each rule optimises, per block (`kill/r4_weights.py`, `results/r4_weights.txt`; Thm 2 of `02`, participation Monte Carlo, no training) → MEASURED
+Uniform target = 0.20 per client.
+
+| world, rule | client 0 (data-rich) | clients 3 + 4 (weak) |
+|---|---|---|
+| S2, FedAvg-n | 0.82 everywhere | 0.008 top, **0** lower |
+| S2, FedNova top-only | 0.29 top, **0.39** lower | 0.25 top, **0** lower |
+| S2, FedNova+deep | 0.30 in every block | **0.22 in every block** |
+| REV, FedNova top-only | **0** lower | — |
+| REV, deep | 0.088 in every block | — |
+
+- **Finding: with top-only training, the compute-rich devices quietly own the lower layers.** This is a fifth dominance
+  channel, missing from `02`'s list of four.
+- The remaining shortfall from 0.20 is the availability channel ρ_k. FedNova renormalises over who reported, so a
+  client that is present 50 % of the time gets about half its share. Deep makes it slightly worse for the 2-step client:
+  1 full step, and a mid-round crash then leaves 0 steps.
+
+### WP6 / K13 — optimizer-invariant pooling, idea I4 (`kill/k13_i4_unprecondition.py`, `results/k13_i4.txt`) → KILLED
+Toy: 5 clients, noise variance 0.1–10, persistent offsets, 5 local Adam steps from reset; every estimator gets an EMA
+with tuned β. MSE ratio to the best cell:
+
+| information the server gets | FedNova π-mean + EMA | inverse-variance + EMA | EB shrinkage (oracle τ²) + EMA |
+|---|---|---|---|
+| raw Adam updates (best scalar rescale) | 3.25× | 11.9× | 8.65× |
+| Adam update × client's √v̂ ("un-preconditioned") | **1.20×** | 8.15× | 4.56× |
+| SGD mean gradient (reference) | 1.00× | 7.94× | 4.37× |
+
+- Un-preconditioning **does** restore most of the information Adam erases (cosine with the SGD mean 0.82–0.99). This
+  is a cheap fix for E15's finding, if local Adam is required: send √v̂ with the update.
+- **No pooling gain reappears.** Pooling is worse than FedNova + EMA in every information regime: per-round shrinkage
+  is a persistent bias that EMA cannot average away, while the π-mean is unbiased and EMA removes its noise (the E18
+  story). Caveat: full participation. The participation-memory question is separate (K8/E19). **I4 KILLED**, ~30 min.
+
+### WP5 — novelty pass (`01_research/sweep/S8`–`S11`, consolidated in `NOVELTY.md`) → STOP FLAG none; risks medium / medium / medium-high
+- Four opencode workers (nemotron-3-ultra-free; the user asked for opencode instead of Claude subagents). They covered
+  full texts of EmbracingFL, FedPLT, InCo, LEFF, InclusiveFL, DepthFL, FedRevive, Every Parameter Matters, FedRolex,
+  HeteroFL, SALF, FedOLF, FeDepth, NeFL, FedRA and Deng–Qiao–Mahdavi, 32 OpenReview queries, and the classical theory
+  sources. Every paper gives only *upper* bounds for its own method; none predicts a missing block from a client's own
+  top block across clients; none runs the s vs s/2 comparison.
+- Orchestrator checks: LEFF and InCo exist and are as described; the Belkin–Hsu–Xu formulas match [5a]. FedHera and
+  LOGIT are unverifiable (OpenReview bot wall). **TimelyFL full text read**: its scheduler cuts local epochs to 1 before
+  cutting trained depth. That is the same *direction* as equal-compute coverage, as an untested heuristic with no theory.
+- Verdicts (orchestrator, adversarial):
+  - floor (Thm 7.1/7.1′): **medium**. Not found anywhere, but the proof is elementary.
+  - borrowing (Thm 7.2): **medium**. Classical borrowing-of-strength statistics; the application to missing blocks is
+    new.
+  - Prop 7.4 formula: **known** (Belkin–Hsu–Xu); the guard rule derived from it is ours.
+  - R* / Prop 7.5: **medium-high**. Elementary algebra, and TimelyFL's heuristic points the same way.
+
+### WP4 — theory gaps (`02_math/07` §7.1–7.4, 7.6; `code/check_07_coverage.py` [4]–[6], `results/check_07_coverage.txt`: all PASS) → DONE
+- **Lower-bound class, stated precisely (§7.1).**
+  - 𝒞_cov contains: all per-block rules (FedAvg, FedNova, MIFA, FedVARP, FedAU, CHORUS, IPW/DR/OFS) and every
+    coordinate-wise or per-block server optimizer, including LAMB-style per-layer trust ratios and per-block clipping.
+  - Outside 𝒞_cov: cross-block rules (CK, global-norm clipping), allocation changes (deep, FedRolex, FedRA), and extra
+    information about the weak client (function-space distillation, zero-order probes).
+- **New Thm 7.1′ (proved, [6] verified).** For *every* rule, the floor is Σ_Out π_k² tr Σ_{b|t}. Cross-block rules gain
+  exactly the factor (1 − R²), and nothing at all when Σ_{bt} = 0. Global-norm clipping is formally outside 𝒞_cov but
+  still bound by Thm 7.1′. The theorem is not vacuous: CK and deep coverage escape it.
+- **Prop 7.4 (finite-n plug-in; proved by reduction to Belkin–Hsu–Xu Thm 1 and the inverse-Wishart mean; [5a] verified
+  to ≤ 1.7 %).** Under rank-r offsets, minimum-norm least squares has risk (1 − R²)(n − 1)/(n − r − 1)·tr Σ_bb for
+  n ≥ r + 2. This is the conjectured (1 − R²)(1 + O(r/n)) form, now exact; there is an interpolation peak at n ≈ r.
+  Consequence: borrow iff R² > r/(n − 1) ([5b]: 0/2000 mismatches). The cross-fitted R² > 0 guard is its
+  finite-sample version.
+- **Prop 7.5 (heavy ball; proved via the AR(2) stationary variance; [4a] to ≤ 0.2 %, [4c] crossover on both sides).**
+  - The bias shift b/h does not depend on (α, β).
+  - The averaging horizon is R_HB = (1 − β)(2(1 + β) − αh)/(αh(1 + β)) ≈ 2/(α_eff·h). The crossover is
+    R_HB > R*, the same R* as before.
+  - **Correction of a 2026-10-22 claim:** "momentum makes R large" is wrong. At a fixed effective step, momentum leaves
+    R_HB unchanged ([4b]); at a fixed raw step it shortens it. What makes coverage pay is a small effective step,
+    including lr decay late in training. The tuned (0.1, β = 0.9) has α_eff = plain FedNova's.
+
+### D1 — why world L reached only 7/10 in C1 (`kill/diag_L.py`, `results/diag_L.txt`; C1 data only, nothing new run) → DIAGNOSED (heuristic)
+- **Not a tuning artefact.** FedNova and FedNova+deep both selected momentum (0.1, β 0.9) in L on the held-out seeds.
+- **A smaller real effect with the same noise.** Paired F_π diff: S2 −0.079 ± 0.060 (d = 1.32), REV d = 1.10,
+  O d = 1.32, **L −0.046 ± 0.059 (d = 0.78)**. If each seed wins with probability Φ(d), the ≥ 8/10 bar has power
+  0.94 / 0.85 / 0.94 / **0.62**. A 7/10 outcome in L is what that power predicts about 4 times in 10.
+- **Why smaller (mechanism, from Thm 7.1).** After round 15, deep can cover only client 3. The departed unique client 4
+  stays outside the lower blocks in *both* arms. Its offset dominates the remaining lower-block direction error: it
+  accounts for 18–84 % of |e(012)|² at the start point. The predicted gain ratio L/S2 is 0.35 (static) to 0.65
+  (schedule-averaged), with large seed-to-seed spread (one seed is negative: there client 3's offset points away from
+  client 4's, so covering 3 moves the lower blocks *away* from F_π). Observed ratio: 0.59.
+- **Where the three losing seeds come from:** all three (C1 seeds 12, 13, 19) have the departed client's
+  cross-entropy up under deep by +0.13 / +0.19 / +0.13. The other clients' change in those seeds is +0.024 / −0.042 / +0.004.
+  Across all 10 seeds the others gain −0.060 (8/10) and the departed client +0.008 (7/10). Reading: coverage
+  re-fits the lower layers to the clients still present (now including client 3), which sometimes moves them away from
+  the client who left. Neither arm can serve that client; that problem (departure of a unique client) stays open (C16).
+
+### PRE-REGISTRATION — confirmatory run C2 (written before running; `kill/confirm_c2.py`, analysis `kill/analyze_c2.py`)
+Fresh evaluation seeds **20–39** (never used: 0–9 chose the ideas, 10–19 were C1). Every arm's server optimizer is
+tuned on 100–102 over momentum + Adam grids. Worlds S2, REV, S1, O, L; T = 200; reference FedNova-unif, top-only (C1's
+reference). Weak clients get per round: **FedNova** top-only s steps (cost C) · **deep** full depth s//2 (≈ C; a
+full-depth LoRA step costs 12.5k vs 6.2k MAC/sample, ratio 2.01) · **top-half** top-only s//2 (≈ C/2, same step count
+as deep) · **top-double** top-only 2s (2C) · **full-same** full depth s (≈ 2C).
+- **H1r (primary, seeds 20–29, C1's H1 verbatim).** deep − FedNova: F_π mean < 0 with ≥ 8/10 wins in each of S2, REV,
+  O, L, **and** mixture-accuracy mean diff ≥ −0.005 in each. S1: |mean diff| ≤ 0.01 for worst and mean accuracy.
+- **H1-20 (seeds 20–39).** F_π mean diff < 0 with ≥ 15/20 wins in each of S2, REV, O, L (one-sided sign test p ≤ 0.021).
+- **H1-comb (seeds 20–39).** Average each seed's F_π diff over S2/REV/O/L (20 values). Require ≥ 16/20 negative (sign
+  p = 0.006) and a one-sided paired t-test p < 0.01.
+- **Controls (seeds 20–39, same per-world and combined statistics).** **K-a** coverage at equal step count:
+  deep − top-half F_π < 0 in each of S2/REV/O/L, combined ≥ 16/20. **K-b** coverage beats twice the top-only compute:
+  deep − top-double F_π < 0 in each of S2/REV/O/L, combined ≥ 16/20. **K-c** descriptive only: full-same − deep
+  (the cost of halving the steps); top-double − FedNova (Thm 7.1 predicts little gain from more top-only steps).
+- **Stop-and-ask triggers** (the central story would be contradicted): **X1** top-half achieves ≥ 80 % of deep's
+  pooled F_π gain over FedNova (the gain would be a step-count effect); **X2** top-double's pooled F_π ≤ deep's (extra
+  top-only compute would substitute for coverage).
+- **Labels.** WIN = H1r, H1-comb, K-a and K-b all hold. NARROW MISS = H1-comb, K-a and K-b hold but one world misses
+  its per-world count. TRADE-OFF = the F_π criteria hold but a mixture or S1 guardrail fails. NO BENEFIT. HARM.
+- **Prediction stated now (from D1):** L's effect is again the smallest (≈ 0.35–0.65 of S2's), so L is the world most
+  likely to miss a per-world count.
+
+### PRE-REGISTRATION — WP2a guarded borrowing, WP2b final scheme, WP3 deeper net (written before running)
+Fresh evaluation seeds **40–49** for WP2 (never used). WP3 uses a new world generator, seeds 20–29. Tuning on 100–102
+everywhere. Pilots run before this entry used tuning seed 100 only (FFA stability; deep-net calibration).
+New code: `kill/wp2_scheme.py`; `k10_offset.ofs_plugin(guard=...)`; `smallnet.ADAPTER = "ffa"` (U = I, so S is
+FFA-LoRA's B with A = Vᵀ the gradient-SVD basis); world **M** = S2 with client 4 memory-bound (top-only forever);
+`deepnet.py`.
+**Guard.** Borrow for block l only while the leave-one-client-out R² of the ridge map (fitted on the clients with
+offsets in both blocks, predicting each held-out client's block-l offset against predicting 0) is > 0. Needs ≥ 3 fitting
+clients. **NovaCK** = borrowing on FedNova itself: a present top-only client contributes ȳ_l + Â_l b_top to block l.
+It has no memory of absent clients, unlike OFS.
+- **WP2a (core adapter = C1 testbed; S2, REV, O, L; ref FedNova).**
+  - **H5 (guard on C1's arm, OFS+CKg).** Keeps the gain: worst-client mean ≥ +0.01 with ≥ 8/10 wins in each of S2, O
+    and L. Removes the harm: REV worst-client mean ≥ −0.005. WIN if both hold; TRADE-OFF if the gain holds but REV harm
+    remains; NO BENEFIT if the gain is lost.
+  - **Attribution, stated in advance.** If OFS alone (no CK) has REV worst ≤ −0.01, the REV harm comes from OFS's
+    participation correction, not from borrowing, and no borrowing guard can remove it.
+  - **H6 (NovaCKg).** Same worst-client criteria as H5, plus an F_π guardrail: mean diff ≤ +0.01 in S2, O and L.
+    Unguarded NovaCK is reported alongside.
+- **WP2b (FFA adapter; S2, REV, S1, O, L, then M; ref FedNova top-only + tuned server optimizer).**
+  - Arms: FedAvg-n naive (no server optimizer), FedAvg-unif naive, FedAdam, A5 cap + step-norm, MIFA, CHORUS,
+    **FINAL** (FedNova-unif + tuned server optimizer + deep + guarded NovaCK for memory-bound devices), FINAL-cap
+    (capped π), NoWeak (weak devices excluded: the R2 counterfactual). In M, also FINAL-noCK and NovaCKg.
+  - **H7 (primary).** FINAL − FedNova: F_π mean < 0 with ≥ 8/10 in each of S2, REV, O, L; mixture ≥ −0.005 in each;
+    S1 |worst|, |mean| ≤ 0.01. This is H1 on the deployment adapter.
+  - **H8 (world M, the borrowing part of FINAL).** FINAL − FINAL-noCK: worst-client mean ≥ +0.01 with ≥ 8/10 wins and
+    F_π mean ≤ +0.01. FINAL − FedNova: F_π mean < 0 with ≥ 8/10 wins.
+  - **Descriptive (no threshold).** FINAL against every baseline on every metric. The R2/R3/R4 numbers, defined now:
+    - R2 = F_π(NoWeak) − F_π(FINAL), the weak clients' accuracy versus NoWeak and versus FedNova, and the lower-block
+      objective weight held by weak devices.
+    - R3 = outage drop (O), the departed client's acc/xent (L), and whether FINAL differs from FedNova + momentum on
+      them. If it does not, R3 is reported as inherited.
+    - R4 = the data-rich client's effective objective weight per block (participation-model Monte Carlo) and the gap
+      between its accuracy and the worst client's.
+- **WP3 (deeper net, FFA, 8 worlds W<dose_low>_<dose_top>; FedNova vs FedNova+deep, momentum grid).**
+  - **P1 dose-response.** The gain G = F_π(FedNova) − F_π(deep) rises with dose_low over the six worlds with
+    dose_top = 0.15 (Spearman ≥ 0.8). Across all 8 worlds it rises with the measured end-of-training τ_low²
+    (Spearman ≥ 0.8).
+  - **P2 harmless where only the top differs and in IID** (W0_0, W0_0.15, W0_0.4): deep − FedNova F_π ≤ +0.01 and
+    worst-acc diff ≥ −0.01.
+  - **P3.** At the largest dose (W0.6_0.15), deep wins F_π on ≥ 8/10 seeds.
+  - **P4 (the floor part of the gain vanishes).** G(W0_0) ≤ 0.25 · G(W0.6_0.15). A small positive IID gain is allowed:
+    deep also lets 5 instead of 3 clients inform the lower blocks, a variance effect rather than a floor effect.
+
+## Session 2026-10-22 (b) — breakthrough hunt: sweep → ideas → fast kills
+Literature sweep logs: `01_research/sweep/S1–S7*.md` (6 parallel agents + 1 opencode arXiv check; the agents hit
+the search budget at ~33–37 queries each, so some checks are marked "not checked" there). New shared harness
+`code/harness.py` (worlds S2/REV/S1/O/L, every arm's server optimizer tuned over momentum + Adam grids on seeds
+100–102, 10 paired evaluation seeds); `smallnet.e6b` gained `plugin=` / `alloc=` hooks (E17/E18 runs reproduce
+bit-for-bit).
+
+### SESSION SUMMARY (final; C1 verdict appended below when the run finishes)
+**Bar met?** **Partially, not fully.** (1) A new theorem the strong baseline provably fails: ✅
+(`02_math/07` Thm 7.1, the coverage floor, which FedNova + any momentum/Adam keeps; Thm 7.2, which is tight).
+(2) Novelty: ⚠️ medium. The block-level lower bound and the cross-client borrowing regression were not found in
+S5–S7, but EmbracingFL has the matching upper bound and SA-FL the client-level analogue. Recorded in
+`01_research/sweep/NOVELTY.md`. (3) Implementable with stated overhead: ✅ (§7.5). (4) Pre-registered 10-seed
+win: ❌ **not met** (C1 below: H1 holds in 3 of 4 worlds, H2 fails, H3 = the pre-stated TRADE-OFF).
+
+**Abstract (draft).** In federated LoRA over heterogeneous devices, weak devices can afford only top-layer
+backpropagation. We prove that every aggregation rule that fuses each adapter block only from the clients that
+train it has an irreducible error floor in the lower blocks: D_b τ_b²(Σ_out π_k² + Π_out²/n_b). This class includes
+FedAvg, FedNova, MIFA, FedVARP, our CHORUS, and any server momentum or Adam on top of them. The floor does not
+shrink with rounds, steps or tuning. It explains why a year of aggregation-rule improvements tie a tuned FedNova
++ momentum. We give two exits. (i) Spending the same compute on half as many full-depth steps removes the floor
+whenever the server's averaging horizon exceeds a closed-form R*. (ii) Cross-block borrowing predicts a weak
+device's lower-block gradient from its top-block report, by regression on the full-depth clients. It cuts the
+floor by (1−R²), which is optimal among rules using those reports, at zero device cost. On a 5-client MLP testbed,
+(i) lowers F_π by 0.09–0.13 nats in every world (9–10/10 seeds, equal FLOPs). (ii) removes 72–91 % of the
+measured offset floor and raises worst-client accuracy by 2–6 pts (10/10), at an F_π cost and with harm when the
+weak devices are the data-rich ones.
+
+**Claims (this session).**
+| # | claim | status | evidence |
+|---|---|---|---|
+| C23 | Coverage floor (Thm 7.1) for every coverage-restricted rule, incl. FedNova + momentum/Adam | **proved**; numerically verified ([1], [1b], [1c] PASS) | `02_math/07`, `results/check_07_coverage.txt` |
+| C24 | Borrowing cuts the floor by (1−R²), optimal among linear rules (Thm 7.2) | **proved** (known Σ); verified [2], [2b] | same |
+| C25 | Plug-in borrowing with few fitting clients when heterogeneity is low-rank | **numerically verified** (toy [2c]: n=5 → 6 % of no-borrow error at rank 3); finite-n bound **conjecture** | [2c] |
+| C26 | Equal-compute crossover R* (Prop 7.3) | **proved** (algebra); verified [3] (R* = 30, simulated switch between 19 and 39) | [3] |
+| C27 | 1 − R² ≈ 0.09–0.28 for the weak unique client on the small net | **measured** | K6 |
+| C28 | Equal-FLOP full-depth steps lower F_π in every world | ⚠️ direction confirmed in all 5 worlds; pre-registered ≥8/10 bar missed in L (7/10) | K1, C1 |
+| C29 | Borrowing raises worst-client acc in S2/O/L | ✅ confirmed (C1: +1.5/+2.3/+4.1, 9/10) but TRADE-OFF (F_π +0.09–0.14, REV −2.1) | K10, C1 |
+| C30 | CHORUS beats FedNova + tuned momentum under outages / departure | ❌ (E19) | E19 |
+| C31 | IPW / DR / OFS (participation-bias fixes) beat it without trade-off | ❌ trade-off, REV harm; not novel | K2, K10 |
+
+**What would still need checking.** A finite-n plug-in bound for Â (C25). Whether lower-layer offsets matter on a
+real LM (τ_low² could be small). A guard against REV-type harm (cross-fitted R² > 0). The activation-*memory* cost of
+full-depth steps on real devices. CK combined with momentum theory. An OpenReview pass (not run) and the full
+texts of EmbracingFL / FedPLT / InCo. Idea I4 (optimizer-invariant) was never tested.
+
+### Idea ledger (≥6 required; kill fast)
+| # | idea | closest prior (sweep) | fast test | status |
+|---|---|---|---|---|
+| I1 | influence × dropout × efficiency frontier on static weights | Cummings+ NeurIPS'22 (capped inverse-variance ≈ minimax for RE means), Su+ 2305.19971 (dropout lower bound), Karimireddy+ ICLR'22 Ω(δζ²), DP-FedAvg weight cap | literature | **KILLED** as stand-alone (weights are classical); the dynamic part survives inside I8's baseline-floor theorem |
+| I2 | strategyproof weights (n, τ, σ² misreports) | El-Mhamdi+ AISTATS'23, Chakarov+ 2412.00980 (needs payments) | agent toy: agreement-based weights | **KILLED**: Sybil twin pair took 0.83 of the weight (vs 0.57), MSE worse than uniform; FedNova-unif is already n-report-proof; price of SP = AM–HM ratio (folk) |
+| I3 | doubly robust (memory + IPW) participation | FedVARP is this estimator; Lee+ 1812.08997 states the DR = control-variate identity | K2 on small net | see K2 below |
+| I4 | optimizer-invariant: un-precondition then pool | Wang+ 2106.02305 (the correction), FedPAC 2602.19271 | — | **PARKED** (not tested; budget). Novelty medium |
+| I5 | coverage / compute allocation (weak devices' lower layers) | EmbracingFL 2406.15125 proves the floor (upper bound only), FedPLT, ZorBA | K1 on small net | see K1 below |
+| I6 | cross-block borrowing (predict a weak client's lower-layer gradient from its top layer) | none in FL found (S6, S7) | K6 diagnostic | **SURVIVES** K6 |
+| I7 | function-space memory for departed clients | FedRevive NeurIPS'26 (2511.00655), FedEcho | literature | **KILLED** for novelty (E13 stays as our evidence) |
+| I8 | two-way fixed effects: common drift μ_t + persistent offsets b_k (OFS) | FedVARP/SAGA (α=1, π-pooled, frozen raw memory), SCAFFOLD control variates | K8 toy, K10 small net | K8 **SURVIVES**; K10 below |
+
+### C1 — CONFIRMATORY RESULT (fresh seeds 10–19; `kill/confirm_c1.py`, `results/confirm_c1.{txt,json}`) → pre-registered WIN **not achieved**
+Paired vs FedNova-unif (top-only), each arm with its own tuned server optimizer:
+
+| world | FedNova+deep: xent (F_π) | mixt | worst | MIFA+deep: worst | OFS+CK: worst | OFS+CK: xent |
+|---|---|---|---|---|---|---|
+| S2 | **−0.079 (9/10)** | +0.008 | +0.002 (6/10) | +0.025 (8/10) | +0.015 (9/10) | +0.090 (0/10) |
+| REV | **−0.079 (8/10)** | +0.010 | −0.002 (5/10) | −0.030 (1/10) | −0.021 (1/10) | +0.094 (0/10) |
+| O | **−0.085 (9/10)** | +0.013 | +0.013 (8/10) | +0.033 (9/10) | +0.023 (9/10) | +0.101 (0/10) |
+| L | −0.046 (**7/10**) | +0.008 | +0.005 (6/10) | −0.015 (3/10); xent **+1.12** | +0.041 (9/10) | +0.140 (0/10) |
+| S1 (IID) | −0.013 (8/10) | +0.002 | +0.005 | −0.007 | −0.002 | +0.019 |
+
+- **H1 NOT MET (narrowly).** F_π falls in every world, but L has 7/10 wins against the required 8/10. Mixture and
+  S1-harmlessness conditions hold. Effect is smaller than in exploratory K1 (−0.08 vs −0.12): regression to the mean
+  from choosing the idea on seeds 0–9. REV jitter rises (+0.034, 0/10); not in the criterion, reported anyway.
+- **H2 FAILED.** MIFA+deep helps worst-client in S2/O but **breaks on departure** (L: xent +1.12, mixture −8.6 pts). A
+  frozen full-depth stale gradient is MIFA's "bad fit" (`06`) spread to every layer.
+- **H3 = TRADE-OFF, as pre-stated.** Worst-client +1.5/+2.3/+4.1 pts (9/10 each) in S2/O/L, but F_π +0.09 to +0.14
+  (0/10) and REV harm (−2.1, 1/10).
+- CHORUS stays tied with FedNova (E18/E19 confirmed on fresh seeds).
+- **Bottom line:** the coverage floor is real and the theory is checked. Equal-compute coverage is the most
+  consistent gain we have found (F_π, all worlds, 7–9/10 seeds), but it **narrowly misses** its pre-registered bar,
+  and no arm wins without a trade-off.
+
+### PRE-REGISTRATION — confirmatory run C1 (written before running; `kill/confirm_c1.py`)
+Fresh evaluation seeds **10–19** (0–9 were used to choose these ideas); every arm's server optimizer tuned on seeds
+100–102 over momentum + Adam grids; worlds S2, REV, S1, O, L; reference = FedNova-unif (top-only weak clients).
+- **H1 (coverage, primary).** FedNova+deep vs FedNova: F_π (uniform xent) paired mean diff < 0 with ≥ 8/10 wins in
+  each of S2, REV, O, L, **and** mixture accuracy mean diff ≥ −0.005 in each. Harmlessness: in S1, |mean diff| ≤ 0.01
+  for worst and mean accuracy.
+- **H2 (coverage + memory).** MIFA+deep vs FedNova: worst-client mean diff ≥ +0.01 with ≥ 8/10 wins in S2, O and L.
+- **H3 (borrowing).** OFS+CK vs FedNova: worst-client mean diff ≥ +0.01 with ≥ 8/10 wins in S2, O and L. Expected
+  from K10 and stated now: REV harm and an F_π cost. If seen, H3 is labelled TRADE-OFF, not WIN.
+- Labels: WIN = all conditions met; TRADE-OFF = primary metric met, a guardrail failed; NO BENEFIT; HARM.
+
+### K10 — offset-corrected aggregation (OFS) and cross-block borrowing (CK) (`kill/k10_offset.py`, `results/k10.{txt,json}`) → OFS KILLED (≈ FedVARP, trade-off, not novel); CK MIXED
+Paired vs FedNova-unif (tuned), 10 seeds:
+
+| world | arm | worst | c4 | mixt | xent (F_π) | jitter |
+|---|---|---|---|---|---|---|
+| S2 | OFS (α .2, precision μ) | +0.013 (8/10) | +0.025 (10/10) | −0.020 (0/10) | +0.031 (2/10) | −0.032 (10/10) |
+| S2 | VARP (FedVARP, π) | +0.012 (8/10) | +0.023 (10/10) | −0.019 (0/10) | +0.029 (1/10) | −0.031 (9/10) |
+| S2 | **OFS+CK** | **+0.022 (10/10)** | +0.032 (10/10) | −0.010 (3/10) | +0.048 (3/10) | −0.032 (9/10) |
+| REV | OFS+CK | −0.029 (0/10) | | −0.003 | +0.060 (1/10) | |
+| O | **OFS+CK** | **+0.031 (10/10)** | +0.034 (10/10) | −0.003 (5/10) | +0.034 (2/10) | outage drop −0.072 (10/10) |
+| L | **OFS+CK** | **+0.060 (10/10)** | +0.065 (10/10) | −0.036 (0/10) | +0.057 (4/10) | −0.021 (10/10) |
+
+- OFS ≈ VARP everywhere (offset EMA α and precision pooling change little); both are the participation-bias
+  trade-off of K2. The arXiv check (S7) found CROWD (2610.04671: common truth + client bias + inverse-variance
+  weights) and FedAR (2407.19103). **I8 KILLED** as a novelty claim.
+- CK's own contribution (OFS+CK − OFS): worst +0.9–1.0 pts, mixture +1.0 to +2.5 pts in S2/O/L. Borrowing works in
+  training, not only in the K6 diagnostic. But the OFS base costs F_π, and REV is hurt: there the "weak" clients
+  are the data-rich ones and predicting their lower blocks adds error (xent +0.06).
+
+### K1 / K2 — coverage at equal FLOPs; IPW / doubly robust (`kill/k12_arms.py`, `results/k12.{txt,json}`) → K1 WORKED on F_π (big), K2 TRADE-OFF
+Paired vs FedNova-unif, each arm with its own tuned server optimizer, 10 seeds. "deep": weak clients run steps//2
+full-depth steps instead of `steps` top-only ones (≈ same MACs: 12.5k vs 6.2k per sample-step). "alt": they
+alternate. IPW: Horvitz–Thompson with online q̂. DR: AIPW (memory as outcome model + IPW residual) = FedVARP form.
+
+| world | arm | worst | c4 | mixt | xent (F_π) | jitter | outage drop |
+|---|---|---|---|---|---|---|---|
+| S2 | deep | +0.008 (6/10) | +0.006 (6/10) | +0.016 (8/10) | **−0.120 (10/10)** | −0.015 (7/10) | |
+| S2 | alt | +0.006 (8/10) | +0.005 (8/10) | +0.009 (8/10) | −0.090 (10/10) | −0.009 (5/10) | |
+| S2 | IPW | +0.010 (8/10) | +0.029 (10/10) | −0.023 (0/10) | +0.048 (0/10) | −0.008 (6/10) | |
+| S2 | DR | +0.011 (8/10) | +0.025 (10/10) | −0.019 (0/10) | +0.031 (1/10) | −0.029 (9/10) | |
+| REV | deep | −0.004 (3/10) | | +0.009 (6/10) | **−0.092 (9/10)** | +0.016 (0/10) | |
+| REV | IPW / DR | −0.021 (0/10) | | +0.005 | ≈0 | | |
+| O | deep | +0.008 (8/10) | +0.001 | +0.016 (8/10) | **−0.131 (9/10)** | | −0.002 (4/10) |
+| O | DR | +0.016 (8/10) | +0.024 (10/10) | −0.012 (2/10) | +0.012 (4/10) | −0.026 (10/10) | **−0.066 (10/10)** |
+
+- K1 WORKED: **coverage is a bigger lever than any aggregation rule we have tried.** F_π −0.09 to −0.13 nats
+  (FedNova 1.970 → 1.850 in S2; CHORUS's best-ever edge was 0.03–0.05) in every world, with mixture accuracy up
+  too. Lower layers stop being fitted to the strong clients only (EmbracingFL's floor, seen in practice).
+  Worst-client gains are small (+0.8 pts) and REV's worst dips (−0.4, 3/10).
+- K2 TRADE-OFF: IPW/DR serve the low-availability client (c4 +2.4 to +4.1 pts, 10/10) and DR halves the outage
+  drop, but they cost mixture accuracy and F_π, and **hurt REV** (−2.1 worst, 0/10), where the low-availability
+  client is the data-rich one. The estimator is FedVARP's form (S3), so the idea is not novel. I3 **KILLED**.
+
+### K8 — linear-Gaussian toy, temporal vs cross-sectional pooling (opencode worker; `kill/k8_pooling_toy.py`, `results/k8_pooling_toy.txt`) → WORKED (diagnostic)
+y_{k,t} = μ_t + b_k + ε, μ random walk (step var s²), b_k fixed (τ² = 1), q = [1,.9,.8,.6,.5], v = [.1,.3,1,3,10].
+MSE ratio to the exact posterior mean (joint Kalman on (μ, b)), s² = 1e-4 … 1:
+
+| estimator | 1e-4 | 1e-3 | 1e-2 | 1e-1 | 1 |
+|---|---|---|---|---|---|
+| FedNova (renormalised present mean) | 150× | 63× | 25× | 12× | 8.4× |
+| FedNova + EMA (= momentum; best β) | 6.0× | 4.3× | 3.8× | 4.8× | 7.9× |
+| IPW + EMA | 3.0× | 4.0× | 6.3× | 20× | 139× |
+| per-client Kalman memory, π weights (MIFA-like) | 2.1× | 2.7× | 3.3× | 4.4× | 8.6× |
+| CHORUS (memory + EB) | 2.1× | 2.6× | 2.9× | 3.2× | 3.8× |
+
+- The 2–8× gap left by every method is **structural**: they model each client's gradient as drifting on its own.
+  The truth (and, on a nonlinear net, the Hessian-similarity regime) is a *shared* drift plus *persistent* offsets.
+  The optimal filter tracks μ from everyone present and keeps b_k forever. This is open problem 7 (correlated
+  drift), and it also explains E11's λ₄ collapse: CHORUS charged the common drift to client 4's own memory.
+- Momentum cannot close it: its stationary mean keeps FedNova's participation weights ρ_k ≠ π_k.
+
+### K6 — can a weak client's lower-layer gradient deviation be predicted from its top-layer one? (opencode worker; `kill/k6_crossblock.py`, `results/k6_crossblock.txt`) → WORKED (diagnostic)
+Full-batch core gradients at GD checkpoints 0/50/200, seeds 0–4. Relative error ‖pred − z‖²/‖z‖² for client 4 (1.0 = pool):
+ridge fitted on 3 other clients **0.09 / 0.09 / 0.19**; fresh draw from client 4's domain 0.13–0.28; scaled
+nearest neighbour 0.92 (fails). The worker flagged that fitting on all 4 others is trivially exact (uniform-π
+deviations sum to 0); only the leave-one-out and fresh-draw numbers count. Heterogeneity is low-dimensional and
+coupled across layers, so borrowing works.
+
+### E19 — participation shocks vs the strong baselines (`harness.py`, `results/e19_OL.{txt,json}`) → CHORUS DIDN'T; MIFA + momentum is the arm to beat for the absent client
+Every arm tuned on held-out seeds over momentum + Adam grids; 10 paired seeds; paired vs FedNova-unif (tuned: mom 0.1/0.9 in both worlds).
+
+| world | arm − FedNova | worst | c4 acc | mixt | xent (F_π) | outage drop |
+|---|---|---|---|---|---|---|
+| O (c4 offline 60–110) | CHORUS | −0.010 (4/10) | −0.017 (4/10) | +0.016 (10/10) | +0.012 (4/10) | −0.033 (8/10 better) |
+| O | MIFA | **+0.016 (8/10)** | **+0.024 (10/10)** | −0.011 (3/10) | +0.007 (4/10) | **−0.067 (10/10)** |
+| L (c4 leaves @15) | CHORUS | +0.002 (6/10) | +0.002 (6/10) | +0.003 (6/10) | −0.023 (7/10) | — |
+| L | MIFA | **+0.043 (10/10)** | **+0.043 (10/10)** | −0.048 (0/10) | +0.101 (2/10) | — |
+
+- DIDN'T: C22 now holds in the participation-heavy worlds too. CHORUS has no edge over FedNova + tuned momentum.
+- MIFA + momentum keeps the absent client best (with momentum it no longer explodes as in E11), at a
+  mixture/F_π cost in L (its frozen stale gradient is the "bad fit" of `06`).
+
+---
+
+## E18 — 2026-10-22 — Local SGD + server heavy-ball momentum → DIDN'T rescue CHORUS; baselines get even stronger (`results/server_mom_e18.txt`, `server_mom_e18.json`)
+Server step `buf = β·buf + Δ, θ += η_s·buf` (FedAvgM-style; hook `server_mom` in `smallnet.e6b`). (η_s, β) tuned per
+arm on held-out seeds 100–102 over {(1, 0) = no momentum} ∪ {0.1, 0.3, 1} × {0.5, 0.9}. Optima are mostly β = 0.5;
+CHORUS-cap REV chose no momentum. 10 evaluation seeds, paired exactly with E17 (deterministic runs).
+Held-out selection picks momentum over server Adam for both FedNova-unif and A5, in both worlds.
+
+| arm | S2 worst | S2 xent_u | S2 jitter | REV worst | REV xent_u | REV jitter |
+|---|---|---|---|---|---|---|
+| FedNova-unif [sgd/adam] (E17) | 0.298 | 1.992 | 0.026 | 0.317 | 2.072 | 0.005 |
+| **FedNova-unif [sgd/mom]** | **0.298** | 1.970 | 0.039 | **0.319** | 2.018 | 0.008 |
+| A5 cap+stepnorm [sgd/mom] | 0.270 | 1.971 | 0.031 | 0.282 | 2.056 | 0.010 |
+| CHORUS π=unif [sgd/sgd] (E17) | 0.286 | **1.940** | 0.014 | 0.301 | 2.034 | 0.014 |
+| CHORUS π=unif [sgd/mom] | 0.278 | 1.981 | 0.048 | 0.298 | **2.016** | 0.015 |
+| CHORUS π=cap [sgd/mom] | 0.280 | 1.946 | **0.011** | 0.281 | 2.044 | 0.017 |
+
+Paired (mean diff; seeds where the first arm is better):
+
+| comparison | S2 worst | S2 xent | S2 jitter | REV worst | REV xent | REV jitter |
+|---|---|---|---|---|---|---|
+| CHORUS-unif [mom] − FedNova-unif [mom] (both selected on held-out seeds) | −0.020 (2/10) | +0.010 (6/10) | +0.010 (3/10) | −0.021 (0/10) | −0.002 (6/10) | +0.008 (1/10) |
+| CHORUS-unif [sgd] − FedNova-unif [mom] (CHORUS's best on eval seeds, post hoc) | −0.013 (2/10) | −0.030 (9/10) | −0.025 (9/10) | −0.018 (0/10) | +0.016 (4/10) | +0.006 (1/10) |
+| CHORUS-cap [mom] − A5 [mom] | +0.011 (9/10) | −0.025 (7/10) | −0.020 (6/10) | −0.001 (5/10) | −0.012 (7/10) | +0.007 (2/10) |
+| CHORUS-unif [mom] − CHORUS-unif [sgd] | −0.008 (3/10) | +0.041 (1/10) | +0.034 (0/10) | −0.003 (3/10) | −0.018 (9/10) | +0.002 (4/10) |
+
+- DIDN'T: momentum does not reliably help CHORUS (worse in S2, slightly better in REV). The held-out tuning picked
+  momentum for CHORUS-unif in S2 by 0.007 nats, which did not hold on the evaluation seeds.
+- **FedNova (π uniform) + server momentum is now the strongest baseline.** It ties CHORUS on F_π and beats it on
+  worst-client accuracy by ~2 pts, consistently in REV (0/10 seeds for CHORUS). Momentum is the memory and
+  denoising FedNova lacked; a scalar β does in steady state what CHORUS's per-client EB machinery does.
+- The one remaining consistent CHORUS win: same capped π, CHORUS-cap beats A5 on worst-client in S2 (+1.1, 9/10),
+  at a mixture cost (−0.8, 0/10).
+- **Why accuracy and F_π disagree:** CHORUS lowers cross-entropy (confidence calibration) more than it moves
+  argmax accuracy; worst-client accuracy is where the baselines win.
+- Untested and now the main open question: **participation-heavy scenarios** (long outage O, early departure L).
+  There, CHORUS's per-client staleness-aware memory and momentum's single global buffer behave differently. In
+  E6b/E10–E13, the baselines had no server optimizer at all.
+
+---
+
+## E17 — 2026-10-22 — Local SGD + server Adam (FedOpt) → DIDN'T rescue CHORUS; found the strongest baseline (`results/server_adam_e17.txt`, per-seed `server_adam_e17.json`)
+Three optimizer setups (local/server): sgd/sgd, **sgd/adam** (server Adam β 0.9/0.99, ε 1e-3 on each method's
+pseudo-gradient; hook `server_lr` in `smallnet.e6b`), adam/sgd. Server lr tuned **per arm** on held-out seeds
+100–102 over {0.003 … 0.3} (+1.0 in a first grid, `server_adam_e17_grid1.txt`): optima are interior except
+FedAdam-S2 = 0.3, where 1.0 was worse. **10 evaluation seeds**, paired. CPU, 12 processes × 1 BLAS thread (~15 min).
+A GPU was not used: a 16-64-64-8 net at batch 32 is launch-overhead bound, and one run takes 10 s on one core.
+
+Means (S2 = default world; REV = reversed compute):
+
+| arm [local/server] | S2 worst | S2 xent_u | S2 jitter | REV worst | REV xent_u | REV jitter |
+|---|---|---|---|---|---|---|
+| FedAvg-n [sgd/sgd] | 0.234 | 2.243 | 0.038 | 0.323 | 2.187 | 0.062 |
+| FedAdam [sgd/adam] | 0.231 | 2.291 | 0.076 | **0.333** | 2.154 | 0.008 |
+| A5 cap+stepnorm [sgd/adam] | 0.270 | 1.994 | **0.006** | 0.283 | 2.086 | 0.006 |
+| FedNova-unif [sgd/sgd] | 0.276 | 2.199 | 0.256 | 0.297 | 2.105 | 0.062 |
+| FedNova-unif [sgd/adam] | **0.298** | 1.992 | 0.026 | 0.317 | 2.072 | **0.005** |
+| CHORUS π=unif [sgd/sgd] | 0.286 | **1.940** | 0.014 | 0.301 | **2.034** | 0.014 |
+| CHORUS π=unif [sgd/adam] | 0.288 | 2.031 | 0.043 | 0.301 | 2.092 | 0.018 |
+| CHORUS π=unif [adam/sgd] | 0.263 | 1.995 | 0.005 | 0.319 | 2.159 | 0.009 |
+| CHORUS π=cap [sgd/sgd] | 0.273 | 1.951 | 0.017 | 0.281 | 2.044 | 0.017 |
+
+Paired, each arm in its own best setup (mean diff, seeds where CHORUS is better):
+
+| CHORUS π=unif [sgd/sgd] vs | S2 worst | S2 xent | S2 jitter | REV worst | REV xent | REV jitter |
+|---|---|---|---|---|---|---|
+| FedNova-unif [sgd/adam] | −0.012 (4/10) | −0.052 (9/10) | −0.012 (8/10) | −0.016 (0/10) | −0.038 (9/10) | +0.009 (0/10) |
+| FedAdam [sgd/adam] | +0.055 (10/10) | −0.351 (10/10) | −0.061 (10/10) | −0.032 (2/10) | −0.120 (10/10) | +0.006 (2/10) |
+| itself with server Adam | −0.002 (7/10) | −0.091 (10/10) | −0.029 (9/10) | +0.000 (3/10) | −0.058 (10/10) | −0.004 (8/10) |
+
+- DIDN'T: server Adam makes CHORUS worse in both worlds (10/10 seeds on xent).
+  **Mechanism (hypothesis, consistent with E15):** CHORUS is a *magnitude-domain* estimator. Shrinkage works by
+  scaling uncertain directions down, and memory already smooths over rounds. Adam is roughly scale-invariant per
+  coordinate, so it undoes the shrinkage, and its momentum double-smooths. Local Adam (E15) erodes it the same way
+  from the client side.
+- Server Adam is exactly what the *baselines* lacked: its momentum is a memory, and its normalisation caps noisy
+  steps. **FedNova (π uniform) + FedAdam server is the strongest simple baseline we have**, and the one any
+  write-up must beat.
+- What survives: CHORUS [sgd/sgd] has the **lowest F_π of all 24 configurations in both worlds** (9–10/10 seeds vs
+  the best baseline), but by only 0.04–0.05 nats, and it **does not** win worst-client accuracy or jitter against
+  FedNova + server Adam. Against plain FedAdam (what a practitioner would use) it wins clearly in S2 (+5.5 pts
+  worst, 10/10) but loses worst-client in REV (FedAvg's accidental balance, C19).
+- Not tested: server *momentum* SGD (keeps magnitudes, so it may not conflict with shrinkage); FedYogi/FedAdagrad.
+
+---
+
+## E14–E16 — 2026-10-22 — Testing the ideas in `PROJECT_PLAN.md` (teammate's "Balanced Federated LoRA" plan)
+The plan proposes capped (γ = 1.5, κ = γ/|S|) + FedNova step-normalised weights on FFA-LoRA, local AdamW,
+an IID "harmlessness" cell, a reversed-compute stretch, and a mixture-accuracy counter-metric. All of these
+were new to our notes or untested. Scripts: `code/plan_check.py`, `code/adam_check.py`, `code/ffa_check.py`.
+`mixt` = accuracy weighted by data shares (the plan's "pessimistic" view, favours FedAvg); 3 seeds, T = 200.
+
+**Cap math** (`plan_check.py --world cap`): plan's three worked examples exact; its six properties hold on 2000
+random cases ✅. The plan's §10.3 influence table and §13.1 noise-amplification numbers re-derived by hand ✅.
+
+### E14 — plan arms A1–A5 + CHORUS in three worlds (`results/plan_e14_{S2,S1,REV}.txt`) → MIXED, informative
+**S2 (default world, client 4 = small unique domain):**
+
+| arm | mean | worst | mixt | xent_u ↓ | jitter ↓ |
+|---|---|---|---|---|---|
+| A1 FedAvg-n | 0.440 | 0.250 | **0.507** | 2.219 | 0.025 |
+| A2 equal | **0.451** | 0.272 | 0.497 | 2.054 | 0.027 |
+| A3 cap | 0.446 | 0.262 | 0.499 | 2.113 | 0.023 |
+| A4 step-norm (data π) | 0.443 | 0.282 | 0.484 | 2.007 | 0.041 |
+| A5 cap + step-norm | 0.437 | 0.301 | 0.460 | 2.052 | 0.073 |
+| CHORUS π=unif | 0.433 | **0.317** | 0.452 | 2.000 | **0.016** |
+| CHORUS π=cap | 0.445 | 0.307 | 0.469 | 1.989 | 0.022 |
+| CHORUS π=data | 0.445 | 0.296 | 0.479 | **1.953** | 0.016 |
+| *central-unif oracle* | 0.432 | 0.353 | 0.438 | | |
+
+- By the plan's own pre-registered rule (H2), A5 vs A1 is a **Trade-off**: worst +5.1, mixture −4.7, jitter 3×
+  (the noise amplification its §13.1 predicted).
+- Cap alone (A3) does little (+1.2 worst), as the plan's §10.3 predicts: dominance flows mostly through steps.
+- WORKED (C17): with the *same* capped constitution, CHORUS beats A5 on every metric.
+- Surprise: CHORUS π=data has the lowest *uniform* xent (1.953 < 1.995 for π=unif, also in REV). At T = 200 a
+  data-tilted constitution wins on average loss through lower variance, at a cost to the worst client. π itself
+  has a bias–variance trade-off (feeds open problem 8).
+- Every fairness arm loses mixture accuracy. Report it next to worst-client, always.
+
+**S1 (IID clients, harmlessness):** all arms 0.631–0.636 mean, 0.619–0.626 worst (seed sd ≈ 0.011) ⇒ harmless
+(C18). CHORUS jitter 0.0006 vs 0.0045 FedAvg. The open-problem-3 worry (τ² → 0 removes the ceiling) did no
+harm here, because with IID clients nothing needs protecting.
+
+**REV (data-rich client 0 is the weakest device: τ = 2, top layer only, 50% availability):**
+
+| arm | mean | worst | mixt | xent_u | jitter |
+|---|---|---|---|---|---|
+| A1 FedAvg-n | 0.417 | **0.365** | 0.405 | 2.186 | 0.043 |
+| A2 equal | 0.396 | 0.334 (client 0!) | 0.368 | 2.347 | 0.045 |
+| A4 step-norm (data π) | 0.407 | 0.299 | 0.418 | 2.048 | 0.089 |
+| A5 cap + step-norm | 0.412 | 0.300 | 0.421 | 2.060 | 0.074 |
+| CHORUS π=unif | 0.419 | 0.355 | 0.415 | 2.012 | **0.012** |
+| CHORUS π=cap | 0.420 | 0.321 | 0.424 | 1.995 | 0.013 |
+| *oracle* | 0.433 | 0.365 | 0.433 | | |
+
+- DIDN'T (C19): step normalisation **hurts** here. FedAvg's p·τ weights accidentally balance (0.5·2 vs 0.05·40),
+  so FedAvg matches the oracle's worst client. Normalising restores pure data-share weights, and the small unique
+  client (now the strong device) drops to 7% under the cap. The cap only clips the top; it never protects the
+  bottom.
+- The mirror image of quiet dominance shows up: under **equal weights** the *compute-rich* client dominates and
+  the data-rich client becomes the worst-served (0.334). Theorem 2's p·τ·ρ covers this; the plan's framing
+  (dominant = data-rich) does not.
+- CHORUS π=unif stays near the oracle (worst 0.355, lowest jitter): it does what it says *given* π. Choosing
+  π is the policy question.
+
+### E15 — local Adam instead of SGD (`results/adam_e15_diag.txt`, `adam_e15_fed_lr{01,003}.txt`) → DIDN'T for CHORUS
+Diagnostic (round 0, top block, 5 reps): SGD `‖ΔS‖/(ητ)` at τ=2 tracks gradient size across clients
+(1.46 → 3.14, cos with full gradient 0.93–0.99). **Adam: ≈ 0.41 for every client** (0.40–0.44) whatever its
+gradient, cos only 0.59–0.70. Adam erases the magnitude information that FedNova/CHORUS read as "how much
+gradient". Even under SGD, `‖ΔS‖/τ` falls ~6× from τ=2 to τ=40 (progress is sub-linear in steps).
+
+Federated, default world, local Adam (state reset each round; σ² measured on preconditioned directions):
+
+| arm | worst (lr .01 / .003) | xent_u | jitter | SGD reference (E14 S2) worst / jitter |
+|---|---|---|---|---|
+| A1 FedAvg-n | 0.238 / 0.238 | 2.447 / 2.458 | 0.037 / 0.018 | 0.250 / 0.025 |
+| A5 cap + step-norm | 0.270 / 0.272 | 2.051 / 2.095 | 0.013 / 0.007 | 0.301 / 0.073 |
+| FedNova-unif | 0.287 / 0.290 | 2.065 / 2.064 | 0.021 / 0.006 | 0.297 / **0.418** |
+| CHORUS π=unif | 0.292 / 0.289 | 2.025 / 2.063 | 0.004 / 0.003 | 0.317 / 0.016 |
+
+- Adam does **not** fix dominance (FedAvg's client 0 still 0.587 vs client 4 0.238).
+- Adam **removes FedNova's noise amplification** (jitter 0.418 → 0.006–0.021), because a sign-like step caps how
+  far a noisy weak client can move the model. So CHORUS's main edge (denoising) vanishes: CHORUS ≈ FedNova-unif.
+- Worst-client is lower for every method with Adam than with SGD on this net.
+- CAVEAT: Adam lr only lightly tuned (2 values); the preconditioned σ² is an ad-hoc choice.
+- **Consequence:** either specify an SGD local solver (theory-aligned, as FFA-LoRA's paper did), or make the
+  client report Adam-aware. Must be decided before any PEFT implementation, where AdamW is the default.
+
+### E16 — exactness vs capacity with FFA-style adapters (`results/ffa_e16.txt`) → WORKED
+Same protocol as E6a (FedAvg weights, homogeneous, 60 rounds, 3 seeds); all four arms exact.
+
+| τ | Core (192) | FFA random A r=4 (544) | FFA random A r=8 (1088) | **FFA-grad r=8 (1088)** | E6a FedIT (1120, inexact) |
+|---|---|---|---|---|---|
+| 5 | 0.449 | 0.420 | 0.444 | **0.469** | 0.458 |
+| 20 | 0.451 | 0.423 | 0.462 | **0.480** | 0.482 |
+| 50 | 0.454 | 0.431 | 0.471 | **0.484** | 0.480 |
+
+- WORKED: freezing A to the gradient-SVD row basis V (from our existing sketch round) and training B gives an
+  **exactly linear adapter that matches or beats inexact LoRA** at equal size. This closes the C12b capacity gap.
+  CHORUS needs only linearity, so it can run on B-blocks (D = m·r per layer) instead of r×r cores.
+- The plan's choice (random A, r=4) is the **worst** arm (−3 to −6 pts vs FFA-grad); at equal size, random A
+  still trails gradient-informed A by 1.3–2.5 pts.
+- Worst-client is flat (≈0.28) for all arms: capacity raises the average, not the unique client.
+
+---
+
+## E13 — 2026-10-21 — Function-space exit memory → WORKED (with trade-offs) (`results/smallnet_e13_function_space.txt`)
+**Idea.** Parameter-space memories (gradient ± curvature) are pinned to a parameter point and go stale.
+A *function-space* memory doesn't. Before leaving, the node fine-tunes its own blocks for 150 steps and
+publishes **soft labels on a public unlabeled reference set** (FedDF/FedMD-style). From then on the server
+acts as a **virtual client**: each round it computes a fresh gradient of "agree with node k on the reference
+set" at the current θ (split-batch σ², all blocks) and feeds it to CHORUS like any other report.
+
+| client 4 leaves at round 15/200 | c4 acc | c4 xent | mean xent (F_π) ↓ | others' acc | jitter |
+|---|---|---|---|---|---|
+| FedNova-π | 0.272 | 3.34 | 2.069 | 0.42–0.54 | 0.042 |
+| CHORUS | 0.282 | 3.23 | 2.002 | 0.44–0.53 | 0.013 |
+| **CHORUS-fs** | **0.387** | **2.12** | **1.979** | 0.39–0.46 | 0.046 |
+| *ref: c4 present throughout (CHORUS)* | *0.327* | *2.69* | *2.004* | | |
+
+- WORKED: the departed node's data stays fitted, *better* than if it had stayed and sent weak 2-step
+  top-layer updates, because the exit fine-tune captures more, and server-side distillation reaches layers the
+  weak device never trained. Best F_π of any method so far.
+- COSTS (don't hide): other clients lose 4–8 accuracy points (client 4 now really gets its constitutional 20%,
+  including in the bottom layers); jitter 0.046 vs 0.013; one-off exit compute on the weak device (150 steps ≈
+  75 normal rounds for it); **privacy**: soft labels on a public set leak information about the node's data.
+- CAVEAT: favourable world. The public reference inputs come from the same input distribution as the clients'
+  (all N(0, I)). Real deployments need a public set that covers the node's input distribution; the fit will
+  degrade with coverage. Untested.
+
+## E12 — 2026-10-21 — Heteroscedastic random effects (per-client uniqueness τ_k²) → MIXED (`results/smallnet_e12_hetero.txt`, `results/toy_sim_v5_hetero.txt`)
+
+| setting | metric | CHORUS | CHORUS-het |
+|---|---|---|---|
+| small net, c4 leaves @15 | c4 acc / c4 xent / mean xent | 0.282 / 3.23 / 2.002 | **0.290 / 3.17** / 2.018 |
+| small net, nobody leaves | c4 acc / c4 xent / mean xent | 0.327 / 2.69 / **2.004** | **0.369 / 2.34** / 2.051 |
+| toy, c4 leaves @20 | F₄ gap / distance | 2.03 / **0.56** | **0.83** / 0.72 |
+| toy, scenario A | distance | **0.269** | 0.498 |
+
+- Helps the unique client (while present: c4 0.369, *above* the oracle's 0.359) but hurts the overall
+  objective and toy distance: it trusts a unique-but-noisy client's own signal more, so variance goes up, and the
+  leave-one-out τ_k² estimates are themselves noisy. A trade-off, not a fix. Not adopted as the default; kept
+  as `hetero_tau=True`.
+
+---
+
+## E11 — 2026-10-21 — Early departure on the small net: curvature + exit summary → DIDN'T; root cause FOUND
+Client 4 (weak, unique) leaves for good at round 15 of 200 (`results/smallnet_e10_departure.txt`,
+`results/smallnet_e11_exit_summary.txt`; 3 seeds):
+
+| method | c4 acc | c4 xent | mean xent | jitter |
+|---|---|---|---|---|
+| FedAvg-n | 0.248 | 3.89 | 2.255 | 0.038 |
+| FedNova-π | 0.272 | 3.34 | 2.069 | 0.042 |
+| MIFA-π | 0.267 | 7.52 | **5.284** | **1.054** |
+| CHORUS | 0.282 | 3.23 | **2.002** | 0.013 |
+| CHORUS-curv | 0.286 | 3.24 | 2.019 | 0.008 |
+| CHORUS-exit (Laplace exit summary) | 0.286 | 3.25 | 2.015 | 0.005 |
+| *ref: c4 present throughout (CHORUS)* | *0.327* | *2.69* | | |
+
+- CONFIRMED the user's concern: every method loses most of client 4's fit. MIFA's frozen early gradient is
+  the "bad fit" failure in its extreme form, wrecking the whole nonlinear model.
+- DIDN'T: curvature memory (+0.004) and the exit summary (+0.004) give no real gain.
+- **Diagnosis** (single seed, top block; script inline in the session):
+  - λ₄ collapses from ≈0.36–0.55 to ≈0.01 within ~15 rounds in *all* variants, because the drift variance
+    (0.06–0.44) ≫ the shared τ² (≈0.001–0.005).
+  - **Client 4 is unique:** ‖g₄ − mean(others)‖²/D ≈ 0.17–0.26, while the others' spread is ≈0.02 (10×).
+  - **Its plain memory is still informative:** final error 0.126 vs 0.258 for the pool (2× better), yet it
+    was discarded. The variance model is miscalibrated twice: the shared τ² misrepresents a unique client
+    (the pool is a terrible proxy for it), and the isotropic drift `q‖Δθ‖²/D` over-predicts the realised
+    memory error (0.44 vs 0.126).
+  - Curvature made the memory *worse* (0.151); the exit-summary surrogate was no better than the pool
+    (0.255). A diagonal quadratic does not hold over these distances on a nonlinear net (negative result for
+    Prop. 6.2's hope).
+- Consequence → E12: **heteroscedastic random effects** (per-client uniqueness τ_k²). The diagonal-curvature
+  idea is demoted to "works only when the Hessian is near-diagonal" (toy).
+
+---
+
+## E10 — 2026-10-21 — Early permanent departure of the weak *unique* node (toy) → gap FOUND, fix WORKS (best case)
+**Question (user):** what if data lives only on a low-power node that leaves early, so that data ends up
+badly fitted or not fitted at all? **Answer: not covered before.** Earlier departure tests used a
+mid-strength client (C); the guarantees assume bounded staleness. Math in `02_math/06_early_departure.md`.
+
+**Fix tried:** second-order (curvature-corrected) memory, `m + h⊙(θ−θ̃)` with Hutchinson diag h, and
+staleness variance driven by the residual secant r instead of q (`chorus.py`, method `CHORUS-curv`).
+
+**Toy, scenario E** (client 4 leaves at round 20 of 400; `results/toy_sim_v4_departure.txt`):
+
+| method | F₄ gap ↓ (fit on departed data) | dist to target ↓ | jitter |
+|---|---|---|---|
+| FedAvg-n | 36.50 | 5.10 | 0.144 |
+| FedNova-π | 26.47 | 2.31 | 0.188 |
+| CHORUS-noMem | 26.48 | 2.31 | 0.188 |
+| MIFA-π | 1.99 | 1.81 | 0.132 |
+| CHORUS | 2.03 | 0.56 | 0.035 |
+| **CHORUS-curv** | **0.008** | **0.48** | **0.008** |
+
+- WORKED: curvature memory keeps the departed client's data fitted essentially exactly. It also helps when
+  nobody leaves (scenario A: distance 0.248 vs 0.269, jitter 0.015 vs 0.059).
+- My prediction was too pessimistic for plain CHORUS: it retained client 4 fairly well on the toy (fitted
+  weight 0.18) because the drift never outgrew τ². MIFA's F₄ gap is similar but its frozen push distorts
+  everyone else (distance 1.81).
+- CAVEAT: best case. The toy Hessian is exactly diagonal, so Hutchinson is exact and r = 0. The small net (E11)
+  is the real test.
+
+---
+
+## E9 — 2026-10-21 — Guarantee checks for `02_math/04` → WORKED (`results/check_identities.txt` [11]–[12])
+- [11] Excess risk of any rule a: `R(a) − R(ω) = (a−ω)ᵀ(τ²I + diag v)(a−ω)`: max error 1.1e-15 ✅.
+- [12] Misweighting ≤ twice the delegated mass, `‖ω − π‖₁ ≤ 2Λ`: worst ratio 0.84 ≤ 1 over 2000 random cases ✅.
+- Not checked numerically: Thm 5 (convergence) is a proof sketch; the plug-in measurability of ω_t is an assumption.
+
+---
+
+## E8 — 2026-10-21 — Small-net ablations → memory MATTERS; c-factor INACTIVE (`results/smallnet_e6b_ablation.txt`)
+
+| variant (scenario A) | mean acc | worst (c4) | xent ↓ | jitter ↓ |
+|---|---|---|---|---|
+| CHORUS (full) | 0.432 | **0.327** | **2.004** | **0.012** |
+| CHORUS-perRound (c = 1) | 0.432 | 0.327 | 2.004 | 0.012 |
+| CHORUS-noMem | 0.445 | 0.298 | 2.038 | 0.044 |
+
+- WORKED: **memory is the load-bearing component on the nonlinear net too**. Without it, client 4's
+  weight leaks to the pool (worst 0.298), F_π gets worse and jitter triples. NoMem's smaller outage drop
+  (0.031) only reflects that it never served client 4 as well to begin with.
+- DIDN'T (vacuous test): CHORUS ≡ perRound because **c saturates at its clip of 1 for the whole run**:
+  `η_eff·√q/2 ≥ 1` (η_eff 2.28 → 0.53, secant q per block 2–56). Lemma 5.1 needs ημ < 2, so the linearised
+  noise analysis does not apply in this regime, and the clip is the right fallback. C10 stays open.
+- Hypothesis (unverified): the secant curvature *grows* during training (block 2: 5 → 56). This looks like
+  progressive sharpening / edge-of-stability behaviour. If true, drift variance grows late in training on
+  NNs, so memory decays faster then, the opposite of the quadratic toy.
+
+---
+
+## E7 — 2026-10-21 — More closed forms → WORKED (`results/check_identities.txt` [7]–[10])
+- [7] Factorised influence `ω_k = (π_k(1+τ²W₋ₖ) + Λ₋ₖ)·w_k/(w_k+W₋ₖ)`: max error 5.6e-17 ✅. The prefactor
+  does not depend on client k's own variance, hence the clean ceiling `ω_k ≤ π_k + Λ₋ₖ/(1+τ²W₋ₖ)`.
+- [8] ω = argmin_{Σa=1} τ²‖a−π‖² + Σ a_k² v_k (BLUP / ridge form): 5.6e-17 ✅.
+- [9] Dropout perturbation bound `‖ω^p − ω^a‖₂ ≤ ω_j^a |Δv_j| / τ²`: worst ratio over 2000 random cases 0.83 ≤ 1 ✅.
+- [10] χ²(FedAvg effective weights ‖ uniform π) = 3.52 (the non-vanishing error floor coefficient in Thm 5).
+
+## E6 — 2026-10-21 — Small net (numpy MLP 16-64-64-8) → MIXED, informative
+World fix first (**DIDN'T → fixed**): raw argmax of a random deep-ReLU teacher puts 70–88% of samples
+in one class, so accuracy was measuring the majority class. Fixed by centring the teacher logits.
+After the fix: base acc 0.18–0.37, local core-only ceilings 0.52–0.63; client 4 is the distinct domain.
+
+**E6a exactness** (`results/smallnet_e6a.txt`, 3 seeds, FedAvg weights, all present):
+
+| τ | FedIT acc | FedEx-LoRA acc | Core acc | FedIT relative aggregation error |
+|---|---|---|---|---|
+| 5 | 0.458 | 0.460 | 0.447 | 3.2% |
+| 20 | 0.482 | 0.482 | 0.452 | 8.3% |
+| 50 | 0.480 | 0.482 | 0.458 | 12.4% |
+
+- WORKED: the error grows with local work, as Prop. 1 predicts (second order in the local updates).
+- DIDN'T: making aggregation exact (FedEx) gives **no measurable accuracy gain** on this net, and the
+  r=8 core (192 trainable) trails LoRA r=4 (1120 trainable) by about 2.5 points; capacity, not
+  exactness, decides here. Consequence: exactness is justified by *linearity* (it enables the
+  estimator), not by accuracy. Pending: compare at equal parameter count.
+
+**E6b heterogeneity** (`results/smallnet_e6b.txt`, 3 seeds, T=200; target π = uniform; xent = F_π):
+
+| method | mean acc | worst (c4) | mean xent ↓ | jitter ↓ | c4 outage drop | per-client acc |
+|---|---|---|---|---|---|---|
+| FedAvg-n | 0.437 | 0.250 | 2.245 | 0.027 | 0.004 | [0.557, 0.480, 0.465, 0.434, 0.250] |
+| FedAvg-unif | **0.451** | 0.272 | 2.056 | 0.029 | 0.007 | [0.520, 0.521, 0.504, 0.439, 0.272] |
+| FedNova-π | 0.395 | 0.303 | 2.361 | 0.372 | 0.068 | [0.380, 0.456, 0.434, 0.366, 0.337] |
+| MIFA-π | 0.389 | 0.296 | 2.480 | 0.257 | 0.112 | [0.377, 0.445, 0.443, 0.381, 0.297] |
+| **CHORUS** | 0.432 | **0.327** | **2.004** | **0.012** | 0.079 | [0.430, 0.514, 0.481, 0.410, 0.327] |
+| central-π oracle | 0.436 | 0.359 | — | — | — | [0.428, 0.483, 0.476, 0.431, 0.359] |
+
+Verdict:
+- WORKED: CHORUS is best on the actual target F_π (xent), best worst-client accuracy, lowest jitter, and
+  its per-client profile tracks the oracle. FedAvg-n's profile shows quiet dominance (client 0 0.557 vs
+  oracle 0.428; client 4 0.250 vs 0.359).
+- KEY INSIGHT: this is a **bias–variance picture**. FedAvg is low-variance but biased (strong precise
+  clients dominate). π-weighted FedNova/MIFA are unbiased but high-variance: noisy weak updates at full
+  weight give jitter 0.26–0.37, and MIFA's stale NN updates get worse in an outage (xent 3.23). CHORUS gets
+  low bias *and* low variance, which is exactly what the estimator was derived for.
+- DIDN'T / caveat: (i) FedAvg-unif has the highest *mean accuracy*, which it buys by sacrificing client 4.
+  Mean accuracy is not the target, but say so explicitly in any write-up. (ii) Client-4 outage drop:
+  CHORUS 0.079 is between FedNova 0.068 and MIFA 0.112, not best. (iii) CHORUS c4 acc is still
+  below the oracle (0.327 vs 0.359).
+
+---
+
+## E5 — 2026-10-21 — Toy sim v3: secant curvature for drift (FIX) → WORKED (mostly)
+
+**Change.** Each client measures `q_k = ‖g(x_end;B) − g(x_start;B)‖² / ‖x_end − x_start‖²` on the
+*same* minibatch (common random numbers cancel noise). Staleness drift of client k's memory =
+`q_k · ‖θ_now − θ_snapshot_k‖² / D` (net distance travelled since its last report).
+
+**Calibration** (`results/diag_drift_v3.txt`): q̂₄ ≈ 1.95 vs true 1.47; predicted memory variance
+0.074–0.081 vs realised error 0.092–0.109 (≈1.3× low, acceptable); λ₄ ≈ 0.99 through the outage.
+
+**Results** (`results/toy_sim_v3.txt`, 5 seeds, T=400; dist = distance to the attainable target):
+
+| Scenario | Metric | FedAvg-n | FedNova-π | MIFA-π | CHORUS-perRound | CHORUS |
+|---|---|---|---|---|---|---|
+| A random avail + crashes | final dist | 5.09 | 1.21 | 0.353 | 0.265 | 0.269 |
+| A | dist @ t=60 | 4.89 | 1.45 | 1.079 | 0.644 | 0.689 |
+| A | jitter | 0.144 | 0.234 | 0.258 | 0.035 | 0.059 |
+| B late outage | outage shock ΔF₄ | 3.63 | 16.46 | 3.38 | 1.25 | 0.82 |
+| D early outage | outage shock ΔF₄ | 5.52 | 25.06 | 4.10 | 3.41 | 2.72 |
+| D | dist @ t=60 | 4.89 | 2.35 | 2.05 | 0.72 | 0.73 |
+| C departure | dist to remaining-client target | 5.79 | 1.57 | 2.53 | 2.40 | 2.46 |
+
+Fitted effective weights (top block, target 0.20 each): FedAvg-n `[0.82,0.13,0.05,0.01,0.00]`,
+FedNova-π `[0.29,0.25,0.22,0.13,0.11]`, MIFA `[0.20×5]`, CHORUS `[0.19,0.20,0.20,0.21,0.20]`.
+
+**Verdict.**
+- WORKED: CHORUS has the best final accuracy, early accuracy, jitter and outage shock, and recovers π.
+- DIDN'T: (i) the optimizer-aware factor `c` shows no gain over per-round EB (C10); (ii) no graceful
+  forgetting on permanent departure (C11). Under a fixed constitution π, keeping a departed client is
+  actually *consistent* with the target; dropping it is a **policy** (timeout → π_k := 0), not
+  something the estimator should do. Changed the claim accordingly.
+- Takeaway: most of the v1 failure was the q-estimator bug (E4), not the EB idea itself.
+
+## E4 — 2026-10-21 — Diagnosing v2: q-estimator bug → FOUND
+
+**Symptom.** The absent client's λ fell 0.78 → 0.35 during an outage while its real memory error
+barely changed (0.28 → 0.40). q̂ ≈ 118–455 vs a true drift scale ≈ 1.57 (≈100× too large).
+
+**Cause** (a scratch diagnostic, not kept because it patched the v2 API): innovation-based estimator `q = (‖ν‖²/D − P_post − σ²)/S` divides a
+difference of large noise terms by a tiny per-round drift S ≈ 0.003. Per-client values ranged −17.6
+to +6.5; **clipping each round at 0 turns zero-mean noise into a big upward bias.** Second, quieter
+bias: the split-batch σ² over-estimates noise for long local runs (local SGD contracts injected noise,
+≈2.3× for the 40-step client), which biases q *downward*.
+
+**Lesson (keep):** never clip a noisy ratio estimator per round before averaging. Prefer estimators
+that cancel noise by construction (common random numbers) over ones that subtract it.
+
+## E3 — 2026-10-21 — Toy sim v2: optimizer-aware EB (`c = η_eff μ/2`) → MIXED
+
+**Idea.** In SGD, bias sets the fixed point while zero-mean noise is attenuated by the optimizer:
+steady-state error ≈ ‖bias‖²/μ² + (η/2μ)·tr Σ_ε. So shrinkage should use `c·σ²` (noise) and leave
+staleness drift unscaled (bias). This makes the method consistent as η → 0.
+
+**Result.** Not separately logged; v2 still inherited the q bug (E4), so its outage numbers were bad.
+After the fix (E5), `c` is theoretically sound but empirically **tied** with c = 1.
+
+## E2 — 2026-10-21 — Toy sim v1: per-round EB + innovation-based Kalman memory → DIDN'T (as designed)
+
+Scenario A: CHORUS dist 2.39 ≈ MIFA 2.36 (old metric = excess F_π), jitter **halved** (0.138 vs 0.258),
+but the weak unique client was under-weighted (fitted 0.13 vs target 0.20) and the outage shock was
+**3× worse than MIFA** (9.78 vs 3.38). CHORUS-noMem was worse than FedNova (4.49 vs 3.20).
+
+**Verdict.** Per-round shrinkage of noisy clients created a *persistent* bias against them. This led
+to the optimizer-aware idea (E3) and, more importantly, to the diagnostic that found the bug (E4).
+
+## E1 — 2026-10-21 — Closed-form identity checks → WORKED (`results/check_identities.txt`)
+
+1. FedAvg-LoRA error − Cov_p(B,A): ‖·‖_F = 2.5e-15 ✅
+2. Quiet dominance, p = (0.6, 0.1×4), availability (1, 0.5×4), τ ∝ n: effective weight of the big
+   client **0.9506**; participation share alone ρ = 0.762 ✅
+3. EB weights vs Donahue–Kleinberg fine-grained weights: max diff 2.8e-17 ✅
+4. Influence ceiling as σ²₀ → 0: 0.402847 = closed form 0.402847 ✅
+5. MSE for the π-target: naive-π 0.3115, fixed-effects 0.2741, EB **0.2632** ✅
+6. Scalar Kalman steady state P = 0.095125 = closed form ✅
+
+---
+
+## Open / next
+- [x] ~~Local SGD + server Adam~~ (E17): hurts CHORUS, helps baselines. Local solver stays SGD.
+- [x] ~~Server momentum-SGD on the CHORUS estimate~~ (E18): doesn't reliably help CHORUS; helps baselines most.
+- [ ] Use **FedNova-unif + server momentum (β 0.5, tuned)** as the headline baseline from now on (E18); 10 seeds minimum.
+- [ ] **Decisive remaining test:** outage (O) and early departure (L) scenarios, CHORUS vs FedNova + server
+      momentum / Adam, 10 paired seeds. If CHORUS doesn't win there either, the empirical claim is gone on this testbed.
+- [ ] Run CHORUS on FFA-grad B-blocks (E16) instead of r×r cores; recheck E6b at the higher capacity.
+- [ ] Adopt the plan's reporting discipline in any write-up: A1–A5 baseline ladder, mixture accuracy next to
+      worst-client, Win / Trade-off / No benefit / Harm labels, paired per-seed differences.
+- [x] ~~Small-net LoRA experiment (numpy MLP, manual backprop): FedIT (A,B avg) vs exact core, plus
+      CHORUS vs baselines on a nonlinear model (C12).~~ Done in E6/E8.
+- [ ] Find a regime where `c` matters (no-memory, fast-moving model, very noisy clients) or drop it.
+- [ ] Departure policy: π_k := 0 after a timeout; test that it is smooth.
+- [ ] Robustness: client that misreports σ² = 0 (influence ceiling should hold).

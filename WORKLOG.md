@@ -1,5 +1,50 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-10-26 — audit corrections applied
+
+This dated correction supersedes the affected interpretations in older session notes. Historical protocols, chronology and raw experiment records are retained; correcting a claim does not authenticate launch timestamps or supply missing data. See `AUDIT_FIXES.md` for the correction manifest and test results.
+
+**R-LM2-S1** — S1: COVER-clip − FedNova-clip is +0.024991 nats; COVER-clip − unclipped FedNova is +0.021703 nats, 0/10 wins in either comparison. M4 is not met.
+
+**R-sketch-blowup** — The reach-only sketch meets M7 (−0.141831 nats,10/10 final-metric wins), but seed75 crosses the preregistered blow-up threshold before recovering; the blow-up count under that definition is 1/10.
+
+**R-sketch-platform** — The reach-sketch comparison uses laptop seeds70–74 and Kaggle seeds75–79, with matched hardware within each pair. It shows COVER-clip beats its reach-sketch baseline10/10; it does not isolate a zero causal performance cost versus the all-sketch protocol.
+
+**R-prereg-LM2** — LM2 criteria and platform deviations precede the corresponding retained result commits in the supplied Git history. The actual launch times are not independently authenticated. Sketch pairs70–74 use the laptop and75–79 Kaggle, with both arms of each seed on the same platform.
+
+**R-D2** — D2 finds strong empirical cross-block predictability when a domain is represented in the fit and little or negative transfer for held-out domains in these three diagnostics. It does not validate the Gaussian or linear-tilt assumptions of Theorem7.1′, measure its oracle floor, or exclude other predictors. The practical coverage explanation remains empirical.
+
+**R-D2-raw** — The retained D2 summaries reproduce the displayed algebraic noise correction. Independent reconstruction of the underlying ridge predictions is unavailable because gradient/fold sufficient statistics were not retained.
+
+**R-gating** — Step-0 heterogeneity is an exploratory screening diagnostic. A deployment switch or threshold requires independent validation against cost, domain harms and instability; the current evidence supports conditional X-world gains only.
+
+**N-WP2** — The displayed differences are COVER minus comparator. COVER improves F_pi over the listed baseline methods in S2, REV, O and L; its capped-pi variant is better in REV. H5 and H7 meet their recorded rules, while H6, H8 and H8′ do not.
+
+**N-WP3** — On the eight tested worlds, the measured gain has Spearman correlation 0.943 with lower-layer dose over the six fixed-top-dose worlds, and 0.810 with measured lower-gradient variance across all eight worlds. The descriptive fit is G=-0.01819+51.58 tau_low^2; neither its zero crossing nor monotonic improvement is a validated deployment threshold.
+
+**N-slack** — The finite-refit training slack does not predict realized test-loss gain (deep-net Spearman −0.02381); residual ratios .38–.80 indicate only rough fixed-point alignment, not verification of the exact identity at these iterates.
+
+**N-C3** — The simulated C3 reduced-step arm meets H9 by its mean/win-count rule, not by uniform significance. Worst-client accuracy falls about one point in S2/O. Actual GPT-2 checkpointing is measured separately; its LM2 M6 training result fails the mean/win criterion.
+
+**N-R4** — The participation-model coefficients are about 0.82 for naive FedAvg, 0.29 top/0.39 lower for top-only FedNova, and 0.30 in each block for COVER. They describe the modeled aggregation schedule rather than a measured scalar neural objective.
+
+**N-LM1** — LM1 X meets G1–G3 by the mean/win-count rule: mean−0.037081 nats, sample SD0.174652,9/10 wins, paired t p=.518826, and a bootstrap interval spanning zero. Weak CE improves0.229395 while strong/worst domains worsen. H/S1 both lose on all ten seeds and fail harmlessness; these evaluation records are now complete.
+
+**N-E1E16** — Historical E2–E16 results are retained mainly as rounded summaries. Their displayed values can be traced where a text artifact exists, but their per-seed means, dispersions and win counts cannot all be independently recomputed from the archived files. E2–E4 numerical diagnostics are not separately archived.
+
+**N-E17E19** — E17–E19 compare the specified configurations on seeds 0–9. They support the reported failure of CHORUS to consistently outperform tuned FedNova with server momentum. Earlier comparisons against plain-server baselines are exploratory and must not be presented as best-baseline evidence.
+
+**N-C1** — C1 did not meet its recorded WIN criterion because L had7/10 loss wins. Its unguarded borrowing arm had a worst-client benefit in some worlds with target-loss costs and REV harm; this remains a trade-off, not a universal improvement.
+
+**N-K13** — K13 did not find a pooling improvement over the best recorded SGD FedNova+EMA toy cell. This is an exploratory negative result from the retained aggregate table, not a proof that optimizer-invariant pooling can never help.
+
+**N-Knegative** — The tested IPW, DR and OFS configurations did not deliver a consistent benefit without trade-offs on the recorded pilot worlds. These exploratory negatives do not prove that every alternative aggregator must fail.
+
+**N-K6** — K6 reports held-out prediction error ratios about .20–.28 with the stated fresh guard and .13–.16 under hindsight tuning. These estimates are not measurements of the population Gaussian Schur-complement floor: offsets are empirically centered, means and maps are estimated, and selection changes risk.
+
+**P-prereg** — The snapshot contains recorded pre-run protocols whose historical timing is not independently authenticated. C1 missed its L criterion; D1 is a post-hoc diagnostic. C2 is a fresh-seed replication. WP3 and slack reuse seed identifiers and should not be described as entirely fresh confirmations.
+
+
 Running lab notebook. **Newest entry on top.** Every entry: what was tried → result (numbers) →
 verdict (WORKED / DIDN'T / MIXED) → what it changes. Raw outputs live in `code/results/`.
 
@@ -62,8 +107,8 @@ Ground rules (from the user):
 | C50 | Coverage is harmless without lower-layer heterogeneity on GPT-2 | ❌ G4 NOT MET: S1 +0.043 (0/10); H +0.044 (0/10). Cost = forced smaller server step (≈ ⅔) + short-run variance (≈ ⅓), not step count | LM1 S1, H |
 | C51 | Gain grows with lower-layer heterogeneity on GPT-2 | ⚠️ τ ordering ✅; gain X ≫ H ≈ S1 (strict H > S1 fails by 0.001) → a threshold, not a smooth dose | LM1 G5 |
 | C52 | The coverage floor holds *through training* for every per-block rule (old Cor 7.1a) | ❌ **WRONG** (audit A07-C7.1a): the trajectory leaks Out clients' information when curvature and offsets couple the blocks ([7]: 0.067 vs 0.111) | Remark 7.1b, [7] |
-| C53 | Under block-separable heterogeneity, *every* rule keeps the offset floor at every round (Thm 7.1s) | **proved** 2026-10-25; [7] verified (0.1111 attained; ρ = 0.8 → Σ_{b\|t} floor 0.04 attained) | `02_math/07`, [7] |
-| C54 | Equal compute holds on GPT-2 in executed FLOPs; checkpointing fits where top-only fits | ✅ measured: top/full 0.700 (0.704 allocated), top/ckpt 0.521, ckpt memory +742 vs top +797 MiB (T4, 8 × 128) | `bench_cost.py` |
+| C53 | Under block-separable heterogeneity and exogenous allowed-oracle/initialization assumptions, *every* permitted rule keeps the offset floor at every round (Thm 7.1s) | **proved** 2026-10-25; [7] verified (0.1111 attained; ρ = 0.8 → Σ_{b\|t} floor 0.04 attained) | `02_math/07`, [7] |
+| C54 | GPT-2 planned compute approximately matches measured FLOPs; checkpointing has lower incremental peak on tested configurations | ✅ measured: top/full 0.700 (0.704 allocated), top/ckpt 0.521, ckpt memory +742 vs top +797 MiB (T4, 8 × 128) | `bench_cost.py` |
 | C55 | Report clipping removes COVER's LM-scale instability (harmless in H/S1, no blow-ups) | ⚠️ **partly** — LM2 WIN in X only: X −0.116 (9/10, Wilcoxon p 0.04) ✅; H/S1 +0.02–0.025 (0/10) ❌; 1 blow-up in 30 ❌ | LM2 |
 | C57 | The GPT-2 gain does not need weak clients' full-depth sketch gradients | ✅ LM2 M7: reach-only sketch −0.142, 10/10 | LM2 |
 | C58 | Memory-bound (checkpointed) coverage works in GPT-2 training | ❌ LM2 M6 NOT MET: median −0.116, 7/10, but 3/10 blow-ups (shortest, most amplified bursts) | LM2 |
@@ -74,7 +119,7 @@ Ground rules (from the user):
 
 ## Session 2026-10-25 — independent audit verified; measured step costs; LM2 (report clipping)
 
-- **BIB CHECK (2026-10-25, `01_research/bib_verification.md`) → WORKED.** 65 of 71 `references.bib` entries checked against arXiv API, proceedings pages and Crossref (DBLP was bot-walled; the 6 already-audited entries skipped): 54 verified, 11 fixed (3 titles, 7 missing or garbled author lists, 1 missing arXiv ID, "verify" notes removed), 0 unverified, 0 not found. All 62 arXiv IDs are real. The ~20 works SUBMISSION §7 and NOVELTY rely on are not in the .bib; their IDs, venues and years were checked in prose and need no change.
+- **BIB CHECK (2026-10-25, `01_research/bib_verification.md`) → WORKED.** 65 of 71 `references.bib` entries checked against arXiv API, proceedings pages and Crossref (DBLP was bot-walled; the 6 already-audited entries skipped): 54 verified, 11 fixed (3 titles, 7 missing or garbled author lists, 1 missing arXiv ID, "verify" notes removed), 0 unverified, 0 not found in that author review; the independent audit retained 54 unverified entries and found a missing survey author (now fixed). All 62 arXiv IDs are real. The ~20 works SUBMISSION §7 and NOVELTY rely on are not in the .bib; their IDs, venues and years were checked in prose and need no change.
 
 ### LM2 RESULT — report clipping on GPT-2 small (fresh seeds 70–79; `results/lm/lm2{t,e,s}_w*.jsonl`, `lm2_analysis.txt`) → **WIN in X only** (M1–M3 MET; M4, M5 NOT MET)
 | pre-registered | result |
@@ -82,13 +127,13 @@ Ground rules (from the user):
 | M1 X: COVER-clip − FedNova-clip, mean < 0, ≥ 8/10, Wilcoxon p < 0.05 | ✅ −0.116 (median −0.155), 9/10, Wilcoxon p 0.042, t p 0.013, 95 % CI [−0.164, −0.038] |
 | M2 X: vs unclipped FedNova | ✅ −0.098, 9/10 |
 | M3 X: weak clients' CE | ✅ −0.340, 9/10 |
-| M4 S1, H: ≤ +0.005 vs both baselines | ❌ S1 +0.025 / +0.024; H +0.024 / +0.021 (0/10 everywhere) |
+| M4 S1, H: ≤ +0.005 vs both baselines | ❌ S1 +0.024991 / +0.021703; H +0.023490 / +0.021 (0/10 everywhere) |
 | M5 no blow-up in 30 COVER-clip runs | ❌ 1 (X, seed 75: F_π 5.83 at round 10, final +0.21) |
 | M6 X: COVER-ckpt-clip − FedNova-clip, mean < 0, ≥ 8/10 | ❌ mean +0.257, median −0.116, 7/10; blow-ups on seeds 73, 75 (7.57), 79 |
 | M7 X: reach-only sketch, COVER-clip − FedNova-clip | ✅ −0.142, **10/10**, t p 3e-7, CI [−0.159, −0.121]; worst client −0.002 (6/10) |
 
 - **M7: the audit's sketch caveat does not drive the result.** With weak clients sketching only their top 2 layers,
-  COVER-clip wins every seed. Seed 75 spiked (3.51) and recovered instead of blowing up: the blow-up is a
+  COVER-clip wins every seed. Seed 75 crossed the registered blow-up threshold (3.51) and then recovered; it counts as one blow-up in ten: the blow-up is a
   numerics-dependent hair trigger, as in LM1.
 - **M6: checkpointing is feasible but the least stable.** At ⌊0.521·s + u⌋ steps, the weak clients mostly report
   after 1–2 full-depth steps, the most amplified reports, at COVER-clip's undamped step (not re-tuned for this arm, as
@@ -103,7 +148,7 @@ Ground rules (from the user):
   in the lower layers, not the step-size ceiling. And the undamped step still blows up about 1 run in 30.
 - **Clipping costs the baseline a little.** Unclipped FedNova beats FedNova-clip by 0.018 in X (10/10), mostly on the
   weak clients; M2 holds anyway.
-- **Consequence.** On GPT-2, COVER is a conditional win: gate it with the Step-0 τ²_low measurement. Next candidates
+- **Consequence.** On GPT-2, COVER is a conditional win: Step-0 τ²_low remains an exploratory diagnostic, not a validated gate. Next candidates
   for the residual cost (not run): a tighter cap, clipping only the short runs, or pooling a weak client's steps
   over two rounds before it reports.
 - Platforms: X and S1 on Kaggle T4s (S1 partly on a second box after the first session stopped), H on the laptop;
@@ -145,7 +190,7 @@ finding below was re-derived and reproduced with independent code (scratchpad `v
 - **Cor 7.1a (floor through training for every per-block rule) is WRONG.** The audit's two-client quadratic recovers
   the Out client's lower gradient exactly from lower-block reports (reproduced: squared error 1.6e-30 against a
   static floor of 0.5). It needs offsets correlated across blocks *and* curvature coupling them. **Replaced** by
-  Thm 7.1s: under block-separable heterogeneity, *every* rule (any history, any optimizer) keeps the offset floor at
+  Thm 7.1s: under block-separable heterogeneity and exogenous allowed-oracle/initialization assumptions, *every* permitted rule (any history, any optimizer) keeps the offset floor at
   every round. That is a stronger statement than the old one, under a stated assumption, and needs no Gaussianity.
   [7] confirms both sides: with ρ = 0 every rule stays at 0.1111; with ρ = 0.8 and c = 0.5 a per-block rule leaks to
   0.067 and any rule reaches the Schur floor 0.040; with c = 0 the per-block rule stays at 0.111.

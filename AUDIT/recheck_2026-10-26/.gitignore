@@ -1,0 +1,4 @@
+# Generated isolated script copies contain checkout-local paths.
+remediation/results/scripts/
+__pycache__/
+*.pyc

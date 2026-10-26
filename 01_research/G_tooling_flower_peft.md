@@ -1,5 +1,10 @@
 # G. Tooling notes (for later implementation; no big-model runs planned now)
 
+This is a proposed Flower Message-API mapping. Numeric layer IDs fit MetricRecord; string names require configuration metadata. Pin Flower/PEFT versions and run an equivalence test before claiming deployed integration.
+
+The independent audit checked documented API shapes, not an installed end-to-end Flower application. Any version numbers below are historical documentation observations, not validated dependency pins.
+
+
 ## Flower (docs at v1.41.x, checked 2026-10-21) ✔
 - **Strategy abstraction (Message API):** subclass `Strategy` and implement
   - `configure_train(server_round, arrays, config, grid) -> Iterable[Message]`: one Message **per

@@ -1,0 +1,363 @@
+{
+  "metric_reductions": [
+    {
+      "arm": "FedNova",
+      "seed": 60,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 61,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 62,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 63,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 64,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 65,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 66,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 67,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 68,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 69,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 60,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 61,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 62,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 63,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 64,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 65,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 66,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 67,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 68,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 69,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "top-same",
+      "seed": 60,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "top-same",
+      "seed": 61,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "top-same",
+      "seed": 62,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "top-same",
+      "seed": 63,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "top-same",
+      "seed": 64,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "top-same",
+      "seed": 65,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "top-same",
+      "seed": 66,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "top-same",
+      "seed": 67,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "top-same",
+      "seed": 68,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "top-same",
+      "seed": 69,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 60,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 60,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 61,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 62,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 63,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 64,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 65,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 66,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 67,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 68,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "FedNova",
+      "seed": 69,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 60,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 61,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 62,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 63,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 64,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 65,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 66,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 67,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 68,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    },
+    {
+      "arm": "COVER",
+      "seed": 69,
+      "max_pc_error": 0.0,
+      "xent_error": 0.0
+    }
+  ],
+  "tau": [
+    {
+      "world": "X",
+      "seeds": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "low": 1.2410184704094718e-05,
+      "top": 2.4205226395679348e-06
+    },
+    {
+      "world": "H",
+      "seeds": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "low": 3.153169234337838e-06,
+      "top": 5.869898004107199e-07
+    },
+    {
+      "world": "S1",
+      "seeds": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "low": 2.0436029125381338e-07,
+      "top": 7.71977335667362e-09
+    }
+  ]
+}

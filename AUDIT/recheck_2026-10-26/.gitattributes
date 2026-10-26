@@ -1,0 +1,2 @@
+# A unified diff requires its context-line prefixes, including blank context lines.
+source_changes.diff -whitespace

@@ -1,0 +1,641 @@
+[
+  {
+    "key": "zhang2024fedit",
+    "type": "inproceedings",
+    "verdict": "CORRECT",
+    "source": "https://arxiv.org/pdf/2305.05644",
+    "evidence": "Primary PDF expressly identifies condensed ICASSP2024 publication.",
+    "entry": "@inproceedings{zhang2024fedit, title={Towards Building the Federated GPT: Federated Instruction Tuning}, author={Zhang, Jianyi and others}, booktitle={ICASSP}, year={2024}, note={arXiv:2305.05644}}",
+    "correction": ""
+  },
+  {
+    "key": "sun2024ffalora",
+    "type": "inproceedings",
+    "verdict": "CORRECT",
+    "source": "https://arxiv.org/abs/2403.12313",
+    "evidence": "ICLR2024 title, authors, year confirmed",
+    "entry": "@inproceedings{sun2024ffalora, title={Improving LoRA in Privacy-preserving Federated Learning}, author={Sun, Youbang and Li, Zitao and Li, Yaliang and Ding, Bolin}, booktitle={ICLR}, year={2024}, note={arXiv:2403.12313}}",
+    "correction": ""
+  },
+  {
+    "key": "wang2024flora",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{wang2024flora, title={FLoRA: Federated Fine-Tuning Large Language Models with Heterogeneous Low-Rank Adaptations}, author={Wang, Ziyao and Shen, Zheyu and He, Yexiao and Sun, Guoheng and Wang, Hongyi and Lyu, Lingjuan and Li, Ang}, booktitle={NeurIPS}, year={2024}, note={arXiv:2409.05976}}",
+    "correction": "[wang2024flora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "singhal2025fedex",
+    "type": "inproceedings",
+    "verdict": "CORRECT",
+    "source": "https://aclanthology.org/2025.acl-long.67/",
+    "evidence": "Official ACL2025 title, authors and venue match repaired entry.",
+    "entry": "@inproceedings{singhal2025fedex, title={FedEx-LoRA: Exact Aggregation for Federated and Efficient Fine-Tuning of Large Language Models}, author={Singhal, Raghav and Ponkshe, Kaustubh and Vepakomma, Praneeth}, booktitle={ACL}, year={2025}, note={arXiv:2410.09432}}",
+    "correction": ""
+  },
+  {
+    "key": "bian2025lorafair",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{bian2025lorafair, title={LoRA-FAIR: Federated LoRA Fine-Tuning with Aggregation and Initialization Refinement}, author={Bian, Jieming and Wang, Lei and Zhang, Letian and Xu, Jie}, booktitle={ICCV}, year={2025}, note={arXiv:2411.14961}}",
+    "correction": "[bian2025lorafair] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "guo2025fedsalora",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{guo2025fedsalora, title={Selective Aggregation for Low-Rank Adaptation in Federated Learning}, author={Guo, Pengxin and others}, booktitle={ICLR}, year={2025}, note={arXiv:2410.01463}}",
+    "correction": "[guo2025fedsalora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "chen2025rolora",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{chen2025rolora, title={Robust Federated Finetuning of LLMs via Alternating Optimization of LoRA}, author={Chen, Shuangyi and Guo, Yuanxin and Ju, Yue and Dalal, Harik and Zhu, Zhongwen and Khisti, Ashish}, booktitle={NeurIPS}, year={2025}, note={arXiv:2502.01755}}",
+    "correction": "[chen2025rolora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "singhal2025fedsb",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{singhal2025fedsb, title={Fed-SB: A Silver Bullet for Extreme Communication Efficiency and Performance in (Private) Federated LoRA Fine-Tuning}, author={Singhal, Raghav and Ponkshe, Kaustubh and Vartak, Rohit and Varshney, Lav R. and Vepakomma, Praneeth}, journal={arXiv:2502.15436}, year={2025}}",
+    "correction": "[singhal2025fedsb] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "huang2026sfedlora",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{huang2026sfedlora, title={Stabilized Fine-Tuning with LoRA in Federated Learning: Mitigating the Side Effect of Client Size and Rank via the Scaling Factor}, author={Huang, Jiayu and Wu, Xiaohu and He, Tiantian and Lao, Qicheng}, journal={arXiv:2603.08058}, year={2026}}",
+    "correction": "[huang2026sfedlora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "jeon2026fedpalora",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{jeon2026fedpalora, title={FedPA-LoRA: Product-Aligned Framework for Mitigating Aggregation and Initialization Errors in Heterogeneous Federated LoRA}, author={Jeon, Juseok and Ali, Ramy E. and Kwon, Doyun and Her, Myungbeom and Kim, Jinhwi and So, Jinhyun}, journal={arXiv:2608.15381}, year={2026}}",
+    "correction": "[jeon2026fedpalora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "zhang2026fedplora",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{zhang2026fedplora, title={Heterogeneous Federated Fine-Tuning with Parallel One-Rank Adaptation}, author={Zhang, Zikai and Hu, Rui and Xu, Jiahao}, booktitle={ICLR}, year={2026}, note={arXiv:2602.16936}}",
+    "correction": "[zhang2026fedplora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "cho2024hetlora",
+    "type": "inproceedings",
+    "verdict": "CORRECT",
+    "source": "https://aclanthology.org/2024.emnlp-main.717/",
+    "evidence": "Official EMNLP2024 record confirms title/first author/venue; others is explicit abbreviation.",
+    "entry": "@inproceedings{cho2024hetlora, title={Heterogeneous LoRA for Federated Fine-tuning of On-Device Foundation Models}, author={Cho, Yae Jee and others}, booktitle={EMNLP}, year={2024}, note={arXiv:2401.06432}}",
+    "correction": ""
+  },
+  {
+    "key": "bai2024flexlora",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{bai2024flexlora, title={Federated Fine-tuning of Large Language Models under Heterogeneous Tasks and Client Resources}, author={Bai, Jiamu and Chen, Daoyuan and Qian, Bingchen and Yao, Liuyi and Li, Yaliang}, booktitle={NeurIPS}, year={2024}, note={arXiv:2402.11505}}",
+    "correction": "[bai2024flexlora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "babakniya2023slora",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{babakniya2023slora, title={SLoRA: Federated Parameter Efficient Fine-Tuning of Language Models}, author={Babakniya, Sara and others}, journal={arXiv:2308.06522}, year={2023}}",
+    "correction": "[babakniya2023slora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "fedlodrop2025",
+    "type": "article",
+    "verdict": "CORRECT",
+    "source": "https://arxiv.org/abs/2510.12078",
+    "evidence": "All six authors, title and original2025 preprint year match; later JSAC acceptance does not invalidate preprint citation.",
+    "entry": "@article{fedlodrop2025, title={FedLoDrop: Federated LoRA with Dropout for Generalized LLM Fine-tuning}, author={Xie, Sijing and Wen, Dingzhu and You, Changsheng and Chen, Qimei and Bennis, Mehdi and Huang, Kaibin}, journal={arXiv:2510.12078}, year={2025}}",
+    "correction": ""
+  },
+  {
+    "key": "survey2025fedft",
+    "type": "article",
+    "verdict": "CORRECT",
+    "source": "https://arxiv.org/abs/2503.12016",
+    "evidence": "All11 authors and title match original2025 preprint; latest record notes2026 TMLR acceptance.",
+    "entry": "@article{survey2025fedft, title={A Survey on Federated Fine-tuning of Large Language Models}, author={Wu, Yebo and Tian, Chunlin and Li, Jingguang and Sun, He and Tam, Kahou and Zhou, Zhanting and Liao, Haicheng and Xiong, Jing and Guo, Zhijiang and Li, Li and Xu, Chengzhong}, journal={arXiv:2503.12016}, year={2025}}",
+    "correction": ""
+  },
+  {
+    "key": "yang2025fedlorasurvey",
+    "type": "inproceedings",
+    "verdict": "WRONG",
+    "source": "https://ijcai.org/proceedings/2025/1196",
+    "evidence": "Official six-author conference list includes Chengqi Zhang, omitted by the repaired five-author entry.",
+    "entry": "@inproceedings{yang2025fedlorasurvey, title={Federated Low-Rank Adaptation for Foundation Models: A Survey}, author={Yang, Yiyuan and Long, Guodong and Lu, Qinghua and Zhu, Liming and Jiang, Jing}, booktitle={IJCAI}, year={2025}, note={arXiv:2505.13502}}",
+    "correction": "author={Yang, Yiyuan and Long, Guodong and Lu, Qinghua and Zhu, Liming and Jiang, Jing and Zhang, Chengqi}"
+  },
+  {
+    "key": "hu2022lora",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{hu2022lora, title={LoRA: Low-Rank Adaptation of Large Language Models}, author={Hu, Edward J. and others}, booktitle={ICLR}, year={2022}, note={arXiv:2106.09685}}",
+    "correction": "[hu2022lora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "kalajdzievski2023rslora",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{kalajdzievski2023rslora, title={A Rank Stabilization Scaling Factor for Fine-Tuning with LoRA}, author={Kalajdzievski, Damjan}, journal={arXiv:2312.03732}, year={2023}}",
+    "correction": "[kalajdzievski2023rslora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "hayou2024loraplus",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{hayou2024loraplus, title={LoRA+: Efficient Low Rank Adaptation of Large Models}, author={Hayou, Soufiane and Ghosh, Nikhil and Yu, Bin}, booktitle={ICML}, year={2024}, note={arXiv:2402.12354}}",
+    "correction": "[hayou2024loraplus] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "liu2024dora",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{liu2024dora, title={DoRA: Weight-Decomposed Low-Rank Adaptation}, author={Liu, Shih-Yang and others}, booktitle={ICML}, year={2024}, note={arXiv:2402.09353}}",
+    "correction": "[liu2024dora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "zhang2023adalora",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{zhang2023adalora, title={Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning}, author={Zhang, Qingru and others}, booktitle={ICLR}, year={2023}, note={arXiv:2303.10512}}",
+    "correction": "[zhang2023adalora] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "meng2024pissa",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{meng2024pissa, title={PiSSA: Principal Singular Values and Singular Vectors Adaptation of Large Language Models}, author={Meng, Fanxu and Wang, Zhaohui and Zhang, Muhan}, booktitle={NeurIPS}, year={2024}, note={arXiv:2404.02948}}",
+    "correction": "[meng2024pissa] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "kopiczko2024vera",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{kopiczko2024vera, title={VeRA: Vector-based Random Matrix Adaptation}, author={Kopiczko, Dawid J. and Blankevoort, Tijmen and Asano, Yuki M.}, booktitle={ICLR}, year={2024}, note={arXiv:2310.11454}}",
+    "correction": "[kopiczko2024vera] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "balazy2025loraxs",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{balazy2025loraxs, title={LoRA-XS: Low-Rank Adaptation with Extremely Small Number of Parameters}, author={Ba{\\l}azy, Klaudia and Banaei, Mohammadreza and Aberer, Karl and Tabor, Jacek}, booktitle={ECAI}, year={2025}, note={arXiv:2405.17604}}",
+    "correction": "[balazy2025loraxs] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "ponkshe2024lorasb",
+    "type": "article",
+    "verdict": "CORRECT",
+    "source": "https://arxiv.org/abs/2411.19557",
+    "evidence": "Corrected Extremely title and first author/original2024 year match.",
+    "entry": "@article{ponkshe2024lorasb, title={Initialization using Update Approximation is a Silver Bullet for Extremely Efficient Low-Rank Fine-Tuning}, author={Ponkshe, Kaustubh and others}, journal={arXiv:2411.19557}, year={2024}}",
+    "correction": ""
+  },
+  {
+    "key": "diao2021heterofl",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{diao2021heterofl, title={HeteroFL: Computation and Communication Efficient Federated Learning for Heterogeneous Clients}, author={Diao, Enmao and Ding, Jie and Tarokh, Vahid}, booktitle={ICLR}, year={2021}, note={arXiv:2010.01264}}",
+    "correction": "[diao2021heterofl] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "horvath2021fjord",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{horvath2021fjord, title={FjORD: Fair and Accurate Federated Learning under Heterogeneous Targets with Ordered Dropout}, author={Horv{\\'a}th, Samuel and others}, booktitle={NeurIPS}, year={2021}, note={arXiv:2102.13451}}",
+    "correction": "[horvath2021fjord] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "alam2022fedrolex",
+    "type": "inproceedings",
+    "verdict": "CORRECT",
+    "source": "https://arxiv.org/abs/2212.01548",
+    "evidence": "Title/first author/arXiv ID and NeurIPS2022 comment match.",
+    "entry": "@inproceedings{alam2022fedrolex, title={FedRolex: Model-Heterogeneous Federated Learning with Rolling Sub-Model Extraction}, author={Alam, Samiul and others}, booktitle={NeurIPS}, year={2022}, note={arXiv:2212.01548}}",
+    "correction": ""
+  },
+  {
+    "key": "su2024fedra",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{su2024fedra, title={FedRA: A Random Allocation Strategy for Federated Tuning to Unleash the Power of Heterogeneous Clients}, author={Su, Shangchao and Li, Bin and Xue, Xiangyang}, booktitle={ECCV}, year={2024}, note={arXiv:2311.11227}}",
+    "correction": "[su2024fedra] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "fedpilot2024",
+    "type": "article",
+    "verdict": "CORRECT",
+    "source": "https://arxiv.org/abs/2410.10200",
+    "evidence": "All four authors, title and original2024 year match.",
+    "entry": "@article{fedpilot2024, title={Fed-pilot: Optimizing LoRA Allocation for Efficient Federated Fine-Tuning with Heterogeneous Clients}, author={Zhang, Zikai and Hu, Rui and Liu, Ping and Xu, Jiahao}, journal={arXiv:2410.10200}, year={2024}}",
+    "correction": ""
+  },
+  {
+    "key": "malladi2023mezo",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{malladi2023mezo, title={Fine-Tuning Language Models with Just Forward Passes}, author={Malladi, Sadhika and Gao, Tianyu and Nichani, Eshaan and Damian, Alex and Lee, Jason D. and Chen, Danqi and Arora, Sanjeev}, booktitle={NeurIPS}, year={2023}, note={arXiv:2305.17333}}",
+    "correction": "[malladi2023mezo] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "qin2024fedkseed",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{qin2024fedkseed, title={Federated Full-Parameter Tuning of Billion-Sized Language Models with Communication Cost under 18 Kilobytes}, author={Qin, Zhen and others}, booktitle={ICML}, year={2024}, note={arXiv:2312.06353}}",
+    "correction": "[qin2024fedkseed] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "xu2024fwdllm",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{xu2024fwdllm, title={FwdLLM: Efficient Federated Finetuning of Large Language Models with Perturbed Inferences}, author={Xu, Mengwei and others}, booktitle={USENIX ATC}, year={2024}, note={arXiv:2308.13894}}",
+    "correction": "[xu2024fwdllm] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "panchal2024spry",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{panchal2024spry, title={Thinking Forward: Memory-Efficient Federated Finetuning of Language Models}, author={Panchal, Kunjal and Parikh, Nisarg and Choudhary, Sunav and Zhang, Lijun and Brun, Yuriy and Guan, Hui}, booktitle={NeurIPS}, year={2024}, note={arXiv:2405.15551}}",
+    "correction": "[panchal2024spry] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "zorba2026",
+    "type": "article",
+    "verdict": "CORRECT",
+    "source": "https://arxiv.org/abs/2603.04436",
+    "evidence": "All three authors, title and2026 year match.",
+    "entry": "@article{zorba2026, title={ZorBA: Zeroth-order Federated Fine-tuning of LLMs with Heterogeneous Block Activation}, author={Meng, Chuiyang and Tang, Ming and Wong, Vincent W. S.}, journal={arXiv:2603.04436}, year={2026}}",
+    "correction": ""
+  },
+  {
+    "key": "mcmahan2017fedavg",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{mcmahan2017fedavg, title={Communication-Efficient Learning of Deep Networks from Decentralized Data}, author={McMahan, Brendan and others}, booktitle={AISTATS}, year={2017}, note={arXiv:1602.05629}}",
+    "correction": "[mcmahan2017fedavg] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "li2020fedprox",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{li2020fedprox, title={Federated Optimization in Heterogeneous Networks}, author={Li, Tian and others}, booktitle={MLSys}, year={2020}, note={arXiv:1812.06127}}",
+    "correction": "[li2020fedprox] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "karimireddy2020scaffold",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{karimireddy2020scaffold, title={SCAFFOLD: Stochastic Controlled Averaging for Federated Learning}, author={Karimireddy, Sai Praneeth and others}, booktitle={ICML}, year={2020}, note={arXiv:1910.06378}}",
+    "correction": "[karimireddy2020scaffold] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "wang2020fednova",
+    "type": "inproceedings",
+    "verdict": "CORRECT",
+    "source": "https://proceedings.neurips.cc/paper/2020/hash/564127c03caab942e503ee6f810f54fd-Abstract.html",
+    "evidence": "Official NeurIPS2020 proceedings confirms title, authors and venue/year",
+    "entry": "@inproceedings{wang2020fednova, title={Tackling the Objective Inconsistency Problem in Heterogeneous Federated Optimization}, author={Wang, Jianyu and Liu, Qinghua and Liang, Hao and Joshi, Gauri and Poor, H. Vincent}, booktitle={NeurIPS}, year={2020}, note={arXiv:2007.07481}}",
+    "correction": ""
+  },
+  {
+    "key": "gu2021mifa",
+    "type": "inproceedings",
+    "verdict": "CORRECT",
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/64be20f6dd1dd46adf110cf871e3ed35-Abstract.html",
+    "evidence": "Official NeurIPS2021 proceedings confirms title, authors and venue/year",
+    "entry": "@inproceedings{gu2021mifa, title={Fast Federated Learning in the Presence of Arbitrary Device Unavailability}, author={Gu, Xinran and Huang, Kaixuan and Zhang, Jingzhao and Huang, Longbo}, booktitle={NeurIPS}, year={2021}, note={arXiv:2106.04159}}",
+    "correction": ""
+  },
+  {
+    "key": "jhunjhunwala2022fedvarp",
+    "type": "inproceedings",
+    "verdict": "CORRECT",
+    "source": "https://proceedings.mlr.press/v180/jhunjhunwala22a.html",
+    "evidence": "UAI2022, volume180 confirmed",
+    "entry": "@inproceedings{jhunjhunwala2022fedvarp, title={FedVARP: Tackling the Variance Due to Partial Client Participation in Federated Learning}, author={Jhunjhunwala, Divyansh and Sharma, Pranay and Nagarkatti, Aushim and Joshi, Gauri}, booktitle={UAI}, series={PMLR 180}, year={2022}}",
+    "correction": ""
+  },
+  {
+    "key": "wang2024fedau",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{wang2024fedau, title={A Lightweight Method for Tackling Unknown Participation Statistics in Federated Averaging}, author={Wang, Shiqiang and Ji, Mingyue}, booktitle={ICLR}, year={2024}, note={arXiv:2306.03401}}",
+    "correction": "[wang2024fedau] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "nguyen2022fedbuff",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{nguyen2022fedbuff, title={Federated Learning with Buffered Asynchronous Aggregation}, author={Nguyen, John and others}, booktitle={AISTATS}, year={2022}, note={arXiv:2106.06639}}",
+    "correction": "[nguyen2022fedbuff] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "reddi2021adaptive",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{reddi2021adaptive, title={Adaptive Federated Optimization}, author={Reddi, Sashank and others}, booktitle={ICLR}, year={2021}, note={arXiv:2003.00295}}",
+    "correction": "[reddi2021adaptive] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "jhunjhunwala2023fedexp",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{jhunjhunwala2023fedexp, title={FedExP: Speeding Up Federated Averaging via Extrapolation}, author={Jhunjhunwala, Divyansh and Wang, Shiqiang and Joshi, Gauri}, booktitle={ICLR}, year={2023}, note={arXiv:2301.09604}}",
+    "correction": "[jhunjhunwala2023fedexp] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "shen2025fedeve",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{shen2025fedeve, title={FedEve: On Bridging the Client Drift and Period Drift for Cross-device Federated Learning}, author={Shen, Tao and others}, journal={arXiv:2508.14539}, year={2025}}",
+    "correction": "[shen2025fedeve] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "li2020qffl",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{li2020qffl, title={Fair Resource Allocation in Federated Learning}, author={Li, Tian and Sanjabi, Maziar and Beirami, Ahmad and Smith, Virginia}, booktitle={ICLR}, year={2020}, note={arXiv:1905.10497}}",
+    "correction": "[li2020qffl] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "mohri2019afl",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{mohri2019afl, title={Agnostic Federated Learning}, author={Mohri, Mehryar and Sivek, Gary and Suresh, Ananda Theertha}, booktitle={ICML}, year={2019}, note={arXiv:1902.00146}}",
+    "correction": "[mohri2019afl] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "li2021term",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{li2021term, title={Tilted Empirical Risk Minimization}, author={Li, Tian and Beirami, Ahmad and Sanjabi, Maziar and Smith, Virginia}, booktitle={ICLR}, year={2021}, note={arXiv:2007.01162}}",
+    "correction": "[li2021term] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "hu2022fedmgda",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{hu2022fedmgda, title={Federated Learning Meets Multi-objective Optimization}, author={Hu, Zeou and others}, journal={IEEE TNSE}, year={2022}, note={arXiv:2006.11489}}",
+    "correction": "[hu2022fedmgda] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "zhang2023propfair",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{zhang2023propfair, title={Proportional Fairness in Federated Learning}, author={Zhang, Guojun and others}, journal={TMLR}, year={2023}, note={arXiv:2202.01666}}",
+    "correction": "[zhang2023propfair] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "zhao2023aggregation",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{zhao2023aggregation, title={The Aggregation--Heterogeneity Trade-off in Federated Learning}, author={Zhao, Xuyang and others}, booktitle={COLT}, series={PMLR 195}, year={2023}}",
+    "correction": "[zhao2023aggregation] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "donahue2021modelsharing",
+    "type": "inproceedings",
+    "verdict": "CORRECT",
+    "source": "https://ojs.aaai.org/index.php/AAAI/article/download/16669/16476",
+    "evidence": "AAAI2021 title/authors confirmed",
+    "entry": "@inproceedings{donahue2021modelsharing, title={Model-sharing Games: Analyzing Federated Learning Under Voluntary Participation}, author={Donahue, Kate and Kleinberg, Jon}, booktitle={AAAI}, year={2021}, note={arXiv:2010.00753}}",
+    "correction": ""
+  },
+  {
+    "key": "donahue2021optimality",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{donahue2021optimality, title={Optimality and Stability in Federated Learning: A Game-theoretic Approach}, author={Donahue, Kate and Kleinberg, Jon}, booktitle={NeurIPS}, year={2021}, note={arXiv:2106.09580}}",
+    "correction": "[donahue2021optimality] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "yin2018byzantine",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{yin2018byzantine, title={Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates}, author={Yin, Dong and Chen, Yudong and Ramchandran, Kannan and Bartlett, Peter}, booktitle={ICML}, year={2018}, note={arXiv:1803.01498}}",
+    "correction": "[yin2018byzantine] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "blanchard2017krum",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{blanchard2017krum, title={Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent}, author={Blanchard, Peva and others}, booktitle={NeurIPS}, year={2017}}",
+    "correction": "[blanchard2017krum] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "pillutla2022rfa",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{pillutla2022rfa, title={Robust Aggregation for Federated Learning}, author={Pillutla, Krishna and Kakade, Sham M. and Harchaoui, Zaid}, journal={IEEE TSP}, year={2022}, note={arXiv:1912.13445}}",
+    "correction": "[pillutla2022rfa] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "karimireddy2021cclip",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{karimireddy2021cclip, title={Learning from History for Byzantine Robust Optimization}, author={Karimireddy, Sai Praneeth and He, Lie and Jaggi, Martin}, booktitle={ICML}, year={2021}, note={arXiv:2012.10333}}",
+    "correction": "[karimireddy2021cclip] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "dersimonian1986",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{dersimonian1986, title={Meta-analysis in Clinical Trials}, author={DerSimonian, Rebecca and Laird, Nan}, journal={Controlled Clinical Trials}, volume={7}, number={3}, pages={177--188}, year={1986}}",
+    "correction": "[dersimonian1986] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "james1961",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{james1961, title={Estimation with Quadratic Loss}, author={James, W. and Stein, Charles}, booktitle={Fourth Berkeley Symposium on Mathematical Statistics and Probability}, year={1961}}",
+    "correction": "[james1961] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "efron1973",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{efron1973, title={Stein's Estimation Rule and Its Competitors---An Empirical Bayes Approach}, author={Efron, Bradley and Morris, Carl}, journal={JASA}, volume={68}, pages={117--130}, year={1973}}",
+    "correction": "[efron1973] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "feldman2012mta",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{feldman2012mta, title={Multi-Task Averaging}, author={Feldman, Sergey and Gupta, Maya R. and Frigyik, Bela A.}, booktitle={NeurIPS}, year={2012}, note={arXiv:1107.4390}}",
+    "correction": "[feldman2012mta] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "kalman1960",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{kalman1960, title={A New Approach to Linear Filtering and Prediction Problems}, author={Kalman, Rudolph E.}, journal={Journal of Basic Engineering}, volume={82}, pages={35--45}, year={1960}}",
+    "correction": "[kalman1960] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "mehra1970",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{mehra1970, title={On the Identification of Variances and Adaptive Kalman Filtering}, author={Mehra, Raman K.}, journal={IEEE TAC}, volume={15}, number={2}, pages={175--184}, year={1970}}",
+    "correction": "[mehra1970] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "alshedivat2021fedpa",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{alshedivat2021fedpa, title={Federated Learning via Posterior Averaging: A New Perspective and Practical Algorithms}, author={Al-Shedivat, Maruan and Gillenwater, Jennifer and Xing, Eric and Rostamizadeh, Afshin}, booktitle={ICLR}, year={2021}, note={arXiv:2010.05273}}",
+    "correction": "[alshedivat2021fedpa] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "kim2025fedhb",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{kim2025fedhb, title={FedHB: Hierarchical Bayesian Federated Learning}, author={Kim, Minyoung and Hospedales, Timothy}, journal={JMLR}, volume={26}, year={2025}, note={arXiv:2305.04979}}",
+    "correction": "[kim2025fedhb] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "fiva2025",
+    "type": "article",
+    "verdict": "CORRECT",
+    "source": "https://arxiv.org/abs/2508.09196",
+    "evidence": "All three full author names, title and2025 year match.",
+    "entry": "@article{fiva2025, title={FIVA: Federated Inverse Variance Averaging for Universal CT Segmentation with Uncertainty Estimation}, author={Ukaye, Asim and Saeed, Numan and Nandakumar, Karthik}, journal={arXiv:2508.09196}, year={2025}}",
+    "correction": ""
+  },
+  {
+    "key": "beutel2020flower",
+    "type": "article",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@article{beutel2020flower, title={Flower: A Friendly Federated Learning Research Framework}, author={Beutel, Daniel J. and others}, journal={arXiv:2007.14390}, year={2020}}",
+    "correction": "[beutel2020flower] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "ye2024openfedllm",
+    "type": "inproceedings",
+    "verdict": "UNVERIFIABLE",
+    "source": "",
+    "evidence": "The author verification note is not independent evidence. Exact metadata for this unchanged entry were not source-verified in this lower-priority pass; no assertion that the entry is false.",
+    "entry": "@inproceedings{ye2024openfedllm, title={OpenFedLLM: Training Large Language Models on Decentralized Private Data via Federated Learning}, author={Ye, Rui and others}, booktitle={KDD}, year={2024}, note={arXiv:2402.06954}}",
+    "correction": "[ye2024openfedllm] Bibliographic metadata pending verification against the publisher or primary manuscript; do not treat this entry as independently verified."
+  },
+  {
+    "key": "kuang2024fsllm",
+    "type": "inproceedings",
+    "verdict": "CORRECT-BUT-IMPRECISE",
+    "source": "https://arxiv.org/abs/2309.00363",
+    "evidence": "Full title/first author verified against primary preprint. ACM DOI10.1145/3637528.3671573 returned403; KDD venue not independently authenticated here from publisher.",
+    "entry": "@inproceedings{kuang2024fsllm, title={FederatedScope-LLM: A Comprehensive Package for Fine-tuning Large Language Models in Federated Learning}, author={Kuang, Weirui and others}, booktitle={KDD}, year={2024}, note={arXiv:2309.00363}}",
+    "correction": "Full preprint title verified; publisher venue confirmation remains pending in this audit."
+  }
+]

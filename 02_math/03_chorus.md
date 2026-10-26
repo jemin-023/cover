@@ -1,32 +1,10 @@
 # 03 — CHORUS: derivation
 
-> **Audit errata (2026-10-25; `AUDIT (2)/AUDIT/01_math_ledger.md`, IDs A03-*).** CHORUS is a negative result (E18,
-> E19, C1), so this note is kept as a record, with these scoped statements replacing the stronger wording. Taken from
-> the audit's ledger and checked against the derivations here.
-> - **§1, gradient-SVD basis.** A shared basis gives exact matrix aggregation and a good initial rank-r projection of
->   the sketched gradient. There is no general no-accuracy-loss guarantee: a later gradient orthogonal to A has zero
->   projection. E16 is one small capacity comparison.
-> - **Thm 3.1.** For known independent Gaussian random effects and noise, the estimator is the proper conditional
->   posterior mean under a flat location prior. Under second moments alone it is the best linear unbiased predictor
->   with fixed weights, not MMSE over all estimators.
-> - **Cor 3.3.** The influence ceiling holds with the other inputs and τ² > 0 fixed. It need not be strictly below 1
->   (K = 1), and it gives no robustness when a client can move the estimated hyperparameters.
-> - **Cor 3.4.** Under the matching random-effects model the personalised optimal estimates have the same shrinkage
->   form, and their π-weighted average is the target EB estimate. Coalition stability of personalised model sharing
->   does not carry over to one shared aggregate.
-> - **§4, memory.** The Joseph update is exact for independent unbiased linear noise. In training, q × displacement is
->   a drift-uncertainty heuristic; its calibration and cross-block error correlations are unvalidated.
-> - **Lemma 5.1.** The exact noise factor in a stable scalar quadratic is ηh/(2 − ηh), ≈ ηh/2 for small ηh. Using it for
->   nonlinear staleness-aware aggregation is heuristic.
-> - **§6, τ² estimator.** The untruncated method-of-moments estimator uses the DerSimonian–Laird denominator; positive-part
->   clipping biases it. With equal variances and independent Gaussian coordinates its relative SD is
->   sqrt(2/[D(K − 1)])·(1 + v/τ²), so precision depends on the noise, not on dimension alone.
 
 **CHORUS** = **C**onstitution-weighted **H**ierarchical **O**nline **R**andom-effects aggregation with
 **U**ncertainty and **S**taleness.
 
-The metaphor: every voice is heard, the loudest cannot drown the rest, and the song goes on when a
-singer drops out.
+CHORUS is a historical negative result: E18, E19 and C1 do not establish superiority over tuned FedNova with momentum. The statements below are conditional estimator identities.
 
 **One-line idea.** Each round, the server *estimates* the descent direction of the chosen objective
 `F_π = Σπ_kF_k` from measurements that are noisy (weak devices), partial (crashes, top-layers-only) and
@@ -52,7 +30,9 @@ server runs a two-sided randomised SVD (Halko–Martinsson–Tropp; Tropp et al.
 upload, once. Weighting by π means that even the *choice of subspace* cannot be dominated. Weak
 clients sketch only the blocks they can reach. (Implemented without sketching in `code/smallnet.py::core_bases`.)
 
-**Heterogeneity knobs, all exact.**
+A shared gradient-SVD basis gives exact matrix aggregation and a good initial rank-r projection for the sketched gradient. No general no-accuracy-loss guarantee is established; E16 is a small empirical capacity comparison.
+
+**Heterogeneity knobs.**
 - *Depth:* client k trains blocks `𝒞_k` = adapters in its top `L_k` layers. Backward pass is truncated
   at the lowest trained layer, the real compute saving (`01_research/B` cost model).
 - *Rank (optional):* order the basis by singular value; client k trains the leading `r_k×r_k` sub-block.
@@ -95,6 +75,7 @@ measurement, or the memory of §4 with its staleness-inflated variance.
 **Model (A4).** `y_k | g_k ~ (g_k, v_k I)`; `g_k | μ ~ (μ, τ² I)` independently; flat prior on μ. Target `g_π = Σ_k π_k g_k`.
 
 ### Theorem 3.1 (posterior mean of the target)
+For known independent Gaussian random effects and measurement noise, the displayed estimator is the proper conditional posterior mean under a flat location prior. Under second-moment assumptions alone it is the best linear unbiased predictor with fixed weights. Assume a nonempty reporting set and positive total variances so the conditional posterior is proper.
 With `w_k = 1/(v_k+τ²)`, `W = Σ_{J} w_k`, `λ_k = τ²/(τ²+v_k)`, `Λ = Σ_{k∈J}π_k(1−λ_k) + Σ_{k∉J}π_k`:
 
 ```
@@ -127,6 +108,8 @@ For k ∈ J, using `τ²w_k + v_kw_k = 1`:
 ω_k = ( π_k (1 + τ² W₋ₖ) + Λ₋ₖ ) · w_k / (w_k + W₋ₖ).
 ```
 
+Holding the other inputs and tau^2>0 fixed, the displayed influence ceiling holds. It need not be strictly below one and does not guarantee robustness when a client can change the estimated hyperparameters.
+
 The prefactor does not depend on client k's own variance. Hence ω_k increases as v_k ↓ 0 and is bounded by
 
 ```
@@ -145,9 +128,7 @@ federation weights (identity verified to 1e-17, [3]). Therefore
 ```
 
 **the shared update is the π-weighted vote of every client's best estimate of its own gradient.**
-Every client is represented by its optimal personal estimate. In D–K's model, fine-grained
-federation makes the grand coalition core-stable for any data sizes, which is a game-theoretic
-argument that no client gains by leaving.
+Under the matching random-effects model the personalized optimal linear estimates have the same shrinkage form, and their pi-weighted average is the target EB estimate. Coalition stability of personalized model-sharing does not establish coalition stability of one shared aggregate.
 
 ### Limits (where the data put each round)
 
@@ -160,6 +141,8 @@ argument that no client gains by leaving.
 | memory with no drift, `v → 0` | π over all | MIFA with weights π |
 
 ## §4 Staleness-aware memory (per client, per block)
+
+The Joseph update is exact for the stated independent unbiased linear-noise model. In training, q times displacement is a drift-uncertainty heuristic; its calibration and cross-block error correlations require validation.
 
 **Drift model.** `g_k(θ_t) − g_k(θ̃) = ∫₀¹ H_k(θ̃ + s(θ_t−θ̃))(θ_t − θ̃) ds`, so `‖·‖² ≤ L²‖θ_t − θ̃‖²`. The
 isotropic proxy is `E‖·‖²/D ≈ q_k‖θ_t − θ̃‖²/D`, with q_k the client's secant curvature. Using the **net**
@@ -204,7 +187,7 @@ stationary law has mean `θ° − β/μ` and covariance `η Σ_ε / (μ(2 − η
 *Proof.* Mean: fixed point of the mean recursion. Covariance: `C = (1−ημ)²C + η²Σ_ε` ⇒
 `C = η²Σ_ε/(1−(1−ημ)²) = ηΣ_ε/(μ(2−ημ))`. ∎
 
-**Consequence.** For final-model quality, zero-mean measurement noise counts c times, while bias
+**Heuristic extension beyond the quadratic model.** For the proxy final-model quality, zero-mean measurement noise counts c times, while bias
 counts fully. Bias includes both misweighting (`τ²‖a−π‖²`) and staleness drift (`d_k`). The per-round
 risk R(a) of Cor. 3.2 should therefore be replaced by the **stationary risk**
 
@@ -216,8 +199,7 @@ whose minimiser is Thm 3.1's formula with `v_k → c·v_k^noise + d_k`. This is 
 `η = η_s τ_eff` is the step actually applied to ĝ, and μ is estimated by `Σπ_k √q_k`. (The code uses
 `c = ημ/2`, clipped to [1e-4, 1].)
 
-**Consistency.** As η → 0: c → 0 and `d_k ∝ ‖θ_t − θ̃_k‖² → 0` for clients that keep reporting, so
-`λ_k → 1` and `ω → π` on every block a client covers (`04` Thm 3).
+Consistency requires every target client to be represented and max_k v_k/τ² → 0. Learning-rate decay alone does not establish this for the plug-in estimator or its variance floors.
 
 **Empirical status: unproven.** Once the memory is calibrated, c = 1 (plain per-round EB) performs the
 same on the toy (WORKLOG C10). Keep it as the theoretically consistent default; the decisive
@@ -231,13 +213,11 @@ u_k = 1/v_k^raw,  m̄ = Σu_km_k/Σu_k,  Q = Σ_k u_k ‖m_k − m̄‖²/D_b,
 τ̂² = max{0, (Q − (|J|−1)) / (Σu − Σu²/Σu)},     τ²_t = (1−α)τ²_{t−1} + α τ̂²   (α = 0.3).
 ```
 
-Averaging over D_b coordinates makes τ̂² accurate even with K = 3–5 clients. For an isotropic Gaussian
-model the relative error is roughly `√(2/(D_b(|J|−1)))`, about 6–12% for D_b = 64–256.
+The untruncated method-of-moments estimator uses the displayed DL denominator. Its precision depends on measurement noise and coordinate dependence; for equal variances and independent Gaussian coordinates its relative SD is sqrt(2/[D(K-1)])(1+v/tau^2). Positive-part clipping is biased.
 
 ## §7 Server step
 `θ_{t+1,b} = θ_{t,b} − η_t τ_eff ĝ_b` with `τ_eff = Σ_k π_k τ_k^max` (FedNova's effective steps under π).
-Server momentum or Adam can be applied to ĝ. With momentum β the transmitted noise grows (heavy-ball
-stationary variance ≈ 1/(1−β) larger), so increase c accordingly or treat it as tunable.
+Server momentum or Adam can be applied to ĝ. The heavy-ball noise factor depends on both raw step and momentum; see `07_coverage_floor.md`, Prop. 7.5. A scalar adjustment for nonlinear training is a tuning heuristic.
 
 ## §8 Algorithm (one round)
 
@@ -259,7 +239,7 @@ Communication per client per round: `Σ_{b∈𝒞_k} r²` floats + 2|𝒞_k| sca
 ## §9 What is new here (versus the closest prior work)
 - vs **FedNova**: same measurement normalisation. FedNova still weights by p (or π) blindly, so noisy
   weak updates at full weight blow up on nonconvex nets (E6b jitter 0.37 vs 0.012).
-- vs **MIFA/FedVARP**: memory with **calibrated staleness variance** instead of equal-weight replay.
+- vs **MIFA/FedVARP**: memory with **model-based staleness variance (calibration unvalidated in general)** instead of equal-weight replay.
 - vs **FedEve**: per-client state, heteroscedastic variances from compute, block-wise gains,
   random-effects pooling and a constitution, not one scalar gain on the average.
 - vs **FedPA/FIVA** (fixed-effects precision weighting): random effects ⇒ **capped** influence.

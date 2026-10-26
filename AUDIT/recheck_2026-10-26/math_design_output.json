@@ -1,0 +1,678 @@
+{
+  "factor_covariance": {
+    "identity_error": 4.490622476221933e-16,
+    "bound_slack": 4.157556034131691,
+    "zero_without_agreement": "Set every A_k=A and unequal B_k; covariance error is zero."
+  },
+  "dominance": {
+    "rho": [
+      0.7622023809523808,
+      0.05944940476190477,
+      0.05944940476190477,
+      0.05944940476190477,
+      0.05944940476190477
+    ],
+    "epoch_effective": [
+      0.9505722239406124,
+      0.012356944014846898,
+      0.012356944014846898,
+      0.012356944014846898,
+      0.012356944014846898
+    ],
+    "all_present": [
+      0.8999999999999999,
+      0.025000000000000005,
+      0.025000000000000005,
+      0.025000000000000005,
+      0.025000000000000005
+    ],
+    "testbed_steps_per_sample": [
+      0.02,
+      0.025,
+      0.016666666666666666,
+      0.01,
+      0.01
+    ],
+    "finite_eta_quadratic_fixedpoint": 0.5128205128205129,
+    "first_order_surrogate_fixedpoint": 0.5,
+    "zero_availability_share": [
+      1.0,
+      0.0
+    ]
+  },
+  "eb_blup": {
+    "omega": [
+      0.3582073578595318,
+      0.11531772575250837,
+      0.34547157190635447,
+      0.18100334448160535
+    ],
+    "kkt_error": 5.551115123125783e-17,
+    "excess_identity_error": 2.220446049250313e-16,
+    "covariance_formula": 0.30646635451505017,
+    "risk": 0.3064663545150501,
+    "ceiling0": 0.4052671409111548,
+    "misweight_l1": 0.6693645484949833,
+    "bound_2Lambda": 1.3266985645933014,
+    "tau_zero_counterexample": "tau^2=0, pi=(.5,.5), v=(epsilon,2epsilon): omega=(2/3,1/3) for every epsilon; does not converge to pi."
+  },
+  "eb_gaussian_covariance": {
+    "posterior_target_variance": 0.3064663468906656,
+    "flat_limit": 0.3064663545150501
+  },
+  "dropout_bound": {
+    "largest_full_aggregate_ratio": 0.926767386214643,
+    "edge": "Requires tau^2>0; fresh observation noise does not vanish merely because theta stops."
+  },
+  "departure_snapshot": {
+    "theta": 0,
+    "snapshot": 0,
+    "true_gradient": 0,
+    "memory": 1,
+    "claimed_first_order_error": 0,
+    "actual_error": -1,
+    "protected_radius_example": 3.5777087639996634,
+    "zero_kappa": "Infinite if P<=tau^2; empty if P>tau^2"
+  },
+  "adaptive_history": {
+    "mse": 1.6486199871277563e-30,
+    "static_claimed_floor": 0.5,
+    "model": "F_k(x,z)=(x^2+z^2)/2+c*x*z+b_k*(x+z), b_k iid N(0,1), c=.5; theta0=0, one exact gradient step, observe covering lower reports at t=0,1."
+  },
+  "intermediate_block": {
+    "risk_exact": 0.005,
+    "mc": 0.005013049159420689,
+    "top_only_claimed_bound": 0.2525,
+    "model": "beta_b=z+e, beta_middle=z, beta_top independent; Var(e)=.01, two clients, only client 1 reports b; both report middle and top."
+  },
+  "non_gaussian_crossblock": {
+    "covariance_estimate": 0.013015923014055393,
+    "linear_residual_exact": 2,
+    "nonlinear_mse": 0.0
+  },
+  "borrowing_singular": {
+    "top_rank": 1,
+    "oracle_trace": 5.0,
+    "mc": 5.014612325265039,
+    "common_mean_original_variance": 0.25,
+    "common_mean_conditioned_variance": 0.08999999999999997
+  },
+  "plugin_regression": {
+    "cases": [
+      {
+        "n": 1,
+        "formula": 3.0266666666666673,
+        "mc": 3.056166447780087,
+        "se": 0.06726066250129158
+      },
+      {
+        "n": 7,
+        "formula": 1.6000000000000003,
+        "mc": 1.600001789745126,
+        "se": 0.028015456535805883
+      },
+      {
+        "n": 15,
+        "formula": 1.0181818181818183,
+        "mc": 1.0127659201956716,
+        "se": 0.011024091302576304
+      }
+    ],
+    "noiseless_n_equals_rank_error": 3.1401849173675503e-16,
+    "guard_note": "An expected OLS risk threshold is not a confidence guarantee for a selected noisy LOOCV ridge fit."
+  },
+  "heavy_ball": {
+    "cases": [
+      {
+        "alpha": 0.1,
+        "beta": 0,
+        "h": 1,
+        "lyapunov": 0.052631578947368446,
+        "formula": 0.052631578947368425
+      },
+      {
+        "alpha": 0.01,
+        "beta": 0.9,
+        "h": 2,
+        "lyapunov": 0.02513227513227145,
+        "formula": 0.025132275132275138
+      },
+      {
+        "alpha": 1.5,
+        "beta": 0,
+        "h": 1,
+        "lyapunov": 3.0,
+        "formula": 3.0
+      },
+      {
+        "alpha": 1.5,
+        "beta": 0.2,
+        "h": 1,
+        "lyapunov": 2.5000000000000004,
+        "formula": 2.5
+      }
+    ],
+    "fixed_effective_expression": "(alpha_eff*h*(beta - 1) + 2*beta + 2)/(alpha_eff*h*(beta + 1))",
+    "fixed_effective_derivative": "2/(beta**2 + 2*beta + 1)",
+    "fixed_effective_0_1_h1": [
+      19.0,
+      19.666666666666668,
+      19.94736842105263
+    ],
+    "beta_one": "No stationary covariance with nonzero noise; |beta|<1 required."
+  },
+  "loss_units": {
+    "quadratic_h3_x2": {
+      "gradient": 6,
+      "slack": 6,
+      "lower_bound": 6.0,
+      "upper_PL": 6.0
+    },
+    "nonPL_counterexample": "f(x)=1+cos(x) is 1-smooth and bounded below; grad f(0)=0 but f(0)-inf f=2.",
+    "nonconservative_block_field": "F1=(x^2+z^2)/2, F2=(x^2+z^2)/2+c*x*z; cover x with client1, z with both. Jacobian off-diagonals are 0 and c/2: no scalar surrogate in general."
+  },
+  "DL_noise": {
+    "D": 64,
+    "K": 5,
+    "tau2": 0.01,
+    "v": 1.0,
+    "relative_sd_unclipped": 8.927223112480164,
+    "advertised_noise_free_relative_sd": 0.08838834764831845
+  },
+  "cap": {
+    "examples": [
+      {
+        "p": [
+          0.6,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "gamma": 1.5,
+        "c": [
+          0.3,
+          0.175,
+          0.175,
+          0.175,
+          0.175
+        ]
+      },
+      {
+        "p": [
+          0.75,
+          0.125,
+          0.125
+        ],
+        "gamma": 1.5,
+        "c": [
+          0.5,
+          0.24999999999999994,
+          0.24999999999999994
+        ]
+      },
+      {
+        "p": [
+          0.5,
+          0.26,
+          0.12,
+          0.12
+        ],
+        "gamma": 1.2,
+        "c": [
+          0.3,
+          0.3,
+          0.2,
+          0.2
+        ]
+      }
+    ],
+    "A1": [
+      0.8135593220338984,
+      0.06779661016949153,
+      0.06779661016949153,
+      0.03389830508474576,
+      0.01694915254237288
+    ],
+    "A2": [
+      0.42105263157894735,
+      0.21052631578947367,
+      0.21052631578947367,
+      0.10526315789473684,
+      0.05263157894736842
+    ],
+    "A3": [
+      0.5549132947976878,
+      0.16184971098265896,
+      0.16184971098265896,
+      0.08092485549132948,
+      0.04046242774566474
+    ],
+    "A5": [
+      0.3,
+      0.175,
+      0.175,
+      0.175,
+      0.175
+    ],
+    "tau_eff": 21.625,
+    "noise_amplitudes": [
+      1.0257638160171179,
+      0.8462119752350766,
+      0.8462119752350766,
+      1.196724452019971,
+      1.6924239504701533
+    ],
+    "lambda_uniqueness_counterexample": "gamma=1, p=(.8,.2): every lambda>=2.5 gives c=(.5,.5). Weights unique, lambda is not."
+  },
+  "design": {
+    "B_floats_per_layer": 30720,
+    "top2_floats": 61440,
+    "full_floats": 368640,
+    "attention_only_top": 49152,
+    "attention_only_full": 294912,
+    "analytic_top_MAC_per_token": 180512256,
+    "analytic_full_MAC_per_token": 256574976,
+    "analytic_ratio": 0.7035458360522266,
+    "simplified_transformer_ratio": 0.5833333333333334,
+    "wallclock_ratio": 0.7504302925989673,
+    "wallclock_budget_ratio": 0.9375232356567516,
+    "activation_full_GB": 1.396703232,
+    "activation_top_GB": 0.232783872,
+    "FFA_ideal_full_MAC": 12480,
+    "FFA_ideal_top_MAC": 6208,
+    "FFA_ideal_ckpt_MAC": 18112,
+    "actual_dense_gradient_full_MAC": 15872,
+    "actual_dense_gradient_top_MAC": 6144,
+    "ckpt_script_ratio": 0.34254143646408836,
+    "ckpt_weak2_allocated_skip_probability": 0.3149171270718233,
+    "core_full_round_s2_MAC": 2063872,
+    "core_top_round_s4_MAC": 1540608,
+    "core_full_round_s1_MAC": 1339904,
+    "core_top_round_s2_MAC": 899584
+  },
+  "R4_weights": {
+    "rows": [
+      {
+        "world": "S2",
+        "rule": "FedAvg-n",
+        "block": "top",
+        "exact": [
+          0.8169223253468013,
+          0.1336884573729028,
+          0.041636887529850564,
+          0.00637945879283826,
+          0.0013728709576071056
+        ],
+        "stored_schedule_recompute": [
+          0.8174193852657248,
+          0.13326099350564136,
+          0.041439138623095666,
+          0.006481848369011288,
+          0.0013986342365269672
+        ]
+      },
+      {
+        "world": "S2",
+        "rule": "FedAvg-n",
+        "block": "low",
+        "exact": [
+          0.8238850958123904,
+          0.1343151885068452,
+          0.04179971568076445,
+          0.0,
+          0.0
+        ],
+        "stored_schedule_recompute": [
+          0.8245091064158611,
+          0.13390482357487254,
+          0.04158607000926643,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "world": "S2",
+        "rule": "FedAvg-unif",
+        "block": "top",
+        "exact": [
+          0.6230545736459412,
+          0.24778959704987327,
+          0.09925667738683246,
+          0.02121412692533389,
+          0.008685024992019228
+        ],
+        "stored_schedule_recompute": [
+          0.6235402588759807,
+          0.24718613927905742,
+          0.09886532302318984,
+          0.021558703730028196,
+          0.008849575091743812
+        ]
+      },
+      {
+        "world": "S2",
+        "rule": "FedAvg-unif",
+        "block": "low",
+        "exact": [
+          0.648099301784329,
+          0.252055857253685,
+          0.09984484096198605,
+          0.0,
+          0.0
+        ],
+        "stored_schedule_recompute": [
+          0.6490273629832919,
+          0.2515780127532487,
+          0.09939462426345928,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "world": "S2",
+        "rule": "A5",
+        "block": "top",
+        "exact": [
+          0.3783531587871789,
+          0.3006021256170523,
+          0.1956516413133816,
+          0.08984687459239585,
+          0.03554619968999124
+        ],
+        "stored_schedule_recompute": [
+          0.3789216933797658,
+          0.3010048434220164,
+          0.193145310379984,
+          0.09053037219084678,
+          0.03639778062738704
+        ]
+      },
+      {
+        "world": "S2",
+        "rule": "A5",
+        "block": "low",
+        "exact": [
+          0.43549682327265254,
+          0.3421528625054561,
+          0.2223503142218913,
+          0.0,
+          0.0
+        ],
+        "stored_schedule_recompute": [
+          0.43705887488124906,
+          0.34302749890877354,
+          0.21991362620997737,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "world": "S2",
+        "rule": "FedNova",
+        "block": "top",
+        "exact": [
+          0.29244141883749997,
+          0.25106679989999997,
+          0.21338565146249996,
+          0.1395987874,
+          0.10350734239999998
+        ],
+        "stored_schedule_recompute": [
+          0.29200000000000026,
+          0.2511875000000001,
+          0.2101875,
+          0.14066666666666647,
+          0.1059583333333332
+        ]
+      },
+      {
+        "world": "S2",
+        "rule": "FedNova",
+        "block": "low",
+        "exact": [
+          0.392131,
+          0.33037200000000005,
+          0.27749700000000005,
+          0.0,
+          0.0
+        ],
+        "stored_schedule_recompute": [
+          0.39391666666666625,
+          0.33166666666666683,
+          0.274416666666667,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "world": "S2",
+        "rule": "FedNova+deep",
+        "block": "top",
+        "exact": [
+          0.30313537885,
+          0.2596589856,
+          0.22036845435000002,
+          0.1306287106,
+          0.0862084706
+        ],
+        "stored_schedule_recompute": [
+          0.3031041666666669,
+          0.26043750000000015,
+          0.21724999999999994,
+          0.13108333333333316,
+          0.08812499999999988
+        ]
+      },
+      {
+        "world": "S2",
+        "rule": "FedNova+deep",
+        "block": "low",
+        "exact": [
+          0.30313537885,
+          0.2596589856,
+          0.22036845435000002,
+          0.1306287106,
+          0.0862084706
+        ],
+        "stored_schedule_recompute": [
+          0.3031041666666669,
+          0.26043750000000015,
+          0.21724999999999994,
+          0.13108333333333316,
+          0.08812499999999988
+        ]
+      },
+      {
+        "world": "REV",
+        "rule": "FedAvg-n",
+        "block": "top",
+        "exact": [
+          0.030941447789362655,
+          0.0454522788132481,
+          0.17913749813079205,
+          0.32303157450775194,
+          0.4214372007588454
+        ],
+        "stored_schedule_recompute": [
+          0.03203184214283029,
+          0.045267436372638165,
+          0.17863040614844847,
+          0.3308013046965369,
+          0.4132690106395461
+        ]
+      },
+      {
+        "world": "REV",
+        "rule": "FedAvg-n",
+        "block": "low",
+        "exact": [
+          0.0,
+          0.0,
+          0.18280384451493775,
+          0.34543818947966476,
+          0.47175796600539743
+        ],
+        "stored_schedule_recompute": [
+          0.0,
+          0.0,
+          0.18035212309513224,
+          0.3527148986536469,
+          0.4669329782512207
+        ]
+      },
+      {
+        "world": "REV",
+        "rule": "FedAvg-unif",
+        "block": "top",
+        "exact": [
+          0.00868502499201923,
+          0.021214126925333893,
+          0.09925667738683246,
+          0.24778959704987327,
+          0.6230545736459412
+        ],
+        "stored_schedule_recompute": [
+          0.008923793235416953,
+          0.020813185521842206,
+          0.09853173071884211,
+          0.25313988258292147,
+          0.6185914079409772
+        ]
+      },
+      {
+        "world": "REV",
+        "rule": "FedAvg-unif",
+        "block": "low",
+        "exact": [
+          0.0,
+          0.0,
+          0.09984484096198605,
+          0.252055857253685,
+          0.648099301784329
+        ],
+        "stored_schedule_recompute": [
+          0.0,
+          0.0,
+          0.09860704405364716,
+          0.2573004804969987,
+          0.6440924754493541
+        ]
+      },
+      {
+        "world": "REV",
+        "rule": "A5",
+        "block": "top",
+        "exact": [
+          0.16400511657006211,
+          0.2141151153592714,
+          0.26891904700409186,
+          0.2220307619773101,
+          0.1309299590892645
+        ],
+        "stored_schedule_recompute": [
+          0.16828339731735195,
+          0.2137091827954206,
+          0.2644607741913925,
+          0.224051948226548,
+          0.12949469746928688
+        ]
+      },
+      {
+        "world": "REV",
+        "rule": "A5",
+        "block": "low",
+        "exact": [
+          0.0,
+          0.0,
+          0.41624550000000005,
+          0.361494,
+          0.22226049999999997
+        ],
+        "stored_schedule_recompute": [
+          0.0,
+          0.0,
+          0.4089375,
+          0.36975000000000013,
+          0.22131249999999983
+        ]
+      },
+      {
+        "world": "REV",
+        "rule": "FedNova",
+        "block": "top",
+        "exact": [
+          0.10350734240000001,
+          0.1395987874,
+          0.2133856514625,
+          0.2510667999,
+          0.29244141883749997
+        ],
+        "stored_schedule_recompute": [
+          0.10574999999999986,
+          0.1388749999999998,
+          0.21008333333333334,
+          0.2543541666666667,
+          0.29093750000000024
+        ]
+      },
+      {
+        "world": "REV",
+        "rule": "FedNova",
+        "block": "low",
+        "exact": [
+          0.0,
+          0.0,
+          0.277497,
+          0.330372,
+          0.39213099999999995
+        ],
+        "stored_schedule_recompute": [
+          0.0,
+          0.0,
+          0.2726250000000003,
+          0.3365000000000002,
+          0.3908749999999996
+        ]
+      },
+      {
+        "world": "REV",
+        "rule": "FedNova+deep",
+        "block": "top",
+        "exact": [
+          0.0862084706,
+          0.1306287106,
+          0.22036845435000002,
+          0.2596589856,
+          0.30313537885
+        ],
+        "stored_schedule_recompute": [
+          0.08847083333333322,
+          0.12897083333333315,
+          0.21694999999999995,
+          0.2635750000000001,
+          0.3020333333333335
+        ]
+      },
+      {
+        "world": "REV",
+        "rule": "FedNova+deep",
+        "block": "low",
+        "exact": [
+          0.0862084706,
+          0.1306287106,
+          0.22036845435000002,
+          0.2596589856,
+          0.30313537885
+        ],
+        "stored_schedule_recompute": [
+          0.08847083333333322,
+          0.12897083333333315,
+          0.21694999999999995,
+          0.2635750000000001,
+          0.3020333333333335
+        ]
+      }
+    ]
+  }
+}

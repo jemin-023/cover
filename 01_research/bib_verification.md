@@ -2,11 +2,13 @@
 
 Checked 2026-10-25. Scope: 65 of the 71 entries; the other 6 were verified in the earlier audit (`AUDIT (2)/AUDIT/bibliography_inventory.csv`) and are listed as *skipped*.
 
-**Result: 54 verified, 11 fixed, 0 unverified, 0 not found, 6 skipped.**
+**Historical author-reported result:** 54 verified, 11 fixed, 0 unverified, 0 not found, 6 skipped. This is not the independent audit verdict.
+
+**Independent audit follow-up (2026-10-26):** of 71 entries, 15 were confirmed, 54 remained unverified, one was imprecise and one was wrong. The missing Chengqi Zhang author in `yang2025fedlorasurvey` is now restored against https://ijcai.org/proceedings/2025/1196 . The other verification limits remain; see `bibliography_audit_status.md`.
 
 ## Method and limits
 
-- **arXiv API** (`https://export.arxiv.org/api/query?id_list=…`, batched, ≥4 s between requests). All 62 arXiv IDs in the file resolve. Title and first author match for all of them, except the title differences listed below. Full author lists were compared wherever the entry lists every author. The only difference was author order for `feldman2012mta` (NeurIPS 2012 order is Feldman, Gupta, Frigyik, as in the bib), so the bib is correct.
+- **arXiv API** (`https://export.arxiv.org/api/query?id_list=…`, batched, ≥4 s between requests). All 62 arXiv IDs in the file resolve. Title and first author match for all of them, except the title differences listed below. Full author lists were compared wherever the entry lists every author. The historical review reported the only difference as author order for `feldman2012mta` (NeurIPS 2012 order is Feldman, Gupta, Frigyik, as in the bib), so the bib is correct.
 - **Venue and year** were checked against the publisher or official proceedings: the NeurIPS and PMLR volume indexes, the iclr.cc paper lists, the ACL Anthology, CVF Open Access, the USENIX, IJCAI, IOS Press and JMLR pages, and Crossref DOI records. Where noted, the OpenReview search API was used.
 - **DBLP was not usable.** `dblp.org` and `dblp.uni-trier.de` return a bot-check page, and the OpenReview forum and notes-by-id endpoints, Springer and Project Euclid were blocked in the same way. The sources named above were used in their place.
 - **Arithmetic of "verified":** the title is present in the venue's official listing for that year, or a publisher DOI record names the venue and year.

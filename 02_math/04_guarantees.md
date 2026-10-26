@@ -1,23 +1,5 @@
 # 04 — Guarantees
 
-> **Audit errata (2026-10-25; `AUDIT (2)/AUDIT/01_math_ledger.md`, IDs A04-*).** Scoped statements that replace the
-> stronger wording below (CHORUS is a negative result; this note is a record). Taken from the audit's ledger and checked
-> against the derivations here.
-> - **Thm 1.** The ceiling is conditional on a fixed positive τ² and the other inputs. Recovering π requires every
->   v_k/τ² → 0 and every target client represented; learning-rate decay alone does not guarantee it.
-> - **Thm 2.** The Gaussian posterior mean is MMSE. With moments only, ω is optimal among fixed linear unbiased rules,
->   with excess risk (a − ω)ᵀ(τ²I + diag v)(a − ω).
-> - **Thm 3(c).** The mismatch bound vanishes if every target client is represented and max_k v_k/τ² → 0; v_k → 0 alone
->   does not suffice without controlling τ² and implementation floors.
-> - **Thm 4.** The perturbation bound applies when one variance and its measurement change with the other inputs fixed
->   and τ² > 0. Stationarity alone does not make report noise vanish.
-> - **Thm 5.** A conditional convergence sketch for predictable coefficients with explicitly bounded bias, variance
->   and drift. These conditions are not proved for the implemented plug-in memory estimator, so no convergence theorem
->   for that implementation is claimed.
-> - **Prop 6.** The normalised innovation has expectation 1 under independent unbiased errors and calibrated variances.
->   Departures from 1 diagnose model mismatch, not a specific cause such as dishonesty.
-> - **Prop 7.** The memoryless estimator can be computed from secure sums (reporter counts and precision moments
->   included). That is not a secure-aggregation implementation of the full per-client-memory algorithm.
 
 Notation from `01_setup.md`; aggregation rule from `03_chorus.md` (Thm 3.1). Statements marked
 **[verified]** have a numerical check in `code/check_identities.py`. **[sketch]** marks a proof that
@@ -26,6 +8,8 @@ follows standard arguments but has not been written out line by line.
 ---
 
 ## Theorem 1 (influence ceiling and contribution floor) — answers R4 and R2
+The ceiling is conditional on fixed positive tau^2 and the other inputs. Recovery of pi requires every v_k/tau^2 to vanish and every target client to be represented; it is not guaranteed by learning-rate decay alone.
+
 For every block and every client k ∈ J:
 
 ```
@@ -38,24 +22,13 @@ and ω_k is non-increasing in client k's reported variance v_k.
 on v_k. That factor increases as v_k ↓ 0 and tends to `(1/τ²)/(1/τ² + W₋ₖ) = 1/(1 + τ²W₋ₖ)`. The lower bound
 is the first term of `ω_k = π_kλ_k + Λw_k/W` (the second is ≥ 0). ∎ **[verified: [4], [7]]**
 
-**Consequences.**
-1. **Data size cannot buy influence beyond the ceiling.** More data or more steps lowers v_k, so ω_k rises
-   at most to ω_k^max < 1. Under FedAvg, `w̃_k → 1` as n_k → ∞ (Thm 2 in `02`).
-   Example: K = 5, π uniform, the other four fresh with `v_j = τ²` ⇒ `ω_k^max = 0.2 + 0.4/3 = 0.333`.
-2. **Lying is useless beyond the ceiling.** Reporting σ² = 0 is the same as v_k → 0, so it is still capped.
-3. **The ceiling is auditable:** the server can log `ω_k` and `ω_k^max` per block per round.
-4. **Contribution floor (R2).** A weak client keeps at least `π_kλ_k` of the vote. With memory its v_k
-   shrinks as it accumulates evidence, so `λ_k → 1` and its weight → π_k. Being weak delays a client's
-   influence; it does not remove it.
-5. **Limitation: early permanent departure.** For a client that never reports again, `v_k` grows with
-   `κ‖θ − θ̃_k‖²` and the floor decays to 0. How fast is set by the memory order (κ = q for first order,
-   κ = r for curvature-corrected memory); see `06_early_departure.md`, Prop. 6.3 (protected radius).
+**Consequences and limits.** The ceiling is conditional on fixed other inputs and τ²>0. It can equal one (for example K=1). With K=5, uniform π and four other fresh reports with v_j=τ², it is 0.333. Misreporting one variance cannot exceed this fixed-input ceiling, but manipulating fitted hyperparameters is not covered. Every client retains the term π_kλ_k; recovering π requires representation and v_k/τ²→0. Permanent departure has no unconditional protection guarantee; see `06_early_departure.md`.
 
 ## Theorem 2 (optimality) — the weights are not ad hoc
-(a) Under A4 with Gaussian errors, `ĝ_π = E[g_π|y]` minimises `E‖ĝ − g_π‖²` over **all** estimators.
+(a) Under the independent Gaussian model with known variances and a proper conditional posterior under the flat location prior, `ĝ_π = E[g_π|y]` minimizes conditional posterior squared error over all estimators.
 (b) Without Gaussianity, ω minimises the second-moment risk `R(a) = τ²‖a − π‖² + Σ a_k² v_k` over linear rules
     with Σa = 1 (BLUP). **[verified: [8]]**
-(c) **Exact excess risk of any other rule:** for every a with Σa = 1,
+(c) **Exact excess risk of any other fixed linear unbiased rule:** for every a with Σa = 1,
 
 ```
 R(a) − R(ω) = (a − ω)ᵀ (τ² I + diag(v)) (a − ω).
@@ -72,19 +45,17 @@ each pay an explicit, computable penalty. Monte Carlo ([5]): EB 0.263 < FE 0.274
 `Λ = Σ_{k∈J} π_k v_k/(τ² + v_k) + Σ_{k∉J} π_k`.
 (b) Hence `‖Σ_k(ω_k − π_k)∇F_k‖ ≤ 2Λ · max_k ‖∇F_k − ∇F_π‖`, and
     `χ²(ω‖π) ≤ ‖ω − π‖₁² / min_k π_k ≤ 4Λ²/π_min`.
-(c) If every client covering a block keeps reporting (bounded staleness), the noise-transmission factor
-    `c_t → 0` and drift `d_k(t) → 0` (both hold as the step size → 0), then `v^eff_k → 0`, so `Λ → 0` on fully covered
-    blocks and **ω_t → π**. The algorithm targets F_π itself, not a surrogate.
+(c) The mismatch bound vanishes if all target clients are represented and max_k v_k/tau^2 tends to zero. No exact vanishing claim follows from v_k->0 without controlling tau^2 and implementation floors.
 
 *Proof.* (a) `ω_k − π_k = −π_k(1−λ_k) + Λw_k/W`; summing absolute values over k gives
 `≤ Σπ_k(1−λ_k) + Λ ≤ 2Λ`, since `1 − λ_k = v_k/(τ²+v_k)`. (b) `Σ_k(ω_k−π_k) = 0` lets us centre at ∇F_π;
-then Hölder. The χ² bound uses `Σ x_k²/π_k ≤ (Σ|x_k|)²/π_min`. (c) `Λ` is continuous in v and vanishes at
-v = 0 (absent mass excluded on fully covered blocks). ∎ **[(a) verified: [12], worst ratio 0.84 ≤ 1]**
+then Hölder. The χ² bound uses `Σ x_k²/π_k ≤ (Σ|x_k|)²/π_min`. (c) With no absent target mass, each v_k/(τ²+v_k) tends to zero under the ratio condition. ∎ **[(a) verified: [12], worst ratio 0.84 ≤ 1]**
 
-If τ² → 0 instead (homogeneous clients), λ → 0 but then `∇F_k ≡ ∇F_π`, so misweighting costs nothing
-(the bound in (b) is a product of the two small quantities).
+If offsets vanish, misweighting costs nothing in that model because the client gradients coincide. The limit of λ still depends on v_k/τ²; τ²→0 alone does not fix it.
 
 ## Theorem 4 (stability under dropout) — answers R3
+The perturbation bound applies when one variance and its measurement change while the other model inputs remain fixed and tau^2>0. Stationarity alone does not make stochastic report noise vanish.
+
 Let client j be in J. Compare the aggregate when j reports (`ĝ^p`; memory moves from m_j to
 `m'_j = m_j + K_j(y_j − m_j)`, variance `v_j^p`) with the one when it doesn't (`ĝ^a`; memory unchanged,
 variance `v_j^a = P^eff_j + d_j`). All else is equal. Then
@@ -99,12 +70,11 @@ Apply Cauchy–Schwarz in k to the second term. For the weights: ω^p, ω^a mini
 perturbation bound for strongly convex minimisers gives `‖ω^p − ω^a‖₂ ≤ ‖∇R^p(ω^a) − ∇R^a(ω^a)‖/(2τ²)
 = 2ω^a_j|v^p_j − v^a_j|/(2τ²)`. ∎ **[verified: [9], worst ratio 0.83 ≤ 1 over 2000 random cases]**
 
-**Reading.** Both terms are driven by **staleness** (the innovation `y_j − m_j` and the drift `d_j`), not by
-heterogeneity. As the model slows down they vanish. FedAvg's change is
-`(p_j/P_S)‖Δ_j − Agg(S∖j)‖ ≈ ητ(p_j/P_S)‖∇F_j − ∇F_{S∖j}‖` (`02` Prop. 4). That is driven by heterogeneity
-and **does not vanish at a stationary point**. Empirically: jitter 0.059 vs MIFA 0.258 (toy), 0.012 vs 0.26–0.37 (small net).
+The innovation includes report noise as well as drift. Stationarity alone does not make either random innovation or participation jitter vanish. The recorded jitter comparisons are empirical configuration-specific results.
 
 ## Theorem 5 (convergence, non-convex) **[sketch]** — answers R5
+Theorem 5 is a conditional convergence sketch for predictable coefficients and explicitly bounded bias, variance and local-drift errors. These conditions have not been proved for the implemented plug-in memory estimator, so no convergence theorem for that implementation is claimed.
+
 Assume A1–A3. Further assume: weights ω_t are 𝓕_{t−1}-measurable (computed from variance reports and
 lagged τ², a plug-in simplification); measurement noise is independent across clients given the past;
 each client covering a block reports at least once every S_max rounds. The server step is
@@ -125,25 +95,25 @@ Young's inequality and `γ ≤ 1/(4L)` give `≤ F_π(θ_t) − (γ/4)‖∇F_π
 the χ² condition. Telescope. Staleness: `‖θ_t − θ̃_k‖ ≤ S_max γ G`, so `s̄² = O(L²S_max²γ²G²)` and `δ̄ = O(ηLτG)`,
 both vanishing with the step size. ∎
 
-**What the floor says about each method** (same theorem, different ω):
+**Terms in the conditional upper bound.** This is an upper error bound, not a lower-bound impossibility theorem. Its assumptions must be checked separately for each implementation:
 
 | method | χ̄²(ω‖π) in the floor | vanishes? |
 |---|---|---|
 | FedAvg-n (example of `02` Cor. 2a) | 3.52 (fixed) | **no** |
 | FedNova-π | from participation bias (renormalisation over present) | **no** |
 | MIFA-π | ≈ 0, but s̄ (equal-weight stale replay) and V̄ (noisy weak updates at full weight) are large | partially |
-| **CHORUS** | `≤ 4Λ̄²/π_min`, Λ → 0 under Thm 3(c); V̄ minimised jointly with bias (Thm 2) | **yes** |
+| **CHORUS** | `≤ 4Λ̄²/π_min` if the sketch assumptions hold; Thm 2 concerns fixed model inputs | only under Thm 3(c); unproved for the implementation |
 
-## Proposition 6 (misreport detection)
-Under the model, the normalised innovation squared
-`NIS_k = ‖y_k − m_k‖² / (D(σ_k² + P^raw_k + d_k))` has mean ≈ 1. A running mean far above 1 flags a client
-that under-reports its variance (or an unmodelled drift). Together with Thm 1 (2), this gives a cheap
-consistency check with no extra communication.
+## Proposition 6 (innovation diagnostic)
+The normalized innovation has expectation one under independent unbiased errors and calibrated variances. Departures from one diagnose model mismatch, not a specific cause such as client dishonesty.
+
+`NIS_k = ‖y_k − m_k‖² / [D(σ_k² + P^raw_k + d_k)]`. Under the model the numerator has expectation equal to the denominator. Biased or correlated errors invalidate that calculation.
 
 ## Proposition 7 (secure aggregation)
+The memoryless estimator can be computed from secure sums, including reporter counts and the required precision moments. This is not a secure-aggregation implementation of the full per-client memory algorithm.
 The **memoryless** variant needs only sums: with lagged `(τ², c)`, each client computes its own
 `λ_k, w_k` and the server needs `Σπ_kλ_ky_k`, `Σπ_kλ_k`, `Σw_ky_k`, `Σw_k` and, for DerSimonian–Laird,
-`Σu_k‖y_k‖²`, `Σu_ky_k`, `Σu_k`, `Σu_k²`. All are secure-aggregation compatible. The **memory** variant keeps
+`Σu_k‖y_k‖²`, `Σu_ky_k`, `Σu_k`, `Σu_k²`, and the reporter count |J|. All are secure-aggregation compatible. The **memory** variant keeps
 per-client state at the server and is *not* SecAgg-compatible as stated (open problem).
 
 ---
@@ -152,7 +122,7 @@ per-client state at the server and is *not* SecAgg-compatible as stated (open pr
 
 | PS requirement | Guarantee | Evidence |
 |---|---|---|
-| R2 weak devices contribute meaningfully | Thm 1 floor `ω_k ≥ π_kλ_k`, λ_k → 1 with memory | toy fitted weights ≈ 0.20 for weak clients; small-net worst client best among federated methods |
-| R3 stable under dropout | Thm 4 (staleness-driven, not heterogeneity-driven) | outage shock 0.82 vs 3.38 (toy); jitter 0.012 vs 0.26–0.37 (small net) |
+| R2 weak devices contribute meaningfully | Thm 1 floor `ω_k ≥ π_kλ_k`, λ_k → 1 only under the variance-ratio condition | toy fitted weights ≈ 0.20 for weak clients; small-net worst client best among federated methods |
+| R3 stable under dropout | Thm 4 (conditional perturbation bound) | outage shock 0.82 vs 3.38 (toy); jitter 0.012 vs 0.26–0.37 (small net) |
 | R4 no quiet dominance | Thm 1 ceiling; `02` Thm 2 shows FedAvg has none | FedAvg fitted 0.82 vs CHORUS 0.19–0.21 (target 0.20) |
-| R5 converges | Thm 5 with a vanishing floor (Thm 3) | toy: distance to target 0.27 vs FedAvg 5.09 |
+| R5 converges | Thm 5 conditional sketch; vanishing terms require Thm 3(c) | toy: distance to target 0.27 vs FedAvg 5.09 |

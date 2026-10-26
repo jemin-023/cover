@@ -140,6 +140,11 @@ def main():
     d = paired(sk, "X", C, FC)
     print(f"M7 X F_pi {C} - {FC}, reach sketch: {describe(d)}  -> {'MET' if mean_wins(d) else 'NOT MET'}")
 
+    # Use the same registered threshold for secondary arms. Recovery does not erase a crossing.
+    for label, tab, arm in (("checkpointed", ck, "COVER-ckpt-clip"), ("reach sketch", sk, C)):
+        bad_secondary, n_secondary = blowups(tab, arm, worlds=("X",))
+        print(f"   (descriptive) {label} blow-ups in {n_secondary} runs: {bad_secondary or 'none'}")
+
     print("\ndescriptive: worst-client CE and per-world tables")
     for w in ("X", "H", "S1"):
         for b in (FC, F0):
