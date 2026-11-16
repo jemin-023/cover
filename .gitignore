@@ -14,3 +14,6 @@ code/results/lm/theta_*.npz
 
 # third-party packages bundled with the 2026-10-25 audit (Windows wheels and binaries)
 AUDIT (2)/AUDIT/_deps/
+
+# Claude Code runtime lock
+.claude/scheduled_tasks.lock

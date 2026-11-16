@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="950" viewBox="0 0 1240 950" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs>
+<rect width="1240" height="950" fill="white"/>
+<text x="620.0" y="36" font-size="22" fill="#1f2937" font-weight="bold" text-anchor="middle" >COVER: federated FFA-LoRA where weak devices reach every layer</text>
+<text x="620.0" y="58" font-size="13" fill="#6b7280" font-weight="normal" text-anchor="middle" >Round-1 architecture. Weak devices spend their budget on fewer full-depth steps instead of many top-only steps.</text>
+<text x="40" y="98" font-size="15" fill="#1f2937" font-weight="bold" text-anchor="start" >A. Why: which layers each device's report reaches</text>
+<text x="173" y="118" font-size="13" fill="#dc2626" font-weight="bold" text-anchor="middle" >Top-only (baseline)</text>
+<rect x="78" y="128" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="78" y="144" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="78" y="160" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="78" y="176" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="78" y="192" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="78" y="208" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="78" y="224" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="78" y="240" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="78" y="256" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="78" y="272" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="78" y="288" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="78" y="304" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<text x="93.5" y="334" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" >c0</text>
+<rect x="112" y="128" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="112" y="144" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="112" y="160" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="112" y="176" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="112" y="192" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="112" y="208" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="112" y="224" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="112" y="240" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="112" y="256" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="112" y="272" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="112" y="288" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="112" y="304" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<text x="127.5" y="334" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" >c1</text>
+<rect x="146" y="128" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="146" y="144" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="146" y="160" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="146" y="176" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="146" y="192" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="146" y="208" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="146" y="224" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="146" y="240" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="146" y="256" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="146" y="272" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="146" y="288" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="146" y="304" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<text x="161.5" y="334" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" >c2</text>
+<rect x="180" y="128" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="180" y="144" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="180" y="160" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="180" y="176" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="180" y="192" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="180" y="208" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="180" y="224" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="180" y="240" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="180" y="256" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="180" y="272" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="180" y="288" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="180" y="304" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<text x="195.5" y="334" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" >c3</text>
+<rect x="214" y="128" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="214" y="144" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="214" y="160" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="214" y="176" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="214" y="192" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="214" y="208" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="214" y="224" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="214" y="240" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="214" y="256" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="214" y="272" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="214" y="288" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<rect x="214" y="304" width="31" height="14" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" opacity="1"/>
+<text x="229.5" y="334" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" >c4</text>
+<text x="70" y="139" font-size="10" fill="#6b7280" font-weight="normal" text-anchor="end" >L12</text>
+<text x="70" y="315" font-size="10" fill="#6b7280" font-weight="normal" text-anchor="end" >L1</text>
+<text x="413" y="118" font-size="13" fill="#059669" font-weight="bold" text-anchor="middle" >COVER</text>
+<rect x="318" y="128" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="318" y="144" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="318" y="160" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="318" y="176" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="318" y="192" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="318" y="208" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="318" y="224" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="318" y="240" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="318" y="256" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="318" y="272" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="318" y="288" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="318" y="304" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<text x="333.5" y="334" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" >c0</text>
+<rect x="352" y="128" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="352" y="144" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="352" y="160" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="352" y="176" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="352" y="192" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="352" y="208" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="352" y="224" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="352" y="240" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="352" y="256" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="352" y="272" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="352" y="288" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="352" y="304" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<text x="367.5" y="334" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" >c1</text>
+<rect x="386" y="128" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="386" y="144" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="386" y="160" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="386" y="176" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="386" y="192" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="386" y="208" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="386" y="224" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="386" y="240" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="386" y="256" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="386" y="272" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="386" y="288" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="386" y="304" width="31" height="14" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<text x="401.5" y="334" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" >c2</text>
+<rect x="420" y="128" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="420" y="144" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="420" y="160" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="420" y="176" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="420" y="192" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="420" y="208" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="420" y="224" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="420" y="240" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="420" y="256" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="420" y="272" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="420" y="288" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="420" y="304" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<text x="435.5" y="334" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" >c3</text>
+<rect x="454" y="128" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="454" y="144" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="454" y="160" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="454" y="176" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="454" y="192" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="454" y="208" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="454" y="224" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="454" y="240" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="454" y="256" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="454" y="272" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="454" y="288" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<rect x="454" y="304" width="31" height="14" fill="#d97706" stroke="#e5e7eb" stroke-width="1" opacity="0.95"/>
+<text x="469.5" y="334" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle" >c4</text>
+<text x="310" y="139" font-size="10" fill="#6b7280" font-weight="normal" text-anchor="end" >L12</text>
+<text x="310" y="315" font-size="10" fill="#6b7280" font-weight="normal" text-anchor="end" >L1</text>
+<text x="78" y="352" font-size="12" fill="#1f2937" font-weight="bold" text-anchor="start" >Lower layers: strong devices only</text>
+<text x="78" y="369" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >(they hold 100% of that objective)</text>
+<text x="318" y="352" font-size="12" fill="#1f2937" font-weight="bold" text-anchor="start" >Every block reported by every device</text>
+<text x="318" y="369" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >at ≈ equal FLOPs, not more</text>
+<rect x="78" y="384" width="12" height="12" fill="#2563eb"/>
+<text x="95" y="395" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >strong device</text>
+<rect x="188" y="384" width="12" height="12" fill="#d97706"/>
+<text x="205" y="395" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >weak device</text>
+<rect x="288" y="384" width="12" height="12" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="305" y="395" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >no report</text>
+<text x="550" y="98" font-size="15" fill="#1f2937" font-weight="bold" text-anchor="start" >B. Each round</text>
+<rect x="550" y="112" width="650" height="86" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="566" y="134" font-size="13" fill="#2563eb" font-weight="bold" text-anchor="start" >Server: assign each device its work</text>
+<text x="566" y="154" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >strong:  {lowest_layer: 0, local_steps: s_k}</text>
+<text x="566" y="172" font-size="12" fill="#d97706" font-weight="normal" text-anchor="start" >weak, FLOP-bound:  {lowest_layer: 0, local_steps: ⌊0.70·s_k⌋}</text>
+<text x="566" y="190" font-size="12" fill="#7c3aed" font-weight="normal" text-anchor="start" >weak, memory-bound:  {lowest_layer: 0, checkpointing, local_steps: ⌊0.52·s_k⌋}</text>
+<rect x="550" y="236" width="206" height="100" rx="8" fill="white" stroke="#2563eb" stroke-width="2"/>
+<text x="562" y="258" font-size="12.5" fill="#2563eb" font-weight="bold" text-anchor="start" >Strong device(s)</text>
+<text x="562" y="278" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >FFA-LoRA on-device</text>
+<text x="562" y="298" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="start" >s_k full-depth SGD steps</text>
+<text x="562" y="316" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="start" >train B in all 12 layers</text>
+<line x1="653" y1="198" x2="653" y2="234" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="772" y="236" width="206" height="100" rx="8" fill="white" stroke="#d97706" stroke-width="2"/>
+<text x="784" y="258" font-size="12.5" fill="#d97706" font-weight="bold" text-anchor="start" >Weak device (FLOP-bound)</text>
+<text x="784" y="278" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >FFA-LoRA on-device</text>
+<text x="784" y="298" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="start" >⌊0.70·s_k⌋ full-depth steps</text>
+<text x="784" y="316" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="start" >same FLOPs as s_k top-only</text>
+<line x1="875" y1="198" x2="875" y2="234" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="994" y="236" width="206" height="100" rx="8" fill="white" stroke="#7c3aed" stroke-width="2"/>
+<text x="1006" y="258" font-size="12.5" fill="#7c3aed" font-weight="bold" text-anchor="start" >Weak device (memory-bound)</text>
+<text x="1006" y="278" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >FFA-LoRA on-device</text>
+<text x="1006" y="298" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="start" >⌊0.52·s_k⌋ steps + checkpointing</text>
+<text x="1006" y="316" font-size="11.5" fill="#1f2937" font-weight="normal" text-anchor="start" >lower measured peak memory</text>
+<line x1="1097" y1="198" x2="1097" y2="234" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+<text x="550" y="226" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >configure</text>
+<line x1="570" y1="338" x2="570" y2="378" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="792" y1="338" x2="792" y2="378" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1014" y1="338" x2="1014" y2="378" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+<text x="582" y="362" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >report y=(θ−B)/(η·steps)</text>
+<text x="804" y="362" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >a crash after ≥1 step still counts</text>
+<text x="1026" y="362" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >only B travels (1.5 MB)</text>
+<rect x="550" y="382" width="650" height="150" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="566" y="404" font-size="13" fill="#059669" font-weight="bold" text-anchor="start" >Server aggregation  (per layer block, π uniform)</text>
+<text x="566" y="425" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >1  clip each report's norm at 2× the median over reporters   (tames 1–2-step reports, ≈15× amplified)</text>
+<text x="566" y="444" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >2  FedNova mean over whoever reported   (absent or error = skipped this round)</text>
+<text x="566" y="463" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >3  server heavy-ball step: buf ← β·buf − η·ĝ ;  θ ← θ + η_s·buf   (η_s, β tuned on held-out seeds)</text>
+<text x="566" y="485" font-size="12" fill="#1f2937" font-weight="bold" text-anchor="start" >4  log effective per-client weights each round  →  influence is auditable (R4)</text>
+<text x="566" y="507" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >5  broadcast updated B to all devices for the next round</text>
+<path d="M 1200 457 H 1228 V 155 H 1203" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+<text x="550" y="554" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="start" >Adapter: A frozen; only B is trained and sent, so averaging B is exactly averaging weight updates.</text>
+<text x="40" y="432" font-size="15" fill="#1f2937" font-weight="bold" text-anchor="start" >C. The theory</text>
+<rect x="40" y="442" width="470" height="142" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="54" y="464" font-size="12" fill="#92400e" font-weight="bold" text-anchor="start" >Theorem 1 (coverage floor, proved): any rule using only reports of</text>
+<text x="54" y="481" font-size="12" fill="#92400e" font-weight="bold" text-anchor="start" >devices that train block b has, for every mean μ_b,</text>
+<text x="54" y="505" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="start" >E‖ĝ_b − g_πb‖²  ≥  D_b · τ_b² · Σ_{k ∈ Out_b} π_k²</text>
+<text x="54" y="526" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >Top-only: weak devices ∈ Out_b for every lower layer, floor > 0.</text>
+<text x="54" y="543" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >COVER: Out_b = ∅, the offset term vanishes.</text>
+<text x="54" y="564" font-size="11" fill="#1f2937" font-weight="normal" text-anchor="start" >Prop 3: full depth wins iff R > [D_low v_low + (1−c) D_top v_top] / (c·s·D_low·τ_low²)</text>
+<text x="54" y="578" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >Step 0 measures τ_low² first (gate not yet validated).</text>
+<text x="40" y="616" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="start" >Requirement → mechanism → how we measure it</text>
+<rect x="40" y="620" width="1160" height="26" rx="4" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="54" y="638" font-size="12" fill="#1f2937" font-weight="bold" text-anchor="start" >Requirement</text>
+<text x="330" y="638" font-size="12" fill="#1f2937" font-weight="bold" text-anchor="start" >Mechanism</text>
+<text x="720" y="638" font-size="12" fill="#1f2937" font-weight="bold" text-anchor="start" >Evaluation metric</text>
+<text x="54" y="668" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >R2  weak devices contribute</text>
+<text x="330" y="668" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >full-depth steps at equal FLOPs</text>
+<text x="720" y="668" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >weak-node loss; gain vs. excluding them</text>
+<line x1="40" y1="678" x2="1200" y2="678" stroke="#e5e7eb"/>
+<text x="54" y="698" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >R3  survive dropout</text>
+<text x="330" y="698" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >step-normalised partial work + momentum</text>
+<text x="720" y="698" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >loss under outage; departed node; blow-up rate</text>
+<line x1="40" y1="708" x2="1200" y2="708" stroke="#e5e7eb"/>
+<text x="54" y="728" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >R4  no quiet domination</text>
+<text x="330" y="728" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >uniform π, step norm, coverage, logged weights</text>
+<text x="720" y="728" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >effective weight vs. 0.20; best-to-worst gap</text>
+<line x1="40" y1="738" x2="1200" y2="738" stroke="#e5e7eb"/>
+<text x="40" y="776" font-size="15" fill="#1f2937" font-weight="bold" text-anchor="start" >D. Evaluation plan</text>
+<rect x="40" y="786" width="1160" height="128" rx="8" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="54" y="810" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >Model: GPT-2 small + FFA-LoRA r=8 (TinyLlama as scale-up).   5 nodes, step budgets 40/20/10/4/2, data 2000→200 blocks.</text>
+<text x="54" y="830" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >Worlds: cross-domain (news, wiki, dialog, legal, code) · half-mixed · IID (harmlessness) · mid-round crashes · 50-round outage · permanent departure.</text>
+<text x="54" y="850" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >Baselines: FedAvg/FedIT · top-only FedNova + tuned momentum (same grid) · FedAdam · MIFA · controls: top-only with COVER's step count; clipping off.</text>
+<text x="54" y="870" font-size="12" fill="#1f2937" font-weight="normal" text-anchor="start" >Rigor: hypotheses and pass/fail bars written before each run · tune on held-out seeds · 10 fresh paired seeds · sign, Wilcoxon, bootstrap.</text>
+<text x="54" y="896" font-size="12" fill="#1f2937" font-weight="bold" text-anchor="start" >Pilot (pre-registered): 3-layer testbed −0.107 nats vs. tuned FedNova (20/20 seeds). GPT-2 cross-domain −0.116 nats (9/10, p≈0.04); costs +0.02 where heterogeneity is low.</text>
+</svg>
