@@ -1,0 +1,23 @@
+(a) cover: J_uniform 1.9131e-05 == crossover Obj 1.9131e-05 (rel 1.0e-14); min over 400 feasible perturbations of J(w*+D)-J(w*) = +8.255e-10 (>= 0 expected)
+(a) top: J_uniform 2.7329e-05 == crossover Obj 2.7329e-05 (rel 1.8e-15); min over 400 feasible perturbations of J(w*+D)-J(w*) = +7.587e-10 (>= 0 expected)
+
+(b) normalised stationary objective J (lower is better), ratio to top-only FedNova (uniform weights)
+world R_HB | COVER | OPT-w full | OPT-w top-only alloc | best(OPT) | regret-free? 
+X   0.5 | 0.930 | 0.740 | 0.958 | 0.740 | True
+X   0.8 | 0.772 | 0.690 | 0.989 | 0.690 | True
+X   1.2 | 0.645 | 0.616 | 0.997 | 0.616 | True
+X   3.0 | 0.425 | 0.403 | 0.985 | 0.403 | True
+X  10.0 | 0.283 | 0.171 | 0.962 | 0.171 | True
+H   0.5 | 1.358 | 0.785 | 0.892 | 0.785 | True
+H   0.8 | 1.182 | 0.788 | 0.942 | 0.788 | True
+H   1.2 | 1.016 | 0.762 | 0.970 | 0.762 | True
+H   3.0 | 0.667 | 0.609 | 0.987 | 0.609 | True
+H  10.0 | 0.380 | 0.327 | 0.969 | 0.327 | True
+S1  0.5 | 2.042 | 0.677 | 0.702 | 0.677 | True
+S1  0.8 | 2.005 | 0.695 | 0.723 | 0.695 | True
+S1  1.2 | 1.957 | 0.715 | 0.748 | 0.715 | True
+S1  3.0 | 1.770 | 0.769 | 0.825 | 0.769 | True
+S1 10.0 | 1.312 | 0.789 | 0.929 | 0.789 | True
+
+example omega (all report lower, prob 0.0501), steps [40 20 10  3  1]: S1 opt lower weights [0.481 0.289 0.161 0.052 0.018]
+   same omega, X opt lower weights [0.239 0.234 0.223 0.183 0.121]; uniform = 0.2 each

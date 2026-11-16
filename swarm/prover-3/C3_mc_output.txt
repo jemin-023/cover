@@ -1,0 +1,31 @@
+R_HB = 1.000
+  X-like draw 0 lin  : COVER 0.2020+-0.0004  top 0.2391+-0.0003  PW 0.1716+-0.0003
+  X-like draw 0 drift: COVER 0.1971+-0.0004  top 0.2189+-0.0003  PW 0.1586+-0.0003
+  X-like draw 1 lin  : COVER 0.3723+-0.0006  top 0.7048+-0.0004  PW 0.3736+-0.0004
+  X-like draw 1 drift: COVER 0.3562+-0.0006  top 0.7123+-0.0004  PW 0.3505+-0.0004
+  X-like draw 2 lin  : COVER 0.2542+-0.0005  top 0.3808+-0.0004  PW 0.2298+-0.0004
+  X-like draw 2 drift: COVER 0.2575+-0.0005  top 0.4098+-0.0003  PW 0.2300+-0.0004
+  X-like draw 3 lin  : COVER 0.3489+-0.0007  top 0.4710+-0.0007  PW 0.3284+-0.0006
+  X-like draw 3 drift: COVER 0.3230+-0.0006  top 0.4044+-0.0007  PW 0.2862+-0.0005
+  X-like draw 4 lin  : COVER 0.2272+-0.0004  top 0.2202+-0.0004  PW 0.1878+-0.0003
+  X-like draw 4 drift: COVER 0.2257+-0.0004  top 0.2062+-0.0004  PW 0.1793+-0.0003
+  X-like draw 5 lin  : COVER 0.2061+-0.0004  top 0.1855+-0.0002  PW 0.1566+-0.0003
+  X-like draw 5 drift: COVER 0.2138+-0.0005  top 0.1987+-0.0002  PW 0.1592+-0.0003
+X-like lin: mean over draws COVER 0.2685 top 0.3669 PW 0.2413; PW < min(COVER, top) in 5/6 draws
+X-like drift: mean over draws COVER 0.2622 top 0.3584 PW 0.2273; PW < min(COVER, top) in 6/6 draws
+X-like RE-theory ratios to top-only: COVER 0.697  PW 0.648
+  S1-like draw 0 lin  : COVER 0.1062+-0.0002  top 0.0530+-0.0001  PW 0.0356+-0.0001
+  S1-like draw 0 drift: COVER 0.1115+-0.0002  top 0.0509+-0.0001  PW 0.0308+-0.0001
+  S1-like draw 1 lin  : COVER 0.1084+-0.0002  top 0.0591+-0.0001  PW 0.0392+-0.0001
+  S1-like draw 1 drift: COVER 0.1134+-0.0002  top 0.0573+-0.0001  PW 0.0346+-0.0001
+  S1-like draw 2 lin  : COVER 0.1067+-0.0002  top 0.0547+-0.0001  PW 0.0352+-0.0001
+  S1-like draw 2 drift: COVER 0.1120+-0.0002  top 0.0533+-0.0001  PW 0.0306+-0.0000
+  S1-like draw 3 lin  : COVER 0.1081+-0.0002  top 0.0560+-0.0001  PW 0.0406+-0.0001
+  S1-like draw 3 drift: COVER 0.1130+-0.0002  top 0.0533+-0.0001  PW 0.0351+-0.0001
+  S1-like draw 4 lin  : COVER 0.1066+-0.0002  top 0.0526+-0.0001  PW 0.0347+-0.0001
+  S1-like draw 4 drift: COVER 0.1119+-0.0002  top 0.0505+-0.0001  PW 0.0301+-0.0001
+  S1-like draw 5 lin  : COVER 0.1064+-0.0002  top 0.0521+-0.0001  PW 0.0333+-0.0001
+  S1-like draw 5 drift: COVER 0.1117+-0.0002  top 0.0504+-0.0001  PW 0.0290+-0.0000
+S1-like lin: mean over draws COVER 0.1070 top 0.0546 PW 0.0364; PW < min(COVER, top) in 6/6 draws
+S1-like drift: mean over draws COVER 0.1122 top 0.0526 PW 0.0317; PW < min(COVER, top) in 6/6 draws
+S1-like RE-theory ratios to top-only: COVER 1.939  PW 0.691

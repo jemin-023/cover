@@ -1,0 +1,33 @@
+A2.M0 check: exact stationary E[F_pi - F*] (m0_exact.exact) vs literal MC (m0_mc.simulate)
+columns: arm | rho(E A(x)A) | exact bias2 | exact var | exact total | MC total +- se | z | max|mu-thbar_formula|
+
+R1 d=1+1 het H, coupling, plain step, Gaussian: tau_eff=15.2 alpha=0.3040 eta=0.02 (eta_s,beta)=(1.0,0.0) lambda(Hpi)=[0.944 1.59 ]
+  cover {} | 0.5769 | 0.016560 | 0.022337 | 0.038898 | 0.038896 +- 0.000054 | z=-0.03 | 4.4e-16 | |mu_m|=1.1e-16 | 20s
+  top   {} | 0.5966 | 0.206492 | 0.008488 | 0.214981 | 0.214923 +- 0.000077 | z=-0.76 | 1.3e-15 | |mu_m|=2.9e-16 | 20s
+
+R2 d=2+2 het H, anisotropic Sig, heavy ball (0.3,0.5), uniform noise: tau_eff=15.2 alpha=0.0684 eta=0.015 (eta_s,beta)=(0.3,0.5) lambda(Hpi)=[1.133 1.408 1.442 1.512]
+  cover {} | 0.6857 | 0.015349 | 0.011425 | 0.026774 | 0.026831 +- 0.000034 | z=+1.70 | 1.1e-16 | |mu_m|=6.6e-17 | 21s
+  top   {} | 0.6802 | 0.070368 | 0.007115 | 0.077483 | 0.077424 +- 0.000038 | z=-1.55 | 2.2e-16 | |mu_m|=8.0e-17 | 20s
+  mix   {'rho': 0.35} | 0.6874 | 0.020043 | 0.012613 | 0.032655 | 0.032688 +- 0.000042 | z=+0.77 | 2.2e-16 | |mu_m|=1.5e-16 | 20s
+
+R3 corner: client0 absent/crashing (empty blocks), q_weak=.6, rho=.3, beta=.9, eta_s=.1, big drift: tau_eff=15.2 alpha=0.0608 eta=0.04 (eta_s,beta)=(0.1,0.9) lambda(Hpi)=[1.086 1.985]
+  cover {'rho': 0.3} | 0.9026 | 0.019739 | 0.068725 | 0.088464 | 0.088506 +- 0.000159 | z=+0.27 | 1.1e-16 | |mu_m|=1.2e-15 | 19s
+  top   {} | 0.9019 | 0.018174 | 0.073647 | 0.091821 | 0.091705 +- 0.000174 | z=-0.66 | 2.2e-16 | |mu_m|=2.1e-16 | 20s
+  ts    {'rho': 0.3, 'lam': 0.5} | 0.9023 | 0.017909 | 0.074211 | 0.092120 | 0.092157 +- 0.000182 | z=+0.21 | 4.4e-16 | |mu_m|=2.2e-16 | 21s
+
+R4 near-unstable plain step (alpha*lmax ~ 1.7), d=1+1: tau_eff=15.2 alpha=0.7600 eta=0.05 (eta_s,beta)=(1.0,0.0) lambda(Hpi)=[1.381 1.609]
+  cover {} | 0.1439 | 0.002899 | 0.203118 | 0.206017 | 0.205732 +- 0.000153 | z=-1.86 | 5.6e-17 | |mu_m|=4.9e-17 | 22s
+  top   {} | 0.2111 | 0.086509 | 0.073951 | 0.160460 | 0.160413 +- 0.000081 | z=-0.58 | 1.1e-16 | |mu_m|=1.1e-16 | 22s
+
+all z: [-0.03 -0.76  1.7  -1.55  0.77  0.27 -0.66  0.21 -1.86 -0.58]; chi2/df = 1.08 (expect ~1)
+
+M0-lin closed form (lin_closed_form) vs exact solver with lin=True, common H (assumption A6 holds):
+  seed 1011 cover: closed 0.1141616328 (bias2 0.080523, part 0.024839, noise 0.008800) | exact-lin 0.1141616328 | rel diff 4.4e-16 | exact-with-drift 0.081170 (drift effect -28.90%)
+  seed 1011 top  : closed 0.2876433127 (bias2 0.262739, part 0.019170, noise 0.005734) | exact-lin 0.2876433127 | rel diff 2.2e-16 | exact-with-drift 0.255001 (drift effect -11.35%)
+  seed 1011 mix  : closed 0.1261081009 (bias2 0.092420, part 0.024081, noise 0.009607) | exact-lin 0.1261081009 | rel diff 8.9e-16 | exact-with-drift 0.091944 (drift effect -27.09%)
+  seed 1012 cover: closed 0.0767542733 (bias2 0.048279, part 0.016639, noise 0.011837) | exact-lin 0.0767542733 | rel diff 5.1e-15 | exact-with-drift 0.061115 (drift effect -20.38%)
+  seed 1012 top  : closed 0.2931315471 (bias2 0.277245, part 0.008671, noise 0.007216) | exact-lin 0.2931315471 | rel diff 2.2e-16 | exact-with-drift 0.315028 (drift effect +7.47%)
+  seed 1012 mix  : closed 0.0850497604 (bias2 0.054938, part 0.016683, noise 0.013429) | exact-lin 0.0850497604 | rel diff 2.4e-15 | exact-with-drift 0.069831 (drift effect -17.89%)
+  seed 1013 cover: closed 0.1451175757 (bias2 0.101666, part 0.027020, noise 0.016432) | exact-lin 0.1451175757 | rel diff 1.0e-15 | exact-with-drift 0.083622 (drift effect -42.38%)
+  seed 1013 top  : closed 0.2506629815 (bias2 0.221033, part 0.018890, noise 0.010739) | exact-lin 0.2506629815 | rel diff 8.9e-16 | exact-with-drift 0.159203 (drift effect -36.49%)
+  seed 1013 mix  : closed 0.1499629687 (bias2 0.105729, part 0.026464, noise 0.017770) | exact-lin 0.1499629687 | rel diff 1.7e-15 | exact-with-drift 0.086093 (drift effect -42.59%)

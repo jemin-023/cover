@@ -1,0 +1,13 @@
+clip c=2 vs unclipped, COVER and top-only, literal MC (2000 chains x 1500 rounds), common H, d=dT+dB
+
+signal-dominated: tau=3, sigma=0.3, d=2+6: alpha=0.152
+  cover: exact unclipped 0.66555 | MC unclipped 0.66492+-0.00072 | MC clipped 0.66422+-0.00072 | rel. change -0.1%
+  top  : exact unclipped 3.11265 | MC unclipped 3.11226+-0.00110 | MC clipped 3.10998+-0.00112 | rel. change -0.1%
+
+balanced (X-like tau2/s2~1): tau=1, sigma=1, d=2+6: alpha=0.152
+  cover: exact unclipped 0.13493 | MC unclipped 0.13481+-0.00012 | MC clipped 0.13670+-0.00013 | rel. change +1.4%
+  top  : exact unclipped 0.31712 | MC unclipped 0.31726+-0.00023 | MC clipped 0.31981+-0.00022 | rel. change +0.8%
+
+noise-dominated (S1-like): tau=0.1, sigma=1, d=2+6: alpha=0.152
+  cover: exact unclipped 0.03448 | MC unclipped 0.03452+-0.00003 | MC clipped 0.02435+-0.00002 | rel. change -29.5%
+  top  : exact unclipped 0.02082 | MC unclipped 0.02083+-0.00002 | MC clipped 0.01811+-0.00001 | rel. change -13.1%

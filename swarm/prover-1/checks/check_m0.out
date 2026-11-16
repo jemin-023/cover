@@ -1,0 +1,9 @@
+(1) report formula k=4 a=1: max err 3.55e-15
+(1) report formula k=3 a=3: max err 7.11e-15
+(1) report formula k=0 a=40: max err 2.89e-15
+(2) ||thetabar - theta*|| = 0.2897; fixed-point loss bias F(thetabar)-F* = 0.07616
+(2) long-run mean: ||mean - thetabar|| = 0.0020, ||mean - theta*|| = 0.2894  (alpha = 0.304)
+(3) r0 = rho(Tbar)^2 = 0.50000; chosen r = 0.73436, N_r = 0.1732, Z_r = 0.7830, delta = 3.241
+(3) stationary bound on E||e||^2: 3.8568
+(3) Monte Carlo E||e_T||^2 (T=400 from thetabar, 40 reps) = 0.4246 +- 0.0565  -> bound holds: True
+(3b) N_1 = 0.1182, Z_1 = 0.5261, stationary bound Z_1/(1-N_1) = 0.5967 vs MC 0.4246

@@ -17,3 +17,8 @@ AUDIT (2)/AUDIT/_deps/
 
 # Claude Code runtime lock
 .claude/scheduled_tasks.lock
+
+# proof swarm: local venv and bytecode
+swarm/venv/
+__pycache__/
+swarm/gpu.lock/

@@ -1,0 +1,14 @@
+X  h=0.3: Delta(T=40, nats) at equal settings (1.0, 0.0):-0.6427 (0.3, 0.5):-0.6723 (1.0, 0.5):-0.5850 (0.1, 0.9):-0.5422 | tuned: COVER(0.3, 0.5) top(0.3, 0.5) Delta=-0.6723 | top-only metric at its tuned 0.9557
+X  h=0.6: Delta(T=40, nats) at equal settings (1.0, 0.0):-0.2721 (0.3, 0.5):-0.3184 (1.0, 0.5):-0.2132 (0.1, 0.9):-0.3287 | tuned: COVER(0.3, 0.5) top(0.3, 0.5) Delta=-0.3184 | top-only metric at its tuned 0.5090
+X  h=1.0: Delta(T=40, nats) at equal settings (1.0, 0.0):-0.0837 (0.3, 0.5):-0.1755 (1.0, 0.5):-0.0334 (0.1, 0.9):-0.1350 | tuned: COVER(0.3, 0.5) top(0.3, 0.5) Delta=-0.1755 | top-only metric at its tuned 0.3327
+H  h=0.3: Delta(T=40, nats) at equal settings (1.0, 0.0):-0.1273 (0.3, 0.5):-0.1500 (1.0, 0.5):-0.0830 (0.1, 0.9):-0.0991 | tuned: COVER(0.3, 0.5) top(0.3, 0.5) Delta=-0.1500 | top-only metric at its tuned 0.2543
+H  h=0.6: Delta(T=40, nats) at equal settings (1.0, 0.0):-0.0258 (0.3, 0.5):-0.0614 (1.0, 0.5):+0.0195 (0.1, 0.9):-0.0456 | tuned: COVER(0.3, 0.5) top(0.3, 0.5) Delta=-0.0614 | top-only metric at its tuned 0.1430
+H  h=1.0: Delta(T=40, nats) at equal settings (1.0, 0.0):+0.0491 (0.3, 0.5):-0.0249 (1.0, 0.5):+0.0842 (0.1, 0.9):+0.0031 | tuned: COVER(0.3, 0.5) top(0.3, 0.5) Delta=-0.0249 | top-only metric at its tuned 0.0998
+S1 h=0.3: Delta(T=40, nats) at equal settings (1.0, 0.0):+0.0355 (0.3, 0.5):+0.0142 (1.0, 0.5):+0.0773 (0.1, 0.9):+0.0414 | tuned: COVER(0.3, 0.5) top(0.3, 0.5) Delta=+0.0142 | top-only metric at its tuned 0.0359
+S1 h=0.6: Delta(T=40, nats) at equal settings (1.0, 0.0):+0.0534 (0.3, 0.5):+0.0199 (1.0, 0.5):+0.0961 (0.1, 0.9):+0.0448 | tuned: COVER(0.3, 0.5) top(0.3, 0.5) Delta=+0.0199 | top-only metric at its tuned 0.0295
+S1 h=1.0: Delta(T=40, nats) at equal settings (1.0, 0.0):+0.0943 (0.3, 0.5):+0.0232 (1.0, 0.5):+0.1259 (0.1, 0.9):+0.0482 | tuned: COVER(0.3, 0.5) top(0.3, 0.5) Delta=+0.0232 | top-only metric at its tuned 0.0279
+
+LM2-tuned pairs (observed LM2: X -0.116, H +0.0235, S1 +0.025 nats):
+  X : h=0.3: -0.4318 h=0.6: -0.0281 h=1.0: +0.2160
+  H : h=0.3: -0.0830 h=0.6: +0.0195 h=1.0: +0.0842
+  S1: h=0.3: +0.0773 h=0.6: +0.0961 h=1.0: +0.1259

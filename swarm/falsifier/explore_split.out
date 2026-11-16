@@ -1,0 +1,6 @@
+sigma=0.25 tau_low=0.25: phi0.0:6.343e-02 phi0.25:4.031e-02 phi0.5:3.372e-02 phi0.75:3.215e-02 phi1.0:3.213e-02 | argmin phi=1.0
+sigma=0.25 tau_low=1.0: phi0.0:7.201e-01 phi0.25:2.770e-01 phi0.5:1.641e-01 phi0.75:1.419e-01 phi1.0:1.465e-01 | argmin phi=0.75
+sigma=1.0 tau_low=0.25: phi0.0:1.110e-01 phi0.25:1.497e-01 phi0.5:1.552e-01 phi0.75:1.425e-01 phi1.0:1.299e-01 | argmin phi=0.0
+sigma=1.0 tau_low=1.0: phi0.0:7.671e-01 phi0.25:3.860e-01 phi0.5:2.857e-01 phi0.75:2.520e-01 phi1.0:2.440e-01 | argmin phi=1.0
+sigma=3.0 tau_low=0.25: phi0.0:5.188e-01 phi0.25:1.084e+00 phi0.5:1.190e+00 phi0.75:1.083e+00 phi1.0:9.640e-01 | argmin phi=0.0
+sigma=3.0 tau_low=1.0: phi0.0:1.173e+00 phi0.25:1.320e+00 phi0.5:1.321e+00 phi0.75:1.192e+00 phi1.0:1.078e+00 | argmin phi=1.0

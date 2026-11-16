@@ -1,0 +1,4 @@
+r(c) - ((1-c^2)/(1+c^2))^2 = 0
+(H^-1)_ll - S^-1 = Matrix([[0, 0], [0, 0]])
+loss identity residual = 0
+cross block of HΣH - (h11 s1 h12 + h12 s2 h22) = 0
