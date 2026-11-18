@@ -1,0 +1,4 @@
+referee c4_drift S1: N=100000, (eta_s,beta)=(0.3,0.5), lr0=0.2000; metric mean E F at t=25,30,35,40
+  COVER                M0-lin 0.01080+-0.00003   M0(drift) 0.01276+-0.00003
+  top-only             M0-lin 0.00643+-0.00002   M0(drift) 0.00600+-0.00002
+  FedVARP-COVER        M0-lin 0.03453+-0.00009   M0(drift) 0.04755+-0.00014

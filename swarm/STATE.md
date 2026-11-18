@@ -1,6 +1,6 @@
 # Swarm state (Conductor-owned; single source of truth)
 
-**Round 1 — part 1 done (drafts on disk, unreviewed); part 2 (review + attack) starts after the 09:20 limit reset. See PROGRESS_LOG.md.**
+**Part 3 running (since 2026-11-18 20:25 IST), N = 5. Methods so far: C.3 PW-COVER rejected, C.4 Probe-and-Predict REJECTED, C.5 KOMA failed its prereg screen. Current direction: METHOD_DIRECTION_3.md (headroom first, then exact family optimisation, kill criterion < 10 %). In flight: prover-3 (D3 family optimum), prover-2 (headroom/floor), prover-1 (A1.M0 fixes; K(n) stability), referee (D.1, C.1, C.2), falsifier (C.3, B.1, C.4 checks). See the SESSION SUMMARY in PROGRESS_LOG.md.**
 
 ## Roster (N = 5; SWARM_PROMPT §3 scaled down)
 | Name | Rung | Owns |

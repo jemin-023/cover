@@ -1,0 +1,13 @@
+== S1 (RE S1-like) [M0 drift] eta=0.0200 (eta_s,beta)=(1.0,0.5)
+   COVER-prec lam=2.0         excess 0.00517 (bias2 0.00029, var 0.00488) rho2 0.5001 (4s)
+   COVER-prec lam=8.0         excess 0.00366 (bias2 0.00053, var 0.00313) rho2 0.5001 (6s)
+   COVER-prec lam=32.0        excess 0.00321 (bias2 0.00084, var 0.00238) rho2 0.5001 (4s)
+   KOMA eps=1 lam=0.5         excess 0.02120 (bias2 0.00002, var 0.02118) rho2 0.6485 (15s)
+   KOMA eps=1 lam=2.0         excess 0.01389 (bias2 0.00002, var 0.01387) rho2 0.7445 (17s)
+   KOMA eps=1 lam=8.0         excess 0.00765 (bias2 0.00002, var 0.00763) rho2 0.8845 (14s)
+   KOMA eps=1 lam=32.0        excess 0.00424 (bias2 0.00002, var 0.00422) rho2 0.9639 (19s)
+   sFedVARP eps=1 lam=2.0     excess 0.01309 (bias2 0.00002, var 0.01307) rho2 0.7170 (16s)
+   sFedVARP eps=1 lam=8.0     excess 0.00658 (bias2 0.00002, var 0.00656) rho2 0.8766 (13s)
+   KOMA eps=0.35 lam=8.0      excess 0.00840 (bias2 0.00002, var 0.00838) rho2 0.9600 (77s)
+   C.4 arms (same engine/instance/setting): PW-COVER(oracle) 0.00321; COVER-prec lam=32.0 0.00321; PW-top(oracle) 0.00345; COVER-prec lam=8.0 0.00366; P&P best (1.0, 0.05) 0.00470; top-only 0.00471; COVER-prec lam=2.0 0.00517; top-cal 0.00575; FedVARP-top 0.00639; MIFA-top 0.00649; sFedVARP eps=1 lam=8.0 0.00658; P&P (0.2,0.2) 0.00783; COVER 0.00948; sFedVARP eps=1 lam=2.0 0.01309; COVER-cal 0.02591; FedVARP-COVER 0.03127; MIFA-COVER 0.03542
+   SCREEN S1 [M0 drift]: best KOMA (KOMA eps=1 lam=32.0) 0.00424 | comparator COVER-prec lam=32.0 0.00321 | ratio 1.319 | vs COVER 0.447 | vs top-only 0.900

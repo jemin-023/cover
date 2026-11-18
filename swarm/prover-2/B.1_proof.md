@@ -84,8 +84,32 @@ rows "Bayes-impute").
 
 (d) Each θ_t is ℋ_t-measurable, so (b) holds at every t, hence for liminf_t, for any stationary law of the iterates
 (limits of the per-t bound), and for any average Σ_s c_sθ_s with c_s ≥ 0, Σc_s = 1 (it is ℋ_t-measurable).
-Under COVER's structure every client reports every block, so S_ℓ is a function of the history's 𝒢-analogue and the
-same Lemma gives a floor of 0. ∎
+(e) Under COVER's structure every client reports every block, so the analogue of 𝒢 contains S_ℓ and the conditional
+variance is 0: the *information* floor is 0. This says nothing about COVER *as coded*, whose mean-field fixed point is
+θ° ≠ θ*_π (E.R3 R3.1; quantified in B.2 Prop B.2-W); that algorithmic floor is a property of its weights, not of its
+information structure. ∎
+
+## Proof of Corollary B.1-M (frequentist minimax)
+Fix any b_S, (b_{k,t})_{k∈W} and let u_k (k ∈ W) be independent, uniform on the ball of radius δ_k in ℝ^{D_ℓ}; put
+b_{k,ℓ} = c_k + A_kb_{k,t} + u_k. This prior P is supported in 𝔅. Uniform on a ball of radius δ in ℝ^m:
+E u = 0 and E uuᵀ = (E‖u‖²/m)I by rotation invariance, with E‖u‖² = ∫_0^δ ρ²·mρ^{m−1}δ^{−m}dρ = mδ²/(m+2), so
+Cov u = δ²/(m+2)·I. Under P, 𝒢 determines everything except the u_k, which are independent of 𝒢 (A4), so
+Cov(S_ℓ|𝒢) = Σ_Wπ_k²δ_k²/(D_ℓ+2)·I. Thm B.1(a),(b) give the Bayes risks; sup_{b∈𝔅}E_Ξ[·|b] ≥ ∫E_Ξ[·|b]dP(b). ∎
+
+## Proof of Corollary B.1-H (random curvature)
+Replace A1 by: (H, b) random, Ξ ⊥ (H, b), H_π ≻ 0 and λ_max(H_π) ≤ L_max a.s. (then π_kH_k ⪯ H_π gives ‖H_k‖ ≤ L_max/π_k,
+so all curvature terms are bounded). *Measurability.* Lemma B1.2's induction goes through with 𝒢_H in place of 𝒢:
+a weak client's output H_{k,tℓ}θ_ℓ + H_{k,tt}θ_t − b_{k,t} + ξ_t is a function of (θ, H_{k,tℓ}, H_{k,tt}, b_{k,t}, Ξ), a strong
+client's of (θ, H_k, b_k, Ξ). So ℋ_t ⊆ 𝒢_H. *Decomposition.* ∇_ℓF_π(θ̂) = Σ_kπ_k(H_{k,ℓℓ}θ̂_ℓ + H_{k,ℓt}θ̂_t − b_{k,ℓ}).
+Strong terms are 𝒢_H-measurable; for weak k, H_{k,ℓt}θ̂_t = H_{k,tℓ}ᵀθ̂_t is 𝒢_H-measurable (symmetry). Hence
+∇_ℓF_π(θ̂) = Z + V(θ̂_ℓ) with Z 𝒢_H-measurable, V(x) = 𝐇x − S_ℓ, 𝐇 := Σ_Wπ_kH_{k,ℓℓ} bounded. *Conditional floor.*
+Given 𝒢_H (regular conditional distributions exist on Euclidean spaces), θ̂_ℓ and Z are fixed and 𝐇, S_ℓ have finite
+second moments, so E[‖Z + V(θ̂_ℓ)‖² | 𝒢_H] = ‖Z + E[V(θ̂_ℓ)|𝒢_H]‖² + tr C(θ̂_ℓ) ≥ tr C(θ̂_ℓ) ≥ inf_x tr C(x), where
+C(x) := Cov(𝐇x − S_ℓ | 𝒢_H) is a quadratic function of x with 𝒢_H-measurable coefficients (so the infimum, taken over
+a countable dense set by continuity, is measurable). Take expectations. *Loss units.* For a quadratic,
+F_π(θ̂) − F_π* = ½gᵀH_π^{-1}g ≥ ‖g‖²/(2λ_max(H_π)) ≥ ‖∇_ℓF_π(θ̂)‖²/(2L_max), g = ∇F_π(θ̂). *Special case.* If 𝐇 is
+𝒢_H-measurable, C(x) = Cov(S_ℓ|𝒢_H) for every x. *Sanity:* if every client has the same lower optimum θ_ℓ⁰ known to
+the server (b_{k,ℓ} = H_{k,ℓℓ}θ_ℓ⁰ for the weak), then C(θ_ℓ⁰) = 0 and the bound is 0, as it must be. ∎
 
 ## Proof of Corollary B.1-G
 
@@ -156,9 +180,11 @@ formula 0.9219, MC residual of E[z|x] 0.9219, flexible nonlinear regression 0.92
 𝒢_all. r_all ≤ r because conditioning on a larger σ-algebra projects onto a larger L² subspace.
 (E2) `set_sketch` (fedlora.py l.163–186): A_low ← top-R left singular vectors of G_low = Σ_kπ_k∇_{W_low}F_k at B = 0,
 with weak clients included when reach=False. In the M0 reading the weak part of G_low is the weight-space gradient
-offset of the weak clients at the reference point, from which S_ℓ = (weak part)ᵀA_lowᵀ follows for any A_low; if the
-server retained G_low and G_S, S_ℓ would be 𝒢_all-measurable and r_all = 0. Only the subspace is retained; its
-information content about S_ℓ is not computed (open).
+offset of the weak clients at the reference point, from which S_ℓ = (weak part)ᵀA_lowᵀ follows for any A_low. But
+G_low is computed from N_SKETCH = 8 sequences per client (fedlora.py l.51, l.170), i.e. it is a noisy estimate: even
+a server that retained G_low and G_S would know S_ℓ only up to the sketch's sampling noise (not a total leak; the r0
+wording "total leak" is withdrawn). The code retains only the top-8 subspace; its information content about S_ℓ is
+not computed (open).
 (E3) Top-only FedNova's lower-block update is Σ_{k∈N_ℓ} w_k y_{k,ℓ} with N_ℓ = strong reporters; the full-participation
 mean-field fixed-point identity ∇_ℓF_π(θ°) = Π_out,ℓ∇_ℓF_Out(θ°) (`02_math/07` Prop 7.6) is derived in whatever fixed
 coordinates the B-blocks have; it does not involve how A was chosen. ∎
@@ -167,7 +193,7 @@ coordinates the B-blocks have; it does not involve how A was chosen. ∎
 
 | assumption | used in |
 |---|---|
-| A1 known deterministic H, H_π ≻ 0 | B1.2 (outputs are functions of b, not of unknown H); B1.4; Thm (a) (Z_ℓ 𝒢-measurable); (c) implementability; B1.5/L (affine outputs) |
+| A1 deterministic H (model restriction; knowledge granted), H_π ≻ 0 | B1.2 (outputs are functions of b, not of unknown H); B1.4; Thm (a) (Z_ℓ 𝒢-measurable); (c) implementability; B1.5/L (affine outputs) |
 | A2 finite second moments | B1.3 (L² projection); definition of r, V_W |
 | A3 top-only oracle, nothing else sent | B1.1(ii) reading; B1.2 step (weak outputs depend on b_{k,t} only) |
 | A4 Ξ ⊥ b, noise law free of b | B1.2 step; (c) E[S|𝒢] = g(b_S, b_{W,t}); Cor G (e_k ⊥ 𝒢); Cor L (Ξ_0 ⊥ b, martingale noise) |
@@ -184,7 +210,10 @@ coordinates the B-blocks have; it does not involve how A was chosen. ∎
   top-block noise ξ ~ N(0, 1 + b_{k,ℓ}²). Then E[b_{k,ℓ}|𝒢] = 3/2 and r = 1, but the empirical variance of n top reports
   identifies b_{k,ℓ} as n → ∞, so the server's error → 0 and the floor fails. Domain-dependent minibatch-noise laws
   on GPT-2 are a live version of this channel (A4 unmeasured).
-- Drop A1 (H unknown) — the bound remains valid (granting H only helps the server); A1 is a convenience, not a
-  restriction, for the lower bound. It *is* needed for (c) implementability.
+- Drop A1 (random client-specific curvature correlated with b): the theorem as stated is **false**. Referee
+  counterexample `swarm/referee/scripts/b1_random_H_leak.py`: H_k = [[1, cs],[cs, 1]] with s = b_{k,ℓ} ∈ {±1}; two
+  broadcasts θ = (1, 0), (0, 0) and the difference of the weak client's noiseless top reports give cs, hence b_{k,ℓ},
+  exactly; r (computed without H) = 1, achieved error 0. (The r0 text claimed "the bound remains valid" — withdrawn.)
+  A1 is a model restriction; what survives without it is Cor B.1-H, which conditions on the visible curvature.
 - Gaussianity in Cor B.1-G: without it, r < r_lin is possible (the nonlinear MMSE beats the BLP), so the Schur-ratio
   floor is not an every-rule floor (it remains one for linear rules, Cor B.1-L).

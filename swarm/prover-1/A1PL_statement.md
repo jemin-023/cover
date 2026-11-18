@@ -10,7 +10,7 @@ and clipping are **open** (only the M0 versions exist, A1.M0 (c)–(f)). Not yet
 | μ | PL constant of F_π: ½‖∇F_π(θ)‖² ≥ μ(F_π(θ) − F*) for all θ |
 | ζ_l² | sup_θ Σ_k π_k‖∇_lF_k(θ) − ∇_lF_π(θ)‖² (block-l gradient dissimilarity) |
 | ζ_top², ζ_low², ζ² | Σ over top blocks, over lower blocks, total (ζ² = ζ_top² + ζ_low²) |
-| ν_k, χ²(ν‖π) | E[χ_kw_k] = π_kq_kω_k and Σ_k(ν_k − π_k)²/π_k (as A1.M0; exact law in `checks/law.py`) |
+| ν_k, χ²(ν‖π) | E[χ_kw_k] = π_kP^rep_kω_k (P^rep_k = report probability) and Σ_k(ν_k − π_k)²/π_k (as A1.M0; exact law in `checks/law.py`) |
 | ρ_ν | max_k ν_k/π_k (GPT-2 COVER: 1.49) |
 | a_max | max of the support of a_k (GPT-2: 40) |
 | V_a | E[Σ_{k∈R} w_k²/a_k] (noise-variance factor of the aggregate) |

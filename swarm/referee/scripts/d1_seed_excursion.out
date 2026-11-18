@@ -1,0 +1,6 @@
+COVER-clip       x0=0.5: peak |e|/|e0| by seed 70..79: 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.7e+00  | top seed 79
+COVER-clip       x0=1.0: peak |e|/|e0| by seed 70..79: 3.2e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.4e+01 1.3e+00 1.0e+00 1.0e+00 2.0e+00  | top seed 75
+COVER-clip       x0=1.5: peak |e|/|e0| by seed 70..79: 5.3e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 2.1e+01 1.0e+00 1.0e+00 1.0e+00 2.3e+00  | top seed 75
+COVER-ckpt-clip  x0=0.5: peak |e|/|e0| by seed 70..79: 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.3e+00 1.1e+00 1.0e+00 1.0e+00 2.3e+00  | top seed 79
+COVER-ckpt-clip  x0=1.0: peak |e|/|e0| by seed 70..79: 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 4.9e+01 3.4e+00 1.0e+00 1.0e+00 3.3e+00  | top seed 75
+COVER-ckpt-clip  x0=1.5: peak |e|/|e0| by seed 70..79: 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.1e+02 5.7e+00 1.0e+00 1.0e+00 2.3e+00  | top seed 75

@@ -29,15 +29,15 @@ vanish: E‖n‖² = a^{-2} Σ_i E‖(I − ηH)^{a−1−i}ξ_i‖² ≤ a^{-2}
 Since χ_k w_k = χ_k π_k/(π_k + π(R_{−k})) and R_{−k} is a function of (χ_j)_{j≠k}, which by A4 is independent of (χ_k, a_k):
 E[χ_k w_k M_{k,a_k}] = π_k E[χ_k M_{k,a_k}] E[1/(π_k + π(R_{−k}))] = π_k ω_k M̄_k. With Lemma 1(iii) and θ_t ∈ F_t,
 E[ĝ_t | F_t] = Σ_k π_kω_kM̄_k(θ_t − θ_k) = Āθ_t − b̄ = Ā(θ_t − θ̄). Ā is an expectation of symmetric matrices, hence symmetric.
-By Lemma 1(ii), M̄_k ⪰ E[χ_k c_{a_k}(ηΛ)] H_k and M̄_k ⪯ q_k H_k, so κ_lo H_π ⪯ Ā ⪯ (max_k ω_kq_k) H_π; κ_lo > 0 because
-P(R ≠ ∅) = 1 forces q_k > 0 for some k … more precisely κ_lo > 0 iff every k has q_k > 0 (assumed implicitly; if q_k = 0
+By Lemma 1(ii), M̄_k ⪰ E[χ_k c_{a_k}(ηΛ)] H_k and M̄_k ⪯ P^rep_k H_k, so κ_lo H_π ⪯ Ā ⪯ (max_k ω_kP^rep_k) H_π; κ_lo > 0 because
+P(R ≠ ∅) = 1 forces P^rep_k > 0 for some k … more precisely κ_lo > 0 iff every k has P^rep_k > 0 (assumed implicitly; if P^rep_k = 0
 drop client k from the sum and the bound reads with the remaining H_k — then θ̄ need not be unique unless the remaining
 Σ ⪰ 0 is ≻ 0). Also Σ_k ν_k = Σ_k E[χ_k w_k] = E[Σ_{k∈R} w_k] = P(R ≠ ∅) = 1 (A5).
 Taking expectations in θ_{t+1} = θ_t − αĝ_t + β(θ_t − θ_{t−1}) and using E ĝ_t = E E[ĝ_t|F_t] = Ā ē_t gives the mean recursion. ∎
 
 ## Lemma 3 (fixed-point bias; part (b))
 θ̄ − θ* = Ā^{-1}(b̄ − Āθ*) = Ā^{-1}Σ_kπ_kω_kM̄_k(θ_k − θ*). Since M_{k,a}(θ_k − θ*) = S_{k,a}H_k(θ_k − θ*) = −S_{k,a} g_k*,
-M̄_k(θ_k − θ*) = −S̄_k g_k* with S̄_k := E[χ_k S_{k,a_k}] = q_k I − D_k. So Σ_kπ_kω_kS̄_kg_k* = Σ_kν_kg_k* − Σ_kπ_kω_kD_kg_k*, and
+M̄_k(θ_k − θ*) = −S̄_k g_k* with S̄_k := E[χ_k S_{k,a_k}] = P^rep_k I − D_k. So Σ_kπ_kω_kS̄_kg_k* = Σ_kν_kg_k* − Σ_kπ_kω_kD_kg_k*, and
 Σ_kν_kg_k* = Σ_k(ν_k − π_k)g_k* because Σ_kπ_kg_k* = ∇F_π(θ*) = 0. This is the exact formula. Bounds: Cauchy–Schwarz,
 ‖Σ_k(ν_k − π_k)g_k*‖ ≤ Σ_k (|ν_k − π_k|/√π_k)(√π_k‖g_k*‖) ≤ √χ²(ν‖π)·ζ*; and ‖D_k‖ ≤ δ_k (Lemma 1(ii), averaged). Let v be the
 bracket; B_fp = ½ vᵀĀ^{-1}H_πĀ^{-1}v. From Ā ⪰ κ_loH_π: H_π ⪯ Ā/κ_lo, so Ā^{-1}H_πĀ^{-1} ⪯ Ā^{-1}/κ_lo ⪯ H_π^{-1}/κ_lo² ⪯ I/(κ_lo²μ). ∎
@@ -147,4 +147,4 @@ analyses the clip exactly in the regime where it matters (signal-dominated excur
 G1. Decaying η_t (A7): Ā, θ̄ move with t; needs a two-time-scale or per-stage argument. D.1(c) covers finite-time excursions.
 G2. Clip bound in primitives (Remark 7).
 G3. Part (c) is loose (factor ≈ 9 in the check) because of (1+1/δ)/(1−r); part (d) is the sharp stationary statement.
-G4. κ_lo > 0 needs q_k > 0 for every client; with a never-reporting client the bias formula still holds on the reduced sum.
+G4. κ_lo > 0 needs P^rep_k > 0 for every client; with a never-reporting client the bias formula still holds on the reduced sum.

@@ -46,6 +46,17 @@ Binding: swarm/BRIEF_COMMON.md, SWARM_PROMPT §0-2,§5, swarm/ALGO_AS_CODED.md, 
   NOT numerically checked yet. Heavy ball for PL = gap (z-iterate identity noted).
 - TODO: METHOD_IDEAS.md; numeric check of A1.PL in M0 maybe; dispute none so far.
 
+
+## Part 3 (2026-11-18, cold restart) — task C.5-CONV (memory family M(γ,w)); A1.M0 referee fixes
+- DONE: review_A1.M0 r1 (SIGN-AFTER-FIXES, 6 wording defects) closed -> A1M0_response_r1.md. Symbol: report prob is now
+  P^rep_k everywhere (q_k = crash prob in code). Backups of pre-fix files in scratchpad (not needed).
+- C.5-CONV plan: (1) exact MS stability of M(γ,w) in the D.1 scalar shared-direction model via augmented state
+  z = (e_t, e_{t-1}, u_1..u_K), u_k = η_s τ_eff π_k η<v,g_k>; MS iff ρ(E[A⊗A]) < 1 (exact, enumeration of law.py);
+  mean char poly (z²−(1+β)z+β)Π(z−1+λ_k) + z²Σ λ̃_k Π_{j≠k}(z−1+λ_j); single-class = heavy ball with β'=1−λ.
+  (2) nonconvex/PL β=0 via auxiliary iterate z_t = θ_t − αΣπ_k((1−λ_k)/λ_k)ε_{k,t} (memory noise -> martingale
+  difference), staleness Lyapunov c_k = 2απ_k/λ_k; λ_k = P^rep_k E_rep[γ]. Noise V_k(γ) = c_σσ²Ψ(2−λ)/(P^rep Γ1(2Γ1−Γ2)).
+  (3) optimal shape at fixed λ: minimise E[γ²/a]/(2Γ1 − E γ²) -> Kalman-type γ(a) = min{1, A a/(a + r)}.
+
 ## Plan / files
 - A1M0_statement.md, A1M0_proof.md  (quadratic model, exact fixed point bias, Lyapunov contraction, clip term)
 - A1PL_statement.md, A1PL_proof.md  (smooth+PL, nonconvex sketch)

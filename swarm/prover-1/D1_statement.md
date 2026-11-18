@@ -35,8 +35,15 @@ progress, 1–2-step reports do not.
 iff |β| < 1, 0 < αĀ < 2(1+β) and α² Var(A)(1+β) < αĀ(1−β)(2(1+β) − αĀ). Equivalently, in the server step,
   **η_s < η_s*(x, β) := 2(1 − β²) m_1(x) / ( (1+β) v_1(x) + (1−β) m_1(x)² )**   (the first two conditions are then implied).
 In effective-step units α_eff Ā = η_s m_1/(1−β): stable iff α_eff Ā < 2(1+β)/((1+β)κ_A + 1 − β), κ_A := v_1/m_1² (relative
-variance of the random curvature). For β = 0 this is η_s < 2E[A]/E[A²]: **the MS threshold is set by the size of the most
-amplified configurations, not by their frequency** (if A = X with prob p and ≈ 0 otherwise, 2E A/E A² = 2/X for all p).
+variance of the random curvature). For β = 0 this is η_s < 2E[A]/E[A²]: **the MS threshold is set by the second moment E[A²], to which rare highly
+amplified configurations contribute p·X²** (r1 wording, referee defect 1; GPT-2 law at x = 1: the single configuration R = {0,4},
+a_4 = 1, contributes 0.00236·7.79² = 0.14 to E[(αA)²]).
+**MS-instability is not pathwise divergence** (referee defect 2): at the LM2 operating point (COVER-clip, (1, 0.5), x = 1) the
+model is MS-unstable (η_s* = 0.79 < 1) yet the median |e_T/e_0| is 2e−5 — almost every trajectory converges and E e² diverges
+through rare excursions. (b) is a second-moment statement; the pathwise question (what a "blow-up" is) is (c).
+For x → 0, φ_a(x) ≈ x for all a, κ_A → 0 and the MS edge coincides with the mean edge (2(1+β)/m_1); the two separate only for
+x ≳ 0.25 (x = 1, β = 0.5: MS 0.49 vs mean 1.06). The falsifier's `explore_stab.out` (lr0 = 0.05, x ≲ 0.05: "blow-up iff mean
+radius > 1") is the x → 0 check of (b), not a contradiction (referee §2).
 For general (non-commuting) M0 the sufficient condition is A1.M0 (d): ρ̄ < 1 and N_1 = α²‖E[E_tΓ_1E_t]‖ < 1, with
 Γ_1 = γ_1(Ā), γ_1(λ) = (1+β)/((1−β)αλ(2(1+β) − αλ)); it reduces to the scalar condition per direction in the commuting case.
 Clipped (A9): the same with m_1, v_1 computed from A^c (exact under A9). Values for the GPT-2 law (checks/check_d1.out):
@@ -69,6 +76,11 @@ clients share (unmeasured): unclipped COVER at an undamped step diverges systema
 — LM1 smoke test (F_π 11.5 at round 5); unclipped COVER at (0.3, 0.5) is stable — LM1's tuned step; COVER-clip at (1, 0.5)
 has a rare *transient* excursion (≈ 1–2 % per run here, with recovery: median |e_T/e_0| ≈ 1e−5) — LM2's single transient
 excursion in 30 runs; FedNova at (1, 0.5) is stable. Excursions are early because x_t = η_t h decays with η_t.
+*Retrodiction (referee `scripts/d1_seed_excursion.out`, post hoc, n = 10, not a prediction):* on the participation draws of
+the LM2 seeds 70–79 the model's largest COVER-clip peak (x_0 = 1, 1.5: 14×, 21×; ≤ 5× elsewhere) is on seed 75, the only
+observed COVER-clip blow-up, triggered by R = {0, 4} with a_4 = 1 in round 1; for COVER-ckpt-clip (ρ = 0.521) the model ranks
+seeds 75, 76, 79 first against observed 73, 75, 79 (2 of 3 hits, one miss, one false alarm). The reach-sketch blow-up belongs
+to the same account. Seed 75 is common to all three arms.
 **Why the clip helps, and where it cannot.** Clipping at c×median replaces φ_{a_k} by min(φ_{a_k}, c·median φ). It binds
 exactly when the amplified reports are a minority of R_l (Lemma 9(iii) of A1.M0): then the cap is set by saturated
 long-run reports and α_tA_t drops (x = 1: P(α_tA_t > 3) per round 0.386 → 0.090). It never binds when |R_l| ≤ 2 (c = 2),
@@ -80,6 +92,14 @@ strong clients).
 No statement about which curvatures GPT-2 has (x unmeasured), about non-shared or multi-block directions with per-block clip
 (only the scalar single-block model is exact), or about the noise-dominated regime of the clip (A9 excludes it). The
 numbers in (c)–(d) are model computations, not GPT-2 measurements. The 1-in-30 match is qualitative.
+Noise and heterogeneity along v are excluded from (c)–(d) (A9, σ = 0): in the linear model they add an independent forced
+term, so the peak ratio is unchanged in distribution only when e_0 dominates; whether excursion probabilities can only
+rise with noise is OPEN (referee defect 3). Not explained by the model: (i) participation draws are world-independent
+(same seed, same draws in X/H/S1) but the excursion was seen only in X, which the model explains only if x_X ≳ 1 > x_H, x_S1
+(unmeasured); (ii) the platform hair-trigger (WORKLOG LM1 item 5: same seed blew up in fp16 on the T4, not in bf16) — in the
+noiseless linear model the excursion is fixed by the schedule, so the real threshold sits near a nonlinearity the model
+lacks. **Curvature scale:** (d) needs x_0 = η_0h ≈ 1–1.5 (h ≈ 5–7.5), while C.1/C.4 use h = 0.6 (x_0 = 0.12); both are
+unmeasured and cannot both be the GPT-2 regime; the Conductor must fix one scale or report sweeps over h (referee §2, defect 4).
 
 ## Empirical status
 | assumption | status |

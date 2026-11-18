@@ -6,3 +6,4 @@
 2026-10-24 | s9_fulltext_b | read-only literature sweep | opencode | nemotron-3-ultra-free | ~300 | pass (STOP FLAG none; spot-checked LEFF, InCo, Belkin-Hsu-Xu formulas; FedHera unverifiable; risk levels judged too optimistic)
 2026-10-24 | s10_venue | read-only literature sweep | opencode | nemotron-3-ultra-free | ~300 | pass (STOP FLAG none; spot-checked LEFF, InCo, Belkin-Hsu-Xu formulas; FedHera unverifiable; risk levels judged too optimistic)
 2026-10-24 | s11_theory | read-only literature sweep | opencode | nemotron-3-ultra-free | ~300 | pass (STOP FLAG none; spot-checked LEFF, InCo, Belkin-Hsu-Xu formulas; FedHera unverifiable; risk levels judged too optimistic)
+2026-11-17 | priorart_pw | read-only sweep | agy | gemini-3.8-flash-high | 840 | fail: print timeout, no file written; not retried (target method rejected by referee)

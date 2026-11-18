@@ -46,9 +46,22 @@ COVER as coded renormalises π over the present reporters, so its mean field tar
 choice removes. Weights π_k I_k / p_k (not renormalised) make the mean field ∝ ∇F_π. Not new; the B.2 matching
 theorem needs it (or ρ ∝ π) to hold at all. Variance cost of HT weights was why IPW lost in the repo (N-Knegative).
 
+## I4b. Exact-M0 finding (E.R4 R4.5 r1): FedNova's 1/a normalisation is only first-order consistent
+Along a curvature eigendirection h the coded COVER's objective weight is ω_k(h) ∝ ρ_k p̄_k(h), p̄_k(h) =
+E[(1 − (1−ηh)^a)/(aηh)]. For ηh·a ≳ 1 long runs saturate and the step channel reverses (GPT-2 law, ηh = 0.2: client 0
+at .091, weak clients at .283/.218). A fully consistent rule needs E[c_k(a)P_k(a)] ∝ π_k·I for all k, which depends on
+H_k (not implementable without curvature); I3 (expected-step normalisation) does not fix this either. Any proposed
+method should be checked at the exact ηh·a of the GPT-2 schedule, not at first order.
+
+## I4c. Bias-only crossover (B.2 Cor B.2-X): COVER's stationary mean vs EVERY top-only rule
+r* = Σ_k(ρ_k − π_k)²τ_k² / Σ_W π_k²τ_k² (= 0.357 on the GPT-2 law with equal τ²). With HT weights the numerator is 0, so
+"COVER + HT weights" beats every top-only rule's Bayes floor for every r > 0 in the small-step limit — but pays HT
+variance. A gate on r (I6) is only worth it when r < r*.
+
 ## I5. Noise-aware clipping — NOTE (prover-1 owns clip bias)
-Clipping at c × median shrinks a noisy report more than a clean one (E[clip(y)] = γ μ with γ < 1 decreasing in the
-noise level, `E.R4_statement.md` Part F): a quiet down-weighting of weak clients, the opposite of what coverage is for.
+Clipping at c × median shrinks reports in expectation (E[clip(y)] = γμ, γ ≤ 1, `E.R4_statement.md` Lemma R4.6); if γ
+is decreasing in the noise level (conjecture, MC-supported) it shrinks a noisy report more than a clean one: a quiet
+down-weighting of weak clients, the opposite of what coverage is for.
 A rule that clips the *deviation* from a robust centre, or scales the cap by the client's expected noise norm
 σ/√E[a_k], would remove this. Not derived.
 

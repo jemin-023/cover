@@ -1,0 +1,3 @@
+seed 1001 eta 0.02 beta 0.5: |Abar-Abar'|=2.8e-17 thbar err vs A2 1.9e-16 | (d) bound Z1/(1-N1) = 5.47379e-02 vs exact tr Cov 5.45503e-02 (ratio 1.003), N1=0.005
+seed 1002 eta 0.04 beta 0.0: |Abar-Abar'|=0.0e+00 thbar err vs A2 1.2e-15 | (d) bound Z1/(1-N1) = 3.83658e-02 vs exact tr Cov 3.82762e-02 (ratio 1.002), N1=0.007
+seed 1003 eta 0.01 beta 0.9: |Abar-Abar'|=2.1e-17 thbar err vs A2 1.9e-16 | (d) bound Z1/(1-N1) = 8.86910e-02 vs exact tr Cov 8.84990e-02 (ratio 1.002), N1=0.011

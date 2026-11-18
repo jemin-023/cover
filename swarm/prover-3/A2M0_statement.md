@@ -2,6 +2,11 @@
 
 Status: **DRAFT-PROOF** (Thm 1, Prop 1, Lemma S, Thm 2, Cor 3: complete proofs in `A2M0_proof.md`; numerically
 confirmed in `A2M0_check_output.txt` and `C1_check_output.txt`). Open gaps are listed at the end.
+Referee round 1 (`swarm/referee/review_A2.M0.md`): SIGN-AFTER-FIXES; fixes 1–7 applied below (marked [R1.n]).
+
+**Scope [R1.2]: this is the UNCLIPPED algorithm** (LM1-type COVER, and the small-net algorithm up to its ρ = 1/2,
+deterministic a = max(1, s//2)). The LM2 comparisons M1–M5 are COVER-clip vs FedNova-clip; the clip is outside the
+recursion (`CLIP_note.md`), so neither A2.M0 nor any C.1–C.3 number derived from it describes LM2 directly.
 
 ## Symbols
 | symbol | meaning |
@@ -62,7 +67,7 @@ general; exactly
   θ̄ − θ* = M̄^{-1} Σ_k [ (W_k − π_k I) Ḡ_k  (participation/renormalisation)  +  π_k(Ḡ_k − H_k)  (local drift + coverage) ] (θ_k − θ*),
 with, for a full-depth client and η‖H_k‖ ≤ 1, 0 ⪯ H_k − Ḡ_k ⪯ ½η(E[a_k | report] − 1) H_k² (commuting, PSD order).
 **Top-only (coverage bias, cross-block curvature explicit).** In top-only FedNova a weak client's report has zero
-B-rows and T-rows φ_s(ηH_{k,TT})[H_{k,TT}, H_{k,TB}]; so the B-rows of M̄θ̄ = c̄ only contain strong clients:
+B-rows and T-rows φ̄_k[H_{k,TT}, H_{k,TB}], φ̄_k = E[φ_a(ηH_{k,TT}) | report] over the crash-truncated step law [R1.1]; so the B-rows of M̄θ̄ = c̄ only contain strong clients:
   Σ_{k∈T-reporters} ω^T_k φ̄_k [H_{k,TT}(θ̄_T − θ_{k,T}) + H_{k,TB}(θ̄_B − θ_{k,B})] = 0,
   Σ_{k strong} ω^B_k [Ḡ_k(θ̄ − θ_k)]_B = 0.
 For common H (A7, A8, A9): θ̄_top − θ* = H^{-1}(P_T H Θ̃ ν^T + P_B H Θ̃ ν^B), Θ̃ = [θ_k − θ*]_k, versus
@@ -74,14 +79,14 @@ top offsets ≠ strong ones (e.g. `instances.make(1001)`, where θ̄_top differs
 
 **Lemma S.** ϱ₂ < 1 implies spectral radius of E[𝒜] < 1 (so A5 implies mean stability).
 
-**Theorem 2 (closed form, M0-lin).** Under A1–A4, A7–A9: M̃ = [H, −Σ_kQ_kHθ_k] (deterministic first block), the
+**Theorem 2 (closed form; model M0-lin) [R1.5].** Under A1–A4, A7–A9: M̃ = [H, −Σ_kQ_kHθ_k] (deterministic first block), the
 mean-square stability condition A5 is equivalent to |β| < 1 and 0 < αλ_i(H) < 2(1+β) for all i, and
   **lim E F_π − F* = ½ bᵀHb + κ tr(Σ_ε 𝓡)**,
   b = H^{-1} Σ_g P_g Γ ν^g, Γ = HΘ̃ (gradient offsets at θ*),
   Σ_ε = Σ_{g,h} P_g Γ Cov(w^g, w^h) Γᵀ P_h + E[Σ_k Q_k Cov(n_k|a) Q_k],  κ = α(1+β)/(2(1−β)), 𝓡 = (2(1+β)I − αH)^{-1}.
 The three terms are: coverage/participation bias, participation noise (∝ heterogeneity), gradient noise.
 
-**Corollary 3 (random effects).** Under additionally A10:
+**Corollary 3 (random effects; model M0-lin) [R1.5].** Under additionally A10:
   E_ζ lim E F_π − F* = Σ_g τ²_g [½‖ν^g − π‖² tr(P_gH^{-1}) + κ tr(C^g) tr(P_g𝓡)] + κ Σ_g σ²_g V^g tr(P_g𝓡).
 For H = hI (d_g coordinates in group g):
   **E_ζ lim E F_π − F* = (1/(2h R_HB)) Σ_g d_g [ τ²_g ( R_HB ‖ν^g − π‖² + tr C^g ) + σ²_g V^g ].**
@@ -98,6 +103,12 @@ operators at η_t); `m0_exact.transient` evaluates E F_π(θ_t) exactly for ever
 - Cor 3: RE formula vs 4000 random draws: z = −0.70, −0.35.
 
 ## What this does NOT claim
+[R1.3] Theorem 1 gives per-arm moments only. The code's arms share random numbers (presence, crash, rounding,
+minibatch indices), so no statement here covers the variance of a PAIRED difference between arms or win counts.
+[R1.5] M0-lin (A7) is a model, not an approximation with a proven error bound: its noise model σ²/n ignores drift
+propagation, and exact-M0 vs M0-lin differs by −42 % … +7 % in the checks (open gap 2).
+[R1.7] R_HB needs a single curvature scale h; for GPT-2 h and the effective dimension are unidentified (open gap 3),
+and every downstream numeric prediction inherits this.
 Nothing about GPT-2 or any non-quadratic loss; nothing about T = 40 except through Cor 4 in M0; Thm 2 ignores local
 drift (A7) and needs a common H (A8); clipping is not in the recursion (see `CLIP_note.md`); held-out vs training loss is not addressed.
 
@@ -105,7 +116,10 @@ drift (A7) and needs a common H (A8); clipping is not in the recursion (see `CLI
 A1 violated (non-quadratic CE; at best a local model) · A2 additive noise independent of θ: unmeasured · A3 measured
 (code-exact, referee `swarm/referee/algo_check.md`) · A4 violated (η_t decays; Cor 4 handles it in M0) · A5 unmeasured
 · A6/A9 hold by construction (client 0 always reports) · A7 unmeasured (drift size unknown) · A8 unmeasured, almost
-surely violated · A10 assumed (start-point τ²_g, σ²_g measured in `code/results/lm/tau_start.jsonl`; the RE *form* is not testable from one draw).
+surely violated · A10 assumed; its inputs are **M\* (start-point proxy)**, not measured [R1.4]: `tau_start.jsonl` τ²_g is a 5-client
+finite-population dispersion (= 0.8× the RE τ² of A10), at the start point only, in the `sketch="all"` adapter basis,
+seeds 60–69 and 100–101; σ²_g is per coordinate per minibatch of 8 sequences, pooled over clients. Under A8 the
+start-point dispersion equals the dispersion at θ*; without A8 it does not (`swarm/referee/review_C.3.md` §3).
 
 ## Open gaps
 1. Thm 2 needs A7–A8; with drift or heterogeneous H the closed form is replaced by the exact finite-sum solver (Thm 1), which is exact but not "closed".

@@ -1,0 +1,11 @@
+# B.2 — response to referee round 1 (`swarm/referee/review_B.2.md`, SIGN-AFTER-FIXES)
+
+All five fixes have been applied in `B.2_statement.md` (now revision r1). No dispute was filed.
+
+| fix | change |
+|---|---|
+| 1 | The title and the B.2a heading now say "under Gaussian additive oracle noise, known H_k, conditioned on the participation/step pattern". A new *Distributional scope* paragraph explains why Gaussianity is essential. For non-Gaussian noise the formula is only an upper bound for the plug-in estimator. Bounded (e.g. uniform) noise allows o(1/n), via the midrange at rate 1/n². A Fisher-information (van Trees) version is mentioned as not proved. |
+| 2 | "Attained by the plug-in" becomes "attained by the **oracle** plug-in estimator" (it needs all evaluations, all query points and H). B.2a now states that no federated training algorithm attaining 𝔐_C within a constant is given, and B.2d is headed **OPEN**. I added your report-level efficiency computation, re-derived: per-round covariance (ΣA^i)^{-1}(ΣA^{2j})(ΣA^i)^{-1}σ² ⪰ σ²I/a. |
+| 3 | B.2b: the coverage term is unavoidable "**whenever δ_k > 0** (the frequentist form of r > 0), which no measurement certifies on GPT-2". |
+| 4 | Prop B.2-N is **extended to heavy ball β ∈ [0, 1)**, in B.2-W's common-H setting. With a common H the mean recursion decouples per eigendirection into a scalar second-order recursion. In the eigenbasis of the a = 0 companion matrix, the norm N(w) = \|w_1\| + ½\|w_2\| contracts by (1 − c_t/2), with c_t = α_tg_t/(1 − β), once c_t ≤ (1 − β)/(1 + 3β). The forcing term is O(α_t\|f_t\|), which reduces to the β = 0 argument. The headline is marked "asymptotic in T". Not covered: heavy ball with heterogeneous H_k (stated). Numerical check `num/b2_hb_check.out`: the exact mean recursion for (η_s, β) ∈ {(1,0), (1,.5), (.3,.5), (.1,.9)} reaches θ_ρ to within 6e-4, which is the residual O(η_T h a) drift. The gradient error is 0.0291 against the formula 0.0286, a gap within the Monte Carlo error. |
+| 5 | Cor B.2-X: the single r* = 0.357 is replaced by r*(ηh) = Σ(ω_k(h) − π_k)²τ²/Σ_Wπ_k²τ², with your table (re-computed from my exact weights; all six values agree): 0.357 / 0.263 / 0.115 / 0.131 / 0.287 / 0.797 for ηh → 0, .01, .05, .1, .2, .5. It now also says that D2's 0.91 is an upper proxy and cannot certify r > r*. The bias-only caveat is kept. |

@@ -17,7 +17,7 @@ Proof: `A1M0_proof.md`. Checks: `checks/check_m0.py` (+ `.out`), `checks/check_m
 | R_t, R_{t,−k} | reporters in round t; reporters other than k |
 | α | effective server step = η_s · η · τ_eff (ALGO addendum item 3) |
 | σ² | per-local-step gradient-noise second moment, E‖ξ‖² ≤ σ² |
-| q_k, ω_k, ν_k | P(χ_k = 1); E[1/(π_k + π(R_{−k}))]; ν_k := π_k q_k ω_k (effective objective weight) |
+| P^rep_k, ω_k, ν_k | P(χ_k = 1) (report probability; renamed from q_k in r1 — q_k is the crash probability in the code); E[1/(π_k + π(R_{−k}))]; ν_k := π_k P^rep_k ω_k (effective objective weight) |
 | M_{k,a}, S_{k,a} | (I − (I−ηH_k)^a)/(ηa); (1/a)Σ_{j<a}(I−ηH_k)^j, so M = H_kS = SH_k |
 | Ā, θ̄ | E𝐀_t (below); Ā^{-1}b̄, the stationary mean |
 | g_k* | ∇F_k(θ*) = H_k(θ* − θ_k); ζ*² := Σ_k π_k‖g_k*‖² (heterogeneity at the optimum) |
@@ -60,14 +60,19 @@ N_r := α² ‖E[E_t Γ_r E_t]‖,  Z_r := α² E[ζ_tᵀ Γ_r ζ_t],  C_0(r) :=
 ## Theorem A1.M0
 Under A1–A7 (no clipping) the following hold for every t ≥ 0, expectations over all participation and noise draws,
 θ_0 deterministic (or independent of everything else).
-**(a) Exact conditional mean.** E[ĝ_t | F_t] = Ā(θ_t − θ̄). Ā is symmetric with κ_lo H_π ⪯ Ā ⪯ (max_k ω_k q_k) H_π, so
+**(a) Exact conditional mean.** E[ĝ_t | F_t] = Ā(θ_t − θ̄). Ā is symmetric with κ_lo H_π ⪯ Ā ⪯ (max_k ω_k P^rep_k) H_π, so
 Ā ≻ 0 and θ̄ is well defined. ē_t := E e_t follows the deterministic heavy ball ē_{t+1} = ((1+β)I − αĀ)ē_t − βē_{t−1}.
 **(b) The stationary mean is θ̄, not θ*. Exact bias:**
   θ̄ − θ* = −Ā^{-1} [ Σ_k (ν_k − π_k) g_k*  −  Σ_k π_k ω_k D_k g_k* ],  D_k := E[χ_k (I − S_{k,a_k})], 0 ⪯ D_k ⪯ δ_k I,
 and B_fp := F_π(θ̄) − F* = ½‖θ̄ − θ*‖²_{H_π} ≤ ( √χ²(ν‖π) · ζ* + Σ_k π_k ω_k δ_k ‖g_k*‖ )² / (2 κ_lo² μ).
-The first (participation) term does not depend on η, α, β, σ or T. Σ_k ν_k = 1.
+The bracket Σ_k(ν_k − π_k)g_k* (participation term) does not depend on η, α, β, σ or T; its image under Ā^{-1} depends on
+η only through the local drift in M̄_k and reduces to H_π-type scaling as η → 0 (r1 wording, referee defect 2). Σ_k ν_k = 1.
+**The closed bound on B_fp is qualitative only** (referee r1: loose by 23–1800× on the test instances, from Cauchy–Schwarz
+and Ā^{-1} ⪯ H_π^{-1}/κ_lo); every numeric use must go through the exact formula for θ̄ − θ* above (referee defect 1).
 **(c) Mean-square convergence (Lyapunov, any β ∈ [0,1)).** If for some r ∈ (ρ̄², 1) and δ > 0, (1+δ)N_r ≤ r, then
   E‖θ_T − θ̄‖² ≤ r^T C_0(r) + (1 + 1/δ) Z_r / (1 − r),     and ‖ē_T‖² ≤ r^T C_0(r).
+(c) is a valid finite-T bound but not sharp: (1 + 1/δ)/(1 − r) costs ≈ ×9 in `checks/check_m0.out` (gap G3). Numeric
+use must go through (d) or A2.M0's exact solver (referee defect 4).
 **(d) Stationary level (small gain).** If N_1 < 1 then lim_T E‖θ_T − θ̄‖² exists and is ≤ Z_1/(1 − N_1). In the commuting
 case (all H_k, hence all M_{k,a}, simultaneously diagonalisable) the bound holds with equality per eigen-direction.
 **(e) Loss.** E F_π(θ_T) − F* = ½E‖e_T‖²_{H_π} + ⟨ē_T, θ̄ − θ*⟩_{H_π} + B_fp, hence
@@ -93,6 +98,8 @@ No statement for non-quadratic losses (see A1.PL), for the decaying η_t schedul
 noise (A3), or for the top-only arm; (f) is conditional on the realised clip excess B_T (state-dependent; closing it in
 primitives by the crude route "clipping only shrinks" fails: it needs max‖M_{k,a}‖ < λ_min(Ā)/4, which is never true
 (proof, Remark 7); a primitive-only clip bound is OPEN, D.1 treats the clip in the excursion regime instead); COVER is **not** claimed to converge to argmin F_π — part (b) shows it does not unless ν = π and D_k g_k* ≡ 0.
+The only clip statement that covers the LM2 runs (clip with β = 0.5) is (f′), which is valid but loose by ≈ 1/(α_eff λ_min(Ā))
+on the clip term; no sharp clipped-momentum statement is claimed (referee defect 6).
 
 ## Empirical status of the assumptions on GPT-2 (X / H / S1)
 | assumption | status |
@@ -100,7 +107,7 @@ primitives by the crude route "clipping only shrinks" fails: it needs max‖M_{k
 | A1 quadratic | violated (non-convex LM); M0 is a local model |
 | A2 ηΛ ≤ 1 | unmeasured (local-lr probe WORKLOG LM1: lr 0.1 fine, 0.3 marginal, ≥1 diverges for 40 steps; consistent with ηΛ ∈ (0.2, 2) at η = 0.2, not a measurement) |
 | A3 additive noise | unmeasured; minibatch noise is state-dependent in principle |
-| A4 participation independence/iid | satisfied by construction (`run`: presence, crash, f, u drawn independently per (t,k)); law computed exactly in `checks/law.py` |
+| A4 participation independence/iid | satisfied by construction **per arm** (`run`: presence, crash, f, u drawn independently per (t,k)); law computed exactly in `checks/law.py`. The code shares random numbers across arms, so nothing here covers paired (arm-difference) statements (A2.M0 R1.3 caveat; referee defect 5) |
 | A5 some reporter | satisfied by construction (client 0: p = 1, q = 0) |
 | A6 mean-recursion stability | unmeasured (depends on spec(Ā)) |
 | A7 frozen η | violated (η_t = 0.2/(1+t/20)) |

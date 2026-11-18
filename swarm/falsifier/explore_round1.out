@@ -113,3 +113,62 @@ t3 lr0=0.02 hp=(1.0, 0.5) COVER-clip   blow=0.000 excess=3.478e-01
 t3 lr0=0.02 hp=(1.0, 0.5) FedNova      blow=0.000 excess=8.535e-01
 t3 lr0=0.02 hp=(1.0, 0.5) FedNova-clip blow=0.000 excess=8.737e-01
 t3 lr0=0.02 hp=(0.1, 0.9) COVER        blow=0.000 excess=2.304e-01
+t3 lr0=0.02 hp=(0.1, 0.9) COVER-clip   blow=0.000 excess=2.277e-01
+t3 lr0=0.02 hp=(0.1, 0.9) FedNova      blow=0.000 excess=7.614e-01
+t3 lr0=0.02 hp=(0.1, 0.9) FedNova-clip blow=0.000 excess=7.822e-01
+t3 lr0=0.02 hp=(1.0, 0.9) COVER        blow=0.000 excess=1.535e+00
+t3 lr0=0.02 hp=(1.0, 0.9) COVER-clip   blow=0.000 excess=1.263e+00
+t3 lr0=0.02 hp=(1.0, 0.9) FedNova      blow=0.000 excess=1.545e+00
+t3 lr0=0.02 hp=(1.0, 0.9) FedNova-clip blow=0.000 excess=1.566e+00
+t3 lr0=0.02 hp=(2.0, 0.5) COVER        blow=0.000 excess=7.142e-01
+t3 lr0=0.02 hp=(2.0, 0.5) COVER-clip   blow=0.000 excess=6.050e-01
+t3 lr0=0.02 hp=(2.0, 0.5) FedNova      blow=0.000 excess=1.051e+00
+t3 lr0=0.02 hp=(2.0, 0.5) FedNova-clip blow=0.000 excess=1.070e+00
+t3 lr0=0.02 hp=(3.0, 0.0) COVER        blow=0.000 excess=6.484e-01
+t3 lr0=0.02 hp=(3.0, 0.0) COVER-clip   blow=0.000 excess=5.468e-01
+t3 lr0=0.02 hp=(3.0, 0.0) FedNova      blow=0.000 excess=1.011e+00
+t3 lr0=0.02 hp=(3.0, 0.0) FedNova-clip blow=0.000 excess=1.021e+00
+t3 lr0=0.02 hp=(5.0, 0.0) COVER        blow=0.000 excess=1.305e+00
+t3 lr0=0.02 hp=(5.0, 0.0) COVER-clip   blow=0.000 excess=1.035e+00
+t3 lr0=0.02 hp=(5.0, 0.0) FedNova      blow=0.000 excess=1.397e+00
+t3 lr0=0.02 hp=(5.0, 0.0) FedNova-clip blow=0.000 excess=1.369e+00
+t3 lr0=0.05 hp=(1.0, 0.0) COVER        blow=0.000 excess=5.194e-01
+t3 lr0=0.05 hp=(1.0, 0.0) COVER-clip   blow=0.000 excess=4.345e-01
+t3 lr0=0.05 hp=(1.0, 0.0) FedNova      blow=0.000 excess=9.866e-01
+t3 lr0=0.05 hp=(1.0, 0.0) FedNova-clip blow=0.000 excess=9.861e-01
+t3 lr0=0.05 hp=(0.3, 0.5) COVER        blow=0.000 excess=2.995e-01
+t3 lr0=0.05 hp=(0.3, 0.5) COVER-clip   blow=0.000 excess=2.792e-01
+t3 lr0=0.05 hp=(0.3, 0.5) FedNova      blow=0.000 excess=8.688e-01
+t3 lr0=0.05 hp=(0.3, 0.5) FedNova-clip blow=0.000 excess=8.785e-01
+t3 lr0=0.05 hp=(1.0, 0.5) COVER        blow=0.000 excess=9.043e-01
+t3 lr0=0.05 hp=(1.0, 0.5) COVER-clip   blow=0.000 excess=7.178e-01
+t3 lr0=0.05 hp=(1.0, 0.5) FedNova      blow=0.000 excess=1.197e+00
+t3 lr0=0.05 hp=(1.0, 0.5) FedNova-clip blow=0.000 excess=1.188e+00
+t3 lr0=0.05 hp=(0.1, 0.9) COVER        blow=0.000 excess=4.402e-01
+t3 lr0=0.05 hp=(0.1, 0.9) COVER-clip   blow=0.000 excess=3.836e-01
+t3 lr0=0.05 hp=(0.1, 0.9) FedNova      blow=0.000 excess=9.465e-01
+t3 lr0=0.05 hp=(0.1, 0.9) FedNova-clip blow=0.000 excess=9.540e-01
+t3 lr0=0.05 hp=(1.0, 0.9) COVER        blow=0.000 excess=4.155e+00
+t3 lr0=0.05 hp=(1.0, 0.9) COVER-clip   blow=0.000 excess=3.166e+00
+t3 lr0=0.05 hp=(1.0, 0.9) FedNova      blow=0.000 excess=2.963e+00
+t3 lr0=0.05 hp=(1.0, 0.9) FedNova-clip blow=0.000 excess=2.846e+00
+t3 lr0=0.05 hp=(2.0, 0.5) COVER        blow=0.000 excess=2.014e+00
+t3 lr0=0.05 hp=(2.0, 0.5) COVER-clip   blow=0.000 excess=1.513e+00
+t3 lr0=0.05 hp=(2.0, 0.5) FedNova      blow=0.000 excess=1.788e+00
+t3 lr0=0.05 hp=(2.0, 0.5) FedNova-clip blow=0.000 excess=1.726e+00
+t3 lr0=0.05 hp=(3.0, 0.0) COVER        blow=0.000 excess=2.587e+00
+t3 lr0=0.05 hp=(3.0, 0.0) COVER-clip   blow=0.000 excess=1.798e+00
+t3 lr0=0.05 hp=(3.0, 0.0) FedNova      blow=0.000 excess=2.027e+00
+t3 lr0=0.05 hp=(3.0, 0.0) FedNova-clip blow=0.000 excess=1.845e+00
+t3 lr0=0.05 hp=(5.0, 0.0) COVER        blow=1.000 excess=0.000e+00
+t3 lr0=0.05 hp=(5.0, 0.0) COVER-clip   blow=1.000 excess=0.000e+00
+t3 lr0=0.05 hp=(5.0, 0.0) FedNova      blow=1.000 excess=0.000e+00
+t3 lr0=0.05 hp=(5.0, 0.0) FedNova-clip blow=1.000 excess=0.000e+00
+== (e) clip binding frequency vs |R_l| and noise (COVER-clip, c=2, lr0=0.02)
+sigma=0.0 gauss: P(clip binds on block | |R_l|=m) m1:0.000 m2:0.000 m3:0.142 m4:0.159 m5:0.247  counts {1: 7056, 2: 106248, 3: 413928, 4: 497208, 5: 175560}
+sigma=0.25 gauss: P(clip binds on block | |R_l|=m) m1:0.000 m2:0.000 m3:0.129 m4:0.171 m5:0.238  counts {1: 7056, 2: 106248, 3: 413928, 4: 497208, 5: 175560}
+sigma=0.25 t3: P(clip binds on block | |R_l|=m) m1:0.000 m2:0.000 m3:0.130 m4:0.173 m5:0.250  counts {1: 7056, 2: 106248, 3: 413928, 4: 497208, 5: 175560}
+sigma=1.0 gauss: P(clip binds on block | |R_l|=m) m1:0.000 m2:0.000 m3:0.256 m4:0.346 m5:0.489  counts {1: 7056, 2: 106248, 3: 413928, 4: 497208, 5: 175560}
+sigma=1.0 t3: P(clip binds on block | |R_l|=m) m1:0.000 m2:0.000 m3:0.235 m4:0.315 m5:0.453  counts {1: 7056, 2: 106248, 3: 413928, 4: 497208, 5: 175560}
+sigma=4.0 gauss: P(clip binds on block | |R_l|=m) m1:0.000 m2:0.000 m3:0.444 m4:0.627 m5:0.769  counts {1: 7056, 2: 106248, 3: 413928, 4: 497208, 5: 175560}
+sigma=4.0 t3: P(clip binds on block | |R_l|=m) m1:0.000 m2:0.000 m3:0.415 m4:0.565 m5:0.712  counts {1: 7056, 2: 106248, 3: 413928, 4: 497208, 5: 175560}

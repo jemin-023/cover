@@ -1,0 +1,21 @@
+trial 57 K=2 top T R=2.5 |omega|=4 max|w_closed - w_KKT|=5.55e-17 perturbations that lower J: 0/20
+trial 57 K=2 top B R=2.5 |omega|=4 max|w_closed - w_KKT|=5.55e-17 perturbations that lower J: 0/20
+trial 58 K=3 COVER T R=1.0 |omega|=8 max|w_closed - w_KKT|=1.67e-16 perturbations that lower J: 0/20
+trial 58 K=3 COVER B R=1.0 |omega|=8 max|w_closed - w_KKT|=1.67e-16 perturbations that lower J: 0/20
+trial 58 K=3 top T R=1.0 |omega|=8 max|w_closed - w_KKT|=1.67e-16 perturbations that lower J: 0/20
+trial 58 K=3 top B R=1.0 |omega|=4 max|w_closed - w_KKT|=2.22e-16 perturbations that lower J: 0/20
+trial 59 K=2 COVER T R=0.3 |omega|=2 max|w_closed - w_KKT|=1.11e-16 perturbations that lower J: 0/20
+trial 59 K=2 COVER B R=0.3 |omega|=2 max|w_closed - w_KKT|=1.11e-16 perturbations that lower J: 0/20
+trial 59 K=2 top T R=0.3 |omega|=2 max|w_closed - w_KKT|=5.55e-17 perturbations that lower J: 0/20
+trial 59 K=2 top B R=0.3 |omega|=1 max|w_closed - w_KKT|=1.11e-16 perturbations that lower J: 0/20
+(a1) worst |closed form - brute-force KKT| over 240 cases: 5.551e-13
+(a2) sympy exact W*:
+ [[1 0]
+ [208/423 215/423]
+ [287/846 559/846]]
+(a2) closed form W*:
+ [[1.         0.        ]
+ [0.49172577 0.50827423]
+ [0.3392435  0.6607565 ]] 
+ max diff 5.551115123125783e-17
+RESULT (a): PASS

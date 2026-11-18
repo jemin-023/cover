@@ -22,8 +22,14 @@ E[Δ_t | θ_t, m_t] = −ητ_effΣ_jρ_jP̄_jH_j(θ_t − θ_j) = −ητ_eff G
 The map is affine in θ_t, so taking total expectations, (E θ_t, E m_t) follows the deterministic heavy-ball recursion
 with gradient G(θ − θ°); its unique fixed point has m = 0 and G(θ − θ°) = 0, i.e. θ = θ° (independent of η_s, β, τ_eff),
 and stability (B4) gives convergence. θ° = θ*_π = (Σ_jπ_jH_j)^{-1}Σ_jπ_jH_jθ_j holds e.g. when ρ_jP̄_j = κπ_jI for all j (one scalar κ); in general
-it fails (simulated instance: ‖θ° − θ*_π‖ = 0.578). Remark (B3 fails): rounds with R = ∅ apply no step and leave m
-unchanged (addendum item 2); conditioning on R ≠ ∅ rescales the recursion's step but leaves the fixed point. ∎
+it fails (simulated instance: ‖θ° − θ*_π‖ = 0.578). 
+Remark (empty rounds, e.g. after dropping k = 0). Let q := P(R = ∅) > 0. With probability q the state (θ, m) is
+unchanged; otherwise m' = βm + Δ, θ' = θ + η_sm'. Since E[Δ1{R ≠ ∅} | θ] = −ητ_effΣ_jρ_jP̄_j∇F_j(θ) = −ητ_effG(θ − θ°) with
+ρ_j = E[w_jI_j] (zero on empty rounds), the mean recursion is
+E m' = (q + (1 − q)β)m − ητ_effG(θ − θ°),   E θ' = θ + η_s[(1 − q)βm − ητ_effG(θ − θ°)],
+which is still linear. At a fixed point the θ-equation gives (1 − q)βm = ητ_effG(θ − θ°), and the m-equation gives
+(1 − q)(1 − β)m = −ητ_effG(θ − θ°). Adding them, (1 − q)m = 0, so m = 0 and G(θ − θ°) = 0: the fixed point is θ° as
+before, and Σ_jρ_j = 1 − q < 1 does not enter it. (Stability of this recursion is assumed in B4.) ∎
 
 ## Proof of R3.2
 After the drop, the same argument with members [K]∖{k} gives the fixed point θ°' with Σ_{j≠k}ρ'_jP̄_jH_j(θ°' − θ_j) = 0
@@ -47,7 +53,8 @@ inequality on R3.2 and ρ'_j − ρ_j ≥ 0 with Σ_{j≠k}(ρ'_j − ρ_j) ≤ 
 *Transfer.* B1 at (θ°, θ°'): μ‖θ° − θ°'‖² ≤ ⟨D'(θ°) − D'(θ°'), θ° − θ°'⟩ = ⟨D'(θ°), θ° − θ°'⟩ ≤ ‖D'(θ°)‖‖θ° − θ°'‖, and
 D'(θ°) = D'(θ°) − D(θ°) = E[A_{R∖k}(θ°) − A_R(θ°)] (the expectations are over the same round randomness with k's report
 deleted; on {k ∉ R} the two aggregates coincide). Jensen: ‖E X‖ ≤ E‖X‖.
-*One-round removal bound (deterministic).* Fix reports y_j, R with k ∈ R, |R| ≥ 2; let f_j = min(1, cμ_R/n_j),
+*One-round removal bound (deterministic).* If R = {k}, A_{R∖k} = 0 (no step) and ‖A_R‖ = n_k (single reporter,
+factor 1). Otherwise fix reports y_j, R with k ∈ R, |R| ≥ 2; let f_j = min(1, cμ_R/n_j),
 f'_j = min(1, cμ_{R∖k}/n_j), w'_j = π_j/Σ_{R∖k}π_i. Then
 A_R − A_{R∖k} = w_kf_ky_k + Σ_{j≠k}(w_j − w'_j)f'_jy_j + Σ_{j≠k}w_j(f_j − f'_j)y_j.
 First term: norm w_k min(n_k, cμ_R). Second: w'_j ≥ w_j and Σ_{j≠k}(w'_j − w_j) = 1 − (1 − w_k) = w_k, and

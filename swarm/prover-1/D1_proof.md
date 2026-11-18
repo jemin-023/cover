@@ -40,7 +40,7 @@ report 1 step, which is why FedNova's unclipped (1, .5) becomes MS-unstable at x
 From rest (e_{t−1} = e_t) the heavy-ball step gives e_{t+1} = (1+β−α_tA_t)e_t − βe_t = (1 − α_tA_t)e_t, for every β.
 For β = 0 the product formula is immediate; for β > 0 write the 2×2 companion form. The round draws are independent
 across t (A4), so {α_tA_t ≥ 1+G} are independent events with probabilities p_t(G), and the probability that at least one occurs
-is 1 − Π_t(1 − p_t(G)). The example: P(R = {0,4}, a_4 = 1) = P(a_4 = 1)·Π_{j=1,2,3}(1 − q_j) = 0.238·0.1023·0.208·0.4656
+is 1 − Π_t(1 − p_t(G)). The example: P(R = {0,4}, a_4 = 1) = P(a_4 = 1)·Π_{j=1,2,3}(1 − P^rep_j) = 0.238·0.1023·0.208·0.4656
 = 0.00236 (law.py); α_tA_t = η_s τ_eff(½φ_40(1) + ½φ_1(1)) = 15.2·0.5125 = 7.79 at η_s = 1; Lemma 9(ii) of A1.M0 (|R| = 2,
 c = 2) means the clip leaves it unchanged. The table is a Monte-Carlo of the exact recursion with x_t = x_0/(1+t/20),
 20 000 runs, seed 1004 (`checks/check_d1.out`). ∎

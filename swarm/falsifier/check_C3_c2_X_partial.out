@@ -1,0 +1,15 @@
+X: PW-COVER per-instance ratio over 300 RE draws: mean 0.910 max 1.026 P(ratio>1) 0.033
+  X adversarial offsets start 0 scale x0.3: ratio 1.572
+  X adversarial offsets start 0 scale x1.0: ratio 1.144
+  X adversarial offsets start 0 scale x3.0: ratio 1.314
+  X adversarial offsets start 1 scale x0.3: ratio 1.572
+  X adversarial offsets start 1 scale x1.0: ratio 1.144
+  X adversarial offsets start 1 scale x3.0: ratio 1.314
+  X adversarial offsets start 2 scale x0.3: ratio 1.572
+  X adversarial offsets start 2 scale x1.0: ratio 1.144
+  X adversarial offsets start 2 scale x3.0: ratio 1.314
+  X adversarial offsets start 3 scale x0.3: ratio 1.572
+  X adversarial offsets start 3 scale x1.0: ratio 1.144
+  X adversarial offsets start 3 scale x3.0: ratio 1.314
+X: WORST per-instance ratio PW-COVER/min(COVER, top) = 1.572
+H: PW-COVER per-instance ratio over 300 RE draws: mean 0.838 max 1.062 P(ratio>1) 0.020

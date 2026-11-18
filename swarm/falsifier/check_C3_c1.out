@@ -1,0 +1,6 @@
+random search 1500: max rel (J_PWC - J_C) = -2.345e-02  max rel (min PW - min base) = -2.345e-02  max J_PWC/min(J_C,J_T) = 7.191
+Nelder-Mead on target i: value -2.3857e-06  (J_C 89.61 J_T 95.45 J_PWC 89.61 J_PWT 95.45); instance s=[12, 15, 6, 2, 2] p=[1.0, 1.0, 0.601, 0.827, 0.667] q=[0.0, 0.475, 0.0, 0.003, 0.253] pi=[0.2, 0.2, 0.2, 0.2, 0.2] rho=0.050 t2={'T': np.float64(5.394), 'B': np.float64(45.0826)} s2={'T': np.float64(0.2548), 'B': np.float64(0.0799)} R=1
+Nelder-Mead on target ii: value -2.3857e-06  (J_C 89.61 J_T 95.45 J_PWC 89.61 J_PWT 95.45); instance s=[12, 15, 6, 2, 2] p=[1.0, 1.0, 0.601, 0.827, 0.667] q=[0.0, 0.475, 0.0, 0.003, 0.253] pi=[0.2, 0.2, 0.2, 0.2, 0.2] rho=0.050 t2={'T': np.float64(5.394), 'B': np.float64(45.0826)} s2={'T': np.float64(0.2548), 'B': np.float64(0.0799)} R=1
+/home/Jemin/Projects/iitb/swarm/falsifier/check_C3_c.py:32: RuntimeWarning: overflow encountered in exp
+  sig = lambda v: 1 / (1 + np.exp(-v))
+Nelder-Mead on target ratio: value 3.5288e+03  (J_C 251.3 J_T 0.06975 J_PWC 246.1 J_PWT 0.06883); instance s=[39, 9, 4, 1, 2] p=[1.0, 1.0, 1.0, 1.0, 0.2] q=[0.0, 0.5, 0.0, 0.0, 0.0] pi=[0.003, 0.002, 0.002, 0.99, 0.002] rho=0.050 t2={'T': np.float64(54.5982), 'B': np.float64(0.0025)} s2={'T': np.float64(0.0025), 'B': np.float64(0.0025)} R=1.89

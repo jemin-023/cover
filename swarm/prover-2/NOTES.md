@@ -1,51 +1,47 @@
 # prover-2 NOTES (resume file; update after every finished lemma)
 
-Tracks: B (lower bound: B.1, B.2) and E (E.R4, E.R3, E.IMP). Also METHOD_IDEAS.md (GOAL_UPDATE.md).
-Binding inputs read: BRIEF_COMMON, SWARM_PROMPT §0-2,§5, ALGO_AS_CODED (+ addendum 04:35, items 1-9), 07_coverage_floor,
-AUDIT_FIXES (A07-*, R-*), 02/04/06, D2 (code/lm/separability.py + results/lm/separability*), GOAL_UPDATE.
+Tracks: B (B.1, B.2) and E (E.R4, E.R3, E.IMP). Also METHOD_IDEAS.md (GOAL_UPDATE.md).
+Inputs read: BRIEF_COMMON, SWARM_PROMPT §0-2,§5, ALGO_AS_CODED (+ addendum items 1-9), 07, AUDIT_FIXES, 02/04/06, D2
+(code/lm/separability.py, results/lm/separability*), GOAL_UPDATE, referee r1 reviews (swarm/reviews/*_r1.md).
+
+## State at end of round 1 (all files under swarm/prover-2/)
+| claim | files | status (self) |
+|---|---|---|
+| B.1 | B.1_statement.md (rev r1 + E1–E5), B.1_proof.md, B.1_response_r1/r2.md | REFEREE-SIGNED; DRAFT-PROOF (Thm B.1, Cor G/L/M/H, Thm U); Part E quant. + Remark N SKETCH |
+| B.2 | B.2_statement.md (rev r1, proofs inline), B.2_response_r1.md | DRAFT-PROOF B.2a (Gaussian, known H, oracle attains), B.2b, B.2-W, B.2-N (HB β<1, common H), B.2-X r*(ηh); B.2d OPEN |
+| E.R4 | E.R4_statement.md (rev r1 + r2 fixes), E.R4_proof.md, E.R4_response_r1/r2.md | DRAFT-PROOF (R4.1-R4.5 exact, R4.6 γ≤1); γ-monotone = conjecture |
+| E.R3 | E.R3_statement.md (rev r1), E.R3_proof.md, E.R3_response_r1.md | DRAFT-PROOF unclipped exact; R3.4 clipped conditional on B1 (strong monotonicity) |
+| E.IMP | E.IMP_statement.md (rev r1, C2′), E.IMP_proof.md, E.IMP_response_r1.md | DRAFT-PROOF (any prior); IMP.3 first order |
+Numerics (seeds used 1001,1007,1009,1011,1013,1017,1019): num/b1_floor_check, b1_sympy, r4_check, r4_exact, r3_check,
+b2_check (.py + .out). All pass.
 
 ## Key decisions (do not re-derive)
-- M0 parametrisation: F_k(θ) = ½θᵀH_kθ − b_kᵀθ (+const). Gradient g_k(θ) = H_kθ − b_k. Offsets in GRADIENT units
-  b_k (= −g_k(0), the gradient at the reference/start point). Optimum offsets θ_k = H_k^{-1}b_k.
-- Visible/invisible split (Lemma B1.1): a weak client's top-block oracle ∇_tF_k(θ) at ALL θ identifies F_k modulo a
-  function of θ_low alone. In M0 the invisible part is ψ_k(θ_ℓ) = ½θ_ℓᵀH_{k,ℓℓ}θ_ℓ − b_{k,ℓ}ᵀθ_ℓ; H_{k,ℓt} is VISIBLE
-  (symmetry). So the cross-block-curvature leak is inside the conditioning automatically when r is defined on b.
-- 𝒢 = σ(all H_k (granted), strong b_k, weak b_{k,t}, noise, coins, exogenous sketch A). History ⊆ 𝒢 (Lemma B1.2, induction).
-- r := E tr Cov(S_ℓ | 𝒢) / tr Cov(S_ℓ), S_ℓ = Σ_{k∈W} π_k b_{k,ℓ}; V_W := tr Cov(S_ℓ).
-- Floors (any θ̂ measurable in history, any round): gradient units E‖∇_ℓF_π(θ̂)‖² ≥ r·V_W (curvature-free);
-  loss units E[F_π(θ̂) − F*] ≥ ½E tr(S_π^{-1}Cov(S_ℓ|𝒢)) ≥ r·V_W/(2λ_max(S_π)), S_π = Schur compl. of H_π on low block.
-  Exact (attained by posterior mean with 𝒢 known). No Gaussianity needed for these (r is the MMSE residual).
-  Gaussian => r = r_lin (Schur complement of Σ_b). Linear rules (affine in obs., coins-dependent coefficients) =>
-  floor with r_lin, distribution-free.
-- Unseen domain (Thm B.1-U): b_{k,ℓ} = μ_ℓ + A_{d}(x_k − μ_t) + e_k, maps A_d indep across domains, E A_d = Ā;
-  domain "lower-unseen" => r_unseen = [tr(ΓΣ_x)+trΣ_e]/V, Γ = E(A_d−Ā)ᵀ(A_d−Ā). Any rule, no Gaussianity.
-- Sketch (addendum item 5): strict structure = sketch "reach" (A exogenous to weak lower offsets) -> floor as above.
-  sketch "all": theorem holds with r_all = residual given 𝒢 ∨ σ(A) ≤ r_reach; not quantified (open). Top-only FedNova's
-  own fixed-point identity is unaffected by the sketch (it changes coordinates, not the aggregation rule).
-- D2 mapping: at start point (B=0) D2's z,x are exactly −b_{k,ℓ}, −b_{k,t} (gradient at 0) of M0; D2 uses ridge
-  (linear, estimated map, noisy x, n=16/19) => D2 err is an UPPER-type proxy of r_lin ≥ r_MMSE. Within (0.08-0.17)
-  = shared-domain case; new (0.91-1.23) = unseen case (world X: client k = domain k, so the weak clients are unseen).
-- COVER-as-coded mean field (unclipped, M0, const η): drift ∝ Σ_k ρ_k P̄_k ∇F_k, ρ_k = π_k E[I_k/Σ_{R}π_j], P̄_k =
-  E[(1/a)Σ_{s<a}(I−ηH_k)^s]. Fixed point θ°=argmin F_ρ-like, NOT θ*_π (participation bias) -> B.2 constant-factor
-  matching FAILS for COVER-as-coded under heterogeneous availability; holds only if ρ ∝ π (or HT/IPW weights).
-- R4: n=|R_l|. n≤2: unbounded for every c>0 (cap grows with own norm). n≥3: own term ≤ w_k c M_hi(others);
-  sensitivity ∈ [2w_k c M_hi, 2w_k c M_hi + (1−w_k)c(M_hi−M_lo)]. Coalition breakdown at m ≥ ⌈n/2⌉.
-  Clip shrinks noisy (weak) reports more: a quiet down-weighting channel (E clip(y) = γ μ, γ<1).
-- R3 (unclipped M0, exact): θ°_{−k} − θ° = G'^{-1}[ρ_kP̄_k∇F_k(θ°) − Σ_{j≠k}(ρ'_j−ρ_j)P̄_j∇F_j(θ°)], ρ' ≥ ρ, Σ(ρ'−ρ) ≤ ρ_k.
-  Clipped: transfer via strong monotonicity μ of clipped mean field (assumption) + R4 sensitivity.
-- IMP: departed unique-domain client: floor ½π_k² E tr(H_π^{-1}Cov(b_k|𝒢_dep)), invariant to other clients' allocation.
+- M0: F_k = ½θᵀH_kθ − b_kᵀθ, H_k DETERMINISTIC (A1 is a model restriction; random H correlated with b breaks the
+  theorem — referee scripts/b1_random_H_leak.py; Cor B.1-H is what survives: condition on visible curvature, inf over x).
+- 𝒢 = σ(b_S, b_{W,t}, Ξ); r = E‖S_ℓ − E[S_ℓ|𝒢]‖²/V_W. Floors: grad E‖∇_ℓF_π(θ̂)‖² ≥ rV_W; loss ½E tr(S_π^{-1}Cov) ≥ rV_W/(2λ_max(S_π)).
+  It is a BAYES floor; frequentist form Cor B.1-M (uniform-ball class, ½tr(S_π^{-1})Σπ_k²δ_k²/(D_ℓ+2)).
+- No GPT-2 floor certified: D2 = upper-type proxy. Certification needs many-domain Γ lower bound (Thm B.1-U) + λ_max upper bound.
+- COVER as coded: information floor 0 but algorithmic participation-tilt floor; B.2-W: E‖∇_ℓF_π(θ°)‖² = Σ(ω_k(h)−π_k)²τ²
+  (η→0: ‖ρ−π‖²D_ℓτ²; COVER 0.0286, top-only lower 0.1399). B.2-N: constant-factor matching with 𝔐_C FAILS for COVER as
+  coded (ρ≠π); needs HT weights + decaying steps + non-binding clip (B.2d sketch). r* = 0.357 (B.2-X).
+- R4 exact worst case S* = max(2w c M_hi, w(cM_hi + λ_lo) + Ψ(M_hi) − Ψ(M_lo)); n ≤ 2 unbounded (P = .0942 COVER,
+  .2890 top-only lower); availability tilt = quiet dominance (client 0 .298); exact M0 weights reverse at ηh≈0.2.
+- R3 exact: θ°'−θ° = G'^{-1}[ρ_kP̄_k∇F_k(θ°) − Σ_{j≠k}(ρ'_j−ρ_j)P̄_j∇F_j(θ°)], Σ(ρ'−ρ) = ρ_k on GPT-2.
+- IMP: floor π_k²E tr Cov(b_k|𝒵_k) (innovations ỹ = y − U_aθ), invariant to others' allocation; coded algos pay prior var.
 
-## Numbers (GPT-2 config, from addendum)
-P(report) COVER: (1, .89775, .792, .5344, .3805); top-only: (1, .89775, .792, .5550, .4250). Σ_W π_k² = 0.08.
+## Round 2 (referee: B.1 SIGNED; others SIGN-AFTER-FIXES; reviews in swarm/referee/review_*.md)
+Progress: [x] B.1 E1–E5 + B.1_response_r2  [x] E.R4 r2 fixes 1–3 + E.R4_response_r2
+[x] B.2 fixes 1–5 (+ num/b2_hb_check) + B.2_response_r1 DONE — (Gaussian+known H headline; oracle estimator, achievability OPEN; δ>0 conditional; HB β>0 proof via
+    per-eigendirection 2x2 companion norm; r*(ηh) table .357/.263/.115/.131/.287/.797) + B.2_response_r1
+[x] E.R3 fixes 1–3 + E.R3_response_r1 DONE — (empty post-drop set: conditioned recursion, same fixed point; retitle; η-dependence) + response
+[x] E.IMP fixes 1–4 + E.IMP_response_r1 DONE — (C2′: b_k = m_k(ψ) + ε_k; idiosyncratic floor invariant; shared part = what coverage of others
+    recovers: E‖E[b_k|𝒢∨ψ] − E[b_k|𝒢]‖²; worlds L (common teacher shift) and X (shared base component) violate C2;
+    no GPT-2 departure experiment; first-order bullet; "under C2") + response
 
-## Status / files
-- [x] B.1 statement/proof (DRAFT-PROOF; B.1_statement.md, B.1_proof.md; num/b1_floor_check.{py,out}, num/b1_sympy.{py,out})
-      Part E (sketch=all) and Remark B.1-N are SKETCH/open.
-- [x] METHOD_IDEAS.md first version (I1-I6; I2 probe-and-predict and I3 expected-step normalisation are the leads)
-- [x] E.R4 (DRAFT-PROOF; E.R4_statement.md, E.R4_proof.md; num/r4_check.{py,out}, seed 1011).
-      Key numbers: P(n≤2) COVER 0.0942, top-only lower 0.2890; COVER objective weights ρ = (.298,.256,.217,.136,.093).
-- [x] E.R3 (DRAFT-PROOF unclipped exact; clipped R3.4 conditional on strong monotonicity B1). num/r3_check (seed 1013).
-- [x] E.IMP (DRAFT-PROOF, any prior; innovations ỹ = y − U_aθ make 𝒵_k free of other clients). IMP.4: coded algos'
-      stationary mean pays prior variance π_k² tr Cov(b_k); floor pays posterior; gap = value of memory.
-- [ ] B.2 statement
-- numerics: swarm/prover-2/num/*.py, seeds >= 1000 (used: 1001, 1007, 1009).
+## Open / next round
+1. B.1 Part E: quantify what the top-8 sketch subspace reveals (random-matrix conditioning) — open.
+2. R3.4: prove or refute strong monotonicity of the clipped mean field in M0 (maybe for isotropic H).
+3. B.2d: prove the matching upper bound with HT weights (coordinate with prover-1/3 constants).
+4. γ monotone in noise (R4.6 conjecture).
+5. METHOD_IDEAS I2 (probe-and-predict) — M0 exact risk vs ε, needs prover-3's recursion; I3 expected-step normalisation
+   (hand to prover-1 for stability).

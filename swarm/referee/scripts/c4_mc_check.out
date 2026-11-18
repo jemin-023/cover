@@ -1,0 +1,5 @@
+X     P&P eps=.5 gam=.25     MC(lin) 0.02844 +- 0.00007  engine 0.02842  z=+0.22  (35s)
+X     FedVARP-COVER          MC(lin) 0.03450 +- 0.00007  engine 0.03445  z=+0.77  (37s)
+X     COVER                  MC(lin) 0.04877 +- 0.00012  engine 0.04870  z=+0.56  (42s)
+ADV3  P&P eps=.5 gam=.5      MC(lin) 0.00799 +- 0.00001  engine 0.00800  z=-1.31  (46s)
+ADV3  FedVARP-COVER          MC(lin) 0.00090 +- 0.00000  engine 0.00090  z=+2.04  (44s)

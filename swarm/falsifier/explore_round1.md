@@ -69,3 +69,35 @@ would therefore mostly predict an endpoint; an interior U-curve needs an aggrega
 reports. → METHOD idea: weight reports by steps run (w ∝ π_k a_k / Σ π_j a_j, i.e. FedAvg-like per block, or the
 inverse-variance weight a_k/(σ² + a_k·bias²)) — this kills the 1-step amplification and should restore an interior φ*.
 Test it in m0_sim via `aggregate=` before anyone proves it.
+
+## (d) Blow-up frontier in (η_s, β, c): it coincides with the MEAN map's spectral radius = 1; clip does not move it
+Sources: `explore_round1.out` (L=12, GPT-2 grid + (1,.9),(2,.5),(3,0),(5,0); lr0 ∈ {.02,.05}; σ=1; Gauss and t3;
+T=2000, S=200) and `explore_stab.out` (L=4, η_s ∈ {1…14}, β ∈ {0,.5,.9}, lr0=.05, with the exact mean-map spectral
+radius from `mean_fixed_point`).
+- L=12 grid: **0 blow-ups in all 64 (Gauss) + 16 (t3, lr .02) runs** except η_s=5, β=0, lr0=.05: 200/200 blow up for all
+  four arms. The tuned GPT-2 grid {(1,0),(.3,.5),(1,.5),(.1,.9)} is deep inside the stable region in M0.
+- L=4 frontier: blow-up fraction is **exactly 0 when the mean radius < 1 and exactly 1 when > 1**, for every arm, with
+  and without clip, Gaussian and Student-t(3): β=0 edge between η_s=4 (radius .687) and 5 (1.109); β=.5 between 6 and 8;
+  β=.9 between 8 and 10. Time to blow-up shrinks as the radius grows (median round 150 at radius 1.11, 9 at 4.9).
+  COVER and FedNova radii differ only in the 3rd decimal.
+- So in M0 with these constants there is **no stochastic (amplification-driven) blow-up regime**: the GPT-2 1-in-30
+  COVER-clip blow-up (X seed 75) is NOT reproduced by the linear dynamics. Candidate explanations to test, not claims:
+  non-quadratic loss (curvature growth along the trajectory), the decaying lr with T=40 (transient, not stationary),
+  much heavier report tails than t3, or the second-moment edge being close to the mean edge only because σ is small
+  relative to curvature here. Track D must either find a regime where the second-moment edge separates from the mean
+  edge, or say the observed blow-up is outside M0.
+- Clip at c=2 changes stationary excess by ≤ 10% (sometimes lower, e.g. η_s=5,lr .02: 1.16 vs 1.31) and never changes
+  stability.
+
+## (e) Clip binding vs |R_l| and noise — NOT RUN (job cut off before section (e)); analytic part only
+- |R_l| ≤ 2 ⇒ the c=2 clip never binds (cap = 2·median = n₁+n₂ ≥ max); verified in the self-test (0 binds in 200×50
+  block-rounds). On GPT-2 lower blocks under top-only R_l ⊆ {0,1,2} (≤ 3 reporters), under COVER up to 5.
+- The binding-frequency table per |R_l| and σ is pending: one ~1-minute run of section (e) of `explore_round1.py`
+  (counters already implemented in `make_clip_median`).
+
+## One-line summary
+(a) COVER's fixed point ≠ argmin F_π: availability distorts weights to ϖ≈(.30,.26,.22,.14,.09); excess 0.09–0.15 vs
+top-only 0.55–0.82. (b) top-only bias ∝ τ²_low, COVER's ~7× flatter; at τ_low=0 COVER is slightly worse. (c) no U-curve
+under the coded aggregator: equal-compute split is bang-bang, inverted-U at high noise from τ_eff/a amplification;
+crossover (FedNova wins at σ ≫ τ_low) reproduced. (d) blow-up frontier = mean-map radius 1 exactly, clip-independent,
+no stochastic blow-ups. (e) pending; c=2 never binds with ≤ 2 reporters.

@@ -8,7 +8,7 @@ predicted curve is a hump ("∩ then ↓"), not a U; the optimum is an endpoint 
 | symbol | meaning |
 |---|---|
 | c | cost ratio top-only step / full-depth step (code 0.703546; T4 measured 0.6999) |
-| mix(ρ) | weak client runs n_F = ⌊ρs+u⌋ full-depth steps then n_T = ⌊(1−ρ/c)s+u'⌋ top-only steps (equal expected compute c·s full-step units); lower blocks normalised by n_F, top blocks by n_F + n_T. ρ = c is COVER, ρ = 0 is top-only FedNova |
+| mix(ρ) | weak client runs n_F = ⌊ρs+u⌋ full-depth steps then n_T = ⌊(1−ρ/c)s+u'⌋ top-only steps (equal expected compute c·s full-step units); lower blocks normalised by n_F, top blocks by n_F + n_T. ρ = c is COVER, ρ = 0 is top-only FedNova. [A2.M0 R1.6] Per-group normalisation is a design choice: the code's `Fed.local` divides every block by the TOTAL step count; mix is not in `fedlora.py`, and an implementation must fix one convention |
 | ts(λ) | time sharing: each round a COVER round w.p. λ, else a top-only round |
 | κ_c | (1 − c)/c |
 

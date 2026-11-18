@@ -222,7 +222,9 @@ class ExactTables:
         K, P, d, L = w.K, w.P, w.d, w.L
         self.Gm = np.zeros((K, L, amax + 1, P, P))
         self.Sm = np.zeros((K, L, amax + 1, P, P))
+        sig2 = _sigKP(w) ** 2
         for k in range(K):
+            Dk = np.diag(sig2[k])
             for low in range(L):
                 Pm = np.diag((np.arange(P) >= low * d).astype(float))
                 A = np.eye(P) - lr * Pm @ w.H[k]
@@ -231,15 +233,20 @@ class ExactTables:
                 cov = np.zeros((P, P))
                 for a in range(1, amax + 1):
                     sumA += Ai
-                    cov += Ai @ Pm @ Ai.T
+                    cov += Ai @ Pm @ Dk @ Pm @ Ai.T
                     Ai = A @ Ai
                     self.Gm[k, low, a] = sumA @ Pm @ w.H[k] / a
-                    C = (w.sigma[k] ** 2 / a ** 2) * cov
+                    C = cov / a ** 2
                     ev, V = np.linalg.eigh(0.5 * (C + C.T))
                     self.Sm[k, low, a] = V * np.sqrt(np.maximum(ev, 0))
 
 
 # ------------------------------------------------------------------ simulator
+def _sigKP(w):
+    """per-client per-coordinate noise std (K,P); w.sigma may be (K,) or (K,P)."""
+    return w.sigma if np.ndim(w.sigma) == 2 else np.repeat(np.asarray(w.sigma)[:, None], w.P, 1)
+
+
 def _noise(rng, shape, kind):
     if kind == "gauss":
         return rng.standard_normal(shape)
@@ -314,6 +321,16 @@ def simulate(w, algo, T=1000, S=100, seed=1000, engine="auto", th0=None, rec_eve
             z = rng_noise.standard_normal((S, K, P))
             y_full = np.einsum("skpq,skq->skp", Gm, E0) + np.einsum("skpq,skq->skp", Sm, z)
             raw = -lr * a[..., None] * y_full
+        elif engine == "lin":
+            # model M0-lin (prover-3 A7): report = start-point gradient on trained coords + mean of a iid noises
+            assert len(phs) == 1, "lin engine supports single-phase allocations only"
+            take, low_ph = phs[0]
+            mask = (blk[None, None, :] >= low_ph[..., None]).astype(float)
+            E0 = th[:, None, :] - w.th[None]
+            z = _noise(rng_noise, (S, K, P), w.noise)
+            y_full = mask * (np.einsum("kpq,skq->skp", w.H, E0)
+                             + z * _sigKP(w)[None] / np.sqrt(np.maximum(take, 1))[..., None])
+            raw = -lr * a[..., None] * y_full
         else:
             loc = np.repeat(th[:, None, :], K, 1)
             for take, low_ph in phs:
@@ -322,7 +339,7 @@ def simulate(w, algo, T=1000, S=100, seed=1000, engine="auto", th0=None, rec_eve
                 for j in range(nmax):
                     act = (j < take)[..., None] * mask
                     g = np.einsum("kpq,skq->skp", w.H, loc - w.th[None])
-                    g += _noise(rng_noise, (S, K, P), w.noise) * w.sigma[None, :, None]
+                    g += _noise(rng_noise, (S, K, P), w.noise) * _sigKP(w)[None]
                     loc -= lr * act * g
             raw = loc - th[:, None, :]
         # ---- reports: y = -raw/(lr * steps that touched the block)
