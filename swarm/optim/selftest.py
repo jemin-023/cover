@@ -1,0 +1,15 @@
+import time, numpy as np, osim, bsim
+w = lambda: bsim.World2("X", 200, 7000, D=16)
+r1 = bsim.run(w(), bsim.rule_cover, eta_s=0.2, beta=0.5, seed=7001)
+r2 = osim.run(w(), osim.rule_cover, eta_s=0.2, beta=0.5, seed=7001)
+print("COVER bsim %.12f osim %.12f" % (r1["metric"], r2["metric"]))
+ru, cu = bsim.make_bdfc(0.05, "bma", pool=True, weights="baw", Rh=10.)
+r3 = bsim.run(w(), ru, eta_s=0.1, beta=0.5, seed=7001, corr=cu)
+ru, cu = bsim.make_bdfc(0.05, "bma", pool=True, weights="baw", Rh=10.)
+r4 = osim.run(w(), ru, eta_s=0.1, beta=0.5, seed=7001, corr=cu)
+print("BAW10 bsim %.12f osim %.12f" % (r3["metric"], r4["metric"]))
+assert abs(r1["metric"]-r2["metric"])<1e-12 and abs(r3["metric"]-r4["metric"])<1e-12
+print("PA modes", r2["pa"])
+t=time.time(); osim.run(bsim.World2("X", 500, 7000, D=16), osim.rule_cover, eta_s=0.2, beta=0.5, seed=7001); print("COVER S500 D16 %.1fs"%(time.time()-t))
+r,c=osim.make_ebdfc_p(); t=time.time(); osim.run(bsim.World2("X", 500, 7000, D=16), r, eta_s=0.1, beta=0.5, seed=7001, corr=c); print("EBDFC-P %.1fs"%(time.time()-t))
+print("selftest OK")

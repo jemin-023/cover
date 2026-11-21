@@ -1,0 +1,9 @@
+X: closed-form floor (expected counts) = 0.00298   [top: own 4.76e-05 c 2.89e-07 | low: own 2.89e-03 c 3.84e-05]
+    oracle-Bayes MC risk = 0.00311 ± 0.00005   (COVER at (0.075,.5) same run: 0.01430)
+    mean queries/client/coord by t=40 (low): [1600.   699.9  302.9   53.9   20.9]  expected [1600.   701.   302.4   53.8   20.9]
+H: closed-form floor (expected counts) = 0.00273   [top: own 4.87e-05 c 1.74e-06 | low: own 2.51e-03 c 1.69e-04]
+    oracle-Bayes MC risk = 0.00281 ± 0.00004   (COVER at (0.075,.5) same run: 0.00603)
+    mean queries/client/coord by t=40 (low): [1600.   699.9  302.9   53.9   20.9]  expected [1600.   701.   302.4   53.8   20.9]
+S1: closed-form floor (expected counts) = 0.00131   [top: own 8.38e-06 c 8.57e-06 | low: own 8.00e-04 c 4.93e-04]
+    oracle-Bayes MC risk = 0.00131 ± 0.00002   (COVER at (0.075,.5) same run: 0.00376)
+    mean queries/client/coord by t=40 (low): [1600.   699.9  302.9   53.9   20.9]  expected [1600.   701.   302.4   53.8   20.9]

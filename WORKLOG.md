@@ -1,5 +1,27 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-21 (part 3) — optimizer fitted to COVER (M0)
+
+Full write-up: `swarm/optim/REPORT.md`; proofs in `swarm/optim/theory.md` (self-checked; the coordinator re-derived O2,
+O5c and O6). Exploratory screen on seeds 7000; preregistered confirmation on seeds 7100.
+
+- **WORKED: polynomial iterate averaging at deployment (PP2, θ̄ ∝ Σ η_s(s+1)²θ_s).**
+  - Fresh seeds, incumbent+PP2 vs incumbent: X 0.96, H 0.94, S1 0.88.
+  - Against tuned COVER: 0.35 / 0.68 / 0.49×, so IID non-regret holds.
+  - Costs one server buffer.
+- **WORKED (theory):**
+  - O4 sample floor: X .0030, H .0027, S1 .0013; the incumbent is within 1.6–1.7× of it.
+  - O5: the averaged iterate's noise does not depend on (η_s, β).
+  - O6: Prop W's horizon R equals the heavy-ball effective window R_HB.
+- **DIDN'T WORK:**
+  - Uniform or tail averaging hurts EB-DFC in X by 6–14 %, because its fixed point drifts (O5b).
+  - Server un-filtering alone: 1.88× worse in X (O8).
+  - Per-client local lr or local momentum cannot remove the tilt (O7).
+- **Open:**
+  - at h=.2 the gain vanishes (1.005–1.02×; two optima on the grid edge);
+  - the weights at low curvature;
+  - GPT-2 test of COVER-dfc(-W) ± PP2 (preregistered in REPORT §5).
+
 ## Session 2026-11-21 (part 2) — Bayesian limits of the coverage floor; memory guard
 
 Full write-up: `swarm/bayes/REPORT.md` (exploratory M0, seeds 6000/6100, not pre-registered). Session summary PDF:

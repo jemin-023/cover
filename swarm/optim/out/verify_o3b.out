@@ -1,0 +1,6 @@
+x=0.12 trial 0: predicted +0.05835  chains mean +0.05823 ± 0.00011
+x=0.12 trial 1: predicted -0.02788  chains mean -0.02773 ± 0.00031
+x=0.12 trial 2: predicted +0.01986  chains mean +0.01998 ± 0.00013
+x=0.045 trial 0: predicted -0.13517  chains mean -0.13487 ± 0.00028
+x=0.045 trial 1: predicted -0.07242  chains mean -0.07212 ± 0.00034
+x=0.045 trial 2: predicted -0.10929  chains mean -0.10910 ± 0.00018

@@ -9,7 +9,7 @@
 | `bayes/REPORT.md` | Can a Bayesian server beat the coverage floor? (Theorem A0, the cases where the floor can drop, pooled τ̂², Prop W weights) |
 | `bayes/bsim.py` | qsim generalised to D coordinates per block, plus the Bayesian rules; `checks_*.py` / `*.out` are its checks |
 | `bayes/exp1.py`, `exp1_*.out`, `diag_*` | Tuned-arm experiments and diagnostics behind the Bayes report |
-| `optim/` | Optimizer design for COVER (in progress) |
+| `optim/` | Optimizer fitted to COVER: EB-DFC-W + polynomial iterate averaging (PP2), theorems O1–O9, fresh-seed confirmation (see `optim/README.md`) |
 | `PROGRESS_LOG.md` | Chronological log of the research rounds |
 
 Run any simulator through the memory guard, for example:

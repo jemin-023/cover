@@ -13,7 +13,7 @@ Problem: Theme 1 / Problem 1 (`00_problem/problem_statement.md`). The goal is fe
 ## Start here
 | Read | What it is |
 |---|---|
-| `updates/2026-11-21_session_update.pdf` | **Latest update** (3 pages): math recheck, tilt theorem T1, EB-DFC, Bayesian limits, with derivations |
+| `updates/2026-11-21_session_update.pdf` | **Latest update** (4 pages): math recheck, tilt theorem T1, EB-DFC, Bayesian limits, COVER-fitted optimizer, with derivations |
 | `SUBMISSION.md` | Round-1 hand-over: method, R2/R3/R4 numbers, theorems, results, limitations, how to reproduce |
 | `ROUND1/COVER_Round1_Submission_v4.pdf`, `Trust_the_Gradient/` | Submitted Round-1 papers (full and 2-page) |
 | `WORKLOG.md` | Lab notebook, newest first: what worked and what didn't, with every number |
@@ -34,7 +34,10 @@ Problem: Theme 1 / Problem 1 (`00_problem/problem_statement.md`). The goal is fe
     0.38 / 0.75 / 0.57× COVER in worlds X / H / S1.
 - **GPT-2 (LM2, world X):** COVER beats the baseline by −0.116 nats, 9/10 seeds, p = .013. S1 and H get worse.
 - **Not yet done:** EB-DFC on GPT-2; Flower wiring.
-- **In progress:** an optimizer designed for COVER (`swarm/optim/`).
+- **Optimizer** (`swarm/optim/REPORT.md`): EB-DFC with Prop-W weights, plus polynomial iterate averaging (PP2) at
+  deployment.
+  - It passed a preregistered fresh-seed test: 0.35 / 0.68 / 0.49× COVER in X / H / S1, with IID non-regret.
+  - A proven sample floor (O4) shows the remaining headroom is under 1.7×.
 
 All simulator (M0) results are exploratory unless marked pre-registered.
 

@@ -1,0 +1,9 @@
+t0= 1: kappa formula 1.8668  MC 1.8695
+t0= 3: kappa formula 1.6655  MC 1.6680
+t0=15: kappa formula 1.2235  MC 1.2241
+t0=30: kappa formula 1.0000  MC 1.0000
+polynomial weights w_s = s^p on s=1..t: bias inflation kappa_p vs continuum 2(p+1)/(2p+1); noise window fraction vs (2p+1)/(p+1)^2
+p=0: kappa MC 1.870  continuum 2.000 | noise fraction 1.000  continuum 1.000
+p=2: kappa MC 1.182  continuum 1.200 | noise fraction 0.565  continuum 0.556
+p=4: kappa MC 1.094  continuum 1.111 | noise fraction 0.367  continuum 0.360
+p=8: kappa MC 1.044  continuum 1.059 | noise fraction 0.215  continuum 0.210

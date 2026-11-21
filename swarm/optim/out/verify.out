@@ -1,0 +1,41 @@
+== V1 (Prop O2) variance of the de-filtered local-run report vs sigma^2/n_eff, n_eff=(sum u^i)^2/sum u^2i
+  x=0.045 a= 1  mean 0.4221 (target 0.4200)  var 1.00045  1/neff 1.00000  ratio 1.0004
+  x=0.045 a= 2  mean 0.4197 (target 0.4200)  var 0.50040  1/neff 0.50026  ratio 1.0003
+  x=0.045 a= 3  mean 0.4196 (target 0.4200)  var 0.33326  1/neff 0.33380  ratio 0.9984
+  x=0.045 a=10  mean 0.4194 (target 0.4200)  var 0.10152  1/neff 0.10174  ratio 0.9978
+  x=0.045 a=40  mean 0.4198 (target 0.4200)  var 0.03175  1/neff 0.03169  ratio 1.0018
+  x=0.120 a= 1  mean 0.4200 (target 0.4200)  var 1.00021  1/neff 1.00000  ratio 1.0002
+  x=0.120 a= 2  mean 0.4196 (target 0.4200)  var 0.50187  1/neff 0.50204  ratio 0.9997
+  x=0.120 a= 3  mean 0.4200 (target 0.4200)  var 0.33731  1/neff 0.33695  ratio 1.0011
+  x=0.120 a=10  mean 0.4200 (target 0.4200)  var 0.11297  1/neff 0.11311  ratio 0.9988
+  x=0.120 a=40  mean 0.4200 (target 0.4200)  var 0.06479  1/neff 0.06460  ratio 1.0029
+  x=0.600 a= 1  mean 0.4206 (target 0.4200)  var 1.00098  1/neff 1.00000  ratio 1.0010
+  x=0.600 a= 2  mean 0.4219 (target 0.4200)  var 0.59389  1/neff 0.59184  ratio 1.0035
+  x=0.600 a= 3  mean 0.4188 (target 0.4200)  var 0.48882  1/neff 0.48718  ratio 1.0034
+  x=0.600 a=10  mean 0.4192 (target 0.4200)  var 0.43030  1/neff 0.42866  ratio 1.0038
+  x=0.600 a=40  mean 0.4205 (target 0.4200)  var 0.42864  1/neff 0.42857  ratio 1.0002
+== V2 (Cor O2b) worst efficiency of sample weights a_k over step sets, vs 8/9
+  worst efficiency 0.9161  (bound 8/9 = 0.8889)
+== V3 (Prop O3) mean fixed point under frozen correction errors: h(theta-theta*) = sum (nu~-pi) eps
+  2c   x=0.3: predicted h e* = -0.02268   long-run mean of literal chain = -0.02268   nu~-pi = [-0.041  0.041]
+  gpt2 x=0.045: predicted h e* = +0.10847   long-run mean of literal chain = +0.10840   nu~-pi = [-0.005  0.041  0.051 -0.017 -0.071]
+  gpt2 x=0.12: predicted h e* = +0.00551   long-run mean of literal chain = +0.00428   nu~-pi = [-0.079 -0.002  0.062  0.042 -0.022]
+== V5 (Lemma O5) pathwise averaging identity sum G_s e_s = -sum zeta_s - B (random gains, heavy ball)
+  beta=0.0: residual -2.22e-16
+  beta=0.5: residual 1.67e-16
+  beta=0.8: residual 3.05e-16
+== V6 (Prop O6) heavy-ball horizon R_HB = (1-b)(2(1+b)-G)/(G(1+b)): stationary var = (q/G^2)/R_HB
+  G=0.043 b=0.5: MC var 23.952  predicted 23.594
+  G=0.3 b=0.0: MC var 1.924  predicted 1.961
+  G=0.1 b=0.8: MC var 25.887  predicted 25.714
+  G=1.0 b=0.0: MC var 0.981  predicted 1.000
+== V7 (Lemma O9) E[clip(s+n)] = kappa s, kappa>0, for spherically symmetric n and a fixed cap c
+  dim= 1 c=0.3: kappa = 0.2195   max |perp| = 0.0000
+  dim= 1 c=1.0: kappa = 0.6463   max |perp| = 0.0000
+  dim= 1 c=3.0: kappa = 0.9944   max |perp| = 0.0000
+  dim= 3 c=0.3: kappa = 0.1517   max |perp| = 0.0004
+  dim= 3 c=1.0: kappa = 0.4994   max |perp| = 0.0012
+  dim= 3 c=3.0: kappa = 0.9857   max |perp| = 0.0013
+  dim=30 c=0.3: kappa = 0.0541   max |perp| = 0.0002
+  dim=30 c=1.0: kappa = 0.1794   max |perp| = 0.0006
+  dim=30 c=3.0: kappa = 0.5379   max |perp| = 0.0015

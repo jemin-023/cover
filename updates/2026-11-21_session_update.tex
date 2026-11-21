@@ -11,7 +11,7 @@
 \newtheorem*{thm}{Theorem}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\tr}{\operatorname{tr}}
-\title{\vspace{-1.2cm}COVER session update --- 2026-11-21\\[2pt]\large Math recheck, step-heterogeneity tilt, EB-DFC, Bayesian limits}
+\title{\vspace{-1.2cm}COVER session update --- 2026-11-21\\[2pt]\large Math recheck, step-heterogeneity tilt, EB-DFC, Bayesian limits, COVER-fitted optimizer}
 \date{}
 \begin{document}
 \maketitle
@@ -29,7 +29,7 @@
   \item Bias-aware weights (Prop W) beat COVER in all 9 simulated worlds (\S4).
   \end{itemize}
 \item \textbf{Infrastructure.} \texttt{tools/memguard.sh} runs each job in a memory-capped scope (5\,GB, swap off), so experiments cannot crash the laptop.
-\item \textbf{Running now:} an optimizer-design agent, now allowed to run simulations under the memory guard (\texttt{swarm/optim/}). Results will follow in a later update.
+\item \textbf{Optimizer for COVER} (agent; \texttt{swarm/optim/REPORT.md}). No new step rule gives a large factor: a proven sample floor (O4) shows EB-DFC is already within $1.8$--$2.9\times$ of the best possible. The winner is a \emph{deployment} rule, polynomial iterate averaging (PP2). It passed a preregistered fresh-seed test: $0.35/0.68/0.49\times$ COVER in X/H/S1, and IID non-regret holds (\S5).
 \end{enumerate}
 All numbers come from the literal Monte Carlo simulator (M0: quadratic losses, GPT-2 constants). Each arm is tuned on the same $(\eta_s,\beta)$ grid. Exploratory, not pre-registered, \emph{not yet validated on GPT-2}.
 
@@ -203,20 +203,80 @@ Kalman memory, BMA/HB hyperpriors and the allocation gate gave no gain.
 \item In S1 the 40-step client gets $43\%$ of the weight, which needs checking against the ``no device dominates'' rule.
 \end{itemize}
 
-\section*{5. Open items and next steps}
-\begin{enumerate}
-\item \textbf{Optimizer agent (running).} Its goals:
+\section*{5. A COVER-fitted optimizer: EB-DFC-W + polynomial averaging (PP2)}
+Agent report in \texttt{swarm/optim/REPORT.md}; proofs O1--O9 in \texttt{swarm/optim/theory.md}. Proofs are self-checked: special cases plus numerical checks, no external referee. The coordinator re-derived O2, O5c and O6 below.
+
+\textbf{The optimizer.} Train exactly as EB-DFC with Prop-W weights and a heavy-ball server, re-tuned: the optimum moves to $\beta=0$, $\eta_s\approx0.5$. \emph{Deploy and evaluate} the averaged iterate
+\[
+\bar\theta_t=\frac{\sum_{s\le t}\eta_s(s+1)^2\,\theta_s}{\sum_{s\le t}\eta_s(s+1)^2}.
+\]
+Training continues from $\theta_t$. Cost: one adapter-sized server buffer; no client cost, no extra payload. With FFA-LoRA ($A$ frozen), averaging $B$ is exactly averaging $\Delta W=BA$.
+
+\textbf{O4 (sample floor).} No algorithm with COVER's per-client query counts can do better than X $.00298$, H $.00273$, S1 $.00131$ in this model. An oracle-Bayes Monte Carlo gives $.00311/.00281/.00131\ge$ the closed form. EB-DFC sits at $1.8$--$2.9\times$ the floor, so the remaining headroom is variance, not bias.
+
+\textbf{O5 (averaging identity).} For heavy ball with random gains $G_s$ under exact DFC, pathwise $\sum_sG_se_s=-\sum_s\zeta_s-B$ (checked to $3\times10^{-16}$). So the averaged iterate's noise does not depend on $(\eta_s,\beta)$. This is why averaging moves the tuned optimum to large $\eta_s$ and $\beta=0$.
+
+\textbf{O5b/O5c (why polynomial weights, re-derived).}
+\begin{itemize}
+\item EB-DFC's fixed point drifts as the offset memory sharpens: the memory error after $s$ rounds has standard deviation $\propto s^{-1/2}$.
+\item With weights $w(s)=s^p$ on $[0,t]$, the averaged bias relative to the final bias is
+\[
+\frac{\int_0^t s^{p}\,s^{-1/2}\,ds\big/\!\int_0^t s^{p}\,ds}{t^{-1/2}}=\frac{p+1}{p+\tfrac12}=\frac{2(p+1)}{2p+1}.
+\]
+\item The variance of the averaged iid noise is $\frac{\int w^2}{(\int w)^2}=\frac{(p+1)^2}{(2p+1)t}$, i.e.\ an effective window $\frac{2p+1}{(p+1)^2}\,t$.
+\item Uniform averaging ($p=0$) doubles the drifting bias, which is why it \emph{hurt} EB-DFC in X by $6$--$14\%$. With $p=2$ the bias factor is $1.2$ and $56\%$ of the noise window is kept.
+\end{itemize}
+
+\textbf{O6 (where Prop W's horizon comes from, re-derived).} The heavy-ball stationary variance (Prop 7.5) with $G=\alpha h$ is $\frac{\sigma^2}{h^2}\cdot\frac{G(1+\beta)}{(1-\beta)(2(1+\beta)-G)}$. So the effective number of rounds averaged is
+\[
+R_{\rm HB}=\frac{(1-\beta)(2(1+\beta)-G)}{G(1+\beta)},\qquad \beta=0:\ R=\frac{2-G}{G}.
+\]
+Prop W's $s^2/(a_kR)$ is the per-client noise over that window. This explains why $R=10$ fits at $h=.6$ and fails at $h=.2$.
+
+\textbf{Other results.}
+\begin{itemize}
+\item \textbf{O2:} a de-filtered $a$-step report has $n_{\rm eff}=\frac{(\sum u^i)^2}{\sum u^{2i}}=\frac{(2-x)(1-u^a)}{x(1+u^a)}$, with $u=1-x$ (Kish's effective sample size).
+\item \textbf{O2b:} COVER's $\pi$ weights are only $0.22$ noise-efficient.
+\item \textbf{O3 (gauge identity):} the correction-error bias is $\sum_i\frac{1}{2h_i}\sum_k(\tilde\nu_k-\pi_k)^2m_k$. It contains T1b and T2 as special cases.
+\item \textbf{O9:} a leave-current-out rolling clip binds for any number of reporters and is fixed-point-neutral under DFC. This fixes the $2\times$-median flaw from \S1.
+\end{itemize}
+
+\textbf{Refuted.}
+\begin{itemize}
+\item \textbf{O7:} no per-client local learning rate or local momentum can equalise the filters on an interval when step counts differ, so it cannot remove the tilt.
+\item \textbf{O8:} server-side un-filtering on its own is $1.88\times$ \emph{worse} than COVER in X.
+\end{itemize}
+
+\textbf{Fresh-seed confirmation} (seeds 7100/7101, decision rule written before the run; $\E[F_\pi-F^\star]$, each arm and mode tuned on the same 60-point grid):
+
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+world & COVER & COVER+PP2 & EB-DFC (pooled) & EB-DFC+PP2 & incumbent (Prop W) & \textbf{incumbent+PP2}\\ \midrule
+X, $h=.6$ & .01430 & .01359 & .00541 & .00504 & .00521 & \textbf{.00500} (0.96)\\
+H, $h=.6$ & .00628 & .00568 & .00489 & .00447 & .00456 & \textbf{.00429} (0.94)\\
+S1, $h=.6$ & .00392 & .00344 & .00401 & .00353 & .00217 & \textbf{.00191} (0.88)\\
+X, $h=.2$ & .05045 & .04967 & .01551 & .01519 & .01703 & .01735 (1.02)\\
+H, $h=.2$ & .01665 & .01687 & .01270 & .01257 & .01429 & .01436 (1.01)\\
+S1, $h=.2$ & .00716 & .00720 & .00784 & .00787 & .00666 & .00616 (0.93)\\ \bottomrule
+\end{tabular}
+
+\begin{itemize}
+\item Ratios in parentheses are against the incumbent without averaging. Both preregistered candidates pass.
+\item Against tuned COVER: $0.35/0.68/0.49\times$. IID non-regret holds ($0.49$ at $h=.6$, $0.86$ at $h=.2$).
+\item \textbf{Caveats:}
   \begin{itemize}
-  \item a principled horizon $R$ (e.g.\ $R\propto1/(\alpha_{\rm eff}h)$);
-  \item a curvature-adaptive server step that un-tilts T1;
-  \item an exact finite-$T$ momentum schedule and tail averaging;
-  \item per-client local learning rates that equalise $s_k\varphi(\eta_kh)$;
-  \item a stable replacement for the $2\times$-median clip.
+  \item At $h=.2$ the gain vanishes ($1.005$--$1.02\times$), and two optima sit on the $\eta_s$ grid edge.
+  \item The incumbent's weights still lose to $\pi$-weight EB-DFC at low curvature (a weights problem, not an averaging problem).
+  \item Everything here is M0.
   \end{itemize}
-  Development uses seeds 7000+, confirmation fresh seeds 7100+.
-\item \textbf{GPT-2 validation} of EB-DFC with pooled $\hat\tau^2$ (\texttt{COVER-dfc} arm, $\approx$60 lines in \texttt{fedlora.py}), on GPU, under the memory guard.
+\end{itemize}
+
+\section*{6. Open items and next steps}
+\begin{enumerate}
+\item \textbf{GPT-2 validation} (preregistered): arms COVER-clip, COVER-dfc and COVER-dfc-W, each plain and with PP2; worlds X/H/S1; fresh seeds $\ge200$. Pass if dfc-W-PP2 beats dfc-W by $\ge0.5$ paired SE in 2 of 3 worlds and is never worse by more than 1 SE. About 60 lines for DFC plus 10 for PP2 in \texttt{fedlora.py}.
+\item \textbf{Remaining simulator tests:} multi-curvature blocks; a rerun at $h=.2$ with $\eta_s$ up to 3; clip neutrality; a curvature-free estimate of $R_{\rm HB}$.
 \item \textbf{Unmeasured on GPT-2:} the curvature $h$, which decides which tilt dominates, and the offset persistence $\rho$.
 \item \textbf{Prior-art check} before calling anything novel: SCAFFOLD/FedLin/Scaffnew, FedNova/FedExP, and random-effects meta-analysis weights.
 \end{enumerate}
-\textbf{Files:} \texttt{02\_math/08\_consistency\_and\_DFC.md}, \texttt{swarm/bayes/REPORT.md}, \texttt{swarm/conductor2/qsim.py}, \texttt{tools/memguard.sh}.
+\textbf{Files:}\\ \texttt{02\_math/08\_consistency\_and\_DFC.md}, \texttt{swarm/bayes/REPORT.md}, \texttt{swarm/optim/REPORT.md},\\ \texttt{swarm/conductor2/qsim.py}, \texttt{tools/memguard.sh}.
 \end{document}
