@@ -1,0 +1,12 @@
+== check_W
+[OK ] Prop W closed-form weights = numerical optimum (trial 0, max |dw|): 1 vs 1 (rel tol 1e-05)
+[OK ] Prop W closed-form weights = numerical optimum (trial 1, max |dw|): 1 vs 1 (rel tol 1e-05)
+[OK ] Prop W closed-form weights = numerical optimum (trial 2, max |dw|): 1 vs 1 (rel tol 1e-05)
+[OK ] Prop W limit rho2=1e-09: 1 vs 1 (rel tol 1e-06)
+[OK ] Prop W limit rho2=1e+09: 1 vs 1 (rel tol 1e-06)
+== check_B1
+[OK ] Prop B1 Kalman posterior mean == EB-DFC (gain 1/n, plug-in lambda), max diff: 1 vs 1 (rel tol 1e-10)
+[OK ] Prop B1 Kalman posterior variance == lambda * s2/n: 0.065217 vs 0.065217 (rel tol 1e-10)
+[OK ] Prop B1 steady-state Kalman gain with q = g^2 s2/(1-g) equals g: 0.05 vs 0.05 (rel tol 1e-08)
+
+8/8 checks passed

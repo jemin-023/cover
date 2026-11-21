@@ -1,0 +1,8 @@
+X  h=0.6 hhet=0: RE chosen in 0.00 of worlds; tau2_hat 10/50/90% [0.7114 0.9259 1.2108]  true tau2_low 0.9746
+H  h=0.6 hhet=0: RE chosen in 0.01 of worlds; tau2_hat 10/50/90% [0.1361 0.2259 0.3223]  true tau2_low 0.2223
+S1 h=0.6 hhet=0: RE chosen in 0.88 of worlds; tau2_hat 10/50/90% [-0.0217  0.0248  0.0767]  true tau2_low 0.0126
+S1 h=0.2 hhet=0: RE chosen in 0.88 of worlds; tau2_hat 10/50/90% [-0.0217  0.0248  0.0767]  true tau2_low 0.0126
+S1 h=0.6 hhet=0.7: RE chosen in 0.16 of worlds; tau2_hat 10/50/90% [0.0506 0.1458 0.3009]  true tau2_low 0.0126
+H  h=0.6 hhet=0.7: RE chosen in 0.00 of worlds; tau2_hat 10/50/90% [0.3513 0.5816 0.9293]  true tau2_low 0.2223
+X  h=0.2 hhet=0: RE chosen in 0.00 of worlds; tau2_hat 10/50/90% [0.7114 0.9259 1.2108]  true tau2_low 0.9746
+H  h=0.2 hhet=0: RE chosen in 0.01 of worlds; tau2_hat 10/50/90% [0.1361 0.2259 0.3223]  true tau2_low 0.2223

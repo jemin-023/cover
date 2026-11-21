@@ -1,0 +1,57 @@
+== check_L0
+[OK ] L0 misspecified posterior mean risk = floor + E(0.3Y)^2: 0.45083 vs 0.45 (rel tol 0.01)
+[OK ] L0 correct posterior mean attains the floor: 0.35997 vs 0.36 (rel tol 0.01)
+== check_L0c
+[OK ] L0c linear (Schur) floor = Var z = 1 + se2: 1.1067 vs 1.1 (rel tol 0.01)
+[OK ] L0c nonlinear posterior mean risk = se2: 0.09997 vs 0.1 (rel tol 0.02)
+[OK ] L0c scale coupling: rich nonlinear predictor residual = Var z (no gain): 1.0008 vs 1.0008 (rel tol 0.01)
+== check_L2
+[OK ] L2 hierarchical floor, n_d=0 strong clients in the weak client's domain: 3.1122 vs 3.1132 (rel tol 0.02)
+[OK ] L2 hierarchical floor, n_d=1 strong clients in the weak client's domain: 1.9182 vs 1.9175 (rel tol 0.02)
+[OK ] L2 hierarchical floor, n_d=3 strong clients in the weak client's domain: 1.6007 vs 1.5986 (rel tol 0.02)
+[OK ] L2 hierarchical floor, n_d=10 strong clients in the weak client's domain: 1.4323 vs 1.4325 (rel tol 0.02)
+[OK ] L2 n_d -> inf limit equals the within-domain Schur complement: 1.3353 vs 1.3353 (rel tol 0.0001)
+      (prior tr 3.6225; unseen r = 0.859; within r = 0.369)
+== check_L3
+[OK ] L3 AR(1) posterior var, Delta=1: 0.32366 vs 0.325 (rel tol 0.02)
+[OK ] L3 AR(1) posterior var, Delta=5: 0.71064 vs 0.70943 (rel tol 0.02)
+[OK ] L3 AR(1) posterior var, Delta=20: 0.99195 vs 0.98768 (rel tol 0.02)
+== check_L4
+      L4 deep linear:  1 top queries, W1 varies -> relative unexplained part of the lower-gradient map 7.43e-01
+      L4 deep linear:  3 top queries, W1 fixed  -> relative unexplained part of the lower-gradient map 7.13e-01
+      L4 deep linear: 12 top queries, W1 fixed  -> relative unexplained part of the lower-gradient map 7.13e-01
+      L4 deep linear:  3 top queries, W1 varies -> relative unexplained part of the lower-gradient map 3.25e-01
+      L4 deep linear: 12 top queries, W1 varies -> relative unexplained part of the lower-gradient map 2.28e-15
+[OK ] L4 exact recovery of a client's lower gradient from 12 top-only queries (error): 1 vs 1 (rel tol 1e-08)
+      L4 FFA-LoRA rank 1:  5 top-B queries -> unexplained part of lower-B gradient map 1.51e-15
+      L4 FFA-LoRA rank 1: 40 top-B queries -> unexplained part of lower-B gradient map 1.22e-15
+== check_L5
+      L5 label shift: residual ratio r = E|g_low - M_b p_hat|^2 / Var(g_low) = 0.0006
+      L5 covariate shift: residual ratio r = E|g_low - M_b p_hat|^2 / Var(g_low) = 0.6926
+== check_L7
+[OK ] L7 Bayes risk of Pi_out*mu with N(0,s0^2) prior: 0.031968 vs 0.032 (rel tol 0.02)
+[OK ] L7 flat-prior / minimax risk Pi_out^2 tau2/n: 0.053317 vs 0.053333 (rel tol 0.02)
+      L7 risk of the Bayes rule at mu = 3: 0.2496 > minimax 0.0533
+== check_N
+      N: residual risk / oracle risk (oracle = tau2 V/(tau2+V)); at tau2 = 0 absolute risk (oracle 0)
+      D   tau2/V         zero         one      DL(08) DL-unbiased         JS+          HB         BMA
+        1   0.00       0.0000      0.9993      0.0818      0.1348      0.3669      0.1598      0.0534   (absolute)
+        1   0.10        1.088      11.043       1.875       2.403       4.716       2.316       1.414
+        1   0.30        1.294       4.279       1.365       1.502       2.203       1.286       1.139
+        1   1.00        1.985       1.988       1.279       1.259       1.387       1.072       1.217
+        1   3.00        3.985       1.333       1.229       1.164       1.142       1.129       1.304
+        1  10.00       10.993       1.099       1.117       1.075       1.045       1.126       1.187
+       16   0.00       0.0000      1.0003      0.0010      0.0133      0.0173      0.0232      0.0045   (absolute)
+       16   0.10        1.099      11.029       1.088       1.164       1.199       1.143       1.080
+       16   0.30        1.298       4.327       1.166       1.085       1.089       1.045       1.110
+       16   1.00        2.000       2.002       1.111       1.032       1.032       1.033       1.045
+       16   3.00        4.000       1.334       1.039       1.012       1.011       1.013       1.013
+       16  10.00       11.002       1.099       1.011       1.003       1.002       1.003       1.003
+      256   0.00       0.0000      1.0000      0.0000      0.0009      0.0010      0.0019      0.0002   (absolute)
+      256   0.10        1.100      11.000       1.100       1.019       1.019       1.014       1.041
+      256   0.30        1.301       4.332       1.207       1.007       1.007       1.007       1.007
+      256   1.00        2.000       2.000       1.065       1.002       1.002       1.002       1.002
+      256   3.00        4.002       1.333       1.022       1.001       1.001       1.001       1.001
+      256  10.00       11.001       1.100       1.006       1.000       1.000       1.000       1.000
+
+24/24 checks passed

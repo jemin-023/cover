@@ -1,0 +1,4 @@
+S1 top: true MSE of memory per client [0.0005  0.00048 0.00054 0.00075 0.00118]  tracked V [0.00052 0.00055 0.0006  0.00086 0.00128]  tau2 0.0001
+S1 low: true MSE of memory per client [0.02734 0.02955 0.03177 0.04029 0.05825]  tracked V [0.02877 0.03049 0.03335 0.04779 0.07111]  tau2 0.0126
+X top: true MSE of memory per client [0.00045 0.00043 0.00047 0.00067 0.00106]  tracked V [0.00046 0.00049 0.00053 0.00076 0.00114]  tau2 0.0385
+X low: true MSE of memory per client [0.02737 0.02958 0.03174 0.04036 0.05853]  tracked V [0.02877 0.03049 0.03335 0.04779 0.07111]  tau2 0.9746

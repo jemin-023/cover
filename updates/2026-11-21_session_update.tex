@@ -1,0 +1,222 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.4cm,top=1.2cm,bottom=1.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[small,compact]{titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\newtheorem*{thm}{Theorem}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{\vspace{-1.2cm}COVER session update --- 2026-11-21\\[2pt]\large Math recheck, step-heterogeneity tilt, EB-DFC, Bayesian limits}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.4cm}
+
+\section*{0. What happened this session}
+\begin{enumerate}
+\item \textbf{Recheck of the Round-1 math.} Most claims hold. Two are wrong as written (R4's channel-removal claim, and the $2\times$-median clip). Details: \S1.
+\item \textbf{New Theorem T1: exact fixed point of COVER.} COVER does \emph{not} converge to $\arg\min F_\pi$. Its limit weights client $k$ by $\nu_k\bar\varphi_k(\eta h)$, i.e.\ a participation tilt times a step-heterogeneity tilt. In world X this tilt is $\approx 2/3$ of tuned COVER's error (\S2).
+\item \textbf{New method EB-DFC} (COVER + empirical-Bayes drift-free control). Its fixed point is exactly $\theta^\star$ (T2), and it costs no extra client FLOPs. Error vs COVER: $0.16$--$0.78\times$ in heterogeneous worlds and $1.01$--$1.24\times$ in the IID-like world S1 (\S3).
+\item \textbf{Bayesian study} (agent; \texttt{swarm/bayes/REPORT.md}).
+  \begin{itemize}
+  \item No Bayesian server beats the coverage floor without new information (Theorem A0).
+  \item But pooling the heterogeneity estimate fixes most of EB-DFC's IID loss.
+  \item Bias-aware weights (Prop W) beat COVER in all 9 simulated worlds (\S4).
+  \end{itemize}
+\item \textbf{Infrastructure.} \texttt{tools/memguard.sh} runs each job in a memory-capped scope (5\,GB, swap off), so experiments cannot crash the laptop.
+\item \textbf{Running now:} an optimizer-design agent, now allowed to run simulations under the memory guard (\texttt{swarm/optim/}). Results will follow in a later update.
+\end{enumerate}
+All numbers come from the literal Monte Carlo simulator (M0: quadratic losses, GPT-2 constants). Each arm is tuned on the same $(\eta_s,\beta)$ grid. Exploratory, not pre-registered, \emph{not yet validated on GPT-2}.
+
+\paragraph{Setting.}
+\begin{itemize}
+\item Clients: 5, with local steps $s=(40,20,10,4,2)$, participation $p=(1,.9,.8,.6,.5)$ and crash rate $q=(0,.05,.1,.3,.3)$. The weak clients $\{3,4\}$ run $\lfloor\rho s+u\rfloor$ full-depth steps, $\rho=0.7035$.
+\item Aggregation: FedNova-uniform per block with $\tau_{\rm eff}=\sum\pi_k s_k=15.2$, then a heavy-ball server $(\eta_s,\beta)$.
+\item Training: local learning rate $0.2/(1+t/20)$, $T=40$ rounds.
+\item Metric: mean of $\E[F_\pi-F^\star]$ at $t=25,30,35,40$.
+\end{itemize}
+
+\section*{1. Recheck of the submitted math}
+\begin{tabular}{@{}p{6.2cm}p{10.6cm}@{}}
+\toprule
+Claim & Verdict \\ \midrule
+Thm 1(a) floor $D_b\tau_b^2\sum_{\rm Out}\pi_k^2$; 1(b) Gaussian $+D_b\tau_b^2\Pi_{\rm out}^2/n_b$ & Correct. Re-derived; 1(b) needs Gaussianity and is minimax, not Bayes. \\
+Thm 2 (floor through training) & Correct under block-separability and exogenous history. Separability fails on GPT-2 X (D2). \\
+Prop 3 crossover $R^\star$; Prop 7.5 heavy-ball variance & Algebra correct. Prop 3 omits COVER's own fixed-point bias (T1). \\
+R4: ``uniform $\pi$ + step normalisation remove the data and step channels'' & \textbf{Wrong at the fixed point.} By T1, $\omega$ ranges from $(.30,.26,.22,.14,.09)$ to $(.12,.20,.26,.24,.18)$ against a target of $.20$ each. \\
+R4: ``clip at $2\times$ median caps any device'' & \textbf{Wrong for $\le2$ reporters.} The median is then the mean, so $2\cdot\mathrm{med}\ge\max$ and the clip never binds. \\
+Payload 1.47\,MB; lower/top heterogeneity $\approx5\times$ & Correct ($368{,}640\times4$\,B; ratio $5.05\times$). \\ \bottomrule
+\end{tabular}
+
+\section*{2. Theorem T1 --- the step-heterogeneity tilt}
+\textbf{Assumptions.}
+\begin{itemize}
+\item (A1) $F_k(\theta)=\tfrac12(\theta-\theta_k)^\top H(\theta-\theta_k)$ with a common $H\succ0$, eigenpairs $(h_i,u_i)$.
+\item (A2) Local SGD at rate $\eta$, $0<\eta h_i<2$, with zero-mean noise.
+\item (A3) Step counts $a_k$ independent across clients and rounds; client $k$ reports iff $a_k>0$.
+\item (A4) Server: $g=\tau_{\rm eff}\sum_{k\in R}\frac{\pi_k}{\pi(R)}y_k$ with $y_k=(\theta-x_k^{\rm end})/(\eta a_k)$, then heavy ball.
+\end{itemize}
+
+\begin{thm}[T1]
+Let $\varphi_a(x)=\dfrac{1-(1-x)^a}{a x}$, $\bar\varphi_k(x)=\E[\varphi_{a_k}(x)\mid a_k>0]$ and $\nu_k=\E\big[1\{k\in R\}\pi_k/\pi(R)\big]$. The mean iterate converges to $\theta^\circ$ with
+\[
+u_i^\top\theta^\circ=\sum_k\omega_k(h_i)\,u_i^\top\theta_k,\qquad
+\omega_k(h)=\frac{\nu_k\bar\varphi_k(\eta h)}{\sum_j\nu_j\bar\varphi_j(\eta h)} .
+\]
+\end{thm}
+\textit{Proof.}
+\begin{enumerate}
+\item Unroll the local recursion $e_{j+1}=(I-\eta H)e_j-\eta\xi_j$ with $e=x-\theta_k$:
+\[
+\theta-x^{\rm end}=(I-(I-\eta H)^{a})(\theta-\theta_k)+\text{noise}=\eta a\,\varphi_a(\eta H)H(\theta-\theta_k)+\text{noise}.
+\]
+So $y_k=\varphi_{a_k}(\eta H)H(\theta-\theta_k)+\text{noise}$.
+\item The weight $\pi_k/\pi(R)$ depends only on the reporter set. Given $k\in R$, the law of $a_k$ is independent of the other clients' indicators. Hence $\E[1\{k\in R\}\frac{\pi_k}{\pi(R)}\varphi_{a_k}(\eta H)]=\nu_k\bar\varphi_k(\eta H)$.
+\item The round map is affine in $\theta$ with $\theta$-independent coefficients, so $\E\theta_t$ follows the mean recursion exactly. Momentum does not move its fixed point, which solves $\sum_k\nu_k\bar\varphi_k(\eta H)H(\theta-\theta_k)=0$.
+\item All of these matrices are functions of $H$, hence diagonal in the basis $(u_i)$. $\square$
+\end{enumerate}
+
+\textbf{Corollaries.}
+\begin{itemize}
+\item \textbf{T1a.} As $\eta h\to0$, $\omega\to\nu=(.298,.256,.217,.136,.093)$: the participation tilt. For $a\eta h\gg1$, $\varphi_a\approx1/(a\eta h)$, so strong clients are \emph{down}-weighted.
+\item \textbf{T1b.} If $\theta_k=c+o_k$ with iid $o_k$ of covariance $\mathrm{diag}(\tau_i^2/h_i^2)$, then $\E[F_\pi(\theta^\circ)-F^\star]=\sum_i\frac{\tau_i^2}{2h_i}\|\omega(h_i)-\pi\|^2$. Proof: $\theta^\circ-\theta^\star=\sum_k(\omega_k-\pi_k)o_k$, and the $o_k$ are independent.
+\item \textbf{T1c.} No per-client scalar reweighting $c_k$ fixes this. Equality $\omega=\pi$ at two curvatures would force $\bar\varphi_k(x_1)/\bar\varphi_k(x_2)$ to be the same for every $k$, but $\varphi_1\equiv1$ while $\varphi_{40}$ is strictly decreasing.
+\end{itemize}
+
+\textbf{Check} (fixed world, chain mean, constant learning rate). Predicted vs Monte Carlo:
+\begin{itemize}
+\item COVER: $0.00653/0.00649$ ($\eta=.02$), $0.01935/0.01896$ ($.08$), $0.01295/0.01260$ ($.2$);
+\item top-only: $0.1844/0.1809$.
+\end{itemize}
+
+\textbf{Error decomposition, world X} (each variant re-tuned):
+\begin{itemize}
+\item COVER: $0.0149$; without gradient noise: $0.0115$; also with full participation: $0.0106$.
+\item With noise and dropout removed and only the step counts left unequal: $0.0096$. With equal step counts: $0.0000$.
+\end{itemize}
+So step heterogeneity is the dominant error term.
+
+\section*{3. EB-DFC: drift-free control with empirical-Bayes shrinkage}
+\textbf{Rule.} Client $k$ runs SGD with $g_k(x)-v_k$, where $v_k$ is sent by the server.
+
+\textbf{T2 (exactness).} Take $v_k=\delta_k-\sum_j\pi_j\delta_j$ with $\delta_k=H(\theta_{\rm ref}-\theta_k)$. Then $v_k=H(\sum_j\pi_j\theta_j-\theta_k)$, so $g_k-v_k=H(x-\theta^\star)=\nabla F_\pi$. By T1 step 1, $\E[g\mid\theta]=\tau_{\rm eff}MH(\theta-\theta^\star)$ with $M\succ0$. So the unique fixed point is $\theta^\star$ for \emph{any} step law, participation law or weights. $\square$
+
+\textbf{Related results.}
+\begin{itemize}
+\item \textbf{T2$'$.} For general smooth $F_k$, a converged correction makes any stationary point of $F_\pi$ a fixed point. This is SCAFFOLD's property.
+\item \textbf{T2a (drift-free offsets).} Use the \emph{first} local minibatch gradient $z_k$, taken at $\theta_t$, which is free. Then $\E[z_k-z_j\mid\theta_t]=H(\theta_j-\theta_k)$ does not depend on $\theta_t$, so the memory has no staleness bias. By contrast, path-average memories drift as $(\varphi_{a_k}-\varphi_{a_j})(\eta H)H\theta$. This is why KOMA, P\&P and FedVARP-style memory failed.
+\item \textbf{T3 (shrinkage).} Write $\hat\delta_k=\delta_k+\varepsilon_k$ with $\mathrm{Var}\,\varepsilon_k=V_k$. The residual $\delta_k-\lambda\hat\delta_k$ has second moment $(1-\lambda)^2\tau^2+\lambda^2V_k$. It is minimised at $\lambda_k^\ast=\tau^2/(\tau^2+V_k)$, where it equals $\tau^2V_k/(\tau^2+V_k)\le\min(\tau^2,V_k)$. So the rule is never worse than no correction (COVER) or full correction (SCAFFOLD).
+\item \textbf{T4.} Under exact correction the fixed point does not depend on the weights, so the weights can be chosen for variance alone.
+\end{itemize}
+
+\textbf{Server state.}
+\begin{itemize}
+\item $\hat\delta_k\leftarrow\hat\delta_k+\gamma_k(z_k-\hat c_t-\hat\delta_k)$, with $\gamma_k=\max(1/n_k,0.05)$.
+\item $V_k\leftarrow(1-\gamma_k)^2V_k+\gamma_k^2\hat\sigma^2$.
+\item $v_k=\lambda_k\hat\delta_k-\sum_j\pi_j\lambda_j\hat\delta_j$.
+\end{itemize}
+Cost: $+1$ B-sized vector downlink, $+1$ uplink when $a_k\ge2$, and $K\cdot D$ floats of server memory.
+
+\textbf{Results} ($\E[F_\pi-F^\star]$, tuned):
+
+\begin{tabular}{@{}lccc@{}}
+\toprule
+arm & X & H & S1 (IID-like)\\ \midrule
+COVER & .0144 & .0062 & .0040\\
+top-only & .0923 & .0242 & .0030\\
+SCAFFOLD (best $\lambda$) & .0074 & .0058 & .0044\\
+\textbf{EB-DFC} & \textbf{.0058} & \textbf{.0052} & .0043\\ \bottomrule
+\end{tabular}
+
+Robustness over 17 worlds, EB-DFC/COVER:
+\begin{itemize}
+\item X: $0.16$--$0.35$; H: $0.44$--$0.78$; adversarial worlds: $0.62$ and $0.93$;
+\item S1: $1.01$--$1.24$ (the IID regret).
+\end{itemize}
+On the top-only allocation EB-DFC gives only $0.0848$ in X, so coverage is still required.
+
+\section*{4. Can Bayesian inference beat the coverage floor?}
+\begin{thm}[A0: information is the only currency]
+Let $U$ be the hidden quantity and $Y$ everything the server sees. For any estimator $f$, including any posterior mean under any prior,
+\[
+\E\|U-f(Y)\|^2=\E\,\tr\mathrm{Cov}(U\mid Y)+\E\|f(Y)-\E[U\mid Y]\|^2 .
+\]
+\end{thm}
+\textit{Proof.} Write $U-f=(U-\E[U|Y])+(\E[U|Y]-f)$. The cross term has zero conditional mean given $Y$. $\square$
+
+\textbf{Consequences.}
+\begin{itemize}
+\item Our floors (7.1(a), 7.1$'$, B.1) \emph{are} the first term. A wrong prior only adds the second term.
+\item An escape requires the hidden offsets to depend in mean on something observed (A0(c): mean-independence).
+\item The agent proved each such channel:
+  \begin{itemize}
+  \item label shift: floor exactly $0$, since $g_{k,b}=M_bM_t^+g_{k,t}$;
+  \item deep linear nets: exact recovery from the trajectory;
+  \item shared domains: $\tr\,\mathrm{Schur}_t(P_n+\Sigma_\eta)$;
+  \item AR(1) persistence: $\tau^2-\rho^{2\Delta}\tau^4/(\tau^2+v)$;
+  \item a prior on $\mu$: at most $40\%$ of 7.1(b).
+  \end{itemize}
+\item None is available to GPT-2 X's weak clients: 5 clients in 5 distinct domains, and the unseen-domain residual is $\ge0.91$.
+\item No errors were found in our floor theorems. Two qualifiers: 7.1$'$ is Gaussian-only, and 7.1(b) is a minimax bound, not a Bayes bound.
+\end{itemize}
+
+\textbf{Pooled heterogeneity estimate} (derived this session).
+\begin{itemize}
+\item Model: $\hat\delta_k=c+o_k+\varepsilon_k$, $\bar\delta=\sum\pi_j\hat\delta_j$, $Q=\sum_k\pi_k(\hat\delta_k-\bar\delta)^2$.
+\item Then $\mathrm{Var}(\hat\delta_k-\bar\delta)=(1-2\pi_k)(\tau^2+V_k)+\sum_j\pi_j^2(\tau^2+V_j)$, which gives $\E Q=(1-\sum\pi^2)\tau^2+\sum\pi_k(1-\pi_k)V_k$.
+\item Unbiased estimator, pooled over a block's $D$ coordinates: $\hat\tau^2=\max\!\big(0,[Q-\sum\pi_k(1-\pi_k)V_k]/(1-\sum\pi_k^2)\big)$.
+\item 08's plug-in subtracts $\sum\pi V$ and never divides, so it is biased low.
+\item Prop N2: with pooling, the excess over the oracle is $\approx2V^2/((\tau^2+V)D(K-1))$, which is negligible at GPT-2 block sizes.
+\end{itemize}
+
+\textbf{Prop W (bias-aware precision weights).}
+\begin{itemize}
+\item Model: corrected report $=\nabla F_\pi+r_k+\xi_k$, with persistent residual variance $\rho^2$ and fresh noise $s^2/a_k$ averaged over $R$ rounds.
+\item Minimise $\rho^2\|w-\pi\|^2+\sum_kw_k^2\,s^2/(a_kR)$ subject to $\sum w=1$. The Lagrange condition $2\rho^2(w_k-\pi_k)+2w_ks^2/(a_kR)=\nu$ gives
+\[
+w_k=\frac{\pi_k\rho^2+\nu/2}{\rho^2+s^2/(a_kR)} .
+\]
+\item Limits: $\rho^2\to0$ gives sample weights; $R\to\infty$ gives $\pi$.
+\end{itemize}
+
+\textbf{Results, ratio to COVER} (D=16; replicated on fresh seeds):
+
+\begin{tabular}{@{}lccc@{}}
+\toprule
+arm & X & H & S1\\ \midrule
+EB-DFC (08 plug-in) & 0.39 & 0.80 & 1.06\\
+EB-DFC, pooled $\hat\tau^2$ & 0.38 & 0.78 & 1.01\\
+EB-DFC + Prop W ($R=10$) & \textbf{0.38} & \textbf{0.75} & \textbf{0.57}\\ \bottomrule
+\end{tabular}
+
+Kalman memory, BMA/HB hyperpriors and the allocation gate gave no gain.
+
+\textbf{Caveats on Prop W.}
+\begin{itemize}
+\item $R$ was picked from $\{3,10,30\}$ after seeing results.
+\item It loses $4$--$8\%$ to EB-DFC at low curvature ($h=0.2$).
+\item In S1 the 40-step client gets $43\%$ of the weight, which needs checking against the ``no device dominates'' rule.
+\end{itemize}
+
+\section*{5. Open items and next steps}
+\begin{enumerate}
+\item \textbf{Optimizer agent (running).} Its goals:
+  \begin{itemize}
+  \item a principled horizon $R$ (e.g.\ $R\propto1/(\alpha_{\rm eff}h)$);
+  \item a curvature-adaptive server step that un-tilts T1;
+  \item an exact finite-$T$ momentum schedule and tail averaging;
+  \item per-client local learning rates that equalise $s_k\varphi(\eta_kh)$;
+  \item a stable replacement for the $2\times$-median clip.
+  \end{itemize}
+  Development uses seeds 7000+, confirmation fresh seeds 7100+.
+\item \textbf{GPT-2 validation} of EB-DFC with pooled $\hat\tau^2$ (\texttt{COVER-dfc} arm, $\approx$60 lines in \texttt{fedlora.py}), on GPU, under the memory guard.
+\item \textbf{Unmeasured on GPT-2:} the curvature $h$, which decides which tilt dominates, and the offset persistence $\rho$.
+\item \textbf{Prior-art check} before calling anything novel: SCAFFOLD/FedLin/Scaffnew, FedNova/FedExP, and random-effects meta-analysis weights.
+\end{enumerate}
+\textbf{Files:} \texttt{02\_math/08\_consistency\_and\_DFC.md}, \texttt{swarm/bayes/REPORT.md}, \texttt{swarm/conductor2/qsim.py}, \texttt{tools/memguard.sh}.
+\end{document}

@@ -1,5 +1,21 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-21 (part 2) — Bayesian limits of the coverage floor; memory guard
+
+Full write-up: `swarm/bayes/REPORT.md` (exploratory M0, seeds 6000/6100, not pre-registered). Session summary PDF:
+`updates/2026-11-21_session_update.pdf`.
+
+- **WORKED (theory): Theorem A0.** Risk of any estimator = E tr Cov(U|Y) + ‖f − E[U|Y]‖². Our floors already are Bayes
+  risks; a prior cannot beat them without new information. Escapes (label shift, deep-linear trajectory, shared
+  domains, persistence) are proved but none applies to GPT-2 X weak clients.
+- **WORKED: pooled τ̂² in EB-DFC.** S1 regret 1.06× → 1.01× COVER (= oracle τ²). Exact unbiased weighted form:
+  τ̂² = max(0, [Q − Σπ_k(1−π_k)V_k]/(1−Σπ²)); 08's plug-in is biased low.
+- **PROMISING: Prop W bias-aware weights (R=10)** 0.38/0.75/0.57× COVER in X/H/S1, replicated on fresh seeds; caveats:
+  R hand-picked, −4–8 % vs EB-DFC at h=0.2, 43 % weight on the 40-step client in S1.
+- **DIDN'T WORK:** Kalman memory, BMA/HB hyperpriors, allocation gate — no gain.
+- **Infra:** `tools/memguard.sh` (systemd scope, 5G cap, swap off) — all laptop jobs must use it.
+- **In progress:** optimizer-design agent (`swarm/optim/`), compute allowed under memguard.
+
 ## Session 2026-11-21 — step-heterogeneity tilt (T1) and drift-free control (EB-DFC), M0 only
 
 Full write-up: `02_math/08_consistency_and_DFC.md`. Code/outputs: `swarm/conductor2/` (qsim.py literal MC, exploratory
