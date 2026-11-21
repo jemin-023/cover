@@ -1,8 +1,0 @@
-X COVER     exact(M0-lin) 0.93200  MC lin 0.93068 (ratio 0.999)  MC full-M0 0.89075 (ratio 0.956)
-X top-only  exact(M0-lin) 1.33052  MC lin 1.33301 (ratio 1.002)  MC full-M0 1.27614 (ratio 0.959)
-X PW-COVER  exact(M0-lin) 0.86743  MC lin 0.86714 (ratio 1.000)  MC full-M0 0.79459 (ratio 0.916)
-X PW-top    exact(M0-lin) 1.31309  MC lin 1.31519 (ratio 1.002)  MC full-M0 1.24483 (ratio 0.948)
-S1 COVER     exact(M0-lin) 0.39193  MC lin 0.39151 (ratio 0.999)  MC full-M0 0.40881 (ratio 1.043)
-S1 top-only  exact(M0-lin) 0.20540  MC lin 0.20470 (ratio 0.997)  MC full-M0 0.19563 (ratio 0.952)
-S1 PW-COVER  exact(M0-lin) 0.15812  MC lin 0.15780 (ratio 0.998)  MC full-M0 0.13648 (ratio 0.863)
-S1 PW-top    exact(M0-lin) 0.16690  MC lin 0.16653 (ratio 0.998)  MC full-M0 0.14413 (ratio 0.864)

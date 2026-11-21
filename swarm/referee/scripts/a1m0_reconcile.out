@@ -1,4 +1,0 @@
-lam0=3.0 sig=0.3 eta=0.0089 beta=0.9: thbar A1 0.699183 vs A2 0.699183 | var A1(d) 1.079478e-02 vs A2 1.079478e-02 | excess A1 1.111413e-02 vs A2 1.111413e-02 | N1=0.004 (P(R empty)=9.4e-15)
-lam0=0.3 sig=0.3 eta=0.0145 beta=0.9: thbar A1 1.260132 vs A2 1.260132 | var A1(d) 1.463209e-02 vs A2 1.463209e-02 | excess A1 2.278088e-02 vs A2 2.278088e-02 | N1=0.008 (P(R empty)=9.4e-15)
-lam0=3.0 sig=1.0 eta=0.0268 beta=0.5: thbar A1 0.798764 vs A2 0.798764 | var A1(d) 3.513374e-02 vs A2 3.513374e-02 | excess A1 4.512486e-02 vs A2 4.512486e-02 | N1=0.000 (P(R empty)=9.4e-15)
-lam0=5.0 sig=0.5 eta=0.0347 beta=0.0: thbar A1 0.789461 vs A2 0.789461 | var A1(d) 1.091599e-02 vs A2 1.091599e-02 | excess A1 1.093973e-01 vs A2 1.093973e-01 | N1=0.001 (P(R empty)=9.4e-15)

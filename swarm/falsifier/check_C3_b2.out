@@ -1,9 +1,0 @@
-[X R=1] R_HB=1.00 COVER=0.9664 top-only=1.391 PW-COVER=0.9048 PW-top=1.387 debias-COVER=0.9664 debias-top=1.391 stepprop-COVER=1.884 stepprop-top=2.056 | PW-COVER/min(base)=0.936 PW-top/min(base)=1.436
-[H R=1] R_HB=1.00 COVER=0.5149 top-only=0.4758 PW-COVER=0.3706 PW-top=0.459 debias-COVER=0.5149 debias-top=0.4758 stepprop-COVER=0.5527 stepprop-top=0.5982 | PW-COVER/min(base)=0.779 PW-top/min(base)=0.965
-[S1 R=1] R_HB=1.00 COVER=0.3886 top-only=0.1965 PW-COVER=0.1392 PW-top=0.1454 debias-COVER=0.3886 debias-top=0.1965 stepprop-COVER=0.1415 stepprop-top=0.1474 | PW-COVER/min(base)=0.708 PW-top/min(base)=0.740
-[X R=0.33 (ah=1.5,b=0)] R_HB=0.33 COVER=2.524 top-only=2.395 PW-COVER=1.795 PW-top=2.194 debias-COVER=1.873 debias-top=2.206 stepprop-COVER=2.352 stepprop-top=2.541 | PW-COVER/min(base)=0.750 PW-top/min(base)=0.916
-[H R=99 (ah=.02,b=0)] R_HB=99.00 COVER=0.05152 top-only=0.2247 PW-COVER=0.0108 PW-top=0.2102 debias-COVER=0.01189 debias-top=0.2102 stepprop-COVER=0.4126 stepprop-top=0.4535 | PW-COVER/min(base)=0.210 PW-top/min(base)=4.079
-[corner t2>>s2] R_HB=1.00 COVER=5.947 top-only=10.71 PW-COVER=5.948 PW-top=10.71 debias-COVER=5.947 debias-top=10.71 stepprop-COVER=16.34 stepprop-top=17.62 | PW-COVER/min(base)=1.000 PW-top/min(base)=1.801
-[corner t2=0 (iid)] R_HB=1.00 COVER=0.2549 top-only=0.1199 PW-COVER=0.07745 PW-top=0.07965 debias-COVER=0.2548 debias-top=0.1199 stepprop-COVER=0.07745 stepprop-top=0.07965 | PW-COVER/min(base)=0.646 PW-top/min(base)=0.664
-[corner top-only-friendly t2_low=0] R_HB=1.00 COVER=0.3499 top-only=0.2094 PW-COVER=0.1756 PW-top=0.1716 debias-COVER=0.3497 debias-top=0.2094 stepprop-COVER=0.3203 stepprop-top=0.3127 | PW-COVER/min(base)=0.839 PW-top/min(base)=0.820
-[corner ah=1.9 b=0 near edge] R_HB=0.05 COVER=8.94 top-only=5.041 PW-COVER=2.968 PW-top=3.103 debias-COVER=3.09 debias-top=3.197 stepprop-COVER=3.101 stepprop-top=3.228 | PW-COVER/min(base)=0.589 PW-top/min(base)=0.615

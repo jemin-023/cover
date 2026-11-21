@@ -1,4 +1,0 @@
-(1) exact identity: max relative error 1.08e-14;  (2) max ‖Δθ°‖/bound = 0.7839 (<= 1)
-    rho (COVER, GPT-2 report law) = [0.2982 0.2557 0.2171 0.1359 0.0932]; drop k=3: Σ|ρ'−ρ| = 0.1359; drop k=4: 0.0932
-(3) simulation: |avg before − θ°| = 0.0151, |avg after − θ°'| = 0.0217; for scale |θ° − θ*_π| = 0.5780 (participation bias), |θ°' − θ°| = 0.5826
-(4) clipped removal: max ‖A_R − A_(R minus k)‖ / bound = 0.9832 (<= 1)

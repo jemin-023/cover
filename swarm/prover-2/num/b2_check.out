@@ -1,6 +1,0 @@
-COVER: ‖ρ−π‖² = 0.02855
-top-only lower: ‖ρ−π‖² = 0.13991
-bias-only crossover r* = ‖ρ^COVER − π‖²/Σ_W π_k² = 0.3569
-  COVER: MC E‖∇_ℓF_π(θ°)‖² = 0.06012 vs formula 0.05995
-  top-only lower: MC E‖∇_ℓF_π(θ°)‖² = 0.29468 vs formula 0.29382
-(2) plug-in risk MC 0.058292 vs ½σ² tr(H^-1) Σπ²/n = 0.058419

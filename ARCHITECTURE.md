@@ -225,7 +225,7 @@ cross-domain world, the weak devices' domains improve by 0.16–0.30 nats.
 | **numpy testbed** | `code/smallnet.py`, `code/harness.py`, `code/kill/wp2_scheme.py` | the small-net worlds, tuning protocol and the reference scheme (`deep_mem`, `nova_ck_plugin`) |
 | baselines | `code/chorus.py` (CHORUS, the first proposal, negative result), FedAvg / FedNova / MIFA inside `smallnet.py` | for the comparisons |
 | checks | `code/check_identities.py`, `check_07_coverage.py` | numerical verification of the math |
-| **Flower mapping** | *not yet in the repo* (`FLOWER_PLAN.md` is the plan for `code/flower/`) | see §7 |
+| **Flower mapping** | *not yet in the repo* (`FLOWER_PLAN.md` (in git history) is the plan for `code/flower/`) | see §7 |
 | math | `02_math/07_coverage_floor.md` | why top-only leaves a floor, why coverage removes it |
 | design | `03_design/algorithm_spec.md` | the spec this document summarises |
 | evidence | `SUBMISSION.md`, `WORKLOG.md` | all results, with their status tags |
@@ -234,7 +234,7 @@ cross-domain world, the weak devices' domains improve by 0.16–0.30 nats.
 
 ## 7. Flower mapping
 
-The mapping is **proposed, and there is no Flower code in the repo yet.** `FLOWER_PLAN.md` describes the intended
+The mapping is **proposed, and there is no Flower code in the repo yet.** `FLOWER_PLAN.md` (in git history) describes the intended
 `code/flower/` app. What exists is the plain-PyTorch loop in `fedlora.py::run`, which the Flower app is meant to
 reproduce.
 

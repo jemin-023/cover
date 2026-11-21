@@ -1,7 +1,7 @@
 # COVER: cheap federated LoRA where weak devices reach every layer
 *Theme 1 / Problem 1, "Cheap fine-tuning across weak, scattered devices". Submission package, 2026-10-24; revised
-2026-10-25 after an independent audit (`AUDIT (2)/`; what changed: WORKLOG session 2026-10-25).*
-Revised 2026-10-26 against the independent audit. Later results are independently reducible from stored records; some historical E2–E16 statistics lack per-seed artifacts. See `AUDIT_FIXES.md` for the applied corrections and unresolved evidence limits.
+2026-10-25 after an independent audit (removed from the repo, see git history; what changed: WORKLOG session 2026-10-25).*
+Revised 2026-10-26 against the independent audit. Later results are independently reducible from stored records; some historical E2–E16 statistics lack per-seed artifacts. The applied corrections were recorded in `AUDIT_FIXES.md` (now in git history).
 Tags: **[proved]**, **[verified]** (numerical check of a closed form), **[measured]** (small-net experiment),
 **[heuristic]**, **[conjecture]**.
 
@@ -103,7 +103,7 @@ Model: client k's block-b gradient is `μ_b + β_{k,b}`, with offsets iid across
 `τ_b² = tr Σ_{bb}/D_b`. Out_b = the clients that do not train block b; n_b = the number that do; Π_out = Out_b's target
 weight.
 
-*Revised 2026-10-25 after an independent audit (`AUDIT (2)/`; the findings were re-derived and reproduced first):
+*Revised 2026-10-25 after an independent audit (removed from the repo, see git history; the findings were re-derived and reproduced first):
 the earlier claim that FedNova + momentum keeps the floor through training for every per-block rule was wrong,
 and Thm 7.1/7.1′ were overstated. What follows is the corrected set.*
 

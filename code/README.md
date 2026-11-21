@@ -7,7 +7,7 @@
 | `toy_sim.py` | quadratic federated toy: 7 methods × 4 scenarios (dominance, outages, departure) | ~70 s |
 | `diag_drift.py` | calibration check of the staleness variance (predicted vs realised memory error) | seconds |
 | `smallnet.py` | numpy MLP 16-64-64-8 with LoRA/core adapters: `--exp a` exactness, `--exp b` heterogeneity | ~35 s / ~4 min |
-| `plan_check.py` | PROJECT_PLAN arms A1–A5 (cap γ, step-norm) + CHORUS; worlds `S2` default, `S1` IID, `REV` reversed compute; `--world cap` checks the cap math; uses the `smallnet.SPEC` hook (per-client domain shift, all 0 ⇒ IID) | ~15 min / world |
+| `plan_check.py` | planning arms A1–A5 (cap γ, step-norm) + CHORUS; worlds `S2` default, `S1` IID, `REV` reversed compute; `--world cap` checks the cap math; uses the `smallnet.SPEC` hook (per-client domain shift, all 0 ⇒ IID) | ~15 min / world |
 | `adam_check.py` | local Adam vs SGD: `--part 1` norm-vs-steps diagnostic, `--part 2` federated arms | seconds / ~15 min |
 | `server_adam.py` | E17: local SGD / server Adam vs alternatives, server lr tuned per arm on held-out seeds, 10 paired seeds, parallel (`--lrs`, `--worlds S2,REV`); `smallnet.e6b(server_lr=...)` is the hook | ~15 min on 12 cores |
 | `server_mom.py` | E18: server heavy-ball momentum, (η_s, β) tuned per arm on held-out seeds, paired with E17's JSON; hook `smallnet.e6b(server_lr=..., server_mom=...)` | ~15 min on 12 cores |
@@ -47,3 +47,18 @@ agg = ChorusAggregator(block_sizes=[r*r]*num_blocks, target_weights=pi)
 g_hat, diag = agg.aggregate({client: {block: (y, sigma2, q)}}, theta_blocks, eta_eff=lr * tau_eff)
 theta_blocks = [th - lr * tau_eff * g for th, g in zip(theta_blocks, g_hat)]
 ```
+
+## lm/ — GPT-2 federated LoRA (GPU)
+
+| file | purpose |
+|---|---|
+| `lm/fedlora.py` | federated FFA-LoRA harness on GPT-2: COVER and baselines, worlds X/H/S1, paired seeds |
+| `lm/prep_data.py` | builds the per-client domain data in `lm/data/` (not committed) |
+| `lm/bench_cost.py` | FLOPs/memory benchmark behind the top/full cost ratio ρ |
+| `lm/separability.py` | D2 block-separability / cross-block predictability check |
+| `lm/analyze_lm.py`, `lm/analyze_lm2.py` | statistics for the LM1 / LM2 runs |
+| `lm/run_lm1*.sh`, `lm/laptop_lm2*.sh` | launchers (laptop GPU); wrap with `tools/memguard.sh` |
+| `lm/kaggle_*.sh`, `lm/pinggy_renew.sh` | launchers for the Kaggle 2×T4 box |
+| `results/lm/` | stored LM results (adapter checkpoints are not committed) |
+
+Setup: `.venv-lm` with torch, transformers 5.20.2, peft 0.21.2.

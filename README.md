@@ -1,37 +1,63 @@
-# Cheap federated fine-tuning across weak, scattered devices — research workspace
+# COVER — federated LoRA fine-tuning across weak, scattered devices
 
-Problem: Theme 1 / Problem 1 (`00_problem/problem_statement.md`). Federated LoRA in which weak devices contribute
-meaningfully (R2), training survives dropout (R3), and a data-rich device can't quietly dominate (R4).
+Problem: Theme 1 / Problem 1 (`00_problem/problem_statement.md`). The goal is federated LoRA fine-tuning in which:
+- weak devices contribute meaningfully (R2);
+- training survives dropout (R3);
+- a data-rich device cannot quietly dominate (R4).
 
-**Hand-over document: `SUBMISSION.md`.** Lab notebook with every number and the claims scoreboard: `WORKLOG.md`.
-
-## Status (2026-10-26, audit corrections applied)
-- COVER uses FFA-LoRA, FedNova-uniform aggregation and a tuned server optimizer, reallocating weak-device work to full-depth steps under a cost model. LM2 clips each layer-block report at twice the reporter median norm before aggregation.
-- The static floor separates a distribution-free independent-offset bound from a Gaussian minimax mean-estimation term. Sequential results require independent/exogenous allowed-gradient observations and initialization, plus block-separable perturbations or Gaussian linear tilts as specified in `02_math/07_coverage_floor.md`. A positive time-uniform floor needs a positive covariance lower bound along the trajectory. These are conditional results, not a universal GPT-2 impossibility theorem.
-- Stored LM2 X results reproduce: mean difference −0.115863 nats, 9/10 wins, paired t p=.012937. M1–M3 and M7 pass; M4–M6 fail. S1/H worsen. Reach-sketch wins 10/10 on the final metric but has one threshold blow-up (seed 75); checkpointing has three in ten.
-- Step-0 heterogeneity is exploratory, not a validated deployment switch. D2 shows poor transfer of the tested predictor across held-out domains; it does not establish an oracle floor or exclude other predictors. Its underlying gradient/fold data were not retained.
-- Measured T4 top/full FLOPs=.699915 versus .703546 allocated (about .52% excess before crashes/setup). Checkpointed full depth has lower incremental peak memory in the measured configurations, not a guarantee for every device. Its GPT-2 training result is unstable.
-- CHORUS remains a negative result against tuned FedNova. Flower wiring is proposed and untested.
-- `AUDIT_FIXES.md` records applied corrections, validation, and unresolved evidence. The independent audit is in [`AUDIT/recheck_2026-10-26/`](AUDIT/recheck_2026-10-26/CURRENT_STATUS.md); its original verdicts describe the pre-fix commit.
+**COVER** (FFA-LoRA + FedNova-uniform per-block aggregation + a tuned heavy-ball server):
+- Weak devices give up depth-restricted training. Instead they run *fewer full-depth steps* under the same compute
+  budget, so every layer block is covered by every device.
+- The math proves that a block nobody covers leaves an error floor that no server rule can remove.
 
 ## Start here
-1. `SUBMISSION.md`: summary, method, R2/R3/R4 numbers, theorems, results, claims, novelty, limitations, how to reproduce.
-2. `WORKLOG.md`: what worked and what didn't, newest first.
-3. `02_math/07_coverage_floor.md` (current theory) and `02_math/02_failure_modes.md` (quiet dominance: FedAvg's effective
-   weights are quadratic in data share only when local steps are proportional to data size).
+| Read | What it is |
+|---|---|
+| `updates/2026-11-21_session_update.pdf` | **Latest update** (3 pages): math recheck, tilt theorem T1, EB-DFC, Bayesian limits, with derivations |
+| `SUBMISSION.md` | Round-1 hand-over: method, R2/R3/R4 numbers, theorems, results, limitations, how to reproduce |
+| `ROUND1/COVER_Round1_Submission_v4.pdf`, `Trust_the_Gradient/` | Submitted Round-1 papers (full and 2-page) |
+| `WORKLOG.md` | Lab notebook, newest first: what worked and what didn't, with every number |
+
+## Current status (2026-11-21)
+- **Coverage floor** (`02_math/07`):
+  - With no lower-block reports, any estimator pays a floor of D_bτ_b²Σ_Out π_k².
+  - The Bayesian study (`swarm/bayes/REPORT.md`, Theorem A0) shows that no prior beats this floor without new
+    information.
+- **Tilt theorem T1** (`02_math/08`):
+  - COVER/FedNova does not converge to argmin F_π. Its limit weights client k by ν_k φ̄_k(ηh): a participation tilt
+    times a step-heterogeneity tilt.
+  - In the simulator this tilt is about 2/3 of tuned COVER's error.
+- **EB-DFC** (`02_math/08`) is a drift-free control variate with empirical-Bayes shrinkage.
+  - Its fixed point is exactly θ\*, at no extra client FLOPs.
+  - Error vs COVER: 0.16–0.78× in heterogeneous worlds, but 1.01–1.24× in IID.
+  - Pooling the heterogeneity estimate and using bias-aware weights (`swarm/bayes/`) bring this to
+    0.38 / 0.75 / 0.57× COVER in worlds X / H / S1.
+- **GPT-2 (LM2, world X):** COVER beats the baseline by −0.116 nats, 9/10 seeds, p = .013. S1 and H get worse.
+- **Not yet done:** EB-DFC on GPT-2; Flower wiring.
+- **In progress:** an optimizer designed for COVER (`swarm/optim/`).
+
+All simulator (M0) results are exploratory unless marked pre-registered.
 
 ## Layout
 ```
-00_problem/      problem statement + requirements matrix (R1–R6)
-01_research/     literature notes A–G; sweep/ S1–S11 search logs and NOVELTY.md
-02_math/         01 setup · 02 failure modes · 03–04 CHORUS · 05 open problems · 06 early departure · 07 coverage floor
-03_design/       algorithm_spec.md (COVER: client/server, Flower + PEFT mapping, overhead) · experiment_plan.md
-code/            smallnet.py (3-layer net) · deepnet.py (6-layer net) · harness.py (worlds, tuning, paired seeds)
-                 kill/ (confirm_c2.py, wp2_scheme.py, analyze*.py, ...) · check_07_coverage.py · results/
-                 lm/ (GPT-2: fedlora.py harness, bench_cost.py, analyze_lm.py, Kaggle launchers)
-AUDIT (2)/       a teammate's independent audit (2026-10-25); verified findings are folded into SUBMISSION and 07
-WORKLOG.md       running lab notebook (newest first)
-SUBMISSION.md    the single document to hand over
+00_problem/        problem statement and requirements matrix (R1–R6)
+01_research/       literature notes A–G, references.bib, novelty map (sweep/NOVELTY.md)
+02_math/           01 setup · 02 failure modes · 03–04 CHORUS (negative result) · 05 open problems
+                   06 early departure · 07 coverage floor · 08 tilt theorem T1 + EB-DFC
+03_design/         algorithm_spec.md (COVER client/server, PEFT mapping, overhead) · experiment_plan.md
+PROOF_PACKAGE/     notation, assumptions, what is and isn't proved, novelty
+code/              small-net experiments (numpy) and code/lm/ (GPT-2 federated LoRA harness) — see code/README.md
+swarm/             method-research simulators and reports — see swarm/README.md
+ROUND1/, Trust_the_Gradient/   submitted Round-1 papers and figures
+updates/           dated team updates (PDF + LaTeX source)
+tools/memguard.sh  run any job in a memory-capped scope so it cannot crash the laptop
+ARCHITECTURE.md    system architecture notes
 ```
-Setup: Python 3 + numpy for the small nets (`code/README.md`); `.venv-lm` (torch, transformers 5.20.2, peft 0.21.2)
-for `code/lm/`.
+
+## Setup
+- **Small nets and simulators:** Python 3 + numpy.
+- **GPT-2:** `.venv-lm` with torch, transformers 5.20.2 and peft 0.21.2 (`code/README.md`).
+- **On a laptop:** run every job through `tools/memguard.sh [-m 5G] <command>`.
+
+Earlier working material is in git history before commit `2ce5e8a`: the independent audits, proof-swarm drafts and
+reviews, literature search logs, and planning docs. Some older notes still cite those paths.

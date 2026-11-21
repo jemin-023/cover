@@ -1,4 +1,0 @@
-make(1001) eta=.02   B_fp bound 1.8014e+00  exact bias2 1.6503e-02  ratio 109.2  kappa_lo 0.462  nu [0.298 0.256 0.217 0.136 0.093]
-make(1002) eta=.05   B_fp bound 4.2922e+00  exact bias2 1.8124e-02  ratio 236.8  kappa_lo 0.386  nu [0.298 0.256 0.217 0.136 0.093]
-ADV lam0=3           B_fp bound 5.8675e-01  exact bias2 3.1935e-04  ratio 1837.3  kappa_lo 0.463  nu [0.298 0.256 0.217 0.136 0.093]
-ADV lam0=0.3         B_fp bound 1.8670e-01  exact bias2 8.1488e-03  ratio 22.9  kappa_lo 0.465  nu [0.298 0.256 0.217 0.136 0.093]

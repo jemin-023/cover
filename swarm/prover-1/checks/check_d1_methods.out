@@ -1,9 +1,0 @@
-eta_s* x=0.5  COVER-clip: b0.0:1.14 b0.5:1.21 b0.9:0.45 | COVER-wmed: b0.0:3.08 b0.5:4.59 b0.9:5.53 | COVER-sat: b0.0:1.97 b0.5:2.96 b0.9:3.75 | FedNova-low: b0.0:1.92 b0.5:2.27 b0.9:1.06
-eta_s* x=1.0  COVER-clip: b0.0:0.89 b0.5:0.79 b0.9:0.23 | COVER-wmed: b0.0:3.08 b0.5:4.59 b0.9:5.53 | COVER-sat: b0.0:1.97 b0.5:2.96 b0.9:3.75 | FedNova-low: b0.0:1.51 b0.5:1.43 b0.9:0.46
-eta_s* x=1.5  COVER-clip: b0.0:0.76 b0.5:0.61 b0.9:0.16 | COVER-wmed: b0.0:3.08 b0.5:4.59 b0.9:5.53 | COVER-sat: b0.0:1.97 b0.5:2.96 b0.9:3.75 | FedNova-low: b0.0:1.19 b0.5:0.96 b0.9:0.26
-excursion x0=1.0 COVER-clip  (1,.5): P(max>10)=0.0095 median|e_T|=2.0e-05
-excursion x0=1.0 COVER-wmed  (1,.5): P(max>10)=0.0000 median|e_T|=7.9e-07
-excursion x0=1.0 COVER-sat   (1,.5): P(max>10)=0.0000 median|e_T|=4.4e-07
-excursion x0=1.5 COVER-clip  (1,.5): P(max>10)=0.0228 median|e_T|=3.9e-05
-excursion x0=1.5 COVER-wmed  (1,.5): P(max>10)=0.0000 median|e_T|=7.9e-07
-excursion x0=1.5 COVER-sat   (1,.5): P(max>10)=0.0000 median|e_T|=4.5e-07
