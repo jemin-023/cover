@@ -1,5 +1,29 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-21 — step-heterogeneity tilt (T1) and drift-free control (EB-DFC), M0 only
+
+Full write-up: `02_math/08_consistency_and_DFC.md`. Code/outputs: `swarm/conductor2/` (qsim.py literal MC, exploratory
+seeds ≥ 5000, not pre-registered, not refereed).
+
+- **WORKED: Theorem T1 (exact mean fixed point of COVER/FedNova-uniform, common-H M0).** Client weight in curvature
+  direction h is ω_k ∝ ν_k·φ̄_k(ηh) (participation tilt × step-heterogeneity curvature tilt). Literal MC matches
+  to 1–3 % (check_tilt2.py: 0.00653 vs 0.00649, 0.01935 vs 0.01896, 0.01295 vs 0.01260, top-only 0.1844 vs 0.1809).
+  At the operating step in world X the curvature tilt is 0.0096 of tuned COVER's 0.0149 (equal step counts: 0.0000).
+  No per-client scalar reweighting can remove it (Cor. T1c).
+- **Math recheck of ROUND1/SUBMISSION:** Thm 1, Prop 3 algebra, Prop 7.5, payload and 5× numbers correct. WRONG as
+  written: R4 "uniform π + step normalisation remove the data and step channels" (fixed-point weights range
+  (.30,.26,.22,.14,.09) to (.12,.20,.26,.24,.18) vs .20); "2×-median clip caps any one device" (never binds with ≤ 2
+  reporters).
+- **WORKED (M0): EB-DFC = COVER + SCAFFOLD-type local correction, offsets measured drift-free from first-step gradient
+  differences, smoothed, empirical-Bayes shrunk.** Base worlds (tuned): X 0.0058 vs COVER 0.0144 / top 0.0923; H 0.0052
+  vs 0.0062 / 0.0242; S1 0.0043 vs 0.0040 / 0.0030. Robustness (17 worlds): X 0.16–0.35× COVER, H 0.44–0.78×, ADV
+  0.62/0.93×; beats tuned shrunk SCAFFOLD almost everywhere; gain grows with curvature heterogeneity.
+- **DIDN'T:** S1 (IID) — EB-DFC 1.01–1.24× COVER, 1.14–1.34× top-only; RE-precision-weighted variant fixes S1 at h ≥ 0.6
+  but loses small-step H/S1. Equal-step allocation (no local-step heterogeneity) wins S1 (0.0021) but loses X (0.032:
+  participation tilt fully exposed). EB-DFC on top-only allocation stays at the floor (X 0.085): coverage still needed.
+- **Next:** prereg + independent check (falsifier/referee) of T1–T4; small net; GPT-2 arm `COVER-dfc`; measure ηh·s on
+  GPT-2 (how saturated local runs are decides the tilt's size there); primary-source prior-art check (SCAFFOLD variants).
+
 ## Session 2026-10-26 — audit corrections applied
 
 This dated correction supersedes the affected interpretations in older session notes. Historical protocols, chronology and raw experiment records are retained; correcting a claim does not authenticate launch timestamps or supply missing data. See `AUDIT_FIXES.md` for the correction manifest and test results.

@@ -338,3 +338,16 @@ already be on disk.
   not written), falsifier (check_C.3/B.1/C.4 — partial raw outputs only, e.g. falsifier/check_C4_mc.jsonl, run_C4m0b.out).
 - Resume exactly from the SESSION SUMMARY above ("Open / in flight" list), N = 5. Check each worker's NOTES.md and dir
   for partial files first. Committed and pushed at this point.
+
+## 2026-11-21 — single-session method work (Opus 5.5, no swarm workers), user: "improve the mathematically proven architecture"
+- Built `swarm/conductor2/qsim.py` (literal exact-M0 MC, GPT-2 constants, measured X/H/S1 inputs; reproduces the
+  referee's tuned COVER/top-only orders of magnitude). Seeds ≥ 5000, exploratory.
+- **Theorem T1** (exact factorised fixed point of COVER: ω_k ∝ ν_k φ̄_k(ηh)), verified 1–3 %. Answers Direction 3's
+  headroom question for X: 64 % of tuned COVER's T=40 error is the step-heterogeneity tilt, a bias no reweighting fixes.
+- **New method candidate C.6 = EB-DFC** (drift-free control): SCAFFOLD-type local correction with offsets from same-point
+  first-step gradient differences (no staleness bias in common-H at any step — Lemma T2a, the failure mechanism of
+  C.4/C.5), smoothed memory, empirical-Bayes shrinkage λ = τ̂²/(τ̂²+V). Exactness T2/T2′, shrinkage T3, decoupling T4.
+  Exploratory M0: X 0.16–0.35× COVER, H 0.44–0.78×, ADV 0.62/0.93×; S1 1.01–1.24× (fails no-regret in IID).
+- Write-up `02_math/08_consistency_and_DFC.md`; WORKLOG entry. Not refereed, not pre-registered, no GPT-2 run.
+- Resume: prereg C.6 screen in exact M0 (review_C.4 §8 items), falsifier re-implementation, referee on T1–T4,
+  multi-curvature worlds, S1 fix, then small net and GPT-2 (`COVER-dfc` arm sketch in 08 §5).
