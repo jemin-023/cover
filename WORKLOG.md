@@ -1,5 +1,25 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-21 (part 4) — prior-art check (primary sources)
+
+Report: `01_research/priorart_2026-11-21.md`. The coordinator re-read FedLin Prop. 2, FedShuffle Eq. 31 and
+Kulinskaya Eq. 2.3.
+
+- **T1 is PARTLY KNOWN.** FedLin Prop. 2 (exact finite-η FedNova surrogate) and FedShuffle Eq. 31 (renormalisation
+  tilt) cover it. Present T1 as an extension, not a discovery.
+- **KNOWN:**
+  - the pooled τ̂² (DerSimonian–Kacker 2007);
+  - A0;
+  - polynomial averaging (Shamir–Zhang) and server SWA (Caldarola);
+  - the heavy-ball AR(2) variance;
+  - the Prop W structure (CA-Fed).
+- **Novelty to claim:**
+  - EB-DFC as a system (free first-minibatch offsets, same-round differencing, SNR shrinkage);
+  - the coverage lower bound with the equal-compute reallocation (prior work has only upper bounds);
+  - the O3 gauge identity;
+  - the O5b/O5c drifting-bias averaging factors.
+- **To fix:** SUBMISSION's EmbracingFL "floor" is an upper bound in that paper; recheck it.
+
 ## Session 2026-11-21 (part 3) — optimizer fitted to COVER (M0)
 
 Full write-up: `swarm/optim/REPORT.md`; proofs in `swarm/optim/theory.md` (self-checked; the coordinator re-derived O2,

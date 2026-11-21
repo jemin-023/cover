@@ -165,7 +165,7 @@ Let $U$ be the hidden quantity and $Y$ everything the server sees. For any estim
 \item No errors were found in our floor theorems. Two qualifiers: 7.1$'$ is Gaussian-only, and 7.1(b) is a minimax bound, not a Bayes bound.
 \end{itemize}
 
-\textbf{Pooled heterogeneity estimate} (derived this session).
+\textbf{Pooled heterogeneity estimate} (re-derived; it is the known DerSimonian--Kacker estimator, Kulinskaya et al.\ Eq.~2.3).
 \begin{itemize}
 \item Model: $\hat\delta_k=c+o_k+\varepsilon_k$, $\bar\delta=\sum\pi_j\hat\delta_j$, $Q=\sum_k\pi_k(\hat\delta_k-\bar\delta)^2$.
 \item Then $\mathrm{Var}(\hat\delta_k-\bar\delta)=(1-2\pi_k)(\tau^2+V_k)+\sum_j\pi_j^2(\tau^2+V_j)$, which gives $\E Q=(1-\sum\pi^2)\tau^2+\sum\pi_k(1-\pi_k)V_k$.
@@ -271,12 +271,40 @@ S1, $h=.2$ & .00716 & .00720 & .00784 & .00787 & .00666 & .00616 (0.93)\\ \botto
   \end{itemize}
 \end{itemize}
 
-\section*{6. Open items and next steps}
+\section*{6. Prior-art status}
+Checked against primary sources; full report in \texttt{01\_research/priorart\_2026-11-21.md}. The coordinator re-read FedLin Prop.~2, FedShuffle Eq.~31 and Kulinskaya Eq.~2.3.
+
+\small
+\begin{tabular}{@{}p{3.5cm}p{2.3cm}p{10.9cm}@{}}
+\toprule
+Result & Verdict & Closest prior work $\to$ what is ours\\ \midrule
+T1 tilt, T1c & partly known & FedNova App.~A; FedLin Prop.~2 (exact finite-$\eta$ surrogate); FedShuffle Eq.~31 (renormalisation tilt) $\to$ the combined closed form for random step laws and random reporter sets; T1b \\
+EB-DFC offsets (T2a) & partly known & SCAFFOLD option~I, FedLin $\to$ free first-minibatch offsets with same-round differencing (no staleness bias) \\
+EB shrinkage of control variates & new in FL & James--Stein / Fay--Herriot tool; no FL method shrinks control variates by SNR \\
+Pooled $\hat\tau^2$; A0 & known & DerSimonian--Kacker 2007; textbook Bayes risk \\
+Prop W weights & partly known & CA-Fed (bias+variance weights via Lagrange multipliers) $\to$ this closed form \\
+O3 gauge identity & plausibly new & bias $\propto$ weight deviation is known only as a bound (FedNova, CA-Fed) \\
+O4 floor; O6 $R_{\rm HB}$; O7; O9 & partly known & hierarchical-normal Bayes risk; heavy-ball AR(2) variance (Gitman et al.); FedLin/FedShuffle; Chen--Wu--Hong, centered clipping \\
+O5b/O5c drifting-bias averaging & plausibly new & polynomial averaging (Shamir--Zhang) and FL server SWA (Caldarola) are known; the $\kappa_p$ analysis was not found \\
+Coverage floor & partly known & Every Parameter Matters, EmbracingFL (\emph{upper} bounds) $\to$ a lower bound plus equal-compute reallocation \\ \bottomrule
+\end{tabular}
+\normalsize
+
+\textbf{Novelty to claim:}
+\begin{enumerate}
+\item EB-DFC as a system;
+\item the coverage lower bound together with the reallocation;
+\item O3;
+\item O5b/O5c.
+\end{enumerate}
+Present T1 as an extension of FedNova/FedLin, and present the rest as known tools.
+
+\section*{7. Open items and next steps}
 \begin{enumerate}
 \item \textbf{GPT-2 validation} (preregistered): arms COVER-clip, COVER-dfc and COVER-dfc-W, each plain and with PP2; worlds X/H/S1; fresh seeds $\ge200$. Pass if dfc-W-PP2 beats dfc-W by $\ge0.5$ paired SE in 2 of 3 worlds and is never worse by more than 1 SE. About 60 lines for DFC plus 10 for PP2 in \texttt{fedlora.py}.
 \item \textbf{Remaining simulator tests:} multi-curvature blocks; a rerun at $h=.2$ with $\eta_s$ up to 3; clip neutrality; a curvature-free estimate of $R_{\rm HB}$.
 \item \textbf{Unmeasured on GPT-2:} the curvature $h$, which decides which tilt dominates, and the offset persistence $\rho$.
-\item \textbf{Prior-art check} before calling anything novel: SCAFFOLD/FedLin/Scaffnew, FedNova/FedExP, and random-effects meta-analysis weights.
+\item \textbf{Recheck before citing:} \texttt{SUBMISSION.md} quotes an EmbracingFL ``floor'', but that paper's Thm~1 is an upper bound. Also verify the DerSimonian--Kacker DOI.
 \end{enumerate}
-\textbf{Files:}\\ \texttt{02\_math/08\_consistency\_and\_DFC.md}, \texttt{swarm/bayes/REPORT.md}, \texttt{swarm/optim/REPORT.md},\\ \texttt{swarm/conductor2/qsim.py}, \texttt{tools/memguard.sh}.
+\textbf{Files:}\\ \texttt{02\_math/08\_consistency\_and\_DFC.md}, \texttt{swarm/bayes/REPORT.md}, \texttt{swarm/optim/REPORT.md},\\ \texttt{01\_research/priorart\_2026-11-21.md}, \texttt{swarm/conductor2/qsim.py}, \texttt{tools/memguard.sh}.
 \end{document}

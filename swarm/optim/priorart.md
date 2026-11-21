@@ -1,3 +1,6 @@
+> **Superseded by the primary-source check `01_research/priorart_2026-11-21.md`.** This from-memory list missed
+> FedLin, FedShuffle and FedAU, and overstated Charles & Konečný (one common K for all clients).
+
 # Prior-art check (optimizer track), from the author's own knowledge — no search tools used (lead's instruction)
 
 Citations marked **[unverified]** are ones where I am unsure of the venue, year or exact content. The lead should

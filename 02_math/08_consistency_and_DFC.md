@@ -310,6 +310,13 @@ coverage floor stays.
 
 ## 7. Prior art and what is (possibly) new
 
+> **Update 2026-11-21 (primary-source check, `01_research/priorart_2026-11-21.md`):**
+> - T1 is partly known. FedLin Prop. 2 gives the exact finite-η FedNova surrogate, and FedShuffle Eq. 31 gives the
+>   renormalisation tilt. Our addition is the combined form under random step laws and random reporter sets, plus T1b
+>   and T1c.
+> - The plug-in τ̂² below is biased. The correct form is the DerSimonian–Kacker estimator (Kulinskaya et al. Eq. 2.3).
+> - EB shrinkage of control variates and the same-round first-minibatch offsets were not found in the FL literature.
+
 - **SCAFFOLD** (Karimireddy et al., ICML 2020). Local correction c − c_i; option I uses the gradient at the server model.
   Our v_k is that correction, with c_i computed for free on the first local step. SCAFFOLD's exact fixed point is
   Prop. T2′.
