@@ -1,1 +1,2 @@
 X  h=0.6 M0-lin: tuned(4pt) Delta=-0.3184 [COVER(0.3, 0.5) top(0.3, 0.5)] | tuned(6pt) Delta=-0.3446 [COVER(0.075, 0.5) top(0.075, 0.5)] | LM2 pair Delta=-0.0281 | equal (1,.5) -0.2132 | (0.3,.5) -0.3184
+X  h=0.6 M0-drift: tuned(4pt) Delta=-0.3524 [COVER(0.3, 0.5) top(0.3, 0.5)] | tuned(6pt) Delta=-0.3654 [COVER(0.075, 0.5) top(0.075, 0.5)] | LM2 pair Delta=-0.0682 | equal (1,.5) -0.1953 | (0.3,.5) -0.3524
