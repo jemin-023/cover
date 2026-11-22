@@ -1,9 +1,47 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-23 (part 2) — LLM speed-up engine: measurement (checkpoint 1, no build yet)
+
+- **Profile of `code/lm/fedlora.py` on d1's RTX A400 (bf16, COVER, X, seed 100, T = 10):** local steps 80 %
+  (0.37 s/step), evals 17 %, sketch 3 %, Python ~0. Peak 2.6 GiB; a 4 GB card OOMs on the eval logits unless
+  EVAL_BS is lowered.
+- **FLOP check:** training is 1.40 PFLOP per run (T4 bench: 5.8 TFLOPS achieved). Eval is 0.24 PFLOP, not the
+  coordinator's 2 PFLOP. The LM head is 28 % of the step.
+- **Per-step speed-ups on the A400:**
+
+  | variant | speed-up |
+  |---|---|
+  | own batched-LoRA wrapper on stock HF (no PEFT) | 1.4× |
+  | + frozen weights cast to bf16 once | 1.9× |
+  | hand-written GPT-2 forward | 2.2× |
+  | + torch.compile | 2.6× |
+
+  At B = 0 the wrapper is exact against HF.
+- **Projection (extrapolated, no T4 measurement yet):** 2×T4 at ~50–56 runs/h vs ~21 today. 500 runs take ~9–10 h
+  instead of ~23. The A400 alone does ~6–7 runs/h (dev only).
+- **Decision (coordinator):** build it in PyTorch (user decision), model-agnostic: batched multi-run LoRA wrappers
+  on any HF causal LM, by module-name pattern (GPT-2, Qwen, Llama). Phase 2 is next session. Scripts are on d1
+  (`~/prof_fedlora.py`, `~/bench_batched.py`, `~/bench_hf.py`); `~/iitb/.venv-lm` has torch 2.14.1+cu130.
+
 ## Session 2026-11-23 — data quantity
 
 Note: `02_math/10_data_quantity.md` (COVER+DQ). All claims there are [derived, Lean pending]. Checkpoint 1 only:
 no Lean, no stress tests yet.
+
+### Stage B: preregistered test, small net seeds 140–159 + M0 block 7400 (prereg commit 2186b8c) — MIXED/FAIL
+- **Small net** (JAX float64; `code/results/dq/conf140/rules.txt`; no divergences):
+  - **R1 PASS.** COVER+DC+DQ vs COVER+DC (PP2): Q −.050 (15/20, p = 1.3e-4), Q0 −.133 (20/20, p = 9.5e-7), Holm ok.
+  - **R2 FAIL.** S2 +.084 (3/20) and O +.265 (2/20). The cause is 2 PP2 blow-up seeds per world at the tuned
+    (1.0, 0.5), plus a median cost of +.02 / +.016. REV −.051, S1 −.010, L −.002, QS −.018.
+  - **R3 FAIL, by .002.** COVER+DQ vs COVER+PP2 in O is +.0118 (bound .01). Elsewhere it is ≤ +.008, with
+    Q −.072 and Q0 −.095.
+- **M0** (`swarm/dq/out/conf7400_rules.txt`): **INVALID per prereg S0.**
+  - At m = ∞, DQZ PP2 = .007597 vs .007599: a rounding-level difference, but the rule required identical printed
+    values.
+  - Not interpreted. For the record: M1 FAIL (X/H small step 1.078/1.104, edge), M2 PASS (.878, edge), M3 FAIL
+    (X sn 1.009, X/H small step 1.069/1.118), M4 PASS.
+- **Verdict:** the quantity-skew gain is confirmed. Neither COVER+DC+DQ nor COVER+DQ is confirmed safe.
+  No code or rule was changed after the start.
 
 ### Stage A: preregistration written (no confirmatory run yet)
 - Small net: `code/results/dq/prereg_dq140.md`.

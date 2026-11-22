@@ -1,0 +1,51 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/d1/iitb/swarm/venv, got /home/d1/iitb/swarm/dq/../venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/d1/iitb/swarm/venv, got /home/d1/iitb/swarm/dq/../venv
+9 rule worlds: ['X h=0.6 m=sn lr0=0.2', 'H h=0.6 m=sn lr0=0.2', 'X h=0.6 m=tiny lr0=0.2', 'H h=0.6 m=tiny lr0=0.2', 'S1 h=0.6 m=sn lr0=0.2', 'S1 h=0.6 m=tiny lr0=0.2', 'S1 h=0.6 m=sn lr0=0.02', 'X h=0.6 m=sn lr0=0.02', 'H h=0.6 m=sn lr0=0.02']
+
+M1 COVER+DC+DQ (DQZ, PP2) <= 1.00 x COVER+DC (EBDFC-K0.4, PP2) in every world:
+   X h=0.6 m=sn lr0=0.2             0.998
+   H h=0.6 m=sn lr0=0.2             0.936
+   X h=0.6 m=tiny lr0=0.2           0.913
+   H h=0.6 m=tiny lr0=0.2           0.724
+   S1 h=0.6 m=sn lr0=0.2            0.698
+   S1 h=0.6 m=tiny lr0=0.2          0.447
+   S1 h=0.6 m=sn lr0=0.02           0.873  [edge]
+   X h=0.6 m=sn lr0=0.02            1.078  [edge]
+   H h=0.6 m=sn lr0=0.02            1.104  [edge]
+M1 -> FAIL (provisional: a deciding cell is edge-flagged)
+
+M2 S1 small step: DQZ (PP2) / COVER+PP2 = 0.878  [edge] (need < 1.00) -> PASS
+
+M3 COVER+DQ (COVER-DQ, PP2) <= 1.01 x COVER+PP2 in every world:
+   X h=0.6 m=sn lr0=0.2             1.009
+   H h=0.6 m=sn lr0=0.2             0.943
+   X h=0.6 m=tiny lr0=0.2           0.995
+   H h=0.6 m=tiny lr0=0.2           0.758
+   S1 h=0.6 m=sn lr0=0.2            0.699
+   S1 h=0.6 m=tiny lr0=0.2          0.455
+   S1 h=0.6 m=sn lr0=0.02           0.878  [edge]
+   X h=0.6 m=sn lr0=0.02            1.069
+   H h=0.6 m=sn lr0=0.02            1.118  [edge]
+M3 -> FAIL
+
+M4 sample-noise-dominated worlds (S1 sn, S1 tiny, H tiny): DQZ (PP2) <= 0.85 x COVER+DC (PP2):
+   H h=0.6 m=tiny lr0=0.2           0.724
+   S1 h=0.6 m=sn lr0=0.2            0.698
+   S1 h=0.6 m=tiny lr0=0.2          0.447
+M4 -> PASS
+
+S0 sanity (m = inf: DQ arms == non-DQ arms): BROKEN -> run invalid
+
+Reported (no rule), ratio to COVER+PP2 (PP2 deployment):
+   world                                COVER  COVER-DQ BDFC-K0.4 C-K0.4-DQ -K0.4-DQZ -K0.4-DQG  ODFC-EMP   ODFC-DQ
+   X h=0.6 m=sn lr0=0.2                 1.000     1.009     0.759     0.751     0.757     0.753     0.608     0.593
+   H h=0.6 m=sn lr0=0.2                 1.000     0.943     0.978     0.897     0.916     0.956     0.899     0.826
+   X h=0.6 m=tiny lr0=0.2               1.000     0.995     0.897     0.821     0.820     0.820     0.934     0.745
+   H h=0.6 m=tiny lr0=0.2               1.000     0.758     1.016     0.724     0.735     0.893     1.213     0.708
+   S1 h=0.6 m=sn lr0=0.2                1.000     0.699     1.000     0.647     0.699     0.992     1.041     0.769
+   S1 h=0.6 m=tiny lr0=0.2              1.000     0.455     1.014     0.423     0.454     0.949     1.323     0.493
+   S1 h=0.6 m=sn lr0=0.02               1.000     0.878     1.006     0.897     0.878     1.000     1.289     0.912
+   X h=0.6 m=sn lr0=0.02                1.000     1.069     0.629     0.703     0.678     0.660     0.433     0.421
+   H h=0.6 m=sn lr0=0.02                1.000     1.118     0.961     1.447     1.062     0.975     0.893     0.812
+
+SUMMARY: M1 FAIL, M2 PASS, M3 FAIL, M4 PASS

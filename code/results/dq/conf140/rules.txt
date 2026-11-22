@@ -1,0 +1,37 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/d1/iitb/.venv, got /home/d1/iitb/code/kill/../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/d1/iitb/.venv, got /home/d1/iitb/code/kill/../../.venv
+seeds 140..159 (20); worlds ['S2', 'REV', 'S1', 'O', 'L', 'Q', 'Q0', 'QS']
+
+R1 Q   COVER+DC+DQ vs COVER+DC (PP2): Δ -0.0496 ± 0.0481, better 15/20, Wilcoxon one-sided p = 1.31e-04, Holm reject -> ok
+R1 Q0  COVER+DC+DQ vs COVER+DC (PP2): Δ -0.1329 ± 0.0265, better 20/20, Wilcoxon one-sided p = 9.54e-07, Holm reject -> ok
+R1 -> PASS
+
+R2 S2  COVER+DC+DQ vs COVER+DC (PP2): Δ +0.0840 ± 0.2685, better 3/20, Wilcoxon two-sided p = 0.000 -> FAIL
+R2 REV COVER+DC+DQ vs COVER+DC (PP2): Δ -0.0510 ± 0.1268, better 19/20, Wilcoxon two-sided p = 0.000 -> ok
+R2 S1  COVER+DC+DQ vs COVER+DC (PP2): Δ -0.0102 ± 0.0063, better 19/20, Wilcoxon two-sided p = 0.000 -> ok
+R2 O   COVER+DC+DQ vs COVER+DC (PP2): Δ +0.2650 ± 1.0421, better 2/20, Wilcoxon two-sided p = 0.000 -> FAIL
+R2 L   COVER+DC+DQ vs COVER+DC (PP2): Δ -0.0024 ± 0.0240, better 9/20, Wilcoxon two-sided p = 0.498 -> ok
+R2 QS  COVER+DC+DQ vs COVER+DC (PP2): Δ -0.0182 ± 0.0538, better 12/20, Wilcoxon two-sided p = 0.216 -> ok
+R2 -> FAIL
+
+R3 S2  COVER+DQ vs COVER+PP2: Δ +0.0084 ± 0.0091, better 3/20, Wilcoxon two-sided p = 0.000 -> ok
+R3 REV COVER+DQ vs COVER+PP2: Δ -0.0138 ± 0.0121, better 18/20, Wilcoxon two-sided p = 0.001 -> ok
+R3 S1  COVER+DQ vs COVER+PP2: Δ -0.0099 ± 0.0075, better 18/20, Wilcoxon two-sided p = 0.000 -> ok
+R3 O   COVER+DQ vs COVER+PP2: Δ +0.0118 ± 0.0135, better 4/20, Wilcoxon two-sided p = 0.000 -> FAIL
+R3 L   COVER+DQ vs COVER+PP2: Δ -0.0003 ± 0.0111, better 7/20, Wilcoxon two-sided p = 0.701 -> ok
+R3 Q   COVER+DQ vs COVER+PP2: Δ -0.0715 ± 0.0459, better 20/20, Wilcoxon two-sided p = 0.000 -> ok
+R3 Q0  COVER+DQ vs COVER+PP2: Δ -0.0952 ± 0.0319, better 20/20, Wilcoxon two-sided p = 0.000 -> ok
+R3 QS  COVER+DQ vs COVER+PP2: Δ -0.0178 ± 0.0365, better 14/20, Wilcoxon two-sided p = 0.040 -> ok
+R3 -> FAIL
+
+Reported (no rule):
+  S2  vs COVER+PP2: DC+DQ +0.0699 (6), DC -0.0142 (13) | worst-acc DC+DQ−DC -0.0114, COVER+DQ−COVER+PP2 -0.0050 | plain vs COVER plain: DC+DQ -0.0340 (17), COVER+DQ +0.0010 (8)
+  REV vs COVER+PP2: DC+DQ -0.0468 (18), DC +0.0042 (18) | worst-acc DC+DQ−DC +0.0002, COVER+DQ−COVER+PP2 -0.0034 | plain vs COVER plain: DC+DQ -0.0629 (20), COVER+DQ -0.0119 (19)
+  S1  vs COVER+PP2: DC+DQ -0.0103 (19), DC -0.0001 (12) | worst-acc DC+DQ−DC +0.0013, COVER+DQ−COVER+PP2 +0.0005 | plain vs COVER plain: DC+DQ -0.0230 (20), COVER+DQ -0.0229 (20)
+  O   vs COVER+PP2: DC+DQ +0.2534 (8), DC -0.0116 (16) | worst-acc DC+DQ−DC -0.0100, COVER+DQ−COVER+PP2 -0.0038 | plain vs COVER plain: DC+DQ -0.0277 (15), COVER+DQ +0.0010 (8)
+  L   vs COVER+PP2: DC+DQ +0.1802 (12), DC +0.1826 (14) | worst-acc DC+DQ−DC +0.0001, COVER+DQ−COVER+PP2 +0.0006 | plain vs COVER plain: DC+DQ -0.0115 (14), COVER+DQ -0.0005 (9)
+  Q   vs COVER+PP2: DC+DQ -0.0720 (19), DC -0.0224 (17) | worst-acc DC+DQ−DC -0.0074, COVER+DQ−COVER+PP2 +0.0040 | plain vs COVER plain: DC+DQ -0.0259 (14), COVER+DQ -0.0460 (20)
+  Q0  vs COVER+PP2: DC+DQ -0.1083 (20), DC +0.0246 (0) | worst-acc DC+DQ−DC +0.0118, COVER+DQ−COVER+PP2 +0.0036 | plain vs COVER plain: DC+DQ -0.0969 (20), COVER+DQ -0.0954 (20)
+  QS  vs COVER+PP2: DC+DQ +0.0058 (10), DC +0.0239 (5) | worst-acc DC+DQ−DC -0.0062, COVER+DQ−COVER+PP2 -0.0051 | plain vs COVER plain: DC+DQ -0.0284 (17), COVER+DQ -0.0126 (13)
+
+SUMMARY: R1 PASS, R2 FAIL, R3 FAIL; COVER+DC+DQ confirmed iff R1 and R2; COVER+DQ confirmed safe iff R3.

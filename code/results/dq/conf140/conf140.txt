@@ -1,0 +1,186 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/d1/iitb/.venv, got /home/d1/iitb/code/kill/../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/d1/iitb/.venv, got /home/d1/iitb/code/kill/../../.venv
+  [S2 fam(1, False)] host prepass 0.1s  seeds 3 configs 28
+  [S2 fam(1, False)] chunk seeds 0+ cfgs 0+: 84 runs in 20.8s
+tune S2   COVER    plain -> ('mom', 0.1, 0.9)  xent 1.9742
+tune S2   COVER    PP2   -> ('mom', 0.3, 0.9)  xent 1.9215
+tune S2   COVER-dq plain -> ('mom', 0.1, 0.9)  xent 1.9760
+tune S2   COVER-dq PP2   -> ('mom', 0.3, 0.9)  xent 1.9338
+tune S2   EBDFC-k0.4 plain -> ('mom', 0.1, 0.9)  xent 1.9535
+tune S2   EBDFC-k0.4 PP2   -> ('mom', 0.3, 0.9)  xent 1.8924
+tune S2   EBDFC-k0.4-dq-tz plain -> ('mom', 0.1, 0.9)  xent 1.9600
+tune S2   EBDFC-k0.4-dq-tz PP2   -> ('mom', 1.0, 0.5)  xent 1.9103
+  [S2 fam(1, False)] host prepass 0.6s  seeds 20 configs 8
+  [S2 fam(1, False)] chunk seeds 0+ cfgs 0+: 160 runs in 32.4s
+world S2: 56s
+  [REV fam(1, False)] host prepass 0.1s  seeds 3 configs 28
+  [REV fam(1, False)] chunk seeds 0+ cfgs 0+: 84 runs in 21.1s
+tune REV  COVER    plain -> ('mom', 0.1, 0.9)  xent 1.9833
+tune REV  COVER    PP2   -> ('mom', 0.3, 0.9)  xent 1.9376
+tune REV  COVER-dq plain -> ('mom', 0.1, 0.9)  xent 1.9654
+tune REV  COVER-dq PP2   -> ('mom', 0.3, 0.9)  xent 1.9127
+tune REV  EBDFC-k0.4 plain -> ('mom', 0.1, 0.9)  xent 1.9627
+tune REV  EBDFC-k0.4 PP2   -> ('mom', 0.3, 0.9)  xent 1.8940
+tune REV  EBDFC-k0.4-dq-tz plain -> ('mom', 0.1, 0.9)  xent 1.9469
+tune REV  EBDFC-k0.4-dq-tz PP2   -> ('mom', 0.3, 0.9)  xent 1.8701
+  [REV fam(1, False)] host prepass 0.6s  seeds 20 configs 8
+  [REV fam(1, False)] chunk seeds 0+ cfgs 0+: 160 runs in 34.2s
+world REV: 56s
+  [S1 fam(1, False)] host prepass 0.1s  seeds 3 configs 28
+  [S1 fam(1, False)] chunk seeds 0+ cfgs 0+: 84 runs in 20.2s
+tune S1   COVER    plain -> ('mom', 0.1, 0.9)  xent 1.2582
+tune S1   COVER    PP2   -> ('mom', 1.0, 0.5)  xent 1.2317
+tune S1   COVER-dq plain -> ('mom', 0.1, 0.9)  xent 1.2384
+tune S1   COVER-dq PP2   -> ('mom', 1.0, 0.5)  xent 1.2220
+tune S1   EBDFC-k0.4 plain -> ('mom', 0.1, 0.9)  xent 1.2567
+tune S1   EBDFC-k0.4 PP2   -> ('mom', 1.0, 0.5)  xent 1.2316
+tune S1   EBDFC-k0.4-dq-tz plain -> ('mom', 0.1, 0.9)  xent 1.2359
+tune S1   EBDFC-k0.4-dq-tz PP2   -> ('mom', 1.0, 0.5)  xent 1.2215
+  [S1 fam(1, False)] host prepass 0.7s  seeds 20 configs 8
+  [S1 fam(1, False)] chunk seeds 0+ cfgs 0+: 160 runs in 33.9s
+world S1: 59s
+  [O fam(1, False)] host prepass 0.1s  seeds 3 configs 28
+  [O fam(1, False)] chunk seeds 0+ cfgs 0+: 84 runs in 20.3s
+tune O    COVER    plain -> ('mom', 0.1, 0.9)  xent 1.9804
+tune O    COVER    PP2   -> ('mom', 0.3, 0.9)  xent 1.9280
+tune O    COVER-dq plain -> ('mom', 0.1, 0.9)  xent 1.9822
+tune O    COVER-dq PP2   -> ('mom', 0.3, 0.9)  xent 1.9398
+tune O    EBDFC-k0.4 plain -> ('mom', 0.1, 0.9)  xent 1.9591
+tune O    EBDFC-k0.4 PP2   -> ('mom', 0.3, 0.9)  xent 1.9004
+tune O    EBDFC-k0.4-dq-tz plain -> ('mom', 0.1, 0.9)  xent 1.9657
+tune O    EBDFC-k0.4-dq-tz PP2   -> ('mom', 1.0, 0.5)  xent 1.9167
+  [O fam(1, False)] host prepass 0.6s  seeds 20 configs 8
+  [O fam(1, False)] chunk seeds 0+ cfgs 0+: 160 runs in 33.4s
+world O: 54s
+  [L fam(1, False)] host prepass 0.1s  seeds 3 configs 28
+  [L fam(1, False)] chunk seeds 0+ cfgs 0+: 84 runs in 20.5s
+tune L    COVER    plain -> ('mom', 0.1, 0.9)  xent 2.0639
+tune L    COVER    PP2   -> ('mom', 0.3, 0.9)  xent 2.0157
+tune L    COVER-dq plain -> ('mom', 0.1, 0.9)  xent 2.0599
+tune L    COVER-dq PP2   -> ('mom', 0.3, 0.9)  xent 2.0192
+tune L    EBDFC-k0.4 plain -> ('mom', 0.1, 0.9)  xent 2.0539
+tune L    EBDFC-k0.4 PP2   -> ('mom', 0.3, 0.9)  xent 1.9872
+tune L    EBDFC-k0.4-dq-tz plain -> ('mom', 0.1, 0.9)  xent 2.0527
+tune L    EBDFC-k0.4-dq-tz PP2   -> ('mom', 0.3, 0.9)  xent 1.9917
+  [L fam(1, False)] host prepass 0.6s  seeds 20 configs 8
+  [L fam(1, False)] chunk seeds 0+ cfgs 0+: 160 runs in 33.5s
+world L: 55s
+  [Q fam(1, False)] host prepass 0.1s  seeds 3 configs 28
+  [Q fam(1, False)] chunk seeds 0+ cfgs 0+: 84 runs in 15.3s
+tune Q    COVER    plain -> ('mom', 0.1, 0.9)  xent 2.0337
+tune Q    COVER    PP2   -> ('mom', 1.0, 0.9)  xent 1.9817
+tune Q    COVER-dq plain -> ('mom', 0.1, 0.9)  xent 1.9650
+tune Q    COVER-dq PP2   -> ('mom', 0.3, 0.9)  xent 1.9196
+tune Q    EBDFC-k0.4 plain -> ('mom', 0.3, 0.9)  xent 1.9880
+tune Q    EBDFC-k0.4 PP2   -> ('mom', 0.3, 0.9)  xent 1.9612
+tune Q    EBDFC-k0.4-dq-tz plain -> ('mom', 0.3, 0.9)  xent 1.9183
+tune Q    EBDFC-k0.4-dq-tz PP2   -> ('mom', 0.3, 0.9)  xent 1.8930
+  [Q fam(1, False)] host prepass 0.5s  seeds 20 configs 6
+  [Q fam(1, False)] chunk seeds 0+ cfgs 0+: 120 runs in 22.3s
+world Q: 41s
+  [Q0 fam(1, False)] host prepass 0.1s  seeds 3 configs 28
+  [Q0 fam(1, False)] chunk seeds 0+ cfgs 0+: 84 runs in 13.6s
+tune Q0   COVER    plain -> ('mom', 1.0, 0.0)  xent 1.4687
+tune Q0   COVER    PP2   -> ('mom', 1.0, 0.0)  xent 1.4619
+tune Q0   COVER-dq plain -> ('mom', 1.0, 0.5)  xent 1.3431
+tune Q0   COVER-dq PP2   -> ('mom', 1.0, 0.9)  xent 1.3162
+tune Q0   EBDFC-k0.4 plain -> ('mom', 0.1, 0.9)  xent 1.4683
+tune Q0   EBDFC-k0.4 PP2   -> ('mom', 0.3, 0.9)  xent 1.4608
+tune Q0   EBDFC-k0.4-dq-tz plain -> ('mom', 1.0, 0.5)  xent 1.3397
+tune Q0   EBDFC-k0.4-dq-tz PP2   -> ('mom', 0.3, 0.9)  xent 1.3190
+  [Q0 fam(1, False)] host prepass 0.5s  seeds 20 configs 7
+  [Q0 fam(1, False)] chunk seeds 0+ cfgs 0+: 140 runs in 23.0s
+world Q0: 40s
+  [QS fam(1, False)] host prepass 0.1s  seeds 3 configs 28
+  [QS fam(1, False)] chunk seeds 0+ cfgs 0+: 84 runs in 22.1s
+tune QS   COVER    plain -> ('mom', 0.1, 0.9)  xent 2.0941
+tune QS   COVER    PP2   -> ('mom', 0.3, 0.9)  xent 2.0415
+tune QS   COVER-dq plain -> ('mom', 0.1, 0.9)  xent 2.0815
+tune QS   COVER-dq PP2   -> ('mom', 0.3, 0.9)  xent 2.0353
+tune QS   EBDFC-k0.4 plain -> ('mom', 0.1, 0.9)  xent 2.0877
+tune QS   EBDFC-k0.4 PP2   -> ('mom', 0.3, 0.9)  xent 2.0529
+tune QS   EBDFC-k0.4-dq-tz plain -> ('mom', 0.1, 0.9)  xent 2.0812
+tune QS   EBDFC-k0.4-dq-tz PP2   -> ('mom', 0.1, 0.9)  xent 2.0582
+  [QS fam(1, False)] host prepass 0.7s  seeds 20 configs 7
+  [QS fam(1, False)] chunk seeds 0+ cfgs 0+: 140 runs in 31.4s
+world QS: 57s
+
+=== S2: 20 paired seeds; xent (= F_pi, lower better), mean/worst acc; diffs vs COVER plain ===
+  COVER    plain xent 1.8456  mean 0.4294  worst 0.3347  | dxent +0.0000±0.0000 (0/20)  dworst +0.0000 (0/20)
+  COVER    PP2   xent 1.7891  mean 0.4364  worst 0.3419  | dxent -0.0566±0.0344 (19/20)  dworst +0.0072 (15/20)
+  COVER-dq plain xent 1.8466  mean 0.4307  worst 0.3328  | dxent +0.0010±0.0053 (8/20)  dworst -0.0019 (5/20)
+  COVER-dq PP2   xent 1.7975  mean 0.4370  worst 0.3369  | dxent -0.0482±0.0365 (18/20)  dworst +0.0022 (13/20)
+  EBDFC-k0.4 plain xent 1.8056  mean 0.4258  worst 0.3411  | dxent -0.0400±0.0352 (18/20)  dworst +0.0064 (14/20)
+  EBDFC-k0.4 PP2   xent 1.7749  mean 0.4280  worst 0.3428  | dxent -0.0707±0.0375 (20/20)  dworst +0.0081 (15/20)
+  EBDFC-k0.4-dq-tz plain xent 1.8116  mean 0.4262  worst 0.3381  | dxent -0.0340±0.0359 (17/20)  dworst +0.0034 (11/20)
+  EBDFC-k0.4-dq-tz PP2   xent 1.8590  mean 0.4280  worst 0.3313  | dxent +0.0133±0.2591 (18/20)  dworst -0.0033 (11/20)
+
+=== REV: 20 paired seeds; xent (= F_pi, lower better), mean/worst acc; diffs vs COVER plain ===
+  COVER    plain xent 1.9124  mean 0.4227  worst 0.3441  | dxent +0.0000±0.0000 (0/20)  dworst +0.0000 (0/20)
+  COVER    PP2   xent 1.8763  mean 0.4263  worst 0.3446  | dxent -0.0361±0.0314 (18/20)  dworst +0.0004 (12/20)
+  COVER-dq plain xent 1.9005  mean 0.4250  worst 0.3411  | dxent -0.0119±0.0097 (19/20)  dworst -0.0031 (5/20)
+  COVER-dq PP2   xent 1.8625  mean 0.4273  worst 0.3412  | dxent -0.0500±0.0367 (18/20)  dworst -0.0029 (9/20)
+  EBDFC-k0.4 plain xent 1.8627  mean 0.4165  worst 0.3486  | dxent -0.0497±0.0350 (19/20)  dworst +0.0045 (12/20)
+  EBDFC-k0.4 PP2   xent 1.8805  mean 0.4181  worst 0.3488  | dxent -0.0319±0.2187 (19/20)  dworst +0.0047 (12/20)
+  EBDFC-k0.4-dq-tz plain xent 1.8495  mean 0.4199  worst 0.3461  | dxent -0.0629±0.0316 (20/20)  dworst +0.0020 (9/20)
+  EBDFC-k0.4-dq-tz PP2   xent 1.8295  mean 0.4227  worst 0.3490  | dxent -0.0829±0.1022 (18/20)  dworst +0.0049 (12/20)
+
+=== S1: 20 paired seeds; xent (= F_pi, lower better), mean/worst acc; diffs vs COVER plain ===
+  COVER    plain xent 1.2163  mean 0.6080  worst 0.5973  | dxent +0.0000±0.0000 (0/20)  dworst +0.0000 (0/20)
+  COVER    PP2   xent 1.1949  mean 0.6117  worst 0.6004  | dxent -0.0213±0.0122 (20/20)  dworst +0.0031 (16/20)
+  COVER-dq plain xent 1.1934  mean 0.6119  worst 0.6000  | dxent -0.0229±0.0108 (20/20)  dworst +0.0027 (16/20)
+  COVER-dq PP2   xent 1.1851  mean 0.6127  worst 0.6010  | dxent -0.0312±0.0138 (20/20)  dworst +0.0037 (18/20)
+  EBDFC-k0.4 plain xent 1.2162  mean 0.6080  worst 0.5973  | dxent -0.0001±0.0017 (11/20)  dworst +0.0000 (9/20)
+  EBDFC-k0.4 PP2   xent 1.1949  mean 0.6112  worst 0.5999  | dxent -0.0214±0.0125 (19/20)  dworst +0.0026 (13/20)
+  EBDFC-k0.4-dq-tz plain xent 1.1932  mean 0.6118  worst 0.6001  | dxent -0.0230±0.0109 (20/20)  dworst +0.0028 (16/20)
+  EBDFC-k0.4-dq-tz PP2   xent 1.1847  mean 0.6126  worst 0.6011  | dxent -0.0316±0.0139 (20/20)  dworst +0.0039 (17/20)
+
+=== O: 20 paired seeds; xent (= F_pi, lower better), mean/worst acc; diffs vs COVER plain ===
+  COVER    plain xent 1.8485  mean 0.4302  worst 0.3360  | dxent +0.0000±0.0000 (0/20)  dworst +0.0000 (0/20)
+  COVER    PP2   xent 1.7951  mean 0.4385  worst 0.3335  | dxent -0.0534±0.0435 (19/20)  dworst -0.0025 (12/20)
+  COVER-dq plain xent 1.8495  mean 0.4317  worst 0.3324  | dxent +0.0010±0.0083 (8/20)  dworst -0.0036 (3/20)
+  COVER-dq PP2   xent 1.8069  mean 0.4392  worst 0.3298  | dxent -0.0416±0.0459 (16/20)  dworst -0.0062 (9/20)
+  EBDFC-k0.4 plain xent 1.8145  mean 0.4266  worst 0.3412  | dxent -0.0340±0.0339 (19/20)  dworst +0.0053 (14/20)
+  EBDFC-k0.4 PP2   xent 1.7835  mean 0.4322  worst 0.3320  | dxent -0.0650±0.0463 (19/20)  dworst -0.0039 (7/20)
+  EBDFC-k0.4-dq-tz plain xent 1.8207  mean 0.4269  worst 0.3377  | dxent -0.0277±0.0353 (15/20)  dworst +0.0017 (10/20)
+  EBDFC-k0.4-dq-tz PP2   xent 2.0485  mean 0.4279  worst 0.3220  | dxent +0.2000±1.0550 (16/20)  dworst -0.0139 (6/20)
+
+=== L: 20 paired seeds; xent (= F_pi, lower better), mean/worst acc; diffs vs COVER plain ===
+  COVER    plain xent 1.9125  mean 0.4370  worst 0.2997  | dxent +0.0000±0.0000 (0/20)  dworst +0.0000 (0/20)
+  COVER    PP2   xent 1.8675  mean 0.4392  worst 0.3021  | dxent -0.0450±0.0393 (19/20)  dworst +0.0024 (12/20)
+  COVER-dq plain xent 1.9120  mean 0.4378  worst 0.2993  | dxent -0.0005±0.0045 (9/20)  dworst -0.0005 (7/20)
+  COVER-dq PP2   xent 1.8672  mean 0.4399  worst 0.3027  | dxent -0.0453±0.0379 (18/20)  dworst +0.0029 (13/20)
+  EBDFC-k0.4 plain xent 1.9016  mean 0.4343  worst 0.2982  | dxent -0.0108±0.0153 (17/20)  dworst -0.0016 (9/20)
+  EBDFC-k0.4 PP2   xent 2.0501  mean 0.4338  worst 0.2999  | dxent +0.1376±0.8276 (17/20)  dworst +0.0001 (12/20)
+  EBDFC-k0.4-dq-tz plain xent 1.9010  mean 0.4352  worst 0.2986  | dxent -0.0115±0.0164 (14/20)  dworst -0.0011 (5/20)
+  EBDFC-k0.4-dq-tz PP2   xent 2.0477  mean 0.4336  worst 0.2999  | dxent +0.1352±0.8054 (16/20)  dworst +0.0002 (12/20)
+
+=== Q: 20 paired seeds; xent (= F_pi, lower better), mean/worst acc; diffs vs COVER plain ===
+  COVER    plain xent 1.9034  mean 0.4577  worst 0.4166  | dxent +0.0000±0.0000 (0/20)  dworst +0.0000 (0/20)
+  COVER    PP2   xent 1.9182  mean 0.4497  worst 0.4071  | dxent +0.0148±0.0442 (6/20)  dworst -0.0095 (5/20)
+  COVER-dq plain xent 1.8574  mean 0.4595  worst 0.4148  | dxent -0.0460±0.0327 (20/20)  dworst -0.0018 (8/20)
+  COVER-dq PP2   xent 1.8467  mean 0.4577  worst 0.4111  | dxent -0.0567±0.0469 (19/20)  dworst -0.0055 (6/20)
+  EBDFC-k0.4 plain xent 1.9229  mean 0.4486  worst 0.4115  | dxent +0.0195±0.0347 (4/20)  dworst -0.0052 (4/20)
+  EBDFC-k0.4 PP2   xent 1.8959  mean 0.4514  worst 0.4143  | dxent -0.0075±0.0337 (10/20)  dworst -0.0023 (7/20)
+  EBDFC-k0.4-dq-tz plain xent 1.8775  mean 0.4461  worst 0.4028  | dxent -0.0259±0.0462 (14/20)  dworst -0.0139 (1/20)
+  EBDFC-k0.4-dq-tz PP2   xent 1.8463  mean 0.4505  worst 0.4069  | dxent -0.0571±0.0479 (18/20)  dworst -0.0097 (1/20)
+
+=== Q0: 20 paired seeds; xent (= F_pi, lower better), mean/worst acc; diffs vs COVER plain ===
+  COVER    plain xent 1.3540  mean 0.5950  worst 0.5853  | dxent +0.0000±0.0000 (0/20)  dworst +0.0000 (0/20)
+  COVER    PP2   xent 1.3430  mean 0.5965  worst 0.5863  | dxent -0.0111±0.0086 (19/20)  dworst +0.0010 (13/20)
+  COVER-dq plain xent 1.2586  mean 0.6019  worst 0.5917  | dxent -0.0954±0.0309 (20/20)  dworst +0.0064 (16/20)
+  COVER-dq PP2   xent 1.2478  mean 0.6013  worst 0.5899  | dxent -0.1063±0.0363 (20/20)  dworst +0.0046 (14/20)
+  EBDFC-k0.4 plain xent 1.3525  mean 0.5941  worst 0.5843  | dxent -0.0016±0.0083 (11/20)  dworst -0.0010 (8/20)
+  EBDFC-k0.4 PP2   xent 1.3675  mean 0.5924  worst 0.5823  | dxent +0.0135±0.0150 (3/20)  dworst -0.0030 (8/20)
+  EBDFC-k0.4-dq-tz plain xent 1.2571  mean 0.6019  worst 0.5912  | dxent -0.0969±0.0319 (20/20)  dworst +0.0059 (15/20)
+  EBDFC-k0.4-dq-tz PP2   xent 1.2346  mean 0.6042  worst 0.5941  | dxent -0.1194±0.0308 (20/20)  dworst +0.0088 (18/20)
+
+=== QS: 20 paired seeds; xent (= F_pi, lower better), mean/worst acc; diffs vs COVER plain ===
+  COVER    plain xent 1.9979  mean 0.4246  worst 0.3301  | dxent +0.0000±0.0000 (0/20)  dworst +0.0000 (0/20)
+  COVER    PP2   xent 1.9329  mean 0.4310  worst 0.3314  | dxent -0.0650±0.0452 (19/20)  dworst +0.0014 (12/20)
+  COVER-dq plain xent 1.9852  mean 0.4280  worst 0.3246  | dxent -0.0126±0.0364 (13/20)  dworst -0.0054 (3/20)
+  COVER-dq PP2   xent 1.9150  mean 0.4310  worst 0.3263  | dxent -0.0828±0.0584 (19/20)  dworst -0.0038 (7/20)
+  EBDFC-k0.4 plain xent 1.9780  mean 0.4200  worst 0.3321  | dxent -0.0198±0.0420 (13/20)  dworst +0.0020 (10/20)
+  EBDFC-k0.4 PP2   xent 1.9568  mean 0.4199  worst 0.3341  | dxent -0.0411±0.0610 (15/20)  dworst +0.0041 (12/20)
+  EBDFC-k0.4-dq-tz plain xent 1.9694  mean 0.4198  worst 0.3235  | dxent -0.0284±0.0501 (17/20)  dworst -0.0065 (5/20)
+  EBDFC-k0.4-dq-tz PP2   xent 1.9386  mean 0.4248  worst 0.3280  | dxent -0.0592±0.0641 (18/20)  dworst -0.0021 (7/20)

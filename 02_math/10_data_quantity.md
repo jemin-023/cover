@@ -478,3 +478,55 @@ target).
   - the remaining COVER+DC+DQ cost vs COVER+DC in S2/O/L (+.004 to +.014 on the dev seeds);
   - the ideas for removing it: a floor on τ̂²_pop, or heteroscedastic τ_k² for the unique-domain client.
   These are not part of the preregistered method (`code/results/dq/prereg_dq140.md`, `swarm/dq/prereg_7400.md`).
+
+## 8. Preregistered test (2026-11-23; `code/results/dq/prereg_dq140.md`, `swarm/dq/prereg_7400.md`; commit 2186b8c, before any run)
+
+### 8.1 Small net, seeds 140–159
+JAX float64 on d1, frozen hashes re-checked. Output: `code/results/dq/conf140/{conf140.json, conf140.txt, rules.txt}`.
+No arm diverged.
+
+| Rule | Comparison | Result | Verdict |
+|---|---|---|---|
+| R1 | COVER+DC+DQ vs COVER+DC (PP2), Q | Δ −.050, 15/20 better, Wilcoxon p = 1.3e-4 | ok |
+| R1 | same, Q0 | Δ −.133, 20/20 better, p = 9.5e-7 | ok |
+| | | Holm: both rejected | **R1 PASS** |
+| R2 | COVER+DC+DQ vs COVER+DC, ≤ +.02 | S2 +.084 (3/20); O +.265 (2/20) | **R2 FAIL** |
+| R2 | same, other worlds | REV −.051, S1 −.010, L −.002, QS −.018 | ok |
+| R3 | COVER+DQ vs COVER+PP2, ≤ +.01 | O +.0118 (4/20) | **R3 FAIL** |
+| R3 | same, other worlds | S2 +.008, REV −.014, S1 −.010, L .000, Q −.072, Q0 −.095, QS −.018 | ok |
+
+**Verdict:** COVER+DC+DQ is **not confirmed** (R2 fails). COVER+DQ is **not confirmed safe** (R3 misses its +.01
+bound by .002 in O).
+
+**Descriptive, no rule:**
+- The S2/O failure of COVER+DC+DQ has two parts:
+  - 2 blow-up seeds per world under PP2 (+1.25, +4.8), at the tuned server point (1.0, 0.5). The other arms were
+    tuned to (0.3, 0.9).
+  - A systematic cost: median +.020 (S2) and +.016 (O); +.006 on the plain iterate.
+- The large gains replicate: Q0 −.13, Q −.05, REV −.05, S1 −.01 vs COVER+DC.
+
+### 8.2 M0-DQ, block 7400
+Output: `swarm/dq/out/conf7400{.txt,_rules.txt,_hashes.txt}`.
+
+**The sanity check S0 failed, so by the preregistration this run is invalid and is not interpreted.**
+- At m = ∞, EBDFC-K0.4-DQZ (PP2) printed 0.007597 against EBDFC-K0.4's 0.007599. That is a 2.6e-4 relative
+  difference. Plain values and COVER-DQ were identical.
+- The likely cause is rounding in the w* path (all v equal, so w* = π only up to floating point), amplified by the
+  dynamics. The criterion "printed values identical" was stricter than the numerics.
+
+**Recorded for completeness, not interpreted:**
+
+| Rule | Result | Verdict |
+|---|---|---|
+| M1 | X small step 1.078 [edge], H small step 1.104 [edge]; all other worlds ≤ .998 | FAIL |
+| M2 | .878 [edge] | PASS |
+| M3 | X sn 1.009; X small step 1.069; H small step 1.118 [edge] | FAIL |
+| M4 | .72 / .70 / .45 | PASS |
+
+M1 and M3 would fail even with S0 waived, through the X/H small-step worlds, which were not in the dev block.
+
+### 8.3 What stands
+- Confirmed (R1): the gain under quantity skew, about −.05 to −.13 xent vs COVER+DC.
+- Not confirmed: safety elsewhere. COVER+DC+DQ has PP2 blow-ups and a small systematic cost in the unique-domain
+  worlds. In M0, DQ loses at small step in X/H.
+- Untested, dev only, as before: a τ̂² floor or heteroscedastic τ_k², and DQ without PP2.

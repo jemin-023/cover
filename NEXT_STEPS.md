@@ -1,5 +1,7 @@
 # NEXT_STEPS — work list for the next sessions (written 2026-11-22)
 
+**Start of each session: read `HANDOFF.md` first** (current state, seed registry, next steps).
+
 **Framing (binding):** everything is packaged under **COVER**, the method submitted in Round 1. The later work is
 presented as *improvements to COVER*, not as new methods. Suggested naming:
 - **COVER** (Round 1) = coverage allocation (weak devices run fewer full-depth steps instead of top-only steps) +
