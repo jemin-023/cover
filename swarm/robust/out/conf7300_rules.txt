@@ -1,0 +1,6 @@
+R1 C1 <= COVER in 23/24 -> FAIL [('S1 h=0.6 hhet=0.0 hspread=0.0 lr0=0.02 S=400', 1.151, '')]
+R2 C1 <= COVER+PP2 in 23/24 (need 20), max ratio 1.103 (need <= 1.05) -> FAIL
+R3 C1 < TOP in 16/16 X/H worlds -> PASS
+R4 C1 <= 0.80 COVER in 8/8 heterogeneous-curvature X/H worlds, max 0.625 -> PASS
+edge-flagged C1 cells: ['H h=0.2 hhet=0.0 hspread=0.0 lr0=0.2 S=400', 'H h=0.6 hhet=0.0 hspread=0.0 lr0=0.02 S=400', 'X h=0.2 hhet=0.0 hspread=0.0 lr0=0.2 S=400', 'X h=0.6 hhet=0.0 hspread=0.0 lr0=0.02 S=400']
+S1 lr0=.02 row: {'COVER/plain': (0.002014, False, '0.15, 0.8'), 'COVER/PP2': (0.002102, False, '0.75, 0.5'), 'TOP/plain': (0.002297, False, '0.15, 0.8'), 'TOP/PP2': (0.002312, False, '1.0, 0.5'), 'EBDFC-P/plain': (0.002261, False, '0.15, 0.8'), 'EBDFC-P/PP2': (0.002349, False, '0.75, 0.5'), 'BAWB10/plain': (0.002356, False, '0.15, 0.8'), 'BAWB10/PP2': (0.002319, False, '1.0, 0.5')}

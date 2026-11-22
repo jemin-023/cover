@@ -1,0 +1,91 @@
+# NEXT_STEPS — work list for the next sessions (written 2026-11-22)
+
+**Framing (binding):** everything is packaged under **COVER**, the method submitted in Round 1. The later work is
+presented as *improvements to COVER*, not as new methods. Suggested naming:
+- **COVER** (Round 1) = coverage allocation (weak devices run fewer full-depth steps instead of top-only steps) +
+  FedNova-uniform aggregation + tuned server heavy ball.
+- **COVER+DC** = COVER + drift-free control (internally "EB-DFC": first-step offsets, empirical-Bayes shrinkage).
+- **COVER+DC+PA** = plus polynomial iterate averaging at deployment (internally "PP2").
+- Prop-W weights = the "bias-aware weighting" option of COVER+DC (internally "BAWB10").
+Rename in docs and the deck when writing up; code arm names can stay.
+
+**Deadline:** venue / hackathon presentation **2026-12-15**. A rented GPU (200–300 GPU-hours) is being negotiated for
+the GPT-2 tests. One GPT-2 run (T = 40) ≈ 0.1 T4-hour (340–370 s on a T4), so the budget is ~2000–3000 runs.
+
+---
+
+## Where things stand (numbers in `WORKLOG.md`, session 2026-11-22 part 2)
+
+| Evidence | Result |
+|---|---|
+| M0 (quadratic model), preregistered, fresh block 7300, 24 worlds (`swarm/robust/`) | COVER+DC+PA (bias-aware weights) ≤ COVER in **23/24** worlds; X 0.14–0.37×, H 0.38–0.86×, beats top-only 16/16; curvature heterogeneity 0.14–0.63× (R3, R4 PASS). **Fails one world: IID small step (S1, lr0 = .02) 1.15×** → R1, R2 FAIL. |
+| Small net, preregistered, seeds 80–99 (`code/results/dfc/`) | **FAILED** (P1 3/5, P2 2/5, P3). Wins S2 −.065 (20/20), S1 −.021 (20/20), O −.030 (18/20); loses L (client departs) +.171, REV +.130 (heavy-tailed, median −.088). |
+| Small net, dev only | Memory ageing (drop offsets of clients absent > 10 rounds) fixes L for plain COVER+DC (+.175 → −.056, 4/5); COVER+DC+PA still has blow-up seeds in REV. |
+| GPT-2 (Round 1 / LM1–LM2) | COVER-clip wins world X (−0.116 nats, 9/10, preregistered); H and S1 no win. COVER+DC not yet run on GPT-2. |
+| Theory | 80 Lean theorems (standard axioms only); audit fixed (`AUDIT_DISCREPANCIES.md` §G). |
+| GPT-2 curvature (Kaggle, `code/lm/curvature.py`, exploratory, 1 seed) | Local runs heavily saturated: measured φ = .05 (40 steps), .11 (20), .19 (10), .15/.24 (4/2) at the start; lr·h·s = 2–55 → the step tilt is large on GPT-2, and the quadratic model is quantitatively off (lr·h ≫ 2). Next: repeat on 2–3 seeds and worlds H/S1, and at the COVER step counts. |
+
+**Root cause of the small-net failure:** the offset memory goes stale. Lemma T2a ("drift-free") holds only with a
+common Hessian; in a real network each client's offset g_k(θ) − g(θ) moves with θ. The shrinkage λ = τ̂²/(τ̂² + V)
+counts only noise in V, so λ → 0.97 and the method trusts a stale memory. A departed client's frozen offset keeps
+steering every correction (world L).
+
+---
+
+## Work list (priority order)
+
+### A. Math + method (CPU, before the GPU arrives)
+1. **Drift-aware memory (main new technical piece).** Model each offset as a random walk δ_k,t+1 = δ_k,t + w,
+   Var w = q per round (q ∝ ‖θ_{t+1} − θ_t‖², or estimated from successive offset measurements). Derive the optimal
+   (Kalman) gain, the posterior variance V_k (which now grows while a client is absent), and λ_k = τ̂²/(τ̂² + V_k).
+   - Ageing of absent clients then falls out automatically (V grows each missed round).
+   - Code start: `swarm/bayes/bsim.make_bdfc(memory="kalman", q_over_s2=...)` already exists in M0; port to
+     `code/kill/dfc_smallnet.py` (add an arm suffix, e.g. `-k<q>`).
+   - Estimate q online (e.g. from the variance of z_k − ĉ between consecutive reports, minus the noise part).
+2. **Averaging + correction instability (REV).** Either a robust deployment average (restart/trim the PP2 average
+   when the training loss jumps, or average only after the memory has settled) or show plain COVER+DC suffices.
+3. **IID small-step failure (M0 S1, lr0 = .02).** Gate the correction: switch it off when the pooled τ̂² is not
+   significantly above zero (a DerSimonian–Kacker Q-test). `bsim.make_bdfc(wgate=...)` has a weight gate to start from.
+4. **Theory to write (no Lean needed first):** a bound on the fixed-point bias with heterogeneous curvature
+   (the residual (H_k − H_π)(x − θ_t) of T2′) as a function of memory gain → explains why a faster memory helps.
+   Later, a convergence-rate statement for smooth nonconvex losses with the shrinkage factor (reviewers will ask).
+5. **Preregistered small-net retest** of the fixed COVER+DC (and +PA if 2 is solved) on fresh seeds **100+ are
+   tuning seeds — use 120–139** (seeds 0–99 are used; 100–102 tuning). Rules as in `code/results/dfc/prereg_sn80.md`.
+   Also rerun M0 block **7400** with the final memory rule (`swarm/robust/`, same 24 worlds).
+
+### B. GPT-2 preparation (Kaggle free 2×T4 until the rental)
+6. Implement **COVER+DC** in `code/lm/fedlora.py` (sketch in `02_math/08` §5: correction `corr[l][j]` added to the
+   gradient, first-step gradient z saved, server memory dh/V/τ̂²/λ per client and block; ≈ 60–100 lines). Arm name
+   `COVER-dc` (and `COVER-dc-pa`).
+7. Smoke-test on Kaggle via the API (private kernel; dataset `jeminm/iitb-lm-code`, update with
+   `kaggle datasets version`). Kaggle quirks: request the default GPU (the explicit `--accelerator NvidiaTeslaT4`
+   sat queued ~2 h; the default gave 2×T4); fused SDPA kernels have no double backward (use the math backend for
+   HVPs); pin `transformers==5.20.2 peft==0.21.2`, uninstall torchao.
+8. Write the GPT-2 preregistration before the rental starts.
+
+### C. GPT-2 runs (rented GPU, ≈ Dec 1–10), budget ≈ 200 T4-hours
+| Block | Runs | ≈ T4-h |
+|---|---|---|
+| Main preregistered test: worlds X, H, S1 × arms FedNova, COVER, COVER-clip, COVER+DC, COVER+DC+PA; tuning + 20 fresh seeds (≥ 80; LM seeds used: 60–79, 100–102) | ~700 | ~70 |
+| Longer training (T = 100–200), best two arms | ~200 | ~50 |
+| Ablations: memory rule, gate, weights | ~300 | ~30 |
+| Scale check: GPT-2 medium or TinyLlama, fewer seeds | ~100 | ~50 |
+
+### D. Write-up (≈ Dec 10–15)
+9. Paper: coverage lower bound + equal-compute reallocation (novel), exact tilt T1 (an extension of FedLin /
+   FedShuffle — say so), COVER+DC with the drift-aware memory, O3 gauge identity, Lean verification; report the
+   failures. Prior art: `01_research/priorart_2026-11-21.md`.
+10. Hackathon deck: lead with COVER on GPT-2 (Round 1 claim, X world), then the improvements and their evidence.
+    The current 2-page submission is `ROUND2/COVER_Submission_v5.tex` (update its numbers as results land).
+
+### E. Housekeeping left from the audit
+- B01: fill the `PROOF_PACKAGE` ledgers (ASSUMPTIONS / NOT_PROVED / NOVELTY) or delete the skeleton.
+- B04: remove dangling references to deleted files (`AUDIT (2)/`, `swarm/claims.json`, `swarm/referee/*`, …).
+- C04: `ARCHITECTURE.md` mixes LM1 and LM2 numbers (lines ~202–212).
+- Submitted PDFs still carry the old R4 sentence (cannot be changed; the markdown is corrected).
+
+## Pointers
+- Results log: `WORKLOG.md` (newest first). Audit: `AUDIT_DISCREPANCIES.md`. Lean: `lean/STATUS.md`.
+- M0 robustness: `swarm/robust/README.md`. Small net: `code/kill/dfc_smallnet.py`, `code/kill/analyze_sn80.py`.
+- Optimizer track (averaging, Prop-W): `swarm/optim/REPORT.md`. Method doc: `02_math/08_consistency_and_DFC.md`.
+- Run every job under `tools/memguard.sh` (5 GB cap, laptop has no swap).

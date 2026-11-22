@@ -1,5 +1,58 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-22 (part 2) — computation pass: robustness, small nets, GPT-2 curvature, reproducibility
+
+- **WORKED (reproducibility, audit C03/B02):** re-ran `swarm/conductor2/check_tilt.py`, `check_tilt2.py`, `t0–t2`;
+  outputs now kept as `*.out` and match `02_math/08` exactly (0.00653/0.00649 … top-only 0.18440/0.18093; t1 X COVER
+  .0149, noiseless .0115, +full part. .0106, oracle .0100; t2 0.00960). `PROOF_PACKAGE/verify/verify.sh` now runs 4
+  real checks + the Lean build and fails if none ran (was a vacuous "0 checks run, all passed").
+- **Correction to the plan:** the IID weakness of `08` (EB-DFC π, S1 1.01–1.24×) was already fixed by the optimizer
+  track: C1 = BAWB10 + PP2 is 0.49× COVER in S1 on fresh seeds 7100. Folded into the robustness confirmation.
+- **M0 dev (block 7200, new worlds `swarm/robust/rexp.py`):** a common curvature spread inside each block
+  (hspread .5 / 1.0) *raises* the gain: C1/COVER X .31/.24, H .60/.45, S1 .43/.31; C1 also beats COVER+PP2 there
+  (.34–.76). hhet = 1.0 is an invalid world at lr0 = .2 (tail clients η h > 2: local SGD diverges for every arm).
+- **MIXED — preregistered M0 confirmation, fresh block 7300 (`swarm/robust/prereg_7300.md`; table
+  `out/conf7300_table.txt`, rules `out/conf7300_rules.txt`; 24 worlds, S = 400, every arm tuned on the 60-point grid).**
+  C1 = BAWB10 + PP2. Verdict: **not "confirmed robust"** (R1, R2 fail on one world).
+  - R3 PASS 16/16: C1 < top-only in every X/H world (C1/TOP .03–.21).
+  - R4 PASS 8/8: curvature heterogeneity, C1/COVER ≤ .63 (X hhet .3/.7: .30/.14, hspread .5/1: .31/.23;
+    H .63/.38, .59/.43).
+  - R1 FAIL 23/24, R2 FAIL (23/24 ≤ COVER+PP2 but max 1.10 > 1.05): the single failing world is IID small step
+    (S1, lr0 = .02): C1 1.15× COVER, 1.10× COVER+PP2 (EB-DFC's own IID price at small step, cf. 08 t9 1.24×).
+  - Other ratios C1/COVER: X .14–.37 (base .37, h .2 .34, h 1 .30, lr0 .02 .28); H .38–.86 (h .2 .86); S1 .30–.90
+    except lr0 .02. Four C1 optima on the grid edge (X/H h = .2 and lr0 = .02): provisional cells, none decides a rule.
+- **Small-net dev (`code/kill/dfc_smallnet.py`, exact port: COVER/FedNova reproduce `harness.py` to the last
+  digit; `code/results/dfc/dev_s2_s1.txt`, seeds 0–4):** EB-DFC with the M0 memory gain floor (gmin .05) is unstable
+  on the net (S2 +0.46 xent vs COVER, +1.93 with PP2; blow-ups). Diagnosis: λ → 0.97 because V only counts noise,
+  while offsets drift as θ moves (the common-H assumption of Lemma T2a fails in a real net). gmin = 0.5 fixed dev:
+  EBDFC-W-g0.5 + PP2 S2 −0.064 (5/5), S1 −0.028 (5/5) vs COVER (vs COVER+PP2 only −0.022 / −0.006).
+- **DIDN'T — preregistered small-net confirmation, fresh seeds 80–99 (`code/results/dfc/prereg_sn80.md`,
+  `conf_sn80.txt`, `conf_sn80_analysis.txt`).** C-SN = EBDFC-W-g0.5 + PP2. P1 FAIL (3/5 worlds), P2 FAIL (2/5),
+  P3 FAIL.
+  - vs COVER (Δ xent, seeds better /20): S2 −.065 (20), S1 −.021 (20), O −.030 (18), REV +.130 (16; median −.088:
+    a few seeds blow up with PP2), L +.171 (1).
+  - vs COVER+PP2: S2 −.005, S1 −.006, O +.018, REV +.182, L +.211. Averaging alone gives COVER −.040 to −.060.
+  - Worst-client accuracy improves in S2, S1, O, L (L +.041, 20/20) but not REV.
+  - Plain (no PP2) EB-DFC-W-g0.5 vs COVER: S2 −.040 (18), REV −.071 (20), S1 −.012 (20), O −.039 (17), L +.263 (1).
+  - Failure modes: (i) L (client leaves at round 15): the departed client's frozen offset keeps steering every
+    correction; (ii) DFC + PP2 is heavy-tailed on the net (REV).
+- **Exploratory only (dev seeds 0–4, `dev_age_L_REV.txt`):** dropping offsets of clients absent > 10 rounds fixes L
+  for plain EB-DFC (+.175 → −.056 vs COVER, 4/5) but loses its worst-client gain; DFC + PP2 still has blow-up seeds in
+  REV (mean +1.1, 4/5 better). Next: age-out memory + no PP2 under DFC (or a robust averaging), preregistered.
+- **WORKED (GPU, exploratory, 1 seed): GPT-2 local runs are heavily saturated** (Kaggle API, private kernel
+  `jeminm/iitb-curvature`, 2×T4; `code/lm/curvature.py`, results `code/results/lm/curvature_X_seed100.{jsonl,log}`;
+  world X, seed 100, lr0 = .2). Measured φ = ⟨−Δ, g⟩/(lr·s·|g|²) of each client's own s-step run (1 = unsaturated):
+  start (.052, .114, .192, .147, .243), mid-training (.053, .151, .257, −.008, −.143) for s = (40, 20, 10, 4, 2).
+  Curvature along the gradient lr·h_g·s = 2–55; dominant Hessian eigenvalues 7–450, almost all in the lower layers
+  (top layers 0.4–3.8). Consequences: (i) FedNova's 1/steps normalisation strongly down-weights long-running clients
+  on GPT-2, so the step tilt of Thm T1 is large in practice; (ii) the quadratic model's φ_s(lr h) prediction fails
+  (lr·h ≫ 2; weak clients' runs oscillate mid-training), so M0 numbers do not transfer quantitatively.
+  Caveats: g from 6 minibatches (noise biases φ down); power iteration returns the largest-|λ| eigenvalue (negative,
+  −21, for client 0 at θ = 0). Kaggle notes: the explicit T4×2 accelerator request sat queued ~2 h, the default GPU
+  request ran at once (it was 2×T4); fused SDPA has no double backward (math backend needed for HVPs).
+- **Submission v5** (`ROUND2/COVER_Submission_v5.tex/.pdf`, 2 pages, same layout as Trust_the_Gradient-6 pages 1–2):
+  COVER + COVER+DC + COVER+PA framing, Theorems 1–3, Lean, all numbers above incl. the reported failures.
+
 ## Session 2026-11-21 (part 4) — prior-art check (primary sources)
 
 Report: `01_research/priorart_2026-11-21.md`. The coordinator re-read FedLin Prop. 2, FedShuffle Eq. 31 and

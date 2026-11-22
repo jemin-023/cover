@@ -1,0 +1,28 @@
+tune L    COVER    plain -> ('mom', 0.1, 0.9)  xent 2.0611
+tune L    COVER    PP2   -> ('mom', 0.3, 0.9)  xent 2.0210
+tune L    EBDFC-W-g0.5 plain -> ('mom', 0.1, 0.5)  xent 2.1446
+tune L    EBDFC-W-g0.5 PP2   -> ('mom', 0.1, 0.5)  xent 2.1414
+tune L    EBDFC-W-g0.5-a10 plain -> ('mom', 0.1, 0.9)  xent 1.9869
+tune L    EBDFC-W-g0.5-a10 PP2   -> ('mom', 0.3, 0.9)  xent 1.9597
+tune REV  COVER    plain -> ('mom', 0.1, 0.9)  xent 1.9664
+tune REV  COVER    PP2   -> ('mom', 0.3, 0.9)  xent 1.9143
+tune REV  EBDFC-W-g0.5 plain -> ('mom', 0.1, 0.9)  xent 1.9302
+tune REV  EBDFC-W-g0.5 PP2   -> ('mom', 0.3, 0.9)  xent 1.8781
+tune REV  EBDFC-W-g0.5-a10 plain -> ('mom', 0.1, 0.9)  xent 1.9301
+tune REV  EBDFC-W-g0.5-a10 PP2   -> ('mom', 0.3, 0.9)  xent 1.8794
+
+=== L: 5 paired seeds; xent (= F_pi, lower better), mean/worst acc; diffs vs COVER plain ===
+  COVER    plain xent 2.0022  mean 0.4312  worst 0.2469  | dxent +0.0000±0.0000 (0/5)  dworst +0.0000 (0/5)
+  COVER    PP2   xent 1.9727  mean 0.4333  worst 0.2544  | dxent -0.0295±0.0241 (4/5)  dworst +0.0075 (4/5)
+  EBDFC-W-g0.5 plain xent 2.1772  mean 0.3921  worst 0.2665  | dxent +0.1750±0.2402 (1/5)  dworst +0.0196 (4/5)
+  EBDFC-W-g0.5 PP2   xent 2.0779  mean 0.3981  worst 0.2924  | dxent +0.0757±0.1378 (2/5)  dworst +0.0455 (5/5)
+  EBDFC-W-g0.5-a10 plain xent 1.9466  mean 0.4169  worst 0.2422  | dxent -0.0556±0.0623 (4/5)  dworst -0.0047 (2/5)
+  EBDFC-W-g0.5-a10 PP2   xent 2.0428  mean 0.4079  worst 0.2465  | dxent +0.0406±0.0823 (2/5)  dworst -0.0004 (2/5)
+
+=== REV: 5 paired seeds; xent (= F_pi, lower better), mean/worst acc; diffs vs COVER plain ===
+  COVER    plain xent 1.9651  mean 0.4068  worst 0.3077  | dxent +0.0000±0.0000 (0/5)  dworst +0.0000 (0/5)
+  COVER    PP2   xent 1.8738  mean 0.4087  worst 0.3080  | dxent -0.0912±0.0441 (5/5)  dworst +0.0004 (1/5)
+  EBDFC-W-g0.5 plain xent 1.8795  mean 0.3976  worst 0.3116  | dxent -0.0856±0.0560 (5/5)  dworst +0.0040 (3/5)
+  EBDFC-W-g0.5 PP2   xent 3.0618  mean 0.3882  worst 0.2798  | dxent +1.0967±2.3658 (4/5)  dworst -0.0278 (1/5)
+  EBDFC-W-g0.5-a10 plain xent 1.8828  mean 0.3970  worst 0.3114  | dxent -0.0822±0.0540 (5/5)  dworst +0.0038 (3/5)
+  EBDFC-W-g0.5-a10 PP2   xent 3.4024  mean 0.3858  worst 0.2788  | dxent +1.4374±3.0472 (4/5)  dworst -0.0288 (1/5)

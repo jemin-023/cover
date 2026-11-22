@@ -1,0 +1,15 @@
+world |  C-SN - COVER: mean xent (better/20), median | C-SN - (COVER+PP2): mean, median | worst-acc diff
+S2    -0.0650 (20/20) med -0.0588 P1 ok | -0.0047 med -0.0021 | +0.0091 (12/20)  diverged 0
+REV   +0.1297 (16/20) med -0.0878 P1 no | +0.1824 med -0.0364 | -0.0088 (11/20)  diverged 0
+S1    -0.0209 (20/20) med -0.0202 P1 ok | -0.0060 med -0.0063 | +0.0021 (11/20)  diverged 0
+O     -0.0299 (18/20) med -0.0342 P1 ok | +0.0184 med -0.0016 | +0.0126 (17/20)  diverged 0
+L     +0.1709 ( 1/20) med +0.1000 P1 no | +0.2110 med +0.1442 | +0.0405 (20/20)  diverged 0
+P1: 3/5 worlds (need >= 4) -> FAIL
+P2: 2/5 worlds (need >= 4) -> FAIL
+P3: FAIL
+
+reported without a rule (vs COVER plain, mean xent diff, better/20):
+  EBDFC-W-g0.5  plain S2 -0.0401 (18)  REV -0.0712 (20)  S1 -0.0117 (20)  O -0.0390 (17)  L +0.2626 (1)
+  EBDFC-g0.5    plain S2 -0.0386 (18)  REV -0.0714 (19)  S1 +0.0022 (4)  O -0.0329 (17)  L +0.2476 (1)
+  EBDFC-g0.5    PP2   S2 -0.0653 (20)  REV -0.0272 (18)  S1 -0.0127 (18)  O -0.0524 (19)  L +1.4144 (1)
+  COVER         PP2   S2 -0.0604 (18)  REV -0.0527 (19)  S1 -0.0150 (19)  O -0.0482 (18)  L -0.0401 (18)

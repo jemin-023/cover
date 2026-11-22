@@ -1,0 +1,6 @@
+lr=0.02 cover predicted theta_bar=[0.02   0.7237] MC mean=[0.0201 0.7233]  F(mean)-F*: pred 0.00653  MC 0.00649
+lr=0.02 top   predicted theta_bar=[0.0164 0.9588] MC mean=[0.0165 0.9579]  F(mean)-F*: pred 0.04350  MC 0.04330
+lr=0.08 cover predicted theta_bar=[0.0311 0.8298] MC mean=[0.0316 0.8271]  F(mean)-F*: pred 0.01935  MC 0.01896
+lr=0.08 top   predicted theta_bar=[0.0271 1.2147] MC mean=[0.0275 1.2102]  F(mean)-F*: pred 0.12169  MC 0.12000
+lr=0.2 cover predicted theta_bar=[0.032  0.7828] MC mean=[0.0332 0.7796]  F(mean)-F*: pred 0.01295  MC 0.01260
+lr=0.2 top   predicted theta_bar=[0.0285 1.3619] MC mean=[0.0294 1.3545]  F(mean)-F*: pred 0.18440  MC 0.18093

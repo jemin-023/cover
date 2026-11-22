@@ -1,0 +1,185 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=2.1cm,right=2.1cm,top=1.6cm,bottom=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{cblue}{HTML}{2457A8}
+\definecolor{cbox}{HTML}{EAF0FA}
+\definecolor{cgray}{HTML}{F1F2F4}
+\definecolor{corange}{HTML}{E2761B}
+\definecolor{cobox}{HTML}{FDF1E3}
+\newcommand{\R}[1]{\textcolor{cblue}{\textsf{#1}}}
+
+\titleformat{\section}{\sffamily\bfseries\small\color{cblue}}{\thesection}{0.7em}{}[{\color{gray!40}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.3em,topsep=2pt}
+\pagestyle{empty}
+
+\newtcolorbox{thmbox}[1][]{enhanced,breakable,colback=cbox,colframe=cbox,borderline west={2.2pt}{0pt}{cblue},
+  arc=0pt,outer arc=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,boxsep=1pt,before skip=4pt,after skip=4pt,#1}
+\newtcolorbox{notebox}{enhanced,colback=cgray,colframe=cgray,arc=0pt,left=6pt,right=6pt,top=2pt,bottom=2pt,
+  boxsep=1pt,fontupper=\small,before skip=4pt,after skip=4pt}
+\newtcolorbox{proofbox}{enhanced,colback=cobox,colframe=cobox,borderline west={2.2pt}{0pt}{corange},arc=0pt,
+  outer arc=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,boxsep=1pt,before skip=4pt,after skip=3pt}
+\newcommand{\thmtitle}[1]{\textsf{\textbf{\color{cblue}#1}}\ }
+
+\begin{document}
+
+\begin{center}
+{\sffamily\bfseries\LARGE\color{cblue} COVER}\\[3pt]
+{\sffamily\bfseries\large Cheap Federated LoRA Where Weak Devices Reach Every Layer}\\[2pt]
+{\sffamily\small Theme 1, Problem 1: Cheap Fine-Tuning Across Weak, Scattered Devices}\\[2pt]
+{\sffamily\bfseries\color{cblue} Team: Trust the Gradients}\\[1pt]
+{\sffamily\footnotesize Status update, 22 November 2026: COVER (Round 1) and its two upgrades, COVER+DC and COVER+PA}
+\end{center}
+\vspace{-2pt}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}p{4.2cm}X@{}}
+\toprule
+\textsf{\textbf{Name and role}} & \textsf{\textbf{Experience}} & \textsf{\textbf{Tasks}}\\
+\midrule
+\textbf{Jemin}, research lead & ML research, probability, optimisation, FL & Coverage floor, fixed-point tilt theorem, drift-free control, Lean verification\\
+\textbf{Surabhi}, engineering lead & Python, PyTorch, HuggingFace, PEFT & FFA-LoRA, step budgets, server momentum, clipping, checkpointing, control-variate path\\
+\textbf{Tarun}, evaluation lead & Experimental ML, statistical testing, data science & Heterogeneity worlds, GPT-2 runs, pre-registered tests, Wilcoxon/bootstrap, tables\\
+\bottomrule
+\end{tabularx}}
+
+\section{Problem}
+In federated LoRA, devices hold equal data shares but unequal compute. Strong devices train the lower layers; weak
+devices reach only the top, so their data barely moves the model. A second, hidden bias sits in the aggregation
+itself: devices that run 40 local steps and devices that run 2 are weighted unequally at the fixed point, even after
+FedNova's step normalisation.
+
+\section{Idea: COVER, and what we added since Round 1}
+\textbf{COVER} (Round 1). Weak devices run \emph{fewer} steps at roughly equal expected FLOPs, but through
+\emph{every} layer, so every reporting client covers all layers. \textbf{COVER+DC} (drift-free control). Each
+client's first local gradient, taken at the server point anyway, measures its offset from the others for free; the
+server shrinks these offsets by an empirical-Bayes factor and sends each client a correction, so every client descends
+the \emph{common} objective. \textbf{COVER+PA}. The server deploys a polynomially weighted average of its iterates.
+\begin{notebox}
+\textbf{\textsf{\color{cblue}Notation.}} $K{=}5$ devices, weight $\pi_k{=}1/K$. Block $b$: one layer's LoRA $B$
+matrix, $D_b$ entries. $s_k$: device $k$'s per-round step budget if training top layers only (40, 20, 10, 4, 2);
+$a_k$: steps actually run (absence, crashes included); $R$: reporters of a round. $c$: FLOP ratio of a top-only to a
+full-depth step (0.70 on GPT-2 small). $\eta$: local step size; $h$: curvature along a direction.
+\end{notebox}
+
+\section{Core theory}
+Device $k$'s block-$b$ gradient is $g_{kb}=\mu_b+\beta_{kb}$: shared signal plus independent zero-mean offset,
+variance $\tau_b^2$. Target $g_{\pi b}=\sum_k\pi_k g_{kb}$; $\mathrm{Out}_b$: devices not training $b$.
+\begin{thmbox}
+\thmtitle{Theorem 1 (coverage floor).} Any server rule estimating block $b$ from its trainers' reports satisfies,
+for every $\mu_b$,\quad
+$\mathbb{E}\,\|\hat g_b-g_{\pi b}\|^2\;\ge\;D_b\,\tau_b^2\sum_{k\in\mathrm{Out}_b}\pi_k^2 .$\quad
+\emph{Offsets in $\mathrm{Out}_b$ are never sent, so no rule can predict them.} Two weak nodes skipping a layer:
+$0.08\,D_b\tau_b^2$. Reweighting, FedNova, MIFA, momentum and Adam cannot lower it; full coverage removes it.
+\end{thmbox}
+\begin{thmbox}
+\thmtitle{Theorem 2 (the fixed-point tilt; quadratic clients, common curvature).} With
+$\varphi_a(x)=\frac{1-(1-x)^a}{ax}$, $\bar\varphi_k=\mathbb{E}[\varphi_{a_k}\mid a_k>0]$ and
+$\nu_k=\mathbb{E}[\mathbf 1\{k\in R\}\,\pi_k/\pi(R)]$, COVER's mean iterate converges to the point where device $k$
+carries weight
+\[
+\omega_k(h)\;=\;\frac{\nu_k\,\bar\varphi_k(\eta h)}{\sum_j\nu_j\,\bar\varphi_j(\eta h)}\qquad\text{in every curvature direction }h .
+\]
+\emph{Two tilts.} Participation: $\nu=(.30,.26,.22,.14,.09)$ on our availability law, not $0.20$ each. Curvature:
+long local runs saturate in sharp directions, so step normalisation is exact only to first order in $\eta h$
+($\varphi_a=1-\tfrac{a-1}{2}\eta h+O(\eta^2h^2)$). At $\eta h=.12$: $\omega=(.12,.20,.26,.24,.18)$. No per-client
+scalar reweighting can fix this on a range of curvatures. In the cross-domain model world the tilt is 64\,\% of tuned
+COVER's error.
+\end{thmbox}
+\begin{thmbox}
+\thmtitle{Theorem 3 (COVER+DC removes both tilts).} Client $k$ runs local SGD on $g_k(x)-v_k$ with
+$v_k=\lambda_k\hat\delta_k-\sum_j\pi_j\lambda_j\hat\delta_j$, where $\hat\delta_k$ is its offset memory built from
+first-step gradients. With exact offsets the fixed point is $\theta^\star=\arg\min F_\pi$ for \emph{every} step law,
+participation law and weight rule. With noisy offsets of variance $V_k$, the shrinkage
+$\lambda_k=\hat\tau^2/(\hat\tau^2+V_k)$ leaves residual $\hat\tau^2V_k/(\hat\tau^2+V_k)\le\min(\hat\tau^2,V_k)$:
+never worse than no correction (COVER) or full correction (SCAFFOLD's noisy control variate).
+\end{thmbox}
+\textbf{Machine-checked.} Every algebraic step of Theorems 1--3 and of the optimiser results (80 theorems) is proved
+in Lean 4 + Mathlib, using only the three standard axioms; our audit's 22 math findings are fixed and each
+fix is formalised.
+
+\newpage
+\section{Scheme and requirements}
+Only $B$ is trained and sent ($A$ frozen, per FFA-LoRA), so averaging $B$ exactly averages weight updates. Strong
+devices run $s_k$ full-depth steps.
+\begin{itemize}
+\item \R{R1} \emph{Equal-FLOP weak contribution.} FLOP-bound weak devices run $\lfloor 0.70\,s_k+U\rfloor$
+full-depth steps, $U\sim\mathrm{Unif}(0,1)$; memory-bound ones $\lfloor 0.52\,s_k+U\rfloor$ with checkpointing. Their
+data now shapes the lower layers.
+\item \R{R2} \emph{Partial work and dropouts survivable.} Reports are step-normalised, $y=(\theta-B)/(\eta\cdot
+\text{steps})$, so partial work is valid signal; the server averages reporters per block with heavy-ball momentum,
+$m\leftarrow\gamma m-\eta\,\tau_{\rm eff}\,\hat g$, $\theta\leftarrow\theta+\eta_s m$ ($\tau_{\rm eff}=15.2$). COVER+PA
+deploys $\bar\theta_t\propto\sum_{s\le t}\eta_s(s{+}1)^2\theta_s$ (averages noise; inflates a converging bias only
+$1.2\times$, uniform averaging $2\times$).
+\item \R{R3} \emph{No quiet domination.} Uniform $\pi$ removes the data channel and coverage the depth channel.
+Theorem 2 shows step normalisation removes the step channel only to first order and leaves the availability tilt;
+COVER+DC removes both. Clipping at $2\times$ median norm limits large norms but is no influence ceiling (inactive
+with $\le2$ reporters).
+\item \textbf{Cost of COVER+DC.} No extra client FLOPs (the first gradient is computed anyway); one extra $B$-sized
+vector down and up per round; server keeps one offset per client.
+\end{itemize}
+
+\section{Evaluation and evidence}
+\begin{itemize}
+\item \textbf{Setup.} GPT-2 small, FFA-LoRA ($r{=}8$), five nodes (two weak); small 16-64-64-8 network; exact
+quadratic model (M0) with GPT-2's measured heterogeneity and noise. Every comparison below is \emph{pre-registered} on
+fresh seeds; every arm's server optimiser is tuned on separate seeds.
+\item \textbf{Worlds.} Cross-domain, half-mixed, IID, crashes, 50-round outage, departure; in M0 also curvature
+level, per-client curvature differences and a curvature spread inside each layer (24 worlds).
+\end{itemize}
+\begin{proofbox}
+\textsf{\textbf{\color{corange}Proof of Execution}} (cross-domain GPT-2, COVER-clip vs.\ tuned FedNova-clip, 10
+paired seeds).\\[2pt]
+{\small\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{3.5cm}X@{}}
+\toprule
+\textsf{\textbf{Measure}} & \textsf{\textbf{Result}} & \textsf{\textbf{Meaning}}\\
+\midrule
+Held-out cross-entropy & $-0.1159$ nats/token & Beats the tuned top-only baseline\\
+Paired-seed wins & 9/10 & Consistent, not a fluke\\
+Wilcoxon $p$; bootstrap 95\% CI & 0.042; $[-0.164,-0.038]$ & Significant, only just; replicate\\
+Weak-client loss change & $-0.340$ & Weak data now moves the model (\R{R1})\\
+\midrule
+Small net, COVER vs.\ top-only, 20 seeds & $-0.105$ (19/20) & Holds beyond GPT-2; IID $-0.007$\\
+M0, COVER+DC+PA vs.\ tuned COVER & cross-domain $0.14$--$0.37\times$ & Never worse in 23/24 worlds; beats top-only 16/16\\
+M0, curvature differences & $0.14$--$0.63\times$ & Gain \emph{grows} where the tilt is largest\\
+GPT-2 local runs: measured saturation $\varphi$ & 0.05 (40 steps) to 0.26 & Far from 1: the step tilt is large on GPT-2\\
+\bottomrule
+\end{tabularx}}
+\end{proofbox}
+\textbf{Reported failures.} GPT-2 half-mixed and IID worlds: COVER $\approx+0.02$ nats (no win). M0, IID with a very
+small step: COVER+DC+PA $1.15\times$ COVER. Small network, pre-registered: COVER+DC wins in 3/5 worlds
+(cross-domain $-0.065$, 20/20) but fails when a client leaves for good ($+0.17$): its stored offset goes stale and
+keeps steering the others.
+
+\section{Upcoming research plan}
+\begin{itemize}
+\item \textbf{Drift-aware offset memory.} Model each offset as a slowly drifting quantity and use the optimal
+(Kalman) gain; uncertainty then grows while a client is away, which retires a departed client's offset automatically
+(already fixes the departure world on development seeds: $+0.175\to-0.056$).
+\item \textbf{Harmless at low heterogeneity.} Gate the correction off when measured client differences are
+indistinguishable from noise (closes the IID small-step gap).
+\item \textbf{GPT-2 at scale.} Pre-registered COVER / COVER+DC / COVER+DC+PA runs, 20 fresh seeds per world, longer
+training, a GPT-2-medium or TinyLlama check (rented GPU, $\approx$200 GPU-hours budgeted).
+\item \textbf{Real system.} 3--5-client run with a killed client; log effective client weights vs.\ the 0.20 share.
+\end{itemize}
+
+\section{Novelty}
+FFA-LoRA, FedNova and SCAFFOLD exist; the finite-step FedNova surrogate (FedLin) and the renormalisation tilt
+(FedShuffle) are known. We contribute a block-level \emph{lower} bound for partially observed devices (EmbracingFL,
+LEFF bound their own methods from above) and the equal-FLOP reallocation that removes it; the exact combined tilt
+under random step counts and reporter sets, with a no-reweighting impossibility; free drift-free offsets with
+empirical-Bayes shrinkage of control variates (not found in FL work); and a Lean-verified core.
+
+\end{document}
