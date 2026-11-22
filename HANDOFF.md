@@ -16,6 +16,15 @@ fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first) and t
   1. `ssh d1 'tmux ls; tail ~/iitb/code/results/lm/lm3_d1.log'`.
   2. Copy back with `ssh d1 'cd ~/iitb && tar czf - code/results/lm/lm3_*' | tar xzf -`.
   3. Write the analysis script that applies L1–L3 exactly, then commit and push.
+- **Standing queue (runs until interrupted):** tmux `lmq` runs `code/lm/run_queue.sh`.
+  - It waits for the LM3 launcher, then works through `~/iitb/lm_queue.txt`: LM3 X → LM5 X reach sketch → LM4 H →
+    LM4 S1, seeds 80–99 each, 80 lines (~2.5–3 days at ~20 min/run).
+  - Preregistrations are `prereg_lm3.md` and `prereg_lm4_lm5.md`, both committed before running.
+  - Markers in `~/iitb/lm_queue_done/` (`.ok` / `.failed`); log `code/results/lm/queue_d1.log`.
+  - **To add jobs, append lines** `<tag> <world> <seed> <tune_tag> [extra args]` (preregister first if
+    confirmatory). When the queue is empty, the launcher re-checks every 5 min.
+  - **The GPU is shared:** pause it (`tmux kill-session -t lmq` after the current job, or let it finish) before
+    using d1's A400 for engine development, then restart it with `tmux new -d -s lmq "bash code/lm/run_queue.sh"`.
 - Healthy at the 4-minute check: GPU 100 %, 2.45 GB, no errors. If it died, the log shows why; rerunning the
   launcher resumes from the finished runs.
 
