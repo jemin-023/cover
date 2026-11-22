@@ -160,7 +160,7 @@ def pooled_tau2_exact(dh, V, seen, pi, blk):
     return np.where(den > 1e-9, np.maximum(num / np.maximum(den, 1e-9), 0.0), 0.0)
 
 
-def make_ebdfc_p(gmin=0.05, weights="pi", Rh=10.0, pcorr=False, rmode="fixed", pa_t0=5, mper=False):
+def make_ebdfc_p(gmin=0.05, weights="pi", Rh=10.0, pcorr=False, rmode="fixed", pa_t0=5, mper=False, kq=None):
     """EB-DFC with the exact pooled tau2.  weights:
        'pi'   : COVER weights (baseline 'EB-DFC pooled').
        'baw'  : Prop W (bayes REPORT) with fixed horizon Rh: w_k = (p_k rho2 + nu/2)/(rho2 + s2/(a_k R)).
@@ -168,7 +168,11 @@ def make_ebdfc_p(gmin=0.05, weights="pi", Rh=10.0, pcorr=False, rmode="fixed", p
                 rmode='hb'  : R = R_HB(G_t) = (1-b)(2(1+b)-G)/(G(1+b)), G_t = eta_s lr tau h M_t (oracle h: diagnostic)
                 rmode='pa'  : R = W_eff(t) of the PA window (curvature-free), R = 1 + ... before t0
                 pcorr       : multiply each client's R by its empirical report frequency P_k
-                mper        : per-client residual variance m_k instead of the pi-average rho2."""
+                mper        : per-client residual variance m_k instead of the pi-average rho2.
+       kq: None = running memory with gain floor gmin (08).  A number = drift-aware Kalman memory of
+           02_math/09 (as code/kill/dfc_smallnet.py '-k<r>'): drift q = kq*s2 per round, observation noise
+           R = s2(1 - 2p_k + sum p^2); st['V'] holds the PREDICTED variance P; tau2 uses the pre-prediction V,
+           lambda uses P = V + q (every seen client, every round: absent clients age)."""
     def corr(state, world):
         if "dh" not in state:
             return 0.0
@@ -223,13 +227,30 @@ def make_ebdfc_p(gmin=0.05, weights="pi", Rh=10.0, pcorr=False, rmode="fixed", p
         chat = (wr * np.where(R, z - dh, 0)).sum(1, keepdims=True) / np.where(tot > 0, tot, 1)
         e = z - chat
         n = st["n"] + R
-        gain = np.where(R, np.maximum(1.0 / np.maximum(n, 1), gmin), 0.0)
-        st["V"] = np.where(R, np.where(n == 1, s2, (1 - gain) ** 2 * st["V"] + gain ** 2 * s2), st["V"])
+        if kq is None:
+            gain = np.where(R, np.maximum(1.0 / np.maximum(n, 1), gmin), 0.0)
+            st["V"] = np.where(R, np.where(n == 1, s2, (1 - gain) ** 2 * st["V"] + gain ** 2 * s2), st["V"])
+            st["dh"] = dh + gain * (e - dh)
+            st["n"] = n
+            seen = n > 0
+            tau2 = pooled_tau2_exact(st["dh"], st["V"], seen, pi, world.blk)
+            st["tau2"] = tau2
+            st["lam"] = np.where(seen, tau2 / (tau2 + st["V"]), 0.0)
+            return g, has
+        # a lone reporter's e_k equals dh_k exactly (no information on offset differences): no update (09 §1)
+        Ru = R & (R.sum(1, keepdims=True) >= 2)
+        n = st["n"] + Ru
+        pn = wr / np.where(tot > 0, tot, 1)                            # p_k over this round's reporters
+        Robs = s2 * (1 - 2 * pn + (pn ** 2).sum(1, keepdims=True))
+        P = st["V"]                                                    # predicted variance (1e6 = never seen)
+        gain = np.where(Ru, np.where(n == 1, 1.0, P / np.maximum(P + Robs, 1e-300)), 0.0)
+        Vpost = np.where(Ru, np.where(n == 1, Robs, (1 - gain) * P), P)
         st["dh"] = dh + gain * (e - dh)
         st["n"] = n
         seen = n > 0
-        tau2 = pooled_tau2_exact(st["dh"], st["V"], seen, pi, world.blk)
+        tau2 = pooled_tau2_exact(st["dh"], np.where(seen, Vpost, 1e6), seen, pi, world.blk)
         st["tau2"] = tau2
+        st["V"] = np.where(seen, Vpost + kq * s2, 1e6)
         st["lam"] = np.where(seen, tau2 / (tau2 + st["V"]), 0.0)
         return g, has
     return rule, corr
@@ -259,6 +280,12 @@ def arm_factory(name):
         r, c = make_ebdfc_p(weights="wdyn", rmode="pa", pcorr=True, pa_t0=int(name[4:])); return r, dict(corr=c)
     if name.startswith("WPA"):
         r, c = make_ebdfc_p(weights="wdyn", rmode="pa", pcorr=False, pa_t0=int(name[3:])); return r, dict(corr=c)
+    if name.startswith("EBDFC-K"):                   # EB-DFC pi weights + drift-aware Kalman memory, q = r*s2 (09)
+        r, c = make_ebdfc_p(weights="pi", kq=float(name[7:])); return r, dict(corr=c)
+    if name.startswith("EBDFC-G"):                   # EB-DFC pi weights, gain floor g (08 memory)
+        r, c = make_ebdfc_p(weights="pi", gmin=float(name[7:])); return r, dict(corr=c)
+    if name.startswith("BAWK"):                      # Prop W (R = 10) + Kalman memory, q = r*s2
+        r, c = make_ebdfc_p(weights="baw", Rh=10.0, kq=float(name[4:])); return r, dict(corr=c)
     if name == "COVER-UNF":                          # oracle de-filtered COVER (Prop O8)
         return rule_cover, dict(defilter=True)
     raise ValueError(name)

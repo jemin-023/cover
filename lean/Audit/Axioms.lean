@@ -114,3 +114,4 @@ open Audit
 #print axioms DriftMemory.one_sub_sq_pos
 #print axioms DriftMemory.tau_bias_eq_q
 #print axioms DriftMemory.obs_noise
+#print axioms DriftMemory.lone_reporter

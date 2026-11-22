@@ -1,7 +1,7 @@
 # Lean 4 formalisation — status and faithfulness record
 
 Toolchain: Lean 4.36.0, Mathlib `v4.36.0` (commit fc4f59e5…), project `lean/` (`lake build Audit`).
-`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 + 29 (DriftMemory) main theorems (helpers are used transitively): **every one uses only `propext`,
+`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 + 30 (DriftMemory) main theorems (helpers are used transitively): **every one uses only `propext`,
 `Classical.choice`, `Quot.sound`**. No `sorry`, `admit`, `axiom`, `native_decide` anywhere (`grep` in `lean/Audit/`).
 Memory-guarded builds only (`lean/chk.sh` wraps `tools/memguard.sh`). Final unfiltered `lake build Audit`: exit 0, 3526 jobs.
 
@@ -87,6 +87,7 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | 09 K1 step 5: `E Q=(1−Σp²)τ²+Σp(1−p)V`; pooled `τ̂²` unbiased before truncation | `DriftMemory.spread_expand`, `tau_moment_law` (finite law, common mean), `tau_moment_diag`, `tau_unbiased`, `one_sub_sq_pos` | Σp=1; `1−Σp²≠0` (iff ≥2 reporters); independence encoded as diagonal second-moment matrix `C=diag(τ²+V)` |
 | 09 K1 step 5 erratum (P in τ̂² biases it low by "about q") | `DriftMemory.tau_bias_eq_q` | Σp=1, `1−Σp²≠0`; the bias is **exactly q** when q is common to all clients |
 | 09 §1 `R_k = s²(1−2p_k+Σp²)`; 5 equal clients ⇒ 0.8 s² | `DriftMemory.obs_noise` (+ `example`) | Σp=1; independence = diagonal covariance `s²I` |
+| 09 §1 lone reporter (reporter set {k}): `e_k = δ̂_k` for every z (no information), and `R_k = s²(1−2p_k+Σp²) = 0` | `DriftMemory.lone_reporter` | none beyond `p_k=1`, `p_j=0` (j≠k); Σp=1 follows. Note: R_k=0 together with e_k=δ̂_k makes `K=P/(P+R)=1` in K1 step 2 but the innovation `e_k−δ̂_k` is 0, so the update is a no-op |
 
 Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
 

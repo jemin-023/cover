@@ -161,7 +161,7 @@ def run(world, arm, seed, hp, T=200, lr0=0.15, decay=60.0, eval_every=5):
         if dfc and kal is not None:
             Mt = sum(float(((S[l] - S_old[l]) ** 2).sum()) for l in range(L)) / sum(x.size for x in S)
             for l in range(L):
-                if l in kobs:
+                if l in kobs and len(kobs[l][0]) >= 2:         # a lone reporter's e_k = dh_k: no information
                     ks, zl, s2l = kobs[l]
                     s2last[l] = s2l
                     pr = np.array([pi[k] for k in ks]); pn = pr / pr.sum()
@@ -182,7 +182,7 @@ def run(world, arm, seed, hp, T=200, lr0=0.15, decay=60.0, eval_every=5):
                         if nn[k, l] == 1:                           # flat prior: first report taken as is
                             gain, Vpost = 1.0, Robs
                         else:                                       # Vv holds the predicted variance P^-
-                            gain = Vv[k, l] / (Vv[k, l] + Robs); Vpost = (1 - gain) * Vv[k, l]
+                            gain = Vv[k, l] / max(Vv[k, l] + Robs, 1e-300); Vpost = (1 - gain) * Vv[k, l]
                         dh[k][l] = dh[k][l] + gain * (e - dh[k][l])
                         Vv[k, l] = Vpost
                 seen = [k for k in range(K) if nn[k, l] > 0]

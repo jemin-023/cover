@@ -547,4 +547,27 @@ theorem obs_noise {K : ℕ} (p : Fin K → ℝ) (hp : ∑ k, p k = 1) (k : Fin K
 example : (1 - 2 * (1 / 5 : ℝ) + ∑ _j : Fin 5, (1 / 5 : ℝ) ^ 2) = 4 / 5 := by
   simp; norm_num
 
+/-- Doc (§1, lone reporter): if the reporter set is `{k}` (`p_k = 1`, `p_j = 0` for `j ≠ k`; then `Σp = 1`
+automatically), then (a) `e_k = z_k − ĉ = δ̂_k` for every `z` (`ĉ = Σ_j p_j (z_j − δ̂_j)`), so the
+measurement carries no information; (b) the observation-noise variance `s²(1 − 2p_k + Σp²)` is `0`, and
+so is the full covariance form of `obs_noise`.
+Added hypotheses: none beyond the definition of a lone reporter. -/
+theorem lone_reporter {K : ℕ} (p z dh : Fin K → ℝ) (k : Fin K) (hk : p k = 1)
+    (hz : ∀ j, j ≠ k → p j = 0) (s2 : ℝ) :
+    z k - ∑ j, p j * (z j - dh j) = dh k ∧
+    s2 * (1 - 2 * p k + ∑ j, p j ^ 2) = 0 ∧
+    ∑ i, ∑ j, ((if i = k then (1 : ℝ) else 0) - p i) * ((if j = k then (1 : ℝ) else 0) - p j)
+        * (if i = j then s2 else 0) = 0 := by
+  have hsum : ∑ j, p j = 1 := by
+    rw [Finset.sum_eq_single k (fun j _ hj => hz j hj) (fun h => absurd (Finset.mem_univ k) h), hk]
+  have hsq : ∑ j, p j ^ 2 = 1 := by
+    rw [Finset.sum_eq_single k (fun j _ hj => by rw [hz j hj]; ring)
+      (fun h => absurd (Finset.mem_univ k) h), hk]; norm_num
+  have hc : ∑ j, p j * (z j - dh j) = z k - dh k := by
+    rw [Finset.sum_eq_single k (fun j _ hj => by rw [hz j hj]; ring)
+      (fun h => absurd (Finset.mem_univ k) h), hk]; ring
+  have hb : s2 * (1 - 2 * p k + ∑ j, p j ^ 2) = 0 := by rw [hk, hsq]; ring
+  refine ⟨by rw [hc]; ring, hb, ?_⟩
+  rw [obs_noise p hsum k s2]; exact hb
+
 end Audit.DriftMemory

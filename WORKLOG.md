@@ -29,6 +29,34 @@ arms `-k<r>` (fixed drift q = r·s²) and `-ka[<rho>]` (q = κ̂·M_t, κ̂ esti
   - −ka (online κ̂) fails: divergences, O +2.5. Likely cause: aligned (momentum) steps make the drift increments
     correlated, which biases κ̂ upward (caveat in 09 §4). Shelved.
   - The −k0.5 gain is .538, not .5, because R = .8 s² (Lean `k05_gain_gt_half`). The −k0.4 dev sweep is running.
+- **M0 check of the Kalman memory (exploratory, block 7300 reused, 24 worlds; `swarm/robust/out/kalman7300_table.txt`;
+  ratio to tuned COVER plain, median X / H / S1, max over 24):**
+  - Old slow memory: EBDFC-P plain .348 / .758 / 1.023, max 1.12; +PP2 .298 / .657 / .898. C1 (BAWB10+PP2)
+    .299 / .608 / .504, max 1.15.
+  - **Fixed-drift Kalman, EBDFC-K0.4 plain: .552 / .947 / 1.001, max 1.003. +PP2: .477 / .862 / .878, max 1.047
+    (= COVER+PP2's 1.044).** It is never worse than COVER in M0, which fixes the IID small-step failure (R1). But it
+    gives up most of the M0 gain: X .55 vs .35, H .95 vs .76. K0.5 is the same (.591 / .957 / 1.001).
+  - EBDFC-K0 (Kalman, q = 0) ≈ EBDFC-P in X (.348), slightly worse in S1 (1.057, no gain floor). Gain floor G0.5:
+    .416 / .831 / 1.022.
+  - This confirms K5: a fixed q forgets when nothing drifts.
+- **BUG fixed (both codes): lone reporter.** With one reporter, e_k = dh_k and R = 0. The filter then set V to 0, or
+  gave 0/0 = NaN when q = 0 (EBDFC-K0 diverged to ~1e10). Now the observation step is skipped for a block with fewer
+  than two reporters (Lean `lone_reporter`). The aborted laptop k0.4 sweep had the bug; discarded.
+- **Small net, corrected code, run on d1 (`dev_kalman3.txt`; the OpenBLAS wheel there, so COVER numbers differ from
+  the laptop runs; comparisons are paired within the run):**
+  - k0.4 ≈ k0.5, both ≤ COVER everywhere. k0.4 plain: S2 −.035, REV −.045, S1 .000, O −.025, L −.009.
+    k0.4+PP2: −.051 / −.069 / −.021 / −.036 / −.019.
+  - Against COVER+PP2: −.006 / +.003 / .000 / −.004 / +.013, i.e. no gain on top of averaging.
+  - **−ka is still unstable after the NaN fix** (S2 +.25, O +.24, L +.15; with PP2 up to +2.7). So the instability
+    is the κ̂ estimator itself, not only the bug.
+- **Verdict (MIXED):** the fixed-drift Kalman memory is the first COVER+DC variant that is safe in both M0 and the
+  small net, but its gain over COVER+PP2 on the net is about zero, and in M0 it keeps only part of the gain. The
+  needed q differs (net about 0.4 s², M0 0), and the online κ̂ does not deliver it.
+  - Next candidate: a multiple-model filter (MMAE/IMM over q ∈ {0, 0.4 s²}, model weights from the innovation
+    likelihood). Its behaviour is bounded between two arms that are each safe in one regime.
+- **Compute moved to d1** (i9-14900, 32 threads; CPU only; the laptop GPU path is kept for JAX). M0 on d1 is
+  bit-identical to the laptop and ~4× faster per job.
+
 - **Reproducibility problem:** the committed `dfc_smallnet.py` does not regenerate `conf_sn80.json` /
   `dev_s2_s1.json` / `dev_age_L_REV.json`.
   - Example: COVER S2 seed 80 gives 1.8344 now vs 1.8368 stored, and the tuning optimum differs.

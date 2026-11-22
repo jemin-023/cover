@@ -5,7 +5,7 @@ Written 2026-11-22 (NEXT_STEPS A1). Builds on `08_consistency_and_DFC.md` §3–
 `-ka`.
 
 **Verification (`agent.md` rule).** The algebraic core of K1–K5 and of the τ̂² step is verified in Lean:
-`lean/Audit/DriftMemory.lean`, 29 theorems. They use only the standard axioms (`propext`, `Classical.choice`,
+`lean/Audit/DriftMemory.lean`, 30 theorems. They use only the standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), and the rows are in `lean/STATUS.md`. Lean does *not* cover:
 - that the Kalman recursion is the MMSE filter (a standard result);
 - the integral mean-value step and the C² assumption of K3;
@@ -48,6 +48,17 @@ coordinate. Round t, reporters R_t, normalised weights p_j = π_j/Σ_{R_t}π.
     `08` used s² (conservative). With 5 equal clients R = 0.8 s².
   - The noise terms of different k in one round are correlated through Σp_jε_j. The per-client filter below ignores
     this (as `08` does); it is the standard decoupled approximation.
+  - **Lone reporter (erratum, 2026-11-22) [Lean: `lone_reporter`].** If only client k reports (p_k = 1),
+    then ĉ = z_k − δ̂_k and e_k = δ̂_k exactly: the measurement carries no information about the offsets. Consistently,
+    R_k = s²(1 − 2 + 1) = 0. Feeding it to the filter anyway is wrong in two ways. With q > 0 the gain is 1 and V
+    collapses to 0, so the memory becomes falsely confident. With q = 0 (or κ̂ = 0) the gain is 0/0, giving NaN. The
+    first code version had this bug (M0: EBDFC-K0 diverged to ~1e10; it probably caused part of the `-ka`
+    divergences). **Rule:** skip the observation step for a block with fewer than two reporters. Keep the
+    prediction (ageing) step.
+  - The gauge term G_t = Σ_{j∈R_t} p_j(δ_{j,t} − δ̂_j) is common to the round's reporters, so e_k measures δ_k − G_t.
+    The shift does not matter for offset differences. It does vary between rounds, though, so averaging a client's
+    reports across rounds mixes gauges. Its size is about Σp_j²P_j, small once the memory has settled, but not in the
+    first rounds or with few reporters. This is left as an approximation, as in `08`.
 
 ## 2. Drift model and the optimal filter
 
@@ -210,4 +221,10 @@ Small net, dev seeds 0–4, exploratory (`code/results/dfc/dev_kalman2.txt`; det
 - With PP2 it is −.022 to −.099 vs COVER, with no blow-ups. The heavy tail of DFC+PP2 is gone.
 - With Prop-W weights it loses in REV and L.
 - The online κ̂ (`-ka`) is unstable. It is shelved until the correlated-increment bias (§4 caveat) is handled.
-- Not yet checked: M0 (where κ = 0 and a fixed q > 0 forgets needlessly); fresh-seed preregistration.
+- **M0 (24 worlds, block 7300, exploratory):** fixed drift q = 0.4 s² is never worse than COVER (max 1.003; with
+  PP2 1.047 = COVER+PP2). It fixes the IID small-step failure. But it keeps less gain: X .55 vs .35 for the slow
+  memory, H .95 vs .76. This is K5's prediction: a fixed q forgets when κ = 0.
+- After the lone-reporter fix (§1), `-ka` is still unstable on the small net, so the κ̂ estimator itself is the
+  problem.
+- Open: a q that is ≈ 0 in M0 and ≈ 0.4 s² on the net. Candidate: multiple-model adaptive estimation over a q grid,
+  with weights from the innovation likelihood. Fresh-seed preregistration is pending.
