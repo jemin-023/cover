@@ -1,0 +1,72 @@
+S2 seed 0 theta0 layer 0: tau2 2.723e-03  tau2emp 5.360e-03 (debiased 3.736e-03)  v/tau2 [0.121 0.300 0.382 0.626 1.553]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.67 0.88 1.04 0.90 0.99]  w* = [0.263 0.227 0.213 0.181 0.115]  E(pi)/E(w*) = 1.257  E(pi)/tau2 = 0.1193
+S2 seed 0 theta0 layer 1: tau2 4.771e-02  tau2emp 5.082e-02 (debiased 4.660e-02)  v/tau2 [0.019 0.051 0.062 0.095 0.215]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.82 1.08 0.77 0.77 0.96]  w* = [0.213 0.206 0.204 0.198 0.178]  E(pi)/E(w*) = 1.047  E(pi)/tau2 = 0.0177
+S2 seed 0 theta0 layer 2: tau2 5.764e-02  tau2emp 5.618e-02 (debiased 5.314e-02)  v/tau2 [0.011 0.030 0.041 0.056 0.126]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.72 0.97 0.66 0.64 0.84]  w* = [0.208 0.204 0.202 0.199 0.187]  E(pi)/E(w*) = 1.028  E(pi)/tau2 = 0.0105
+S2 seed 0 thetac layer 0: tau2 8.622e-04  tau2emp 1.250e-03 (debiased 9.631e-04)  v/tau2 [0.103 0.252 0.341 0.405 0.563]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.80 1.03 1.28 0.91 1.05]  w* = [0.238 0.210 0.196 0.187 0.168]  E(pi)/E(w*) = 1.057  E(pi)/tau2 = 0.0665
+S2 seed 0 thetac layer 1: tau2 1.398e-02  tau2emp 1.262e-02 (debiased 1.187e-02)  v/tau2 [0.017 0.041 0.056 0.064 0.090]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.14 0.75 1.29 0.89 1.61]  w* = [0.207 0.202 0.199 0.198 0.193]  E(pi)/E(w*) = 1.010  E(pi)/tau2 = 0.0107
+S2 seed 0 thetac layer 2: tau2 4.457e-02  tau2emp 3.991e-02 (debiased 3.871e-02)  v/tau2 [0.010 0.020 0.029 0.035 0.040]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.98 0.34 1.76 1.14 1.35]  w* = [0.203 0.201 0.199 0.198 0.197]  E(pi)/E(w*) = 1.004  E(pi)/tau2 = 0.0054
+S2 seed 1 theta0 layer 0: tau2 2.276e-03  tau2emp 4.338e-03 (debiased 2.877e-03)  v/tau2 [0.130 0.358 0.491 0.655 1.578]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.10 1.00 0.81 0.92 0.99]  w* = [0.269 0.224 0.204 0.184 0.118]  E(pi)/E(w*) = 1.229  E(pi)/tau2 = 0.1285
+S2 seed 1 theta0 layer 1: tau2 2.163e-02  tau2emp 2.656e-02 (debiased 2.269e-02)  v/tau2 [0.036 0.099 0.137 0.174 0.450]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.40 0.72 0.63 1.18 0.67]  w* = [0.225 0.212 0.205 0.198 0.160]  E(pi)/E(w*) = 1.094  E(pi)/tau2 = 0.0358
+S2 seed 1 theta0 layer 2: tau2 2.024e-02  tau2emp 2.242e-02 (debiased 1.952e-02)  v/tau2 [0.029 0.073 0.109 0.153 0.354]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.23 0.61 0.84 0.84 0.59]  w* = [0.220 0.211 0.204 0.197 0.167]  E(pi)/E(w*) = 1.076  E(pi)/tau2 = 0.0287
+S2 seed 1 thetac layer 0: tau2 4.793e-04  tau2emp 7.374e-04 (debiased 5.164e-04)  v/tau2 [0.108 0.236 0.349 0.538 1.075]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.31 1.03 1.02 1.07 0.96]  w* = [0.252 0.226 0.207 0.181 0.134]  E(pi)/E(w*) = 1.168  E(pi)/tau2 = 0.0922
+S2 seed 1 thetac layer 1: tau2 5.634e-03  tau2emp 6.797e-03 (debiased 6.164e-03)  v/tau2 [0.023 0.055 0.077 0.113 0.294]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.82 0.82 0.90 1.34 1.66]  w* = [0.216 0.210 0.205 0.199 0.171]  E(pi)/E(w*) = 1.071  E(pi)/tau2 = 0.0225
+S2 seed 1 thetac layer 2: tau2 8.286e-03  tau2emp 1.022e-02 (debiased 9.373e-03)  v/tau2 [0.023 0.055 0.078 0.115 0.243]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.16 0.87 1.11 0.72 1.29]  w* = [0.215 0.208 0.204 0.197 0.177]  E(pi)/E(w*) = 1.051  E(pi)/tau2 = 0.0205
+S2 seed 2 theta0 layer 0: tau2 2.872e-03  tau2emp 5.058e-03 (debiased 3.707e-03)  v/tau2 [0.114 0.270 0.444 0.522 1.003]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.92 0.72 1.16 0.85 1.18]  w* = [0.254 0.223 0.196 0.186 0.141]  E(pi)/E(w*) = 1.134  E(pi)/tau2 = 0.0941
+S2 seed 2 theta0 layer 1: tau2 4.092e-02  tau2emp 4.979e-02 (debiased 4.599e-02)  v/tau2 [0.022 0.055 0.088 0.102 0.198]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.74 0.50 0.76 0.77 0.95]  w* = [0.213 0.207 0.200 0.198 0.182]  E(pi)/E(w*) = 1.034  E(pi)/tau2 = 0.0186
+S2 seed 2 theta0 layer 2: tau2 4.309e-02  tau2emp 4.464e-02 (debiased 4.187e-02)  v/tau2 [0.014 0.033 0.045 0.068 0.161]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.97 0.67 0.87 0.58 1.76]  w* = [0.209 0.206 0.203 0.199 0.183]  E(pi)/E(w*) = 1.038  E(pi)/tau2 = 0.0128
+S2 seed 2 thetac layer 0: tau2 4.399e-04  tau2emp 6.559e-04 (debiased 4.647e-04)  v/tau2 [0.130 0.253 0.430 0.584 0.775]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.84 1.05 0.81 0.98 0.91]  w* = [0.247 0.223 0.195 0.177 0.157]  E(pi)/E(w*) = 1.092  E(pi)/tau2 = 0.0869
+S2 seed 2 thetac layer 1: tau2 8.517e-03  tau2emp 9.422e-03 (debiased 8.775e-03)  v/tau2 [0.020 0.044 0.076 0.094 0.145]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.01 0.63 0.88 1.02 0.72]  w* = [0.211 0.206 0.200 0.196 0.188]  E(pi)/E(w*) = 1.023  E(pi)/tau2 = 0.0152
+S2 seed 2 thetac layer 2: tau2 2.055e-02  tau2emp 2.098e-02 (debiased 2.015e-02)  v/tau2 [0.010 0.020 0.029 0.055 0.088]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.72 0.52 1.13 0.79 0.59]  w* = [0.206 0.204 0.202 0.197 0.191]  E(pi)/E(w*) = 1.018  E(pi)/tau2 = 0.0081
+S1 seed 0 theta0 layer 0: tau2 0.000e+00  tau2emp 1.313e-03 (debiased 1.001e-04)  v/tau2 [—]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.65 1.00 0.99 1.08 0.96]  w* = [0.534 0.184 0.140 0.099 0.043]  E(pi)/E(w*) = 1.914  E(pi)/tau2 = —
+S1 seed 0 theta0 layer 1: tau2 0.000e+00  tau2emp 2.862e-03 (debiased 0.000e+00)  v/tau2 [—]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.33 1.34 1.02 0.85 0.84]  w* = [0.526 0.186 0.136 0.107 0.046]  E(pi)/E(w*) = 1.836  E(pi)/tau2 = —
+S1 seed 0 theta0 layer 2: tau2 0.000e+00  tau2emp 1.808e-03 (debiased 0.000e+00)  v/tau2 [—]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.99 1.17 0.62 0.93 0.81]  w* = [0.520 0.191 0.137 0.107 0.045]  E(pi)/E(w*) = 1.835  E(pi)/tau2 = —
+S1 seed 0 thetac layer 0: tau2 8.000e-06  tau2emp 2.904e-04 (debiased 0.000e+00)  v/tau2 [10.369 24.964 32.970 44.032 83.631]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.28 0.96 0.94 0.72 0.93]  w* = [0.463 0.203 0.155 0.117 0.062]  E(pi)/E(w*) = 1.548  E(pi)/tau2 = 7.8386
+S1 seed 0 thetac layer 1: tau2 6.923e-05  tau2emp 8.157e-04 (debiased 0.000e+00)  v/tau2 [4.037 9.742 12.989 14.621 31.823]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [2.38 1.25 0.76 0.89 0.85]  w* = [0.434 0.203 0.156 0.140 0.067]  E(pi)/E(w*) = 1.475  E(pi)/tau2 = 2.9285
+S1 seed 0 thetac layer 2: tau2 2.060e-05  tau2emp 1.100e-03 (debiased 0.000e+00)  v/tau2 [15.211 35.671 48.308 57.947 125.079]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.58 1.11 0.93 0.69 1.06]  w* = [0.460 0.203 0.151 0.126 0.059]  E(pi)/E(w*) = 1.556  E(pi)/tau2 = 11.2886
+S1 seed 1 theta0 layer 0: tau2 0.000e+00  tau2emp 1.267e-03 (debiased 1.172e-04)  v/tau2 [—]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.11 1.05 1.05 1.24 1.08]  w* = [0.487 0.190 0.155 0.101 0.067]  E(pi)/E(w*) = 1.548  E(pi)/tau2 = —
+S1 seed 1 theta0 layer 1: tau2 0.000e+00  tau2emp 3.388e-03 (debiased 3.828e-04)  v/tau2 [—]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.10 0.61 1.13 0.59 1.21]  w* = [0.481 0.199 0.151 0.102 0.068]  E(pi)/E(w*) = 1.533  E(pi)/tau2 = —
+S1 seed 1 theta0 layer 2: tau2 0.000e+00  tau2emp 2.327e-03 (debiased 1.906e-04)  v/tau2 [—]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.91 0.92 1.05 0.64 1.18]  w* = [0.491 0.202 0.147 0.100 0.059]  E(pi)/E(w*) = 1.623  E(pi)/tau2 = —
+S1 seed 1 thetac layer 0: tau2 0.000e+00  tau2emp 3.576e-04 (debiased 3.978e-05)  v/tau2 [—]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.93 0.84 1.62 1.14 1.26]  w* = [0.444 0.218 0.162 0.106 0.071]  E(pi)/E(w*) = 1.463  E(pi)/tau2 = —
+S1 seed 1 thetac layer 1: tau2 0.000e+00  tau2emp 7.690e-04 (debiased 0.000e+00)  v/tau2 [—]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.08 1.25 1.17 0.69 0.75]  w* = [0.446 0.234 0.154 0.099 0.067]  E(pi)/E(w*) = 1.519  E(pi)/tau2 = —
+S1 seed 1 thetac layer 2: tau2 1.022e-05  tau2emp 6.786e-04 (debiased 0.000e+00)  v/tau2 [21.886 47.148 61.810 100.307 176.537]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.25 1.37 0.90 0.40 0.62]  w* = [0.456 0.217 0.166 0.103 0.059]  E(pi)/E(w*) = 1.594  E(pi)/tau2 = 16.3075
+S1 seed 2 theta0 layer 0: tau2 0.000e+00  tau2emp 1.398e-03 (debiased 0.000e+00)  v/tau2 [—]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.99 0.96 1.05 0.91 1.28]  w* = [0.510 0.199 0.146 0.093 0.052]  E(pi)/E(w*) = 1.753  E(pi)/tau2 = —
+S1 seed 2 theta0 layer 1: tau2 0.000e+00  tau2emp 3.342e-03 (debiased 0.000e+00)  v/tau2 [—]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.76 0.82 0.83 0.70 1.27]  w* = [0.515 0.195 0.148 0.093 0.049]  E(pi)/E(w*) = 1.796  E(pi)/tau2 = —
+S1 seed 2 theta0 layer 2: tau2 4.509e-05  tau2emp 2.065e-03 (debiased 0.000e+00)  v/tau2 [12.118 30.969 41.530 65.288 125.216]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [0.75 0.73 0.70 0.53 1.38]  w* = [0.495 0.203 0.153 0.098 0.051]  E(pi)/E(w*) = 1.749  E(pi)/tau2 = 11.0048
+S1 seed 2 thetac layer 0: tau2 5.984e-06  tau2emp 2.909e-04 (debiased 3.943e-05)  v/tau2 [12.995 25.940 33.931 60.813 76.421]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [1.10 1.22 0.91 1.03 1.05]  w* = [0.430 0.223 0.172 0.097 0.078]  E(pi)/E(w*) = 1.446  E(pi)/tau2 = 8.4040
+S1 seed 2 thetac layer 1: tau2 1.517e-04  tau2emp 9.469e-04 (debiased 2.974e-05)  v/tau2 [1.731 3.726 4.892 8.826 11.051]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [3.39 1.06 1.29 0.94 1.22]  w* = [0.393 0.227 0.182 0.109 0.089]  E(pi)/E(w*) = 1.385  E(pi)/tau2 = 1.2090
+S1 seed 2 thetac layer 2: tau2 9.379e-05  tau2emp 6.863e-04 (debiased 2.642e-05)  v/tau2 [1.886 4.053 5.283 9.554 14.401]
+    check |g_emp-g_pop|^2 / (v + s2t/2000) = [3.08 1.15 1.22 0.91 1.28]  w* = [0.401 0.229 0.184 0.110 0.075]  E(pi)/E(w*) = 1.468  E(pi)/tau2 = 1.4071

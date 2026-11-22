@@ -1,5 +1,128 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-23 — data quantity
+
+Note: `02_math/10_data_quantity.md` (COVER+DQ). All claims there are [derived, Lean pending]. Checkpoint 1 only:
+no Lean, no stress tests yet.
+
+### Dev v3 (`-tz`) and the M0 counterpart: final dev numbers
+- **WORKED (dev) — `-tz` fixes the failure.** Small net, `dev_dq3*`, seeds 0–4, one pool, fixed bases.
+  - EBDFC-k0.4-dq-tz vs COVER+PP2: S2 −.003, REV −.023, S1 −.007 (5/5), O −.008, L +.010, Q −.114 (5/5),
+    Q0 −.088 (5/5), QS −.004.
+  - vs COVER+DC (EBDFC-k0.4): S2 +.014, REV −.009, S1 −.007, O +.011, L +.004, Q −.110, Q0 −.106, QS −.002.
+  - COVER-dq vs COVER+PP2: worst +.006, Q −.087, Q0 −.076.
+  - -dqa-tz is no better than -dq-tz (QS +.028).
+- **M0-DQ, EBDFC-K0.4-DQZ (z-spread τ̂², `swarm/dq/out/dev7210z.txt`), ratio to COVER+PP2:**
+  - X .763 / .816, H .907 / .701, S1 .696 / .435 (sn / tiny); S1 lr0 .02 .880 (edge).
+  - About the memory-τ̂² DQ in X/H, slightly weaker in S1; never worse than EBDFC-K0.4.
+- **Verdict:** adopt COVER+DQ (COVER-dq) and COVER+DC+DQ (EBDFC-k0.4-dq-tz) for a preregistered fresh-seed test
+  (JAX port of all DQ arms is equivalence-checked). Drop -dq with memory τ̂², -dqa, -dqn, -dqc2 and -rr.
+- The baselines in v1–v3 were all run with the fixed `core_bases`: d1 `smallnet.py` mtime 23:37, runs from 23:43,
+  md5 a437cf51 on both machines.
+
+### M0-DQ and small-net dev v2/v3
+- **WORKED — M0-DQ (`swarm/dq/dqsim.py`; dev block 7210; S = 400, D = 16, T = 40; every arm tuned on `osim.GRID`;
+  table `swarm/dq/out/dev7210_table.txt`).**
+  - Model: clients train on θ̂_k = θ_k + e_k with Var e = s²/(m h²), m = n/B; the metric is the population excess.
+  - Ratio to COVER+PP2 (PP2 deployment):
+
+    | world | EBDFC-K0.4 | EBDFC-K0.4-DQ | COVER-DQ | -DQG | oracle ODFC-DQ |
+    |---|---|---|---|---|---|
+    | X, sn | .767 | .756 | 1.005 | .760 | .628 |
+    | X, tiny | .919 | .813 | .972 | .824 | .759 |
+    | H, sn | .981 | .900 | .933 | .955 | .843 |
+    | H, tiny | 1.020 | .695 | .722 | .886 | .680 |
+    | S1, sn | 1.001 | .638 | .697 | .991 | .763 |
+    | S1, tiny | 1.017 | .400 | .436 | .944 | .468 |
+    | S1, lr0 .02 (the 7300 failure world) | 1.007 | .897 | .880 | .999 | .914 |
+
+  - The S1 lr0 .02 optima are on the grid edge, so that row is provisional.
+  - Sanity: with m = ∞ the DQ arms equal the non-DQ arms exactly.
+  - Gauge-only is weak in IID, as DQ1e predicts.
+- **DIDN'T — `-dqa` on the small net (`dev_dq2*`).** It reproduces -dq's wins (Q0 −.087, Q −.100, REV −.028 vs
+  COVER+PP2) and its losses (S2 +.038, O +.037, L +.091, QS +.101). COVER, COVER-dq and -dqg reproduce v1 to the last
+  digit (deterministic).
+- **Diagnosis (instrumented run, S2 seed 0):**
+  - With EBDFC the memory-based τ̂²_pop is 0 in layer 0 for most of training. Even the undebiased τ̂² is ~0 there:
+    the Kalman V, inflated by q = 0.4 s², is large compared with the spread.
+  - So w* collapses to inverse-variance (data-proportional) weights (.74/.20/.05), and the unique-domain client is
+    starved.
+  - COVER-dq's z-spread estimator gives τ̂² ≈ 1e-3 there, with weights (.30/.27/.25/.17).
+  - Consequence: new suffix `-tz` (τ̂²_pop from the z spread for the EBDFC arms too). Dev v3 is running.
+
+### After review: Lean, implementation, small-net dev v1 (`code/results/dq/dev_dq.{txt,json}`, `dev_dq_analysis.txt`)
+- **Internal prior art found:** the DQ1 weight w* is *exactly* the CHORUS weight ω of `03` Thm 3.1, with J = all
+  clients and v = σ²/n (Lean `wstar_eq_om`).
+  - CHORUS applied it per round to report noise and failed (E18/E19/C1). That is consistent with DQ: report noise
+    averages out over rounds, sample noise does not.
+  - Note 10 now presents the formula as classical / CHORUS. The claims are reduced to the fixed-point target via
+    DC, the free v_k, the de-biased τ̂²_pop and the domination reading.
+- **WORKED (Lean):** `lean/Audit/DataQuantity.lean`, 27 theorems, standard axioms only.
+  - The weight theorems reuse the verified `Chorus.*` results.
+  - New: the IID limit, the decomposition and second moment, τ̂²_pop unbiased and the empirical estimator's
+    inflation, the effective target DQ1e, the manipulation bound, and the WOR variance identity, nonnegativity and
+    ≤ WR.
+  - The full `lake build Audit` passes; rows are in `lean/STATUS.md`.
+- **Implementation:** `dfc_smallnet.py` suffixes `-dq`, `-dqg`, `-dqn`, `-dqc<c>`, `-rr`, and worlds Q, Q0, QS. Old
+  arms are bit-identical (`dq_bitcheck.py`, 7 arms × S2/L). Runs use the fixed `core_bases`: the d1 `smallnet.py`
+  had `_canon_complement` before the runs started.
+- **MIXED — small net, dev seeds 0–4, d1, 9 arms × 8 worlds, all arms in one pool.** Δ xent vs COVER+PP2 (PP2
+  deployment, seeds better /5):
+
+  | world | COVER-dq | EBDFC-k0.4 | EBDFC-k0.4-dq | -dqg | -dqn | -dqc2 |
+  |---|---|---|---|---|---|---|
+  | S2 | +.001 | −.017 | +.037 | −.013 | +.052 | +.027 |
+  | REV | −.012 | −.014 | −.025 | −.004 | +.008 | −.021 |
+  | S1 | −.007 (5) | −.001 | −.003 | .000 | −.009 | −.005 |
+  | O | +.006 | −.019 | +.045 | −.013 | +.054 | +.029 |
+  | L | +.003 | +.006 | +.097 | +.006 | +.037 | +.084 |
+  | Q | −.087 (5) | −.004 | −.041 | −.080 (5) | +.008 | −.111 (5) |
+  | Q0 | −.076 (5) | +.018 | −.104 (5) | −.022 (5) | −.113 (5) | −.069 (5) |
+  | QS | +.006 | −.002 | +.144 | −.023 (4) | +.232 | +.036 |
+
+  - Plain-iterate S1: COVER-dq −.021 vs COVER (5/5).
+  - Reading:
+    1. On plain COVER, the DQ aggregation weights are safe everywhere (worst +.006) and win big in the quantity-skew
+       worlds.
+    2. On EBDFC, w* in *both* gauge and aggregation fails in every world with the unique-domain client
+       (S2/O/L/QS). This matches the 08 §4 caveat: concentrating aggregation weight under DC re-exposes memory
+       errors.
+    3. Gauge only (`-dqg`) is never worse than +.006, but gains less in IID (Q0 −.022 vs −.104). This is DQ1e:
+       there λ is small, so the aggregation weights carry the target.
+    4. Data-proportional weights (`-dqn`) win IID and lose badly under heterogeneity (QS +.23, worst acc −.06): the
+       domination failure that w* avoids.
+  - `-rr` (COVER-rr vs COVER+PP2): −.016 to +.009, small, as predicted.
+  - Against the stated predictions: S1 gain smaller than predicted (−.003 to −.007 with PP2). S2 within ±.005 only
+    for COVER-dq and -dqg. Q gain much larger than predicted. Q0 as predicted.
+- **Consequence:** new arm `-dqa`. The gauge uses w*; the aggregation uses (1 − λ̄)w* + λ̄π, with λ̄ the π-mean
+  shrinkage of the layer's reporters (from DQ1e). Running with COVER, COVER-dq, EBDFC-k0.4 and -dqg as paired
+  references, plus M0-DQ (block 7210).
+
+### Checkpoint 1: prior art, diagnostic, mechanisms
+- **Prior art (primary sources; Haiku-assisted read, spot-checks pending; table in 10 §2):**
+  - FedShuffle (2204.13169) does local random reshuffling with step η/|D_i| and data-proportional targets
+    w_i = |D_i|/|D|. It does not choose w for population risk.
+  - FedNova uses p_i = n_i/n and τ_i ∝ n_i.
+  - Bias–variance weights depending on n_i exist only for *personalised* targets: Donahue–Kleinberg (2112.00818)
+    and Grimberg et al. (2110.12946) Thm 1.
+  - No FL paper uses BLUP / random-effects weights for a fixed global π; the formula itself is classical
+    (Fay–Herriot / BLUP).
+  - FedRR pads unequal sizes. Stability bounds (2306.03824) assume p_i = n_i/n.
+- **Diagnostic (`code/kill/dq_diag.py` → `code/results/dq/diag.txt`, d1, dev seeds 0–2, S2/S1, at θ = 0 and at a
+  central-training point):**
+  - The persistent train-sample noise model holds: ‖ĝ_k − g_k‖²/(σ_k²/n_k + test noise) has median ≈ 1
+    (range 0.3–3.0, 180 cells).
+  - S2: v_k/τ² = 0.01–1.6, optimal weights w* within 0.09 of 0.2, predicted sample-noise excess E(π)/E(w*)
+    = 1.00–1.26.
+  - S1 (IID): τ² ≈ 0, w* ≈ data-proportional, E(π)/E(w*) = 1.40–1.91.
+  - EB-DFC's τ̂² sees 1–3e-3 of spurious "heterogeneity" in S1 (de-biased: 0–4e-4).
+- **Checks:** the DQ1 algebra (expansion E(w) − E(w*) = Σ(w − w*)²(τ² + v), Σw* = 1, the ceiling and the floor)
+  matched to 1e-14 on 20k random instances. The DQ2 without-replacement variance formula matched permutation Monte
+  Carlo (2.994e-3 vs 3.004e-3).
+- **Verdict:** a promising mechanism (DQ1, sample-noise-aware target weights through DC's gauge) that targets the IID
+  regime where COVER+DC has never won. DQ2 (reshuffling) is secondary. Waiting for coordinator review before Lean
+  and stress tests.
+
 ## Session 2026-11-22 (part 3) — drift-aware (Kalman) offset memory, Lean rule
 
 Note: `02_math/09_drift_aware_memory.md`. Lean: `lean/Audit/DriftMemory.lean`. Code: `code/kill/dfc_smallnet.py`,

@@ -125,3 +125,32 @@ open Audit
 #print axioms MultiModel.floor_simplex
 #print axioms MultiModel.bayes_update
 #print axioms MultiModel.bayes_update_equal
+
+-- DataQuantity (10, COVER+DQ)
+#print axioms DataQuantity.wstar_eq_om
+#print axioms DataQuantity.dq_sum_one
+#print axioms DataQuantity.dq_excess
+#print axioms DataQuantity.dq_optimal
+#print axioms DataQuantity.dq_gain_pi
+#print axioms DataQuantity.dq_floor
+#print axioms DataQuantity.dq_ceiling
+#print axioms DataQuantity.dq_ceiling_simple
+#print axioms DataQuantity.dq_mono
+#print axioms DataQuantity.wstar_zero
+#print axioms DataQuantity.iid_sum_one
+#print axioms DataQuantity.iid_excess
+#print axioms DataQuantity.iid_value
+#print axioms DataQuantity.iid_ratio_smallnet
+#print axioms DataQuantity.excess_decomp
+#print axioms DataQuantity.client_decomp
+#print axioms DataQuantity.second_moment
+#print axioms DataQuantity.client_risk_iid
+#print axioms DataQuantity.tau_pop_unbiased
+#print axioms DataQuantity.tau_emp_inflated
+#print axioms DataQuantity.eff_target
+#print axioms DataQuantity.liar_harm
+#print axioms DataQuantity.ceiling_mul_tau_le
+#print axioms DataQuantity.wor_var_identity
+#print axioms DataQuantity.wor_full_epoch_zero
+#print axioms DataQuantity.wor_nonneg
+#print axioms DataQuantity.wor_le_wr

@@ -1,0 +1,15 @@
+S1 h=0.6 m=sn lr0=0.02 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | plain | 0.008878 ± 0.000151 @ (0.5, 0.5)
+S1 h=0.6 m=sn lr0=0.02 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | PP2 | 0.008769 ± 0.000152 @ (1.5, 0.0) EDGE
+X h=0.6 m=sn lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | plain | 0.017936 ± 0.000303 @ (0.02, 0.8)
+X h=0.6 m=sn lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | PP2 | 0.017329 ± 0.000310 @ (0.3, 0.0)
+H h=0.6 m=sn lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | plain | 0.014551 ± 0.000245 @ (0.075, 0.5)
+H h=0.6 m=sn lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | PP2 | 0.014234 ± 0.000248 @ (0.3, 0.0)
+S1 h=0.6 m=tiny lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | plain | 0.010247 ± 0.000174 @ (0.2, 0.0)
+S1 h=0.6 m=tiny lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | PP2 | 0.010174 ± 0.000184 @ (0.5, 0.0)
+H h=0.6 m=tiny lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | plain | 0.017743 ± 0.000309 @ (0.075, 0.5)
+H h=0.6 m=tiny lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | PP2 | 0.017668 ± 0.000317 @ (0.3, 0.0)
+S1 h=0.6 m=sn lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | plain | 0.009801 ± 0.000162 @ (0.075, 0.5)
+S1 h=0.6 m=sn lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | PP2 | 0.009619 ± 0.000169 @ (0.3, 0.0)
+X h=0.6 m=tiny lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | plain | 0.026658 ± 0.000448 @ (0.02, 0.8)
+X h=0.6 m=tiny lr0=0.2 D=16 S=400 seed=7210 | EBDFC-K0.4-DQZ | PP2 | 0.026211 ± 0.000448 @ (0.2, 0.0)
+finished

@@ -1,7 +1,7 @@
 # Lean 4 formalisation — status and faithfulness record
 
 Toolchain: Lean 4.36.0, Mathlib `v4.36.0` (commit fc4f59e5…), project `lean/` (`lake build Audit`).
-`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 + 30 (DriftMemory) + 8 (MultiModel) main theorems (helpers are used transitively): **every one uses only `propext`,
+`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 + 30 (DriftMemory) + 8 (MultiModel) + 27 (DataQuantity) main theorems (helpers are used transitively): **every one uses only `propext`,
 `Classical.choice`, `Quot.sound`**. No `sorry`, `admit`, `axiom`, `native_decide` anywhere (`grep` in `lean/Audit/`).
 Memory-guarded builds only (`lean/chk.sh` wraps `tools/memguard.sh`). Final unfiltered `lake build Audit`: exit 0, 3526 jobs.
 
@@ -92,6 +92,15 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | 09 §8b safety: `Σμ(δ−d_m)²−(δ−d̄)²=Σμ(d_m−d̄)²`; `(δ−d̄)² ≤ Σμ(δ−d_m)² ≤ B` if all `(δ−d_m)² ≤ B`; vector (Fin D) version | `MultiModel.mix_sqerr_exact`, `mix_sqerr_le`, `mix_sqerr_vec` | μ≥0, Σμ=1 |
 | 09 §8b uniform floor `ν=(1−ε)μ+ε/M`: simplex, `ν ≥ ε/M`, `ν ≤ 1−ε+ε/M` | `MultiModel.floor_simplex` | μ in simplex, 0≤ε≤1, M≥1 |
 | 09 §8b Bayes weight update `μ'=μL/ΣμL` in the simplex; equal likelihoods ⇒ `μ'=μ` | `MultiModel.bayes_update`, `bayes_update_equal` | L>0, μ in simplex, `ΣμL>0` (redundant); equal part: L≡c, c≠0, Σμ=1 |
+| 10 Thm DQ1: `w*_k=(π_kτ²+μ)/(τ²+v_k)` equals the CHORUS weight `ω_k` of 03 Thm 3.1 with J = all clients | `DataQuantity.wstar_eq_om` | Σπ=1, v≥0, τ²>0, K≥1 |
+| 10 Thm DQ1: `Σw*=1`; `E(w)−E(w*)=Σ(w−w*)²(τ²+v)` for Σw=1; `w*` optimal; gain `E(π)−E(w*)=Σ(π−w*)²(τ²+v)` | `DataQuantity.dq_sum_one`, `dq_excess`, `dq_optimal`, `dq_gain_pi` | Σπ=1, v≥0, τ²>0 (instances of `Chorus.sum_om`, `Chorus.excess_risk`) |
+| 10 Cor DQ1b (iii) floor `π_kα_k ≤ w*_k`; (iv) ceilings `w*_k ≤ π_k+Λ₋ₖ/(1+τ²W₋ₖ)` and `w*_k−π_k ≤ Σ_{j≠k}π_j(1−α_j)`; (v) monotone in v | `DataQuantity.dq_floor`, `dq_ceiling`, `dq_ceiling_simple`, `dq_mono` | π≥0, Σπ=1, v≥0, τ²>0; mono: π_j=π_k |
+| 10 Cor DQ1b (i) IID: `w*(τ²=0)=v⁻¹/Σv⁻¹`, sums to 1, optimal (`Σa²v−Σw²v=Σ(a−w)²v`), `E*=1/Σv⁻¹`; small-net ratio 131/75 | `DataQuantity.wstar_zero`, `iid_sum_one`, `iid_excess`, `iid_value`, `iid_ratio_smallnet` | v>0, K≥1 (wstar_zero: none) |
+| 10 Lemma DQ1a: `θ°−θ*=Σ(w−π)o+Σwe`; per-client `θ°−θ_i=Σ(w−1_i)o+Σwe`; second moment `τ²Σa²+Σb²v`; IID per-client risk `Σw²v` for every i | `DataQuantity.excess_decomp`, `client_decomp`, `second_moment`, `client_risk_iid` | Σw=Σπ=1; moments stated for a finite law (E = Σ_ω p_ω·) |
+| 10 DQ1d: `[Q−Σp(1−p)(V+v)]/(1−Σp²)` unbiased for τ²; 09's estimator has mean `τ²+Σp(1−p)v/(1−Σp²)` | `DataQuantity.tau_pop_unbiased`, `tau_emp_inflated` | Σp=1, 1−Σp²≠0 |
+| 10 DQ1e: mean fixed point under DC with common λ is `(1−λ)Σν_kθ̂_k+λΣw_jθ̂_j` | `DataQuantity.eff_target` | per direction h≠0, Σν=1 |
+| 10 DQ1 manipulation remark: `C²x ≤ A/κ` given 0≤C≤1, Cτ²≤A, τ²≥κx; ceiling input `τ²Σ_sπ(1−α) ≤ Σ_sπv` | `DataQuantity.liar_harm`, `ceiling_mul_tau_le` | κ>0, x≥0; π,v≥0, τ²>0 |
+| 10 Lemma DQ2: `ΣΣc_ic_jC_ij = s/(n−1)[(n/B)Σc²−(Σc)²]`; full epoch (aB=n, c=1/a) ⇒ 0; ≥0 if aB≤n; ≤ WR variance `(s/B)Σc²` | `DataQuantity.wor_var_identity`, `wor_full_epoch_zero`, `wor_nonneg`, `wor_le_wr` | n≠1, B≠0 (identity); B>0, n>1, s≥0, aB≤n (nonneg); c≥0, B≥1 (≤WR); the WOR covariance structure itself is checked numerically (permutation MC) |
 
 Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
 
