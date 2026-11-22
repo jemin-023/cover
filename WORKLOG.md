@@ -54,6 +54,24 @@ arms `-k<r>` (fixed drift q = r·s²) and `-ka[<rho>]` (q = κ̂·M_t, κ̂ esti
   needed q differs (net about 0.4 s², M0 0), and the online κ̂ does not deliver it.
   - Next candidate: a multiple-model filter (MMAE/IMM over q ∈ {0, 0.4 s²}, model weights from the innovation
     likelihood). Its behaviour is bounded between two arms that are each safe in one regime.
+- **DIDN'T — multiple-model memory (MMAE over q ∈ {0, 0.4 s²}, innovation-likelihood weights, 5 % floor;
+  09 §8b; Lean `lean/Audit/MultiModel.lean`, 8 theorems: the mixture identities, the bound "squared error ≤ the worse
+  model", floor, Bayes update). Smoke test on d1 (`swarm/robust/out/mmae_smoke.out`, `code/results/dfc/dev_mmae.txt`):**
+  - Mechanism: the weights pick the q = 0 model in M0 (drift weight at the floor, .026), as intended. But they also
+    pick it on the net most of the time (occasional flips to .79 / .975).
+  - M0 (6 worlds, ratio to COVER): X .396, H .802, X hhet .7 .164, H hspread 1 + PP2 .419. This is the full
+    slow-memory gain. But S1 small step 1.145: the IID failure returns, and only the fixed drift avoided it (1.003).
+  - Small net: m0.4 vs COVER S2 +.10, REV −.009, S1 +.005, O +.17, L +.09; k0.4 in the same run is ≤ COVER
+    everywhere.
+  - Reading:
+    - the one-step innovation likelihood cannot see a drift that is small per round but accumulates over the
+      horizon a correction relies on;
+    - the zero-drift Kalman memory goes stale on the net even after the τ̂² and lone-reporter fixes;
+    - so the data-driven choice of q by one-step likelihood is the wrong criterion.
+  - Options: (i) treat q like the server step size and tune it on the tuning seeds (grid {0, .1, .4}); (ii) a
+    multi-step or "at next report" predictive likelihood that targets staleness; (iii) accept the fixed q = 0.4 s² as
+    the safe default.
+
 - **Compute moved to d1** (i9-14900, 32 threads; CPU only; the laptop GPU path is kept for JAX). M0 on d1 is
   bit-identical to the laptop and ~4× faster per job.
 

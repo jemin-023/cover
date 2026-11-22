@@ -1,7 +1,7 @@
 # Lean 4 formalisation — status and faithfulness record
 
 Toolchain: Lean 4.36.0, Mathlib `v4.36.0` (commit fc4f59e5…), project `lean/` (`lake build Audit`).
-`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 + 30 (DriftMemory) main theorems (helpers are used transitively): **every one uses only `propext`,
+`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 + 30 (DriftMemory) + 8 (MultiModel) main theorems (helpers are used transitively): **every one uses only `propext`,
 `Classical.choice`, `Quot.sound`**. No `sorry`, `admit`, `axiom`, `native_decide` anywhere (`grep` in `lean/Audit/`).
 Memory-guarded builds only (`lean/chk.sh` wraps `tools/memguard.sh`). Final unfiltered `lake build Audit`: exit 0, 3526 jobs.
 
@@ -88,6 +88,10 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | 09 K1 step 5 erratum (P in τ̂² biases it low by "about q") | `DriftMemory.tau_bias_eq_q` | Σp=1, `1−Σp²≠0`; the bias is **exactly q** when q is common to all clients |
 | 09 §1 `R_k = s²(1−2p_k+Σp²)`; 5 equal clients ⇒ 0.8 s² | `DriftMemory.obs_noise` (+ `example`) | Σp=1; independence = diagonal covariance `s²I` |
 | 09 §1 lone reporter (reporter set {k}): `e_k = δ̂_k` for every z (no information), and `R_k = s²(1−2p_k+Σp²) = 0` | `DriftMemory.lone_reporter` | none beyond `p_k=1`, `p_j=0` (j≠k); Σp=1 follows. Note: R_k=0 together with e_k=δ̂_k makes `K=P/(P+R)=1` in K1 step 2 but the innovation `e_k−δ̂_k` is 0, so the update is a no-op |
+| 09 §8b mixture variance `Σμ(P+(d−d̄)²)=Σμ(P+d²)−d̄²`; `≥ ΣμP` and `≥ c` for any common lower bound `c ≤ P_m` (e.g. the min) | `MultiModel.mix_var_identity`, `mix_var_ge` | Σμ=1; μ≥0 for `mix_var_ge`; `P≥0` not needed |
+| 09 §8b safety: `Σμ(δ−d_m)²−(δ−d̄)²=Σμ(d_m−d̄)²`; `(δ−d̄)² ≤ Σμ(δ−d_m)² ≤ B` if all `(δ−d_m)² ≤ B`; vector (Fin D) version | `MultiModel.mix_sqerr_exact`, `mix_sqerr_le`, `mix_sqerr_vec` | μ≥0, Σμ=1 |
+| 09 §8b uniform floor `ν=(1−ε)μ+ε/M`: simplex, `ν ≥ ε/M`, `ν ≤ 1−ε+ε/M` | `MultiModel.floor_simplex` | μ in simplex, 0≤ε≤1, M≥1 |
+| 09 §8b Bayes weight update `μ'=μL/ΣμL` in the simplex; equal likelihoods ⇒ `μ'=μ` | `MultiModel.bayes_update`, `bayes_update_equal` | L>0, μ in simplex, `ΣμL>0` (redundant); equal part: L≡c, c≠0, Σμ=1 |
 
 Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
 

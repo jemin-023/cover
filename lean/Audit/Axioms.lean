@@ -115,3 +115,13 @@ open Audit
 #print axioms DriftMemory.tau_bias_eq_q
 #print axioms DriftMemory.obs_noise
 #print axioms DriftMemory.lone_reporter
+
+-- MultiModel (09 §8b)
+#print axioms MultiModel.mix_var_identity
+#print axioms MultiModel.mix_var_ge
+#print axioms MultiModel.mix_sqerr_exact
+#print axioms MultiModel.mix_sqerr_le
+#print axioms MultiModel.mix_sqerr_vec
+#print axioms MultiModel.floor_simplex
+#print axioms MultiModel.bayes_update
+#print axioms MultiModel.bayes_update_equal

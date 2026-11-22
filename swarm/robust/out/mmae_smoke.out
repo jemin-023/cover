@@ -1,0 +1,13 @@
+X h=0.6 hhet=0.0 hspread=0.0 lr0=0.2 D=16 S=400 seed=7300 | EBDFC-M0.4 | plain | 0.005602 ± 0.000099 @ (0.075, 0.5)
+X h=0.6 hhet=0.0 hspread=0.0 lr0=0.2 D=16 S=400 seed=7300 | EBDFC-M0.4 | PP2 | 0.005235 ± 0.000104 @ (0.3, 0.0)
+H h=0.6 hhet=0.0 hspread=0.0 lr0=0.2 D=16 S=400 seed=7300 | EBDFC-M0.4 | plain | 0.005014 ± 0.000083 @ (0.075, 0.5)
+H h=0.6 hhet=0.0 hspread=0.0 lr0=0.2 D=16 S=400 seed=7300 | EBDFC-M0.4 | PP2 | 0.004607 ± 0.000084 @ (0.3, 0.0)
+X h=0.6 hhet=0.7 hspread=0.0 lr0=0.2 D=16 S=400 seed=7300 | EBDFC-M0.4 | plain | 0.006565 ± 0.000119 @ (0.15, 0.0)
+X h=0.6 hhet=0.7 hspread=0.0 lr0=0.2 D=16 S=400 seed=7300 | EBDFC-M0.4 | PP2 | 0.005565 ± 0.000114 @ (0.3, 0.0)
+H h=0.6 hhet=0.0 hspread=1.0 lr0=0.2 D=16 S=400 seed=7300 | EBDFC-M0.4 | plain | 0.014516 ± 0.000265 @ (0.2, 0.5)
+H h=0.6 hhet=0.0 hspread=1.0 lr0=0.2 D=16 S=400 seed=7300 | EBDFC-M0.4 | PP2 | 0.007656 ± 0.000163 @ (0.5, 0.5)
+S1 h=0.6 hhet=0.0 hspread=0.0 lr0=0.02 D=16 S=400 seed=7300 | EBDFC-M0.4 | plain | 0.002301 ± 0.000040 @ (0.15, 0.8)
+S1 h=0.6 hhet=0.0 hspread=0.0 lr0=0.02 D=16 S=400 seed=7300 | EBDFC-M0.4 | PP2 | 0.002402 ± 0.000044 @ (0.75, 0.5)
+S1 h=0.6 hhet=0.0 hspread=0.0 lr0=0.2 D=16 S=400 seed=7300 | EBDFC-M0.4 | plain | 0.004034 ± 0.000065 @ (0.075, 0.5)
+S1 h=0.6 hhet=0.0 hspread=0.0 lr0=0.2 D=16 S=400 seed=7300 | EBDFC-M0.4 | PP2 | 0.003592 ± 0.000064 @ (0.3, 0.0)
+finished

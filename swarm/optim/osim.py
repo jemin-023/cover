@@ -160,7 +160,55 @@ def pooled_tau2_exact(dh, V, seen, pi, blk):
     return np.where(den > 1e-9, np.maximum(num / np.maximum(den, 1e-9), 0.0), 0.0)
 
 
-def make_ebdfc_p(gmin=0.05, weights="pi", Rh=10.0, pcorr=False, rmode="fixed", pa_t0=5, mper=False, kq=None):
+def _mmae_update(st, R, z, pi, wr, tot, s2, world, QM, meps):
+    """Multiple-model offset memory (02_math/09 §8b): one Kalman memory per drift model q_m = QM[m]*s2, model
+    weights mu per (seed, block) from the Gaussian innovation likelihood with an IMM-style floor meps, output
+    moment-matched.  Lone reporters are skipped.  Mutates st (dh, V = combined predicted variance, lam, tau2)."""
+    M = len(QM)
+    S, K, d = R.shape
+    if "dhm" not in st:
+        st["dhm"] = np.zeros((M, S, K, d)); st["Vm"] = np.full((M, S, K, d), 1e6)
+        st["logmu"] = np.full((M, S, 1, d), -np.log(M))
+    Ru = R & (R.sum(1, keepdims=True) >= 2)
+    first = Ru & (st["n"] == 0)
+    pn = wr / np.where(tot > 0, tot, 1)
+    Robs = s2 * (1 - 2 * pn + (pn ** 2).sum(1, keepdims=True))
+    ll = np.zeros((M, S, 1, d))
+    for m in range(M):
+        dhm, Vm = st["dhm"][m], st["Vm"][m]
+        chat = (wr * np.where(R, z - dhm, 0)).sum(1, keepdims=True) / np.where(tot > 0, tot, 1)
+        e = z - chat
+        upd = Ru & ~first
+        Sp = Vm + Robs
+        nu = e - dhm
+        llc = np.where(upd, -0.5 * (np.log(np.maximum(Sp, 1e-300)) + nu ** 2 / np.maximum(Sp, 1e-300)), 0.0)
+        ll[m] = bsim._blockpool(llc.sum(1, keepdims=True), world.blk) * (world.blk.size / len(np.unique(world.blk)))
+        gain = np.where(upd, Vm / np.maximum(Sp, 1e-300), 0.0)
+        st["dhm"][m] = np.where(first, e, dhm + gain * nu)
+        st["Vm"][m] = np.where(first, Robs, np.where(upd, (1 - gain) * Vm, Vm))
+    st["n"] = st["n"] + Ru
+    lg = st["logmu"] + ll
+    mu = np.exp(lg - lg.max(0, keepdims=True)); mu = mu / mu.sum(0, keepdims=True)
+    mu = (1 - meps) * mu + meps / M
+    st["logmu"] = np.log(mu)
+    seen = st["n"] > 0
+    dh = (mu * st["dhm"]).sum(0)
+    spr = (st["dhm"] - dh[None]) ** 2                               # per coordinate (blocks share mu)
+    Vpre = (mu * (st["Vm"] + spr)).sum(0)
+    tau2 = pooled_tau2_exact(dh, np.where(seen, Vpre, 1e6), seen, pi, world.blk)
+    for m in range(M):
+        st["Vm"][m] = np.where(seen, st["Vm"][m] + QM[m] * s2, 1e6)
+    P = (mu * (st["Vm"] + spr)).sum(0)
+    st["dh"] = dh
+    st["tau2"] = tau2
+    st["V"] = np.where(seen, P, 1e6)
+    st["lam"] = np.where(seen, tau2 / (tau2 + st["V"]), 0.0)
+    st["mu_last"] = mu[:, :, 0, :]
+    return None
+
+
+def make_ebdfc_p(gmin=0.05, weights="pi", Rh=10.0, pcorr=False, rmode="fixed", pa_t0=5, mper=False, kq=None,
+                 mm=None, meps=0.05):
     """EB-DFC with the exact pooled tau2.  weights:
        'pi'   : COVER weights (baseline 'EB-DFC pooled').
        'baw'  : Prop W (bayes REPORT) with fixed horizon Rh: w_k = (p_k rho2 + nu/2)/(rho2 + s2/(a_k R)).
@@ -224,6 +272,9 @@ def make_ebdfc_p(gmin=0.05, weights="pi", Rh=10.0, pcorr=False, rmode="fixed", p
             st["w_last"] = w
         wr = pi[None, :, None] * R
         tot = wr.sum(1, keepdims=True)
+        if mm is not None:                                             # multiple-model memory (09 §8b)
+            _mmae_update(st, R, z, pi, wr, tot, s2, world, (0.0, mm), meps)
+            return g, has
         chat = (wr * np.where(R, z - dh, 0)).sum(1, keepdims=True) / np.where(tot > 0, tot, 1)
         e = z - chat
         n = st["n"] + R
@@ -284,6 +335,8 @@ def arm_factory(name):
         r, c = make_ebdfc_p(weights="pi", kq=float(name[7:])); return r, dict(corr=c)
     if name.startswith("EBDFC-G"):                   # EB-DFC pi weights, gain floor g (08 memory)
         r, c = make_ebdfc_p(weights="pi", gmin=float(name[7:])); return r, dict(corr=c)
+    if name.startswith("EBDFC-M"):                   # EB-DFC pi weights + multiple-model memory {0, r*s2} (09 §8b)
+        r, c = make_ebdfc_p(weights="pi", mm=float(name[7:])); return r, dict(corr=c)
     if name.startswith("BAWK"):                      # Prop W (R = 10) + Kalman memory, q = r*s2
         r, c = make_ebdfc_p(weights="baw", Rh=10.0, kq=float(name[4:])); return r, dict(corr=c)
     if name == "COVER-UNF":                          # oracle de-filtered COVER (Prop O8)

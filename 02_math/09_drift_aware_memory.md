@@ -228,3 +228,45 @@ Small net, dev seeds 0–4, exploratory (`code/results/dfc/dev_kalman2.txt`; det
   problem.
 - Open: a q that is ≈ 0 in M0 and ≈ 0.4 s² on the net. Candidate: multiple-model adaptive estimation over a q grid,
   with weights from the innovation likelihood. Fresh-seed preregistration is pending.
+
+## 8b. Multiple-model memory (MMAE): drift chosen by the data
+
+**Why.** The measured trade-off (§8):
+- Slow memory (q = 0) is best in M0 and stale on the net.
+- Fixed q = 0.4 s² is safe on both but gives up M0 gain.
+- The online κ̂ is unstable.
+A classical answer to an unknown process-noise level is multiple-model adaptive estimation (MMAE; Magill 1965),
+with IMM-style switching (Blom and Bar-Shalom 1988).
+
+**Rule (code: small net `-m<r>`, M0 `EBDFC-M<r>`).** Models m = 1..M with drift q_m (here {0, r·s²}).
+1. Each model runs its own K1 filter (δ̂_k^m, P_k^m) on the same measurements e_k^m = z_k − ĉ^m. Its ĉ^m uses its own
+   memory. Lone-reporter blocks are skipped (§1).
+2. Model weights μ_m per block. Update with the Gaussian innovation likelihood of the block's reporters:
+   log μ_m ← log μ_m + Σ_{k, coords} [−½ log S_k^m − ½ (ν_k^m)²/S_k^m], where ν = e − δ̂^m and S = P^m + R.
+   Normalise, then floor: μ ← (1 − ε)μ + ε/M (ε = 0.05, a uniform switching probability).
+3. Output by moment matching: δ̂_k = Σμ_m δ̂_k^m. The variances are V_k = Σμ_m(V_k^m + (δ̂_k^m − δ̂_k)²) for τ̂²
+   (before prediction) and P_k = Σμ_m(P_k^m + (δ̂_k^m − δ̂_k)²) for λ_k = τ̂²/(τ̂² + P_k).
+4. Each model predicts with its own q_m. Absent clients age in every model.
+
+**Properties [Lean: `lean/Audit/MultiModel.lean` — `mix_var_identity`, `mix_var_ge`, `mix_sqerr_exact`, `mix_sqerr_le`, `mix_sqerr_vec`, `floor_simplex`, `bayes_update(_equal)`; (d) is not a theorem].**
+- (a) Moment matching gives the exact mean and variance of the model mixture: Σμ(P + (d − d̄)²) = Σμ(P + d²) − d̄².
+- (b) **Bounded between the models:** for any true offset δ, (δ − Σμ_m d_m)² = Σμ_m(δ − d_m)² − Σμ_m(d_m − d̄)²
+  ≤ Σμ_m(δ − d_m)² ≤ max_m (δ − d_m)². So the combined memory's squared error never exceeds that of the worse model
+  at that moment.
+- (c) The floor keeps every weight in [ε/M, 1 − ε + ε/M]. No model is ever switched off for good, so a regime change
+  (e.g. drift stops late in training) can be followed.
+- (d) Expected behaviour (not a theorem): with κ = 0 (M0) the innovations of the q = 0 model are not larger than
+  predicted, and its smaller S gives it a higher likelihood, so μ → the q = 0 model. With drift, the q = 0 model's
+  innovations grow beyond P⁰ + R and the likelihood moves μ to the drifting model.
+  - Caveat: the likelihood is misspecified (cross-client noise correlation, the gauge term, the estimated s²). A
+    systematic underestimate of R pushes μ towards the drifting model even with κ = 0.
+- (e) Cost: M parallel memories (2× server memory for M = 2). No communication.
+
+**Smoke test (2026-11-22, d1): FAILED on the small net.**
+- The weights choose q = 0 in M0 (as intended: full slow-memory gain, X .396, H .802 of COVER). But S1 small step
+  is 1.145, the old IID failure.
+- They also choose q = 0 on the net, where the zero-drift memory goes stale: S2 +.10, O +.17, L +.09 vs COVER, while
+  the fixed q = 0.4 s² is ≤ COVER in the same run.
+- So (d) fails in practice. The one-step likelihood does not detect a drift that is small per round but builds up
+  over the correction horizon. The theorems (a)–(c) hold but do not help here: bounded by the worse model *at each
+  moment* does not protect against picking the stale model persistently.

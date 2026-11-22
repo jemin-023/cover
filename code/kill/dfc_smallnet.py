@@ -85,6 +85,10 @@ def run(world, arm, seed, hp, T=200, lr0=0.15, decay=60.0, eval_every=5):
     KRHO = float(kal[1:]) if (kada and len(kal) > 1) else 0.99   # -ka<rho>: EWMA factor of the kappa estimate
     kap_num = np.zeros(L); kap_den = np.zeros(L); kap = np.zeros(L); s2last = np.zeros(L)
     e_prev = [[None] * L for _ in range(K)]; r_prev = np.zeros((K, L)); m_prev = np.zeros((K, L)); Mcum = 0.0
+    mm = float(arm.split("-m")[1].split("-")[0]) if "-m" in arm else None  # -m<r>: multiple-model memory (09 §8b)
+    QM = (0.0, mm if mm is not None else 0.0)                    # models: no drift, drift q = r*s2
+    dhM = [[[np.zeros_like(S[l]) for l in range(L)] for _ in range(K)] for _ in QM]
+    VM = np.full((len(QM), K, L), 1e6); logmu = np.log(np.full((L, len(QM)), 1.0 / len(QM))); MEPS = 0.05
     last = np.full((K, L), -10 ** 9)
     dh = [[np.zeros_like(S[l]) for l in range(L)] for _ in range(K)]
     nn = np.zeros((K, L)); Vv = np.full((K, L), 1e6); lam = np.zeros((K, L)); tau2 = np.zeros(L)
@@ -133,9 +137,9 @@ def run(world, arm, seed, hp, T=200, lr0=0.15, decay=60.0, eval_every=5):
             else:
                 buf[l] = mom * buf[l] + delta
                 S[l] = S[l] + slr * buf[l]
-            if dfc and kal is not None:                            # Kalman memory: update after the full step
+            if dfc and (kal is not None or mm is not None):        # Kalman memory: update after the full step
                 kobs[l] = (ks, {k: zs[k][l] for k in ks}, np.mean([s2s[k][l] for k in ks]))
-            if dfc and kal is None:                                # offset memory, after the step (as in osim)
+            if dfc and kal is None and mm is None:                 # offset memory, after the step (as in osim)
                 s2l = np.mean([s2s[k][l] for k in ks])
                 pr = np.array([pi[k] for k in ks])
                 chat = sum(p * (zs[k][l] - dh[k][l]) for p, k in zip(pr, ks)) / pr.sum()
@@ -203,6 +207,58 @@ def run(world, arm, seed, hp, T=200, lr0=0.15, decay=60.0, eval_every=5):
                     DIAG.append(dict(t=t, l=l, tau2=tau2[l], q=q, kap=kap[l], Mt=Mt, lam=lam[:, l].copy(),
                                      V=Vv[:, l].copy(), dhn=[float(np.sqrt(np.mean(dh[k][l] ** 2))) for k in range(K)]))
             Mcum += Mt
+        if dfc and mm is not None:                                 # multiple-model (MMAE) memory, 09 §8b
+            for l in range(L):
+                if l in kobs and len(kobs[l][0]) >= 2:
+                    ks, zl, s2l = kobs[l]
+                    s2last[l] = s2l
+                    pr = np.array([pi[k] for k in ks]); pn = pr / pr.sum()
+                    sp2 = float((pn ** 2).sum())
+                    first = {k: nn[k, l] == 0 for k in ks}
+                    ll = np.zeros(len(QM))
+                    for m in range(len(QM)):
+                        chat = sum(p * (zl[k] - dhM[m][k][l]) for p, k in zip(pn, ks))
+                        for p, k in zip(pn, ks):
+                            e = zl[k] - chat
+                            Robs = s2l * (1 - 2 * p + sp2)
+                            if first[k]:
+                                dhM[m][k][l] = e.copy(); VM[m, k, l] = Robs
+                                continue
+                            Sp = VM[m, k, l] + Robs                 # innovation variance (per coordinate)
+                            nu = e - dhM[m][k][l]
+                            ll[m] += -0.5 * float(nu.size * np.log(Sp) + (nu ** 2).sum() / Sp)
+                            gain = VM[m, k, l] / max(Sp, 1e-300)
+                            dhM[m][k][l] = dhM[m][k][l] + gain * nu
+                            VM[m, k, l] = (1 - gain) * VM[m, k, l]
+                    for k in ks:
+                        nn[k, l] += 1
+                        last[k, l] = t
+                    lg = logmu[l] + ll
+                    mu = np.exp(lg - lg.max()); mu = mu / mu.sum()
+                    mu = (1 - MEPS) * mu + MEPS / len(QM)          # switching floor (IMM-style mixing)
+                    logmu[l] = np.log(mu)
+                seen = [k for k in range(K) if nn[k, l] > 0]
+                if not seen:
+                    continue
+                mu = np.exp(logmu[l])
+                spr = {}
+                for k in seen:                                      # moment-matched combination
+                    dh[k][l] = sum(mu[m] * dhM[m][k][l] for m in range(len(QM)))
+                    spr[k] = [float(np.mean((dhM[m][k][l] - dh[k][l]) ** 2)) for m in range(len(QM))]
+                Vpre = {k: sum(mu[m] * (VM[m, k, l] + spr[k][m]) for m in range(len(QM))) for k in seen}
+                pk = np.array([pi[k] for k in seen]); pk = pk / pk.sum()
+                dbar = sum(p * dh[k][l] for p, k in zip(pk, seen))
+                Q = float(sum(p * np.mean((dh[k][l] - dbar) ** 2) for p, k in zip(pk, seen)))
+                Vt = float(sum(p * (1 - p) * min(Vpre[k], 1e3) for p, k in zip(pk, seen)))
+                dd = 1 - float((pk ** 2).sum())
+                tau2[l] = max((Q - Vt) / dd, 0.0) if dd > 1e-9 else 0.0
+                for k in seen:                                      # each model predicts; absent clients age
+                    for m in range(len(QM)):
+                        VM[m, k, l] += QM[m] * s2last[l]
+                    Vv[k, l] = sum(mu[m] * (VM[m, k, l] + spr[k][m]) for m in range(len(QM)))
+                    lam[k, l] = tau2[l] / (tau2[l] + Vv[k, l])
+                if DIAG is not None:
+                    DIAG.append(dict(t=t, l=l, mu=mu.copy(), tau2=tau2[l], lam=lam[:, l].copy(), V=Vv[:, l].copy()))
         es = lr0 / (1 + (t + 1) / decay) * (t + 2) ** 2              # PP2 weight of S_{t+1}
         num = [num[l] + es * S[l] for l in range(L)]; den += es
         if t % eval_every == eval_every - 1:
