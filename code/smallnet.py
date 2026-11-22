@@ -124,9 +124,26 @@ class Core:
         return self.U[l].T @ dW @ self.V[l]
 
 
+def _canon_complement(Q, m, n_null, seed):
+    """Deterministic orthonormal basis (m x n_null) of the orthogonal complement of the columns of Q (m x kept)."""
+    R = np.random.default_rng(seed).standard_normal((m, n_null))
+    for _ in range(2):                                   # project twice (numerical re-orthogonalisation)
+        R = R - Q @ (Q.T @ R) if Q.shape[1] else R
+    q, r = np.linalg.qr(R)
+    return q * np.sign(np.diag(r))                       # fixed signs: diagonal of R positive
+
+
 def core_bases(W0, train, rng):
     """Federated gradient-SVD init (LoRA-SB style): pi-weighted full gradient at W0, top-r subspaces.
-    Weak clients only contribute top-layer gradients (they cannot backprop further)."""
+    Weak clients only contribute top-layer gradients (they cannot backprop further).
+
+    2026-11-23 gauge fix: the top-layer gradient has rank <= K_classes - 1 = 7 (softmax gradients sum to zero over the
+    classes) but RANK = 8, so the 8th singular vectors are an arbitrary null-space direction that LAPACK picks from
+    rounding noise: it changed with thread count and BLAS build and moved xent by ~1e-2 between machines. Singular
+    values below 1e-10 * sigma_max are now treated as null and their U/V columns are replaced by a canonical
+    orthonormal completion (fixed-seed Gaussian, projected onto the complement of the kept columns, QR with positive
+    diagonal of R): the bases are then deterministic up to ~1e-15 for any BLAS/thread setting. Numbers produced before
+    this date differ by ~1e-2 xent for that reason."""
     G = [np.zeros_like(W) for W in W0]
     for k in range(K):
         X, y = train[k]
@@ -135,10 +152,16 @@ def core_bases(W0, train, rng):
             G[l] += PI[k] * g[l]
     U, V = [], []
     for l in range(L):
-        u, _, vt = np.linalg.svd(G[l], full_matrices=False)
+        u, sv, vt = np.linalg.svd(G[l], full_matrices=False)
         r = min(RANK, u.shape[1])
-        U.append(u[:, :r] if ADAPTER == "core" else np.eye(G[l].shape[0]))   # ffa: S plays the role of B
-        V.append(vt[:r].T)
+        v = vt[:r].T
+        u = u[:, :r]
+        kept = int((sv[:r] > 1e-10 * sv[0]).sum())
+        if kept < r:
+            u = np.concatenate([u[:, :kept], _canon_complement(u[:, :kept], u.shape[0], r - kept, 12345 + l)], 1)
+            v = np.concatenate([v[:, :kept], _canon_complement(v[:, :kept], v.shape[0], r - kept, 22345 + l)], 1)
+        U.append(u if ADAPTER == "core" else np.eye(G[l].shape[0]))   # ffa: S plays the role of B
+        V.append(v)
     return U, V
 
 

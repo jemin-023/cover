@@ -1,0 +1,355 @@
+JAX vs numpy equivalence (dfc_jax.py vs dfc_smallnet.run), float64, CPU (d1), 2026-11-23
+Test: code/kill/test_dfc_jax.py. Both sides compute their own bases with the deterministic smallnet.core_bases (gauge fix 2026-11-23).
+Per run: |dxent| of the reported final xent (mean of last 4 evals) for plain and PP2; dS@r = max|dS| of the state at the start of round r;
+'first round dS>1e-8' = -1 means the numpy and JAX trajectories never differ by more than 1e-8 in 200 rounds; 'max|dxent| all evals' = all 40 evals.
+
+SUMMARY (max over runs; all with first round dS>1e-8 = -1)
+  [1] FedNova, COVER; S2, L; seeds 100-102; hp (1.0,0.0),(0.3,0.5): 24 runs, 24/24 agree to 1e-6; max |dxent| 8.9e-16; max|dS| 1.6e-14
+  [2] EBDFC-W-g0.5, EBDFC-W-g0.5-a10, EBDFC-W-k0.5, EBDFC-W-ka, EBDFC-k0.4, EBDFC-k0.5 (pi weights); S2, L; seeds 100-102; hp (0.3,0.5),(1.0,0.0): 72 runs, 72/72; max |dxent| 1.6e-13; max|dS| 1.3e-12
+  [3] divergence status: hp (3.0,0.9),(1.0,1.5); arms FedNova, COVER, EBDFC-W-k0.4, EBDFC-W-g0.5; worlds S2, O; seeds 100,101: 64 plain/PP2 entries, all None in both (0 mismatches)
+  [4] data-quantity arms: COVER/EBDFC-k0.4 with -dqn -dq -dqg -dqc2 -dqa, EBDFC-dq, COVER-rr, COVER-dq-rr, EBDFC-k0.4-dq-rr; worlds Q, QS, Q0; seeds 100,101; hp (0.3,0.5): 84 runs, 84/84; max |dxent| 1.1e-15; max|dS| 9.3e-15
+  [5] -tz: EBDFC-k0.4-dq-tz, EBDFC-k0.4-dqa-tz, EBDFC-dq-tz, COVER-dq, EBDFC-k0.4-dqg; worlds Q, QS, Q0; seeds 100,101; hp (0.3,0.5),(1.0,0.0): 60 runs, 60/60; max |dxent| 6.7e-16; max|dS| 1.1e-14
+  Old arms (COVER, EBDFC-k0.4, EBDFC-W-g0.5, EBDFC-W-ka; S2, L; seeds 100,101; hp (0.3,0.5)): numpy HEAD dfc_smallnet.py vs the edited file with the DQ suffixes: results identical (==) in all 16 runs.
+
+NOTE chaotic corners: at (lr,mom) = (1.0,0.9) and (1.0,0.97) rounding noise grows ~x100 per 20 rounds; per-run equivalence is undefined there
+(checkpoint-3 run: 54/108 None in both, 6 None-status flips between numpy and JAX, finite runs separate after round 5-130). Statistical agreement only.
+float32 vs float64 (full CLI, seeds 200-219, S2 and L, COVER and EBDFC-k0.4): same chosen hp in all 8 cells, per-seed dxent differences sd <= 0.0016, mean <= 0.0007 (see report).
+
+=================== [1] full log ===================
+jax S2: 12 runs (incl. compile) 16.0s
+  S2 FedNova  s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 8.0e-15/1.4e-14/9.7e-15/1.1e-14  first round dS>1e-8: -1  max dS 1.55e-14 (end 1.54e-14; 200 snaps)  max|dxent| all evals 1.02e-14
+  S2 FedNova  s101 hp 1.0/0.0: |dxent| plain 8.88e-16 pp2 0.00e+00  dS@10/30/50/70 2.9e-15/5.6e-15/6.2e-15/6.4e-15  first round dS>1e-8: -1  max dS 1.03e-14 (end 1.02e-14; 200 snaps)  max|dxent| all evals 6.22e-15
+  S2 FedNova  s102 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.1e-15/4.6e-15/4.9e-15/5.3e-15  first round dS>1e-8: -1  max dS 7.66e-15 (end 7.55e-15; 200 snaps)  max|dxent| all evals 5.77e-15
+  S2 FedNova  s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 4.2e-15/6.8e-15/8.7e-15/9.0e-15  first round dS>1e-8: -1  max dS 1.21e-14 (end 1.21e-14; 200 snaps)  max|dxent| all evals 8.88e-16
+  S2 FedNova  s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 1.8e-15/4.3e-15/4.9e-15/5.4e-15  first round dS>1e-8: -1  max dS 7.66e-15 (end 7.44e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  S2 FedNova  s102 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 2.8e-15/3.8e-15/4.3e-15/4.6e-15  first round dS>1e-8: -1  max dS 7.77e-15 (end 7.55e-15; 200 snaps)  max|dxent| all evals 1.78e-15
+  S2 COVER    s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 4.8e-15/1.6e-14/9.9e-15/8.9e-15  first round dS>1e-8: -1  max dS 1.63e-14 (end 1.19e-14; 200 snaps)  max|dxent| all evals 6.22e-15
+  S2 COVER    s101 hp 1.0/0.0: |dxent| plain 6.66e-16 pp2 2.22e-16  dS@10/30/50/70 2.9e-15/3.8e-15/4.8e-15/4.8e-15  first round dS>1e-8: -1  max dS 7.14e-15 (end 6.94e-15; 200 snaps)  max|dxent| all evals 6.22e-15
+  S2 COVER    s102 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 6.9e-15/5.9e-15/6.8e-15/5.6e-15  first round dS>1e-8: -1  max dS 1.02e-14 (end 7.22e-15; 200 snaps)  max|dxent| all evals 8.44e-15
+  S2 COVER    s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 4.4e-15/6.5e-15/7.1e-15/7.9e-15  first round dS>1e-8: -1  max dS 9.88e-15 (end 9.49e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  S2 COVER    s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.2e-15/3.3e-15/3.6e-15/3.8e-15  first round dS>1e-8: -1  max dS 5.00e-15 (end 4.88e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  S2 COVER    s102 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 3.3e-15/5.2e-15/5.6e-15/5.8e-15  first round dS>1e-8: -1  max dS 6.88e-15 (end 6.55e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+jax L: 12 runs (incl. compile) 10.6s
+  L  FedNova  s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 8.0e-15/1.2e-14/1.2e-14/1.1e-14  first round dS>1e-8: -1  max dS 1.32e-14 (end 1.10e-14; 200 snaps)  max|dxent| all evals 1.78e-15
+  L  FedNova  s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.9e-15/4.7e-15/4.6e-15/5.6e-15  first round dS>1e-8: -1  max dS 7.57e-15 (end 7.50e-15; 200 snaps)  max|dxent| all evals 6.66e-15
+  L  FedNova  s102 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 3.1e-15/4.7e-15/5.2e-15/5.4e-15  first round dS>1e-8: -1  max dS 5.50e-15 (end 5.22e-15; 200 snaps)  max|dxent| all evals 2.66e-15
+  L  FedNova  s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 4.2e-15/7.5e-15/8.9e-15/9.7e-15  first round dS>1e-8: -1  max dS 1.09e-14 (end 1.00e-14; 200 snaps)  max|dxent| all evals 1.33e-15
+  L  FedNova  s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 1.8e-15/3.4e-15/3.7e-15/4.2e-15  first round dS>1e-8: -1  max dS 5.94e-15 (end 5.88e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  L  FedNova  s102 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.8e-15/3.7e-15/4.3e-15/4.6e-15  first round dS>1e-8: -1  max dS 5.00e-15 (end 4.76e-15; 200 snaps)  max|dxent| all evals 1.78e-15
+  L  COVER    s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 4.8e-15/6.7e-15/7.8e-15/8.4e-15  first round dS>1e-8: -1  max dS 1.28e-14 (end 1.06e-14; 200 snaps)  max|dxent| all evals 3.55e-15
+  L  COVER    s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.9e-15/3.5e-15/4.2e-15/4.5e-15  first round dS>1e-8: -1  max dS 7.13e-15 (end 6.98e-15; 200 snaps)  max|dxent| all evals 4.00e-15
+  L  COVER    s102 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 6.9e-15/5.7e-15/6.0e-15/5.6e-15  first round dS>1e-8: -1  max dS 1.02e-14 (end 6.11e-15; 200 snaps)  max|dxent| all evals 2.22e-15
+  L  COVER    s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 4.4e-15/5.2e-15/6.1e-15/6.7e-15  first round dS>1e-8: -1  max dS 9.44e-15 (end 9.33e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  L  COVER    s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.2e-15/3.5e-15/3.7e-15/3.4e-15  first round dS>1e-8: -1  max dS 5.19e-15 (end 5.19e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  L  COVER    s102 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 8.88e-16  dS@10/30/50/70 3.3e-15/4.1e-15/4.6e-15/5.2e-15  first round dS>1e-8: -1  max dS 6.11e-15 (end 5.55e-15; 200 snaps)  max|dxent| all evals 1.78e-15
+
+plain runs agreeing to 1e-6 in final xent: 24/24; max |dxent| 8.882e-16
+
+=================== [2] full log ===================
+numpy reference: 72 runs in 52s (8.7 s/run/core)
+jax S2: 36 runs (incl. compile) 33.3s
+  S2 EBDFC-W-g0.5 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 5.9e-15/7.0e-15/7.2e-15/8.2e-15  first round dS>1e-8: -1  max dS 1.05e-14 (end 1.04e-14; 200 snaps)  max|dxent| all evals 1.33e-15
+  S2 EBDFC-W-g0.5 s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.9e-15/3.6e-15/4.4e-15/4.6e-15  first round dS>1e-8: -1  max dS 6.69e-15 (end 6.54e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  S2 EBDFC-W-g0.5 s102 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.3e-15/5.0e-15/5.8e-15/5.7e-15  first round dS>1e-8: -1  max dS 6.77e-15 (end 6.55e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  S2 EBDFC-W-g0.5 s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 7.1e-15/6.4e-15/8.8e-15/1.0e-14  first round dS>1e-8: -1  max dS 1.24e-14 (end 1.23e-14; 200 snaps)  max|dxent| all evals 8.88e-15
+  S2 EBDFC-W-g0.5 s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.9e-15/5.4e-15/5.6e-15/6.3e-15  first round dS>1e-8: -1  max dS 8.44e-15 (end 7.88e-15; 200 snaps)  max|dxent| all evals 5.77e-15
+  S2 EBDFC-W-g0.5 s102 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 6.66e-16  dS@10/30/50/70 6.0e-15/6.7e-15/6.1e-15/7.0e-15  first round dS>1e-8: -1  max dS 1.02e-14 (end 8.88e-15; 200 snaps)  max|dxent| all evals 2.75e-14
+  S2 EBDFC-W-g0.5-a10 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 5.9e-15/6.9e-15/7.2e-15/8.2e-15  first round dS>1e-8: -1  max dS 1.02e-14 (end 9.77e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  S2 EBDFC-W-g0.5-a10 s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.9e-15/3.6e-15/4.4e-15/4.6e-15  first round dS>1e-8: -1  max dS 6.77e-15 (end 6.66e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  S2 EBDFC-W-g0.5-a10 s102 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.3e-15/5.0e-15/5.8e-15/5.7e-15  first round dS>1e-8: -1  max dS 6.77e-15 (end 6.55e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  S2 EBDFC-W-g0.5-a10 s100 hp 1.0/0.0: |dxent| plain 1.78e-15 pp2 0.00e+00  dS@10/30/50/70 7.1e-15/6.6e-15/8.8e-15/9.9e-15  first round dS>1e-8: -1  max dS 1.27e-14 (end 1.25e-14; 200 snaps)  max|dxent| all evals 7.55e-15
+  S2 EBDFC-W-g0.5-a10 s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.9e-15/5.4e-15/5.6e-15/6.3e-15  first round dS>1e-8: -1  max dS 8.83e-15 (end 8.60e-15; 200 snaps)  max|dxent| all evals 5.77e-15
+  S2 EBDFC-W-g0.5-a10 s102 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 6.66e-16  dS@10/30/50/70 6.0e-15/6.7e-15/6.1e-15/7.0e-15  first round dS>1e-8: -1  max dS 1.02e-14 (end 8.88e-15; 200 snaps)  max|dxent| all evals 2.75e-14
+  S2 EBDFC-W-k0.5 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 4.9e-15/6.1e-15/6.6e-15/7.8e-15  first round dS>1e-8: -1  max dS 9.88e-15 (end 9.55e-15; 200 snaps)  max|dxent| all evals 1.78e-15
+  S2 EBDFC-W-k0.5 s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.4e-15/3.4e-15/4.0e-15/4.6e-15  first round dS>1e-8: -1  max dS 6.44e-15 (end 6.44e-15; 200 snaps)  max|dxent| all evals 1.11e-15
+  S2 EBDFC-W-k0.5 s102 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.1e-15/5.0e-15/5.4e-15/6.2e-15  first round dS>1e-8: -1  max dS 7.11e-15 (end 6.99e-15; 200 snaps)  max|dxent| all evals 2.66e-15
+  S2 EBDFC-W-k0.5 s100 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 5.5e-15/7.0e-15/9.3e-15/1.1e-14  first round dS>1e-8: -1  max dS 1.20e-14 (end 1.15e-14; 200 snaps)  max|dxent| all evals 1.69e-14
+  S2 EBDFC-W-k0.5 s101 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 4.44e-16  dS@10/30/50/70 2.9e-15/4.5e-15/5.3e-15/6.2e-15  first round dS>1e-8: -1  max dS 1.19e-14 (end 1.19e-14; 200 snaps)  max|dxent| all evals 6.22e-15
+  S2 EBDFC-W-k0.5 s102 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 5.1e-15/4.2e-15/5.7e-15/6.4e-15  first round dS>1e-8: -1  max dS 9.44e-15 (end 9.44e-15; 200 snaps)  max|dxent| all evals 1.95e-14
+  S2 EBDFC-W-ka s100 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 3.9e-15/7.0e-15/8.9e-15/9.9e-15  first round dS>1e-8: -1  max dS 1.12e-14 (end 1.05e-14; 200 snaps)  max|dxent| all evals 1.33e-15
+  S2 EBDFC-W-ka s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 3.8e-15/3.5e-15/4.3e-15/4.7e-15  first round dS>1e-8: -1  max dS 6.77e-15 (end 6.72e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  S2 EBDFC-W-ka s102 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.7e-15/4.8e-15/5.3e-15/5.8e-15  first round dS>1e-8: -1  max dS 8.10e-15 (end 7.77e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  S2 EBDFC-W-ka s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 5.7e-15/9.0e-15/1.0e-14/1.2e-14  first round dS>1e-8: -1  max dS 1.53e-14 (end 1.47e-14; 200 snaps)  max|dxent| all evals 4.88e-15
+  S2 EBDFC-W-ka s101 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 4.8e-15/5.0e-15/6.1e-15/7.4e-15  first round dS>1e-8: -1  max dS 1.04e-14 (end 9.83e-15; 200 snaps)  max|dxent| all evals 3.11e-15
+  S2 EBDFC-W-ka s102 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 6.2e-15/5.2e-15/5.7e-15/6.8e-15  first round dS>1e-8: -1  max dS 1.02e-14 (end 7.44e-15; 200 snaps)  max|dxent| all evals 1.95e-14
+  S2 EBDFC-k0.4 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 4.7e-15/6.4e-15/7.3e-15/7.7e-15  first round dS>1e-8: -1  max dS 1.00e-14 (end 9.60e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  S2 EBDFC-k0.4 s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 2.2e-15/3.5e-15/4.4e-15/4.5e-15  first round dS>1e-8: -1  max dS 5.72e-15 (end 5.52e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  S2 EBDFC-k0.4 s102 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.7e-15/5.3e-15/5.7e-15/6.0e-15  first round dS>1e-8: -1  max dS 6.88e-15 (end 6.66e-15; 200 snaps)  max|dxent| all evals 1.78e-15
+  S2 EBDFC-k0.4 s100 hp 1.0/0.0: |dxent| plain 8.88e-16 pp2 6.66e-16  dS@10/30/50/70 5.0e-15/1.5e-14/9.5e-15/9.3e-15  first round dS>1e-8: -1  max dS 1.61e-14 (end 1.08e-14; 200 snaps)  max|dxent| all evals 4.88e-15
+  S2 EBDFC-k0.4 s101 hp 1.0/0.0: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 3.1e-15/4.8e-15/5.6e-15/4.8e-15  first round dS>1e-8: -1  max dS 6.88e-15 (end 6.38e-15; 200 snaps)  max|dxent| all evals 4.00e-15
+  S2 EBDFC-k0.4 s102 hp 1.0/0.0: |dxent| plain 8.88e-16 pp2 0.00e+00  dS@10/30/50/70 6.1e-15/4.8e-15/6.2e-15/5.6e-15  first round dS>1e-8: -1  max dS 9.99e-15 (end 7.88e-15; 200 snaps)  max|dxent| all evals 2.31e-14
+  S2 EBDFC-k0.5 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 4.6e-15/6.3e-15/7.4e-15/8.2e-15  first round dS>1e-8: -1  max dS 1.04e-14 (end 1.01e-14; 200 snaps)  max|dxent| all evals 1.33e-15
+  S2 EBDFC-k0.5 s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.1e-15/3.6e-15/3.9e-15/4.2e-15  first round dS>1e-8: -1  max dS 5.17e-15 (end 5.17e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  S2 EBDFC-k0.5 s102 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 3.6e-15/5.3e-15/5.8e-15/5.7e-15  first round dS>1e-8: -1  max dS 7.11e-15 (end 6.77e-15; 200 snaps)  max|dxent| all evals 3.11e-15
+  S2 EBDFC-k0.5 s100 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 5.3e-15/1.6e-14/9.9e-15/9.0e-15  first round dS>1e-8: -1  max dS 1.59e-14 (end 1.12e-14; 200 snaps)  max|dxent| all evals 7.11e-15
+  S2 EBDFC-k0.5 s101 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 4.44e-16  dS@10/30/50/70 3.0e-15/4.4e-15/5.6e-15/4.9e-15  first round dS>1e-8: -1  max dS 6.42e-15 (end 6.25e-15; 200 snaps)  max|dxent| all evals 7.99e-15
+  S2 EBDFC-k0.5 s102 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 6.1e-15/5.3e-15/6.0e-15/5.0e-15  first round dS>1e-8: -1  max dS 8.55e-15 (end 7.77e-15; 200 snaps)  max|dxent| all evals 1.51e-14
+jax L: 36 runs (incl. compile) 29.5s
+  L  EBDFC-W-g0.5 s100 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 5.9e-15/6.0e-15/7.2e-15/7.9e-15  first round dS>1e-8: -1  max dS 1.01e-14 (end 9.94e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  L  EBDFC-W-g0.5 s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.9e-15/3.3e-15/4.9e-15/5.6e-15  first round dS>1e-8: -1  max dS 8.44e-15 (end 8.10e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  L  EBDFC-W-g0.5 s102 hp 0.3/0.5: |dxent| plain 2.22e-15 pp2 4.44e-16  dS@10/30/50/70 3.3e-15/4.1e-15/5.3e-15/8.2e-15  first round dS>1e-8: -1  max dS 2.07e-14 (end 2.04e-14; 200 snaps)  max|dxent| all evals 1.51e-14
+  L  EBDFC-W-g0.5 s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 7.1e-15/7.0e-15/7.4e-15/8.9e-15  first round dS>1e-8: -1  max dS 1.04e-14 (end 9.66e-15; 200 snaps)  max|dxent| all evals 3.55e-15
+  L  EBDFC-W-g0.5 s101 hp 1.0/0.0: |dxent| plain 4.00e-15 pp2 8.88e-16  dS@10/30/50/70 2.9e-15/4.1e-15/5.2e-15/6.6e-15  first round dS>1e-8: -1  max dS 1.60e-14 (end 1.60e-14; 200 snaps)  max|dxent| all evals 3.29e-14
+  L  EBDFC-W-g0.5 s102 hp 1.0/0.0: |dxent| plain 8.88e-16 pp2 0.00e+00  dS@10/30/50/70 6.0e-15/5.0e-15/6.4e-15/6.8e-15  first round dS>1e-8: -1  max dS 2.40e-14 (end 2.04e-14; 200 snaps)  max|dxent| all evals 3.48e-13
+  L  EBDFC-W-g0.5-a10 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 5.9e-15/5.8e-15/6.3e-15/6.8e-15  first round dS>1e-8: -1  max dS 8.38e-15 (end 8.22e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  L  EBDFC-W-g0.5-a10 s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 2.9e-15/3.5e-15/4.6e-15/4.9e-15  first round dS>1e-8: -1  max dS 7.72e-15 (end 7.58e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  L  EBDFC-W-g0.5-a10 s102 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.3e-15/4.3e-15/4.3e-15/4.7e-15  first round dS>1e-8: -1  max dS 6.22e-15 (end 6.22e-15; 200 snaps)  max|dxent| all evals 1.55e-15
+  L  EBDFC-W-g0.5-a10 s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 7.1e-15/7.3e-15/7.5e-15/8.9e-15  first round dS>1e-8: -1  max dS 1.04e-14 (end 1.02e-14; 200 snaps)  max|dxent| all evals 3.55e-15
+  L  EBDFC-W-g0.5-a10 s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.9e-15/4.4e-15/5.7e-15/6.9e-15  first round dS>1e-8: -1  max dS 8.88e-15 (end 8.44e-15; 200 snaps)  max|dxent| all evals 2.66e-15
+  L  EBDFC-W-g0.5-a10 s102 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 6.0e-15/6.2e-15/5.9e-15/6.9e-15  first round dS>1e-8: -1  max dS 7.88e-15 (end 7.11e-15; 200 snaps)  max|dxent| all evals 6.22e-15
+  L  EBDFC-W-k0.5 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 4.9e-15/5.3e-15/6.2e-15/7.4e-15  first round dS>1e-8: -1  max dS 1.00e-14 (end 9.99e-15; 200 snaps)  max|dxent| all evals 1.78e-15
+  L  EBDFC-W-k0.5 s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.4e-15/2.7e-15/3.1e-15/3.4e-15  first round dS>1e-8: -1  max dS 4.61e-15 (end 4.44e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  L  EBDFC-W-k0.5 s102 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 3.1e-15/4.0e-15/4.1e-15/4.4e-15  first round dS>1e-8: -1  max dS 7.33e-15 (end 7.33e-15; 200 snaps)  max|dxent| all evals 1.78e-15
+  L  EBDFC-W-k0.5 s100 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 5.5e-15/7.3e-15/8.6e-15/9.8e-15  first round dS>1e-8: -1  max dS 1.20e-14 (end 1.18e-14; 200 snaps)  max|dxent| all evals 1.69e-14
+  L  EBDFC-W-k0.5 s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.9e-15/3.6e-15/4.1e-15/4.3e-15  first round dS>1e-8: -1  max dS 5.86e-15 (end 5.80e-15; 200 snaps)  max|dxent| all evals 6.22e-15
+  L  EBDFC-W-k0.5 s102 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 5.1e-15/3.9e-15/5.0e-15/6.6e-15  first round dS>1e-8: -1  max dS 8.88e-15 (end 7.44e-15; 200 snaps)  max|dxent| all evals 8.88e-15
+  L  EBDFC-W-ka s100 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 2.22e-16  dS@10/30/50/70 3.9e-15/6.0e-15/7.0e-15/7.9e-15  first round dS>1e-8: -1  max dS 1.13e-14 (end 1.12e-14; 200 snaps)  max|dxent| all evals 1.33e-15
+  L  EBDFC-W-ka s101 hp 0.3/0.5: |dxent| plain 5.77e-15 pp2 1.78e-15  dS@10/30/50/70 3.8e-15/3.9e-15/1.0e-14/1.9e-14  first round dS>1e-8: -1  max dS 2.22e-14 (end 2.07e-14; 200 snaps)  max|dxent| all evals 1.87e-14
+  L  EBDFC-W-ka s102 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 2.22e-15  dS@10/30/50/70 3.7e-15/6.5e-15/1.2e-14/1.5e-14  first round dS>1e-8: -1  max dS 1.95e-14 (end 1.93e-14; 200 snaps)  max|dxent| all evals 2.22e-14
+  L  EBDFC-W-ka s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 5.7e-15/8.2e-15/9.7e-15/1.1e-14  first round dS>1e-8: -1  max dS 1.87e-14 (end 1.84e-14; 200 snaps)  max|dxent| all evals 4.44e-15
+  L  EBDFC-W-ka s101 hp 1.0/0.0: |dxent| plain 1.64e-13 pp2 9.77e-15  dS@10/30/50/70 4.8e-15/5.2e-15/1.3e-14/1.9e-13  first round dS>1e-8: -1  max dS 1.34e-12 (end 4.14e-13; 200 snaps)  max|dxent| all evals 5.06e-12
+  L  EBDFC-W-ka s102 hp 1.0/0.0: |dxent| plain 7.99e-14 pp2 1.02e-13  dS@10/30/50/70 6.2e-15/4.6e-15/5.5e-15/6.6e-15  first round dS>1e-8: -1  max dS 4.19e-13 (end 4.19e-13; 200 snaps)  max|dxent| all evals 4.73e-13
+  L  EBDFC-k0.4 s100 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 4.7e-15/5.2e-15/6.3e-15/7.1e-15  first round dS>1e-8: -1  max dS 9.21e-15 (end 9.05e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  L  EBDFC-k0.4 s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.2e-15/2.9e-15/3.3e-15/3.9e-15  first round dS>1e-8: -1  max dS 5.38e-15 (end 5.33e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  L  EBDFC-k0.4 s102 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 3.7e-15/4.2e-15/4.7e-15/5.1e-15  first round dS>1e-8: -1  max dS 5.44e-15 (end 5.29e-15; 200 snaps)  max|dxent| all evals 1.78e-15
+  L  EBDFC-k0.4 s100 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 4.44e-16  dS@10/30/50/70 5.0e-15/6.8e-15/7.9e-15/8.7e-15  first round dS>1e-8: -1  max dS 1.25e-14 (end 1.08e-14; 200 snaps)  max|dxent| all evals 4.00e-15
+  L  EBDFC-k0.4 s101 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 3.1e-15/3.7e-15/4.4e-15/4.7e-15  first round dS>1e-8: -1  max dS 6.72e-15 (end 6.69e-15; 200 snaps)  max|dxent| all evals 5.77e-15
+  L  EBDFC-k0.4 s102 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 6.1e-15/5.7e-15/5.7e-15/5.2e-15  first round dS>1e-8: -1  max dS 9.99e-15 (end 6.44e-15; 200 snaps)  max|dxent| all evals 6.22e-15
+  L  EBDFC-k0.5 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 4.6e-15/5.4e-15/6.1e-15/6.9e-15  first round dS>1e-8: -1  max dS 9.10e-15 (end 9.10e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  L  EBDFC-k0.5 s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 4.44e-16  dS@10/30/50/70 2.1e-15/2.8e-15/3.5e-15/3.6e-15  first round dS>1e-8: -1  max dS 5.07e-15 (end 4.94e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  L  EBDFC-k0.5 s102 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.6e-15/4.7e-15/5.0e-15/4.6e-15  first round dS>1e-8: -1  max dS 5.77e-15 (end 5.77e-15; 200 snaps)  max|dxent| all evals 2.22e-15
+  L  EBDFC-k0.5 s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 5.3e-15/7.0e-15/8.1e-15/8.7e-15  first round dS>1e-8: -1  max dS 1.23e-14 (end 1.06e-14; 200 snaps)  max|dxent| all evals 5.33e-15
+  L  EBDFC-k0.5 s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.0e-15/4.0e-15/4.1e-15/4.5e-15  first round dS>1e-8: -1  max dS 6.66e-15 (end 6.66e-15; 200 snaps)  max|dxent| all evals 5.33e-15
+  L  EBDFC-k0.5 s102 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 6.1e-15/6.0e-15/5.9e-15/5.9e-15  first round dS>1e-8: -1  max dS 8.55e-15 (end 6.22e-15; 200 snaps)  max|dxent| all evals 3.55e-15
+
+plain runs agreeing to 1e-6 in final xent: 72/72; max |dxent| 1.643e-13
+
+=================== [3] full log ===================
+numpy reference: 32 runs in 28s (10.3 s/run/core)
+jax S2: 16 runs (incl. compile) 22.2s
+  S2 FedNova s100 (3.0, 0.9) plain: ref None jax None
+  S2 FedNova s100 (3.0, 0.9) PP2: ref None jax None
+  S2 FedNova s101 (3.0, 0.9) plain: ref None jax None
+  S2 FedNova s101 (3.0, 0.9) PP2: ref None jax None
+  S2 FedNova s100 (1.0, 1.5) plain: ref None jax None
+  S2 FedNova s100 (1.0, 1.5) PP2: ref None jax None
+  S2 FedNova s101 (1.0, 1.5) plain: ref None jax None
+  S2 FedNova s101 (1.0, 1.5) PP2: ref None jax None
+  S2 COVER s100 (3.0, 0.9) plain: ref None jax None
+  S2 COVER s100 (3.0, 0.9) PP2: ref None jax None
+  S2 COVER s101 (3.0, 0.9) plain: ref None jax None
+  S2 COVER s101 (3.0, 0.9) PP2: ref None jax None
+  S2 COVER s100 (1.0, 1.5) plain: ref None jax None
+  S2 COVER s100 (1.0, 1.5) PP2: ref None jax None
+  S2 COVER s101 (1.0, 1.5) plain: ref None jax None
+  S2 COVER s101 (1.0, 1.5) PP2: ref None jax None
+  S2 EBDFC-W-k0.4 s100 (3.0, 0.9) plain: ref None jax None
+  S2 EBDFC-W-k0.4 s100 (3.0, 0.9) PP2: ref None jax None
+  S2 EBDFC-W-k0.4 s101 (3.0, 0.9) plain: ref None jax None
+  S2 EBDFC-W-k0.4 s101 (3.0, 0.9) PP2: ref None jax None
+  S2 EBDFC-W-k0.4 s100 (1.0, 1.5) plain: ref None jax None
+  S2 EBDFC-W-k0.4 s100 (1.0, 1.5) PP2: ref None jax None
+  S2 EBDFC-W-k0.4 s101 (1.0, 1.5) plain: ref None jax None
+  S2 EBDFC-W-k0.4 s101 (1.0, 1.5) PP2: ref None jax None
+  S2 EBDFC-W-g0.5 s100 (3.0, 0.9) plain: ref None jax None
+  S2 EBDFC-W-g0.5 s100 (3.0, 0.9) PP2: ref None jax None
+  S2 EBDFC-W-g0.5 s101 (3.0, 0.9) plain: ref None jax None
+  S2 EBDFC-W-g0.5 s101 (3.0, 0.9) PP2: ref None jax None
+  S2 EBDFC-W-g0.5 s100 (1.0, 1.5) plain: ref None jax None
+  S2 EBDFC-W-g0.5 s100 (1.0, 1.5) PP2: ref None jax None
+  S2 EBDFC-W-g0.5 s101 (1.0, 1.5) plain: ref None jax None
+  S2 EBDFC-W-g0.5 s101 (1.0, 1.5) PP2: ref None jax None
+jax O: 16 runs (incl. compile) 14.2s
+  O FedNova s100 (3.0, 0.9) plain: ref None jax None
+  O FedNova s100 (3.0, 0.9) PP2: ref None jax None
+  O FedNova s101 (3.0, 0.9) plain: ref None jax None
+  O FedNova s101 (3.0, 0.9) PP2: ref None jax None
+  O FedNova s100 (1.0, 1.5) plain: ref None jax None
+  O FedNova s100 (1.0, 1.5) PP2: ref None jax None
+  O FedNova s101 (1.0, 1.5) plain: ref None jax None
+  O FedNova s101 (1.0, 1.5) PP2: ref None jax None
+  O COVER s100 (3.0, 0.9) plain: ref None jax None
+  O COVER s100 (3.0, 0.9) PP2: ref None jax None
+  O COVER s101 (3.0, 0.9) plain: ref None jax None
+  O COVER s101 (3.0, 0.9) PP2: ref None jax None
+  O COVER s100 (1.0, 1.5) plain: ref None jax None
+  O COVER s100 (1.0, 1.5) PP2: ref None jax None
+  O COVER s101 (1.0, 1.5) plain: ref None jax None
+  O COVER s101 (1.0, 1.5) PP2: ref None jax None
+  O EBDFC-W-k0.4 s100 (3.0, 0.9) plain: ref None jax None
+  O EBDFC-W-k0.4 s100 (3.0, 0.9) PP2: ref None jax None
+  O EBDFC-W-k0.4 s101 (3.0, 0.9) plain: ref None jax None
+  O EBDFC-W-k0.4 s101 (3.0, 0.9) PP2: ref None jax None
+  O EBDFC-W-k0.4 s100 (1.0, 1.5) plain: ref None jax None
+  O EBDFC-W-k0.4 s100 (1.0, 1.5) PP2: ref None jax None
+  O EBDFC-W-k0.4 s101 (1.0, 1.5) plain: ref None jax None
+  O EBDFC-W-k0.4 s101 (1.0, 1.5) PP2: ref None jax None
+  O EBDFC-W-g0.5 s100 (3.0, 0.9) plain: ref None jax None
+  O EBDFC-W-g0.5 s100 (3.0, 0.9) PP2: ref None jax None
+  O EBDFC-W-g0.5 s101 (3.0, 0.9) plain: ref None jax None
+  O EBDFC-W-g0.5 s101 (3.0, 0.9) PP2: ref None jax None
+  O EBDFC-W-g0.5 s100 (1.0, 1.5) plain: ref None jax None
+  O EBDFC-W-g0.5 s100 (1.0, 1.5) PP2: ref None jax None
+  O EBDFC-W-g0.5 s101 (1.0, 1.5) plain: ref None jax None
+  O EBDFC-W-g0.5 s101 (1.0, 1.5) PP2: ref None jax None
+
+plain runs agreeing to 1e-6 in final xent: 0/0; max |dxent| 0.000e+00
+
+=================== [4] full log ===================
+jax Q: 28 runs (incl. compile) 24.8s
+  Q  COVER-dqn s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.1e-15/2.9e-15/3.3e-15/3.9e-15  first round dS>1e-8: -1  max dS 4.47e-15 (end 4.37e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dqn s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.5e-15/2.0e-15/2.8e-15/3.0e-15  first round dS>1e-8: -1  max dS 4.27e-15 (end 4.22e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqn s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.0e-15/3.0e-15/3.4e-15/3.8e-15  first round dS>1e-8: -1  max dS 4.62e-15 (end 4.36e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqn s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 4.44e-16  dS@10/30/50/70 1.6e-15/2.2e-15/2.8e-15/3.1e-15  first round dS>1e-8: -1  max dS 3.86e-15 (end 3.83e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  Q  COVER-dq s100 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.7e-15/3.0e-15/3.4e-15/3.2e-15  first round dS>1e-8: -1  max dS 3.72e-15 (end 3.69e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dq s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 1.7e-15/2.4e-15/3.1e-15/3.7e-15  first round dS>1e-8: -1  max dS 4.11e-15 (end 3.89e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dq s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 1.7e-15/3.4e-15/3.5e-15/3.7e-15  first round dS>1e-8: -1  max dS 4.08e-15 (end 4.05e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dq s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 1.6e-15/2.6e-15/3.1e-15/3.7e-15  first round dS>1e-8: -1  max dS 4.55e-15 (end 4.55e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dqg s100 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 1.8e-15/3.3e-15/3.8e-15/3.9e-15  first round dS>1e-8: -1  max dS 4.16e-15 (end 4.16e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dqg s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 8.88e-16  dS@10/30/50/70 1.6e-15/2.4e-15/3.0e-15/3.6e-15  first round dS>1e-8: -1  max dS 5.00e-15 (end 5.00e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqg s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.5e-15/3.0e-15/3.6e-15/3.6e-15  first round dS>1e-8: -1  max dS 3.69e-15 (end 3.44e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqg s101 hp 0.3/0.5: |dxent| plain 1.11e-15 pp2 0.00e+00  dS@10/30/50/70 1.7e-15/2.5e-15/2.7e-15/3.1e-15  first round dS>1e-8: -1  max dS 4.11e-15 (end 4.11e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dqc2 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.7e-15/3.1e-15/3.6e-15/3.4e-15  first round dS>1e-8: -1  max dS 3.68e-15 (end 3.68e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dqc2 s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 1.6e-15/2.8e-15/3.3e-15/3.6e-15  first round dS>1e-8: -1  max dS 4.33e-15 (end 4.22e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqc2 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.9e-15/3.0e-15/3.3e-15/3.3e-15  first round dS>1e-8: -1  max dS 3.50e-15 (end 3.41e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqc2 s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.6e-15/2.7e-15/3.2e-15/3.3e-15  first round dS>1e-8: -1  max dS 4.02e-15 (end 3.97e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dqa s100 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.7e-15/3.0e-15/3.4e-15/3.2e-15  first round dS>1e-8: -1  max dS 3.72e-15 (end 3.69e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dqa s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 1.7e-15/2.4e-15/3.1e-15/3.7e-15  first round dS>1e-8: -1  max dS 4.11e-15 (end 3.89e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqa s100 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 2.22e-16  dS@10/30/50/70 1.7e-15/3.2e-15/3.3e-15/3.5e-15  first round dS>1e-8: -1  max dS 4.11e-15 (end 4.00e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqa s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.6e-15/2.6e-15/3.1e-15/3.7e-15  first round dS>1e-8: -1  max dS 4.50e-15 (end 4.39e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-dq s100 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.9e-15/3.0e-15/3.2e-15/3.3e-15  first round dS>1e-8: -1  max dS 3.62e-15 (end 3.43e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-dq s101 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.6e-15/2.7e-15/3.2e-15/3.6e-15  first round dS>1e-8: -1  max dS 4.33e-15 (end 4.33e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-rr s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.0e-15/3.4e-15/3.7e-15/3.8e-15  first round dS>1e-8: -1  max dS 4.05e-15 (end 3.75e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-rr s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.5e-15/2.5e-15/3.4e-15/3.7e-15  first round dS>1e-8: -1  max dS 5.05e-15 (end 5.05e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dq-rr s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.0e-15/3.1e-15/3.8e-15/3.7e-15  first round dS>1e-8: -1  max dS 4.66e-15 (end 4.66e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dq-rr s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.5e-15/2.8e-15/3.4e-15/4.1e-15  first round dS>1e-8: -1  max dS 4.88e-15 (end 4.77e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dq-rr s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 2.1e-15/3.1e-15/3.1e-15/3.4e-15  first round dS>1e-8: -1  max dS 4.54e-15 (end 4.54e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q  EBDFC-k0.4-dq-rr s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 1.6e-15/2.7e-15/3.4e-15/3.8e-15  first round dS>1e-8: -1  max dS 4.55e-15 (end 4.44e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+jax QS: 28 runs (incl. compile) 33.2s
+  QS COVER-dqn s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.3e-15/5.6e-15/6.6e-15/7.5e-15  first round dS>1e-8: -1  max dS 9.10e-15 (end 9.10e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS COVER-dqn s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.0e-15/3.7e-15/4.3e-15/4.8e-15  first round dS>1e-8: -1  max dS 6.55e-15 (end 6.55e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-k0.4-dqn s100 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 3.4e-15/5.8e-15/6.8e-15/7.5e-15  first round dS>1e-8: -1  max dS 9.10e-15 (end 9.10e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS EBDFC-k0.4-dqn s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 2.0e-15/3.7e-15/4.4e-15/5.0e-15  first round dS>1e-8: -1  max dS 6.55e-15 (end 6.44e-15; 200 snaps)  max|dxent| all evals 1.78e-15
+  QS COVER-dq s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.4e-15/4.1e-15/4.9e-15/6.0e-15  first round dS>1e-8: -1  max dS 8.19e-15 (end 7.99e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS COVER-dq s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.2e-15/4.3e-15/5.3e-15/5.8e-15  first round dS>1e-8: -1  max dS 7.02e-15 (end 6.86e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-k0.4-dq s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 4.3e-15/4.7e-15/5.1e-15/5.5e-15  first round dS>1e-8: -1  max dS 7.91e-15 (end 7.91e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS EBDFC-k0.4-dq s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.2e-15/4.3e-15/5.3e-15/5.9e-15  first round dS>1e-8: -1  max dS 7.44e-15 (end 7.11e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS COVER-dqg s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 3.5e-15/4.2e-15/4.5e-15/5.7e-15  first round dS>1e-8: -1  max dS 7.99e-15 (end 7.55e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS COVER-dqg s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.1e-15/3.9e-15/4.4e-15/4.8e-15  first round dS>1e-8: -1  max dS 6.55e-15 (end 6.55e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-k0.4-dqg s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 4.9e-15/5.1e-15/4.0e-15/4.9e-15  first round dS>1e-8: -1  max dS 7.77e-15 (end 7.33e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-k0.4-dqg s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 2.1e-15/3.9e-15/4.6e-15/5.3e-15  first round dS>1e-8: -1  max dS 7.11e-15 (end 6.99e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS COVER-dqc2 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.4e-15/4.1e-15/5.1e-15/6.1e-15  first round dS>1e-8: -1  max dS 8.44e-15 (end 8.44e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS COVER-dqc2 s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.2e-15/4.1e-15/5.2e-15/5.9e-15  first round dS>1e-8: -1  max dS 6.88e-15 (end 6.88e-15; 200 snaps)  max|dxent| all evals 1.78e-15
+  QS EBDFC-k0.4-dqc2 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 4.1e-15/4.4e-15/4.6e-15/5.5e-15  first round dS>1e-8: -1  max dS 7.89e-15 (end 7.89e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS EBDFC-k0.4-dqc2 s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.3e-15/4.1e-15/4.6e-15/5.4e-15  first round dS>1e-8: -1  max dS 6.33e-15 (end 6.11e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS COVER-dqa s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.4e-15/4.1e-15/4.9e-15/6.0e-15  first round dS>1e-8: -1  max dS 8.19e-15 (end 7.99e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS COVER-dqa s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.2e-15/4.3e-15/5.3e-15/5.8e-15  first round dS>1e-8: -1  max dS 7.02e-15 (end 6.86e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-k0.4-dqa s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 4.5e-15/4.8e-15/4.7e-15/5.0e-15  first round dS>1e-8: -1  max dS 7.08e-15 (end 7.08e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-k0.4-dqa s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.2e-15/4.2e-15/5.2e-15/5.7e-15  first round dS>1e-8: -1  max dS 6.77e-15 (end 6.55e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-dq s100 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 5.2e-15/6.2e-15/5.4e-15/6.6e-15  first round dS>1e-8: -1  max dS 8.66e-15 (end 8.01e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS EBDFC-dq s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.7e-15/4.1e-15/5.1e-15/5.3e-15  first round dS>1e-8: -1  max dS 6.72e-15 (end 6.66e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS COVER-rr s100 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 2.6e-15/4.9e-15/5.8e-15/6.7e-15  first round dS>1e-8: -1  max dS 8.33e-15 (end 7.99e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS COVER-rr s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 2.2e-15/3.5e-15/4.1e-15/4.6e-15  first round dS>1e-8: -1  max dS 6.00e-15 (end 5.88e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS COVER-dq-rr s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.6e-15/4.6e-15/6.0e-15/6.7e-15  first round dS>1e-8: -1  max dS 9.33e-15 (end 9.27e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS COVER-dq-rr s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 2.0e-15/3.9e-15/5.3e-15/6.1e-15  first round dS>1e-8: -1  max dS 8.10e-15 (end 7.88e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-k0.4-dq-rr s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.2e-15/4.6e-15/6.0e-15/6.3e-15  first round dS>1e-8: -1  max dS 8.72e-15 (end 8.72e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS EBDFC-k0.4-dq-rr s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.2e-15/4.0e-15/5.2e-15/5.8e-15  first round dS>1e-8: -1  max dS 8.10e-15 (end 8.10e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+jax Q0: 28 runs (incl. compile) 16.9s
+  Q0 COVER-dqn s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.5e-15/2.7e-15/3.2e-15/3.9e-15  first round dS>1e-8: -1  max dS 5.22e-15 (end 5.22e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dqn s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 1.2e-15/2.3e-15/2.7e-15/2.8e-15  first round dS>1e-8: -1  max dS 3.44e-15 (end 3.14e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q0 EBDFC-k0.4-dqn s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.5e-15/2.5e-15/3.1e-15/3.9e-15  first round dS>1e-8: -1  max dS 5.26e-15 (end 5.26e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dqn s101 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.3e-15/2.3e-15/2.7e-15/2.7e-15  first round dS>1e-8: -1  max dS 3.44e-15 (end 3.11e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q0 COVER-dq s100 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.2e-15/2.7e-15/3.1e-15/3.6e-15  first round dS>1e-8: -1  max dS 4.70e-15 (end 4.70e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dq s101 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 9.9e-16/2.2e-15/2.5e-15/3.3e-15  first round dS>1e-8: -1  max dS 3.66e-15 (end 3.05e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dq s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 1.3e-15/2.5e-15/2.9e-15/3.7e-15  first round dS>1e-8: -1  max dS 4.92e-15 (end 4.88e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dq s101 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.1e-15/2.2e-15/2.6e-15/2.9e-15  first round dS>1e-8: -1  max dS 3.28e-15 (end 3.01e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dqg s100 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.2e-15/2.6e-15/3.5e-15/4.3e-15  first round dS>1e-8: -1  max dS 5.32e-15 (end 5.32e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dqg s101 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 9.4e-16/1.9e-15/2.4e-15/2.7e-15  first round dS>1e-8: -1  max dS 3.33e-15 (end 3.28e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dqg s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 1.2e-15/2.5e-15/3.4e-15/4.2e-15  first round dS>1e-8: -1  max dS 5.22e-15 (end 5.19e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q0 EBDFC-k0.4-dqg s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 1.1e-15/1.8e-15/2.5e-15/3.0e-15  first round dS>1e-8: -1  max dS 3.89e-15 (end 3.89e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dqc2 s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 1.2e-15/2.7e-15/3.2e-15/3.8e-15  first round dS>1e-8: -1  max dS 4.70e-15 (end 4.69e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dqc2 s101 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 8.7e-16/2.1e-15/2.7e-15/3.0e-15  first round dS>1e-8: -1  max dS 3.77e-15 (end 3.61e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dqc2 s100 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.3e-15/2.7e-15/3.2e-15/3.9e-15  first round dS>1e-8: -1  max dS 4.89e-15 (end 4.89e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dqc2 s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 8.9e-16/1.9e-15/2.5e-15/2.9e-15  first round dS>1e-8: -1  max dS 3.77e-15 (end 3.77e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dqa s100 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.2e-15/2.7e-15/3.1e-15/3.6e-15  first round dS>1e-8: -1  max dS 4.70e-15 (end 4.70e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dqa s101 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 9.9e-16/2.2e-15/2.5e-15/3.3e-15  first round dS>1e-8: -1  max dS 3.66e-15 (end 3.05e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dqa s100 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.3e-15/2.5e-15/3.0e-15/3.7e-15  first round dS>1e-8: -1  max dS 5.07e-15 (end 5.07e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q0 EBDFC-k0.4-dqa s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.0e-15/2.1e-15/2.5e-15/2.7e-15  first round dS>1e-8: -1  max dS 3.19e-15 (end 3.11e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-dq s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 1.3e-15/2.7e-15/3.1e-15/3.7e-15  first round dS>1e-8: -1  max dS 4.89e-15 (end 4.88e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-dq s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 1.1e-15/2.4e-15/2.7e-15/2.9e-15  first round dS>1e-8: -1  max dS 3.28e-15 (end 3.05e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-rr s100 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 2.22e-16  dS@10/30/50/70 1.2e-15/2.8e-15/3.8e-15/4.3e-15  first round dS>1e-8: -1  max dS 5.63e-15 (end 5.63e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-rr s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.1e-15/2.1e-15/2.6e-15/2.8e-15  first round dS>1e-8: -1  max dS 3.28e-15 (end 3.28e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dq-rr s100 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 2.22e-16  dS@10/30/50/70 1.3e-15/2.9e-15/3.7e-15/4.3e-15  first round dS>1e-8: -1  max dS 5.48e-15 (end 5.48e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dq-rr s101 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.5e-15/2.4e-15/2.5e-15/2.8e-15  first round dS>1e-8: -1  max dS 3.05e-15 (end 3.05e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dq-rr s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.2e-15/3.0e-15/3.8e-15/4.4e-15  first round dS>1e-8: -1  max dS 5.57e-15 (end 5.57e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dq-rr s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.5e-15/2.2e-15/2.4e-15/2.6e-15  first round dS>1e-8: -1  max dS 3.16e-15 (end 3.00e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+
+plain runs agreeing to 1e-6 in final xent: 84/84; max |dxent| 1.110e-15
+
+=================== [5] full log ===================
+numpy reference: 60 runs in 36s (7.2 s/run/core)
+jax Q: 20 runs (incl. compile) 14.6s
+  Q  EBDFC-k0.4-dq-tz s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.8e-15/2.9e-15/3.4e-15/3.7e-15  first round dS>1e-8: -1  max dS 4.29e-15 (end 4.20e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dq-tz s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 1.7e-15/2.6e-15/3.2e-15/3.9e-15  first round dS>1e-8: -1  max dS 4.66e-15 (end 4.66e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dq-tz s100 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 2.1e-15/3.1e-15/3.6e-15/3.9e-15  first round dS>1e-8: -1  max dS 4.42e-15 (end 4.33e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dq-tz s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.5e-15/3.5e-15/4.1e-15/4.4e-15  first round dS>1e-8: -1  max dS 6.22e-15 (end 6.11e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqa-tz s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 1.8e-15/3.1e-15/3.5e-15/3.4e-15  first round dS>1e-8: -1  max dS 3.55e-15 (end 3.55e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqa-tz s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.8e-15/2.5e-15/3.0e-15/3.5e-15  first round dS>1e-8: -1  max dS 4.22e-15 (end 4.11e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqa-tz s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.1e-15/3.2e-15/3.3e-15/3.6e-15  first round dS>1e-8: -1  max dS 4.41e-15 (end 4.23e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q  EBDFC-k0.4-dqa-tz s101 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 2.5e-15/3.2e-15/3.8e-15/4.1e-15  first round dS>1e-8: -1  max dS 5.88e-15 (end 5.55e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-dq-tz s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 1.8e-15/3.2e-15/3.9e-15/4.2e-15  first round dS>1e-8: -1  max dS 4.83e-15 (end 4.36e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-dq-tz s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 4.44e-16  dS@10/30/50/70 1.8e-15/2.8e-15/2.8e-15/3.4e-15  first round dS>1e-8: -1  max dS 4.77e-15 (end 4.72e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-dq-tz s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.3e-15/3.7e-15/4.3e-15/4.4e-15  first round dS>1e-8: -1  max dS 5.72e-15 (end 5.58e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-dq-tz s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.3e-15/3.1e-15/4.4e-15/5.0e-15  first round dS>1e-8: -1  max dS 5.66e-15 (end 4.77e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dq s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.7e-15/3.1e-15/3.5e-15/3.3e-15  first round dS>1e-8: -1  max dS 3.66e-15 (end 3.52e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dq s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 1.6e-15/2.4e-15/3.2e-15/3.6e-15  first round dS>1e-8: -1  max dS 4.33e-15 (end 4.11e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dq s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.3e-15/3.0e-15/3.4e-15/3.8e-15  first round dS>1e-8: -1  max dS 4.33e-15 (end 4.22e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  COVER-dq s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.1e-15/3.5e-15/4.3e-15/4.4e-15  first round dS>1e-8: -1  max dS 5.11e-15 (end 4.88e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqg s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.5e-15/3.1e-15/3.6e-15/3.6e-15  first round dS>1e-8: -1  max dS 3.86e-15 (end 3.47e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqg s101 hp 0.3/0.5: |dxent| plain 6.66e-16 pp2 6.66e-16  dS@10/30/50/70 1.7e-15/2.4e-15/2.7e-15/3.2e-15  first round dS>1e-8: -1  max dS 4.11e-15 (end 4.00e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqg s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.4e-15/3.7e-15/3.6e-15/3.3e-15  first round dS>1e-8: -1  max dS 4.22e-15 (end 4.11e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  Q  EBDFC-k0.4-dqg s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.4e-15/2.7e-15/3.7e-15/4.1e-15  first round dS>1e-8: -1  max dS 5.55e-15 (end 5.55e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+jax QS: 20 runs (incl. compile) 20.1s
+  QS EBDFC-k0.4-dq-tz s100 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 4.6e-15/4.3e-15/4.8e-15/6.1e-15  first round dS>1e-8: -1  max dS 8.10e-15 (end 8.10e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS EBDFC-k0.4-dq-tz s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.2e-15/3.9e-15/4.7e-15/5.4e-15  first round dS>1e-8: -1  max dS 6.33e-15 (end 6.11e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS EBDFC-k0.4-dq-tz s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 7.2e-15/5.9e-15/6.1e-15/8.3e-15  first round dS>1e-8: -1  max dS 1.10e-14 (end 1.05e-14; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS EBDFC-k0.4-dq-tz s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.2e-15/5.2e-15/6.1e-15/6.7e-15  first round dS>1e-8: -1  max dS 7.22e-15 (end 6.99e-15; 200 snaps)  max|dxent| all evals 3.11e-15
+  QS EBDFC-k0.4-dqa-tz s100 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 4.4e-15/4.5e-15/4.6e-15/6.2e-15  first round dS>1e-8: -1  max dS 7.77e-15 (end 7.44e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-k0.4-dqa-tz s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.2e-15/3.8e-15/4.4e-15/5.3e-15  first round dS>1e-8: -1  max dS 6.44e-15 (end 5.88e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-k0.4-dqa-tz s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 7.1e-15/5.7e-15/6.0e-15/8.4e-15  first round dS>1e-8: -1  max dS 1.09e-14 (end 1.03e-14; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS EBDFC-k0.4-dqa-tz s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.2e-15/5.1e-15/5.8e-15/6.3e-15  first round dS>1e-8: -1  max dS 7.66e-15 (end 6.99e-15; 200 snaps)  max|dxent| all evals 7.55e-15
+  QS EBDFC-dq-tz s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 5.3e-15/5.7e-15/6.1e-15/6.7e-15  first round dS>1e-8: -1  max dS 8.88e-15 (end 8.66e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS EBDFC-dq-tz s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 2.7e-15/4.2e-15/4.4e-15/4.8e-15  first round dS>1e-8: -1  max dS 6.94e-15 (end 6.94e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-dq-tz s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 7.9e-15/7.3e-15/7.6e-15/8.5e-15  first round dS>1e-8: -1  max dS 1.04e-14 (end 9.88e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-dq-tz s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 4.7e-15/5.6e-15/6.1e-15/5.7e-15  first round dS>1e-8: -1  max dS 6.66e-15 (end 6.55e-15; 200 snaps)  max|dxent| all evals 7.99e-15
+  QS COVER-dq s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.4e-15/4.0e-15/4.9e-15/6.0e-15  first round dS>1e-8: -1  max dS 8.52e-15 (end 7.77e-15; 200 snaps)  max|dxent| all evals 8.88e-16
+  QS COVER-dq s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 2.1e-15/4.2e-15/5.3e-15/5.8e-15  first round dS>1e-8: -1  max dS 6.77e-15 (end 6.69e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS COVER-dq s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 5.6e-15/5.0e-15/6.0e-15/7.8e-15  first round dS>1e-8: -1  max dS 1.02e-14 (end 9.66e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS COVER-dq s101 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 4.44e-16  dS@10/30/50/70 3.1e-15/5.3e-15/6.4e-15/7.6e-15  first round dS>1e-8: -1  max dS 7.99e-15 (end 7.88e-15; 200 snaps)  max|dxent| all evals 7.99e-15
+  QS EBDFC-k0.4-dqg s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 4.8e-15/4.9e-15/4.0e-15/5.0e-15  first round dS>1e-8: -1  max dS 7.66e-15 (end 7.33e-15; 200 snaps)  max|dxent| all evals 1.33e-15
+  QS EBDFC-k0.4-dqg s101 hp 0.3/0.5: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 2.1e-15/3.8e-15/4.8e-15/5.7e-15  first round dS>1e-8: -1  max dS 7.11e-15 (end 6.99e-15; 200 snaps)  max|dxent| all evals 1.78e-15
+  QS EBDFC-k0.4-dqg s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 4.44e-16  dS@10/30/50/70 7.2e-15/6.0e-15/5.1e-15/7.1e-15  first round dS>1e-8: -1  max dS 1.05e-14 (end 8.88e-15; 200 snaps)  max|dxent| all evals 3.11e-15
+  QS EBDFC-k0.4-dqg s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 3.2e-15/4.4e-15/6.8e-15/6.9e-15  first round dS>1e-8: -1  max dS 9.55e-15 (end 8.88e-15; 200 snaps)  max|dxent| all evals 5.33e-15
+jax Q0: 20 runs (incl. compile) 9.6s
+  Q0 EBDFC-k0.4-dq-tz s100 hp 0.3/0.5: |dxent| plain 6.66e-16 pp2 2.22e-16  dS@10/30/50/70 1.2e-15/2.9e-15/3.2e-15/3.8e-15  first round dS>1e-8: -1  max dS 4.73e-15 (end 4.73e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dq-tz s101 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 2.22e-16  dS@10/30/50/70 1.1e-15/2.1e-15/2.5e-15/3.0e-15  first round dS>1e-8: -1  max dS 3.14e-15 (end 2.97e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dq-tz s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.7e-15/3.2e-15/3.9e-15/4.4e-15  first round dS>1e-8: -1  max dS 5.69e-15 (end 5.55e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dq-tz s101 hp 1.0/0.0: |dxent| plain 2.22e-16 pp2 2.22e-16  dS@10/30/50/70 1.7e-15/2.7e-15/3.1e-15/3.8e-15  first round dS>1e-8: -1  max dS 4.27e-15 (end 3.41e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dqa-tz s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.2e-15/2.6e-15/3.1e-15/3.9e-15  first round dS>1e-8: -1  max dS 4.83e-15 (end 4.83e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dqa-tz s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.1e-15/2.0e-15/2.5e-15/3.1e-15  first round dS>1e-8: -1  max dS 3.39e-15 (end 3.39e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dqa-tz s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.6e-15/3.3e-15/4.1e-15/4.7e-15  first round dS>1e-8: -1  max dS 5.86e-15 (end 5.67e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dqa-tz s101 hp 1.0/0.0: |dxent| plain 2.22e-16 pp2 2.22e-16  dS@10/30/50/70 1.6e-15/2.5e-15/3.1e-15/3.0e-15  first round dS>1e-8: -1  max dS 3.58e-15 (end 3.57e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q0 EBDFC-dq-tz s100 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.2e-15/2.6e-15/2.9e-15/3.5e-15  first round dS>1e-8: -1  max dS 4.68e-15 (end 4.66e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-dq-tz s101 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.2e-15/2.5e-15/2.8e-15/3.1e-15  first round dS>1e-8: -1  max dS 3.55e-15 (end 3.11e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q0 EBDFC-dq-tz s100 hp 1.0/0.0: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.6e-15/3.6e-15/4.0e-15/4.5e-15  first round dS>1e-8: -1  max dS 5.65e-15 (end 5.63e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-dq-tz s101 hp 1.0/0.0: |dxent| plain 4.44e-16 pp2 0.00e+00  dS@10/30/50/70 1.7e-15/2.7e-15/3.2e-15/3.3e-15  first round dS>1e-8: -1  max dS 3.72e-15 (end 3.51e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dq s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.2e-15/2.7e-15/3.1e-15/3.6e-15  first round dS>1e-8: -1  max dS 4.64e-15 (end 4.64e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q0 COVER-dq s101 hp 0.3/0.5: |dxent| plain 2.22e-16 pp2 0.00e+00  dS@10/30/50/70 1.0e-15/2.2e-15/2.5e-15/3.5e-15  first round dS>1e-8: -1  max dS 3.77e-15 (end 3.00e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 COVER-dq s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.6e-15/3.4e-15/4.0e-15/4.8e-15  first round dS>1e-8: -1  max dS 5.58e-15 (end 5.43e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q0 COVER-dq s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.6e-15/2.7e-15/3.2e-15/3.8e-15  first round dS>1e-8: -1  max dS 4.55e-15 (end 3.72e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dqg s100 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 1.2e-15/2.5e-15/3.4e-15/4.3e-15  first round dS>1e-8: -1  max dS 5.16e-15 (end 5.15e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q0 EBDFC-k0.4-dqg s101 hp 0.3/0.5: |dxent| plain 0.00e+00 pp2 2.22e-16  dS@10/30/50/70 1.0e-15/1.8e-15/2.4e-15/3.0e-15  first round dS>1e-8: -1  max dS 3.83e-15 (end 3.80e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+  Q0 EBDFC-k0.4-dqg s100 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.7e-15/3.5e-15/4.5e-15/5.1e-15  first round dS>1e-8: -1  max dS 5.80e-15 (end 5.75e-15; 200 snaps)  max|dxent| all evals 6.66e-16
+  Q0 EBDFC-k0.4-dqg s101 hp 1.0/0.0: |dxent| plain 0.00e+00 pp2 0.00e+00  dS@10/30/50/70 1.4e-15/2.3e-15/3.1e-15/3.4e-15  first round dS>1e-8: -1  max dS 4.11e-15 (end 4.05e-15; 200 snaps)  max|dxent| all evals 4.44e-16
+
+plain runs agreeing to 1e-6 in final xent: 60/60; max |dxent| 6.661e-16
