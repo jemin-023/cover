@@ -474,3 +474,7 @@ target).
   - `-dqc2` (no robust gain);
   - `-rr` (≤ .016, mixed sign).
 - **Keep as the ablation:** `-dqg` (it confirms DQ1e).
+- **Untested, dev only, after the preregistration:**
+  - the remaining COVER+DC+DQ cost vs COVER+DC in S2/O/L (+.004 to +.014 on the dev seeds);
+  - the ideas for removing it: a floor on τ̂²_pop, or heteroscedastic τ_k² for the unique-domain client.
+  These are not part of the preregistered method (`code/results/dq/prereg_dq140.md`, `swarm/dq/prereg_7400.md`).

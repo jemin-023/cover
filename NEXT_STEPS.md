@@ -51,7 +51,7 @@ steering every correction (world L).
    Later, a convergence-rate statement for smooth nonconvex losses with the shrinkage factor (reviewers will ask).
 5. **Preregistered small-net retest** of the fixed COVER+DC (and +PA if 2 is solved) on fresh seeds **100+ are
    tuning seeds — use 120–139** (seeds 0–99 are used; 100–102 tuning). Rules as in `code/results/dfc/prereg_sn80.md`.
-   Also rerun M0 block **7400** with the final memory rule (`swarm/robust/`, same 24 worlds).
+   Also rerun M0 block **7500** with the final memory rule (7400 is used by the COVER+DQ preregistration) (`swarm/robust/`, same 24 worlds).
 
 ### B. GPT-2 preparation (Kaggle free 2×T4 until the rental)
 6. Implement **COVER+DC** in `code/lm/fedlora.py` (sketch in `02_math/08` §5: correction `corr[l][j]` added to the

@@ -5,6 +5,18 @@
 Note: `02_math/10_data_quantity.md` (COVER+DQ). All claims there are [derived, Lean pending]. Checkpoint 1 only:
 no Lean, no stress tests yet.
 
+### Stage A: preregistration written (no confirmatory run yet)
+- Small net: `code/results/dq/prereg_dq140.md`.
+  - Seeds 140–159; tuning on 100–102.
+  - Engine: JAX float64 (`code/kill/run_conf140.sh`, which checks the hashes; rules in `code/kill/rules_dq140.py`).
+  - Rules: R1 Q/Q0 gain ≥ .03 with ≥ 15/20 seeds and Holm-corrected Wilcoxon; R2 ≤ +.02 elsewhere; R3 COVER+DQ
+    ≤ +.01 vs COVER+PP2.
+- M0: `swarm/dq/prereg_7400.md`.
+  - Block 7400, 9 rule worlds plus the m = ∞ sanity world (`swarm/dq/run_conf7400.sh`, `rules7400.py`).
+  - Rules M1–M4.
+- Both rule scripts were dry-run on the dev data, for mechanics only. Waiting for the coordinator's approval and
+  commit.
+
 ### Dev v3 (`-tz`) and the M0 counterpart: final dev numbers
 - **WORKED (dev) — `-tz` fixes the failure.** Small net, `dev_dq3*`, seeds 0–4, one pool, fixed bases.
   - EBDFC-k0.4-dq-tz vs COVER+PP2: S2 −.003, REV −.023, S1 −.007 (5/5), O −.008, L +.010, Q −.114 (5/5),
