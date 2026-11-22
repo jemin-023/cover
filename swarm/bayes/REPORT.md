@@ -37,7 +37,7 @@ Files (all in `swarm/bayes/`):
 ### A.0 Theorem A0 (information is the only currency) [proved; verified L0]
 Let P be the true law of the unknown U (S = Σ_{Out} π_k β_{k,b}, or g_{π,b}) and of everything the server sees, Y. For any measurable f, including the posterior mean under any prior Q:
 `E_P‖U − f(Y)‖² = E_P tr Cov_P(U|Y) + E_P‖f(Y) − E_P[U|Y]‖²`.
-- (a) A misspecified Bayesian pays the floor plus its posterior-mean error (L0: 0.4508 = 0.36 + 0.09).
+- (a) A misspecified Bayesian pays the floor plus its posterior-mean error (L0: Monte-Carlo 0.4508 ≈ 0.36 + 0.09 = 0.45).
 - (b) Extra information Y′ lowers the floor by exactly E‖E[U|Y,Y′] − E[U|Y]‖². The gain is zero iff the conditional mean is unchanged.
 - (c) With U = A(Y) + S and A known, inf_f risk = Var S iff E[S|Y] = E S a.s. (mean-independence). For linear f, the condition is Cov(S, Y) = 0.
 

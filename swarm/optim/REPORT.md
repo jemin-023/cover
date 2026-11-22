@@ -40,15 +40,16 @@ Everything is in model M0 (quadratic clients) unless stated. Nothing here has ru
    - In M0, COVER's error is dominated by a fixed-point bias: the step tilt T1 plus the participation tilt. EB-DFC
      removes it.
    - The new sample floor (O4, PROVEN) is X .0030, H .0027, S1 .0013.
-   - Against that floor, EB-DFC sits at 1.8–2.9× and the incumbent (Prop W, R=10) at 1.6–1.7×.
+   - Against that floor, EB-DFC sits at 1.8–2.9× and the incumbent (Prop W, R=10) at 1.6–1.7× (development seeds
+     7000, §E.2; `handcalc.md` H2's own table, on a different seed block, gives 1.9/1.9/3.3 and 1.8/1.6/1.7).
    - So no optimizer can deliver another large factor in X or H.
-2. **The recommended optimizer is a deployment rule, not a new step rule: polynomial-decay iterate averaging (PP2).**
+2. **The recommended optimizer is a deployment rule, not a new step rule: polynomially increasing-weight iterate averaging (PP2, weights ∝ η_s(s+1)²).**
    - Train as now (EB-DFC, Prop-W weights, heavy-ball server, re-tuned). Deploy and evaluate
      θ̄_t = Σ_{s≤t} η_s(s+1)²θ_s / Σ_{s≤t} η_s(s+1)².
    - Cost: one server buffer; nothing on the clients; no extra payload.
    - Development, seed 7000: PP2 improves every arm in every base world (COVER, EB-DFC, incumbent) by 2–13 %.
    - Robustness: in 9 worlds it is better or tied for EB-DFC and the incumbent everywhere, except the incumbent at
-     X h=.2 (+1 %).
+     X h=.2 (+3 % in §E.3: .33 → .34; +1.9 % on the fresh seeds of §E.4: 1.019).
    - Fresh seeds 7100: the preregistered candidate passes (§E.4).
 3. **Why it works (PROVEN: O5, O5b, O5c).**
    - Averaging cannot remove bias; it averages noise.
@@ -140,9 +141,9 @@ for t = 0..T-1:
 | id | statement | tag | numerical check |
 |---|---|---|---|
 | O1 | Under exact DFC, any per-client gains (unnormalised or operator-valued), per-client local lr and step laws keep θ* as the unique mean fixed point. In the smooth heterogeneous case, any positive scalar gains keep stationary fixed points. | PROVEN | implied by the ε=0 case of O3 |
-| O2 | A de-filtered a-step local SGD report estimates ∇F(θ) with variance σ²/n_eff, where n_eff = (Σu^i)²/Σu^{2i} = (2−x)(1−u^a)/(x(1+u^a)) ≤ min(a, (2−x)/x). This is Kish's effective sample size. | PROVEN | `verify.py` V1: 15 cases, ratio .998–1.004 |
+| O2 | A de-filtered a-step local SGD report estimates ∇F(θ) with variance σ²/n_eff, where n_eff = (Σu^i)²/Σu^{2i} = (2−x)(1−u^a)/(x(1+u^a)) ≤ a for all x ∈ (0,2), and ≤ (2−x)/x for x ∈ (0,1] only (for x ∈ (1,2) the cap fails: x=1.5, a=3 gives 3/7 > 1/3). This is Kish's effective sample size. | PROVEN | `verify.py` V1: 15 cases, ratio .998–1.004 |
 | O2b | Under exact DFC, sample-weighted aggregation of raw deltas is ≥ 8/9 noise-efficient for any step counts. COVER's π weights are .22-efficient. | PROVEN | V2: worst .916. Oracle DFC π vs sample weights: .00375/.00082 → .22 (X), .21 (H, S1) |
-| O3 | Gauge identity: H(θ°−θ*) = Σ_k(ν̃_k−π_k)e_k, so excess = Σ_i(1/2h_i)Σ_k(ν̃_k−π_k)²m_k. It contains T1/T1b (λ=0) and T2 (e=0). | PROVEN | V3 and `verify_o3b.py`: 7/7 cases within 1–2 se |
+| O3 | Gauge identity: H(θ°−θ*) = Σ_k(ν̃_k−π_k)e_k, so excess = Σ_i(1/2h_i)Σ_k(ν̃_k−π_k)²m_k. It contains T1/T1b (λ=0) and T2 (e=0). | PROVEN | `verify_o3b.py`: 6/6 cases within 1–2 se; `verify.py` V3: 3 more cases, two exact, one single chain (gpt2 x=.12) 22 % off; that instance was not re-run, the x=.12 setting is re-checked on three fresh draws in `verify_o3b.py` |
 | O4 | Sample floor for any algorithm with COVER's query counts (closed form): X .00298, H .00273, S1 .00131. | PROVEN | `floor.py`: oracle-Bayes MC .00311 / .00281 / .00131, ≥ the closed form (Jensen) |
 | O5 | Pathwise ΣG_s e_s = −Σζ_s − B for heavy ball with random gains, so the G-weighted average's noise is independent of (η_s, β). | PROVEN | V5: residual ≤ 3e-16 |
 | O5b | Suffix averaging inflates a running-mean bias by κ = (t/W²)Σ_m(2(m−t0)+1)/m ∈ [1, 2). | PROVEN | `verify_o5b.py`: within 0.3 % |

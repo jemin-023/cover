@@ -94,9 +94,12 @@ The participation-model coefficients are about 0.82 for naive FedAvg, 0.29 top/0
 - **R3 is inherited.** Using partial work (FedNova normalisation) and smoothing the server step (momentum) are what keep
   training stable under outages and departure, and they are not ours. COVER's outage behaviour matches the baseline's;
   the departed device's cross-entropy is better only because its lower layers were fitted while it was present.
-- **R4.** Uniform π and step normalisation remove the data and step channels (known, FedNova). Coverage removes the
-  depth channel, where top-only training hands the strong devices 100 % of the lower layers (Corollary 2d). The
-  availability channel remains (a device present half the time gets about half its weight).
+- **R4.** Uniform π removes the data channel; step normalisation (known, FedNova) removes the step channel only to first
+  order in ηh. Coverage removes the depth channel, where top-only training hands the strong devices 100 % of the lower
+  layers (Corollary 2d). The availability channel remains (a device present half the time gets about half its weight).
+  *[Corrected 2026-11-22: by `02_math/08` Theorem T1 the fixed-point weights are ω_k(h) ∝ ν_kφ̄_k(ηh); long local runs
+  saturate in sharp directions, so a curvature tilt remains at finite step size (on the GPT-2 law ω reaches
+  (.12,.20,.26,.24,.18) at ηh = .12 against .20 each). EB-DFC (`08` §3–§5) removes both tilts.]*
 
 ## 4. Theory (`02_math/07_coverage_floor.md`; checks `code/check_07_coverage.py` → `results/check_07_coverage.txt`, all PASS)
 Model: client k's block-b gradient is `μ_b + β_{k,b}`, with offsets iid across clients and covariance Σ (blocks Σ_{bb'}).

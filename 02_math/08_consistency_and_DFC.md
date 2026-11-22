@@ -22,7 +22,9 @@ step / crash constants, measured X/H/S1 heterogeneity and noise from `code/resul
    ν = (.298, .256, .217, .136, .093) on the GPT-2 law instead of 0.2 each. φ̄_k is the *curvature (step-heterogeneity)
    tilt*: long local runs saturate in sharp directions, so FedNova's 1/steps normalisation is only first-order
    consistent. The formula matches literal simulation to 1–3 %. At the operating step size the tilt is the dominant
-   error, not noise and not coverage: in the measured X world it is **0.0096 of tuned COVER's 0.0144**. With equal step
+   error, not noise and not coverage: in the measured X world it is **0.0096 of tuned COVER's 0.0149** (64 %, §2.3,
+   both from `t1.py`/`t2.py` at the same simulator size; the §6 base table, run with a smaller simulator, has COVER at
+   0.0144). With equal step
    counts the same noiseless, full-participation run has error 0.0000. No per-client scalar reweighting can remove the
    curvature tilt (Cor. T1c).
 3. **New method: EB-DFC = COVER + drift-free control (§3–§5).**
@@ -42,7 +44,8 @@ step / crash constants, measured X/H/S1 heterogeneity and noise from `code/resul
    curvature heterogeneity, small step, the C.3 adversarial constructions), EB-DFC (π weights) against tuned COVER:
    - X-type: **0.16–0.35×**; H-type: **0.44–0.78×**; adversarial: 0.62× and 0.93×.
    - It beats a tuned shrunk SCAFFOLD in almost every world.
-   - **It does not win the IID world S1: 1.01–1.24× COVER, 1.14–1.34× top-only.**
+   - **It does not win the IID world S1: 1.01–1.24× COVER, 0.99–1.34× top-only** (it ties top-only only at
+     h_het = .7, 0.99×; the other four S1 rows are 1.14–1.34×).
    - The gain *grows* with curvature heterogeneity (X: 0.31× at h_het = 0.3, 0.16× at 0.7). That is the drift regime in
      which every earlier memory method in this repo failed.
 5. **Costs (§5).** No extra client compute. Server memory: K adapter copies (same as MIFA/FedVARP). Downlink: one extra
@@ -87,6 +90,8 @@ step / crash constants, measured X/H/S1 heterogeneity and noise from `code/resul
 
 **Statement [proved; numerically verified, `check_tilt2.py`].** Let
 `φ_a(x) = (1 − (1−x)^a)/(a x)` (so φ_1 ≡ 1), `φ̄_k(x) = E[φ_{a_k}(x) | a_k > 0]` and `ν_k = E[1{k∈R} π_k/π(R)]`.
+(Note Σ_kν_k = P(R ≠ ∅), which is 1 only if some client always reports. On the GPT-2 law client 0 always reports
+(p₀ = 1, q₀ = 0), so there Σν = 1. The weights ω below are normalised, so the statement does not need Σν = 1.)
 The mean iterate converges to θ° with
 
 ```
@@ -104,7 +109,8 @@ u_iᵀθ° = Σ_k ω_k(h_i) u_iᵀθ_k ,     ω_k(h) = ν_k φ̄_k(ηh) / Σ_j �
 4. All matrices involved are functions of H, so they are diagonal in the basis u_i. ∎
 
 **Corollary T1a (the two tilts).**
-- As ηh → 0, ω → ν: the participation tilt. On the GPT-2 law it is (.298, .256, .217, .136, .093). It comes from
+- As ηh → 0, ω → ν/Σν: the participation tilt (= ν on the GPT-2 law, where Σν = 1). There it is
+  (.298, .256, .217, .136, .093). It comes from
   renormalising over the random reporter set, and it is present in both arms.
 - For ηh·a ≫ 1, φ_a ≈ 1/(aηh), so long-running (strong) clients are *down*-weighted.
 - At ηh = 0.12 (the X/H/S1 operating point at t = 0), φ̄ = (.21, .40, .62, .91, .98) and ω = (.12, .20, .26, .24, .18).
@@ -116,10 +122,20 @@ diag(τ_i²/h_i²) in the u-basis, then E[F_π(θ°) − F*] = Σ_i (τ_i²/(2h_
 *Proof:* θ° − θ* = Σ_k(ω_k − π_k)θ_k = Σ_k(ω_k − π_k)o_k per direction, and the o_k are independent. ∎
 
 **Corollary T1c (no curvature-blind reweighting is consistent) [proved].** Take per-client scalar multipliers c_k > 0
-on the reports. Then ω_k(h) ∝ c_kν_kφ̄_k(ηh). Equality with π at two curvatures x₁ ≠ x₂ forces
-φ̄_k(x₁)/φ̄_k(x₂) to be the same for every k. That fails whenever the step laws differ: φ_1 ≡ 1 while φ_40 is strictly
-decreasing. ∎ (This formalises prover-2's I4b. It is the reason PW-COVER, COVER-cal and step-proportional weights
-cannot fix the problem: they move ω along the wrong axis.)
+on the reports, and assume bounded step counts. Then ω_k(h) ∝ c_kν_kφ̄_k(ηh).
+- (i) Equality with π at two curvatures x₁ ≠ x₂ forces φ̄_k(x₁)/φ̄_k(x₂) to be the same for every k. This already
+  fails for a deterministic 1-step client against a deterministic 40-step client: φ_1 ≡ 1, while φ_40 is strictly
+  decreasing on (0, 2). (At one fixed pair x₁, x₂ two *different* step laws can happen to give equal ratios, so (i)
+  alone does not cover every pair of laws.)
+- (ii) Equality with π on an *interval* of curvatures forces all clients to have the same conditional step law
+  P(a_k = a | a_k > 0). Proof: equal ω on an interval means φ̄_k = C_kφ̄_j there. Both sides are polynomials in x
+  (φ_a(x) = (1/a)Σ_{i<a}(1−x)^i has degree a − 1), so they agree identically. At x = 0 every φ_a equals 1, so C_k = 1.
+  The φ_a have distinct degrees, hence are linearly independent, so their mixing weights (the conditional step law)
+  coincide.
+
+So unless every client has the same step law, no scalar reweighting is consistent over a range of curvatures. ∎ (This
+formalises prover-2's I4b. It is the reason PW-COVER, COVER-cal and step-proportional weights cannot fix the problem:
+they move ω along the wrong axis. Lean: `Misc.t1c_ratio` proves the implication in (i).)
 
 **Numerical check.** The formula is for the mean iterate, so the check uses one fixed world, the chain average, no
 noise and constant lr:
@@ -146,7 +162,9 @@ because once every client estimates the same direction the reporter set no longe
 | all clients run **the same** step count (40 or 2), no noise, full participation | **0.0000** |
 | step counts (40, 20, 10, 4, 2), no noise, full participation | **0.0096** |
 
-So at T = 40 the step-heterogeneity tilt is about two thirds of COVER's error in X (`t1.py`, `t2.py`).
+So at T = 40 the step-heterogeneity tilt is 64 % (0.0096/0.0149) of COVER's error in X (`t1.py`, `t2.py`, both with
+`World(·, 2000, 5000)`). Against the §6 base-table value 0.0144 (smaller simulator) the ratio would read 67 %; the two
+should not be mixed.
 
 ---
 
@@ -191,9 +209,14 @@ saturated regime it drifts at nearly the full rate H. That is the "staleness × 
 
 ## 4. Lemma T3 — how much to trust the offsets (empirical-Bayes shrinkage)
 
-**Lemma T3 [proved].** Write δ̂_k = δ_k + ε_k, with ε independent of δ, mean 0, per-coordinate variance V_k, and
-between-client offset variance τ². The residual left after correction, r_k = δ_k − λδ̂_k, has per-coordinate second
-moment (1 − λ)²τ² + λ²V_k. It is minimised by
+**Lemma T3 [proved].** Write δ̂_k = δ_k + ε_k, with ε independent of δ, mean 0, per-coordinate variance V_k.
+Assume the offsets are *centred*: E δ_k = 0 with per-coordinate second moment τ². (δ_k = H(θ_ref − θ_k) is defined
+only up to the gauge θ_ref, and for a general θ_ref it has a non-zero mean, so τ² must not be read as "the variance"
+of an arbitrary-gauge δ_k. In the random-effects model θ_k = c + o_k, the gauge θ_ref = c gives δ_k = −Ho_k, which
+is centred with second moment τ² = h²·Var o_k. The correction actually sent is gauge-free, and with a common λ
+any common component of the δ_k cancels exactly; with unequal λ_k a common component is *not* removed, see
+`swarm/optim/theory.md` O3 Remark 1.) The residual left after correction, r_k = δ_k − λδ̂_k, has per-coordinate
+second moment (1 − λ)²τ² + λ²V_k. It is minimised by
 
 ```
 λ*_k = τ² / (τ² + V_k) ,     minimum = τ²V_k / (τ² + V_k)  ≤  min(τ², V_k).
@@ -202,12 +225,19 @@ moment (1 − λ)²τ² + λ²V_k. It is minimised by
 So the shrunk correction is never worse than "no correction" (τ², i.e. COVER's offsets left in) or "full correction"
 (V_k, i.e. SCAFFOLD's noisy control variate), in residual second moment.
 
-**Why the residual second moment is the right target.** With fixed weights and persistent residuals,
-θ° − θ* = −H⁻¹(ΣM_k)⁻¹ΣM_k r_k, where M_k = E[w_kφ_{a_k}(ηH)]. For a global λ:
-- Σ_kω_k r_k = (1 − λ)Σ_kω_kδ_k − λΣ_kω_kε_k.
-- So the fixed-point excess is (1 − λ)²·T + λ²·E_ε, where T is COVER's tilt term from T1b and E_ε is the memory-error
-  term.
-- It is minimised at λ = T/(T + E_ε): the same shrinkage, at the aggregate level.
+**Why the residual second moment is the right target.** (Corrected 2026-11-22, audit A01: the first version used
+the un-centred residuals r_k and omitted the gauge term; at λ = 0 it gave θ° − θ* = Σω_kθ_k − θ_ref, which is wrong
+unless θ_ref = Σπ_kθ_k.) The correction actually sent is v_k = λδ̂_k − Σ_jπ_jλδ̂_j, so the residual that enters the
+dynamics is the *centred* r_k − Σ_jπ_jr_j. With fixed weights and persistent residuals, O3 of
+`swarm/optim/theory.md` gives
+θ° − θ* = −H⁻¹Σ_k(ν̃_k − π_k) r_k,  ν̃_k = (ΣM_j)⁻¹M_k,  M_k = E[1{k∈R}w_kφ_{a_k}(ηH)],
+using Σ_kν̃_k = I. Because Σ_k(ν̃_k − π_k) = 0, any common component of the r_k drops out, so the gauge θ_ref
+does not matter. For a global λ, per eigen-direction h:
+- Σ_k(ν̃_k − π_k) r_k = (1 − λ)Σ_k(ν̃_k − π_k)δ_k − λΣ_k(ν̃_k − π_k)ε_k.
+- With random-effects offsets (Var of the centred part τ²) independent of the mean-zero memory errors ε_k, the
+  fixed-point excess is (1 − λ)²·T + λ²·E_ε, with T = (1/2h)Σ_k(ν̃_k − π_k)²τ² (COVER's tilt term from T1b, since
+  ν̃ = ω at λ = 0) and E_ε = (1/2h)Σ_k(ν̃_k − π_k)²V_k (the memory-error term).
+- It is minimised at λ = T/(T + E_ε): the same shrinkage, at the aggregate level (= τ²/(τ² + V) if V_k ≡ V).
 
 The per-client λ*_k with a plug-in τ̂² is the implementable version.
 

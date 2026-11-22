@@ -109,7 +109,8 @@ variance, secant) are measurement overhead of the CHORUS-era code, not part of C
   objective weight goes from 0 (top-only) to their participation share; see `results/r4_weights.txt`.
 - **R3 (dropout):** partial work is used (FedNova normalisation), and absent devices drop out of the renormalised mean.
   Server momentum smooths the round-to-round change. This part is inherited from FedNova + momentum, not new.
-- **R4 (no quiet dominance):** step normalisation removes the τ channel, uniform π removes the data channel, and coverage
+- **R4 (no quiet dominance):** step normalisation removes the τ channel to first order in ηh only (at finite step size a
+  curvature tilt remains, `02_math/08` Theorem T1), uniform π removes the data channel, and coverage
   removes the *compute-rich-devices-own-the-lower-layers* channel. The availability channel ρ_k remains: FedNova
   renormalises over who reported (see `r4_weights.txt`).
 

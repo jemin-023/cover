@@ -18,7 +18,9 @@ No external referee was used (project-lead instruction). The lead will check eve
 - **(M3) Round metadata.** The executed step counts a_k ∈ {0,1,…} are independent across rounds, and independent of
   θ and of the noise. Client k reports iff a_k > 0. R is the reporter set.
 - **(M4) Server.** g = τ Σ_{k∈R} c_k y_k with coefficients c_k ≥ 0 that are functions of the round metadata. Heavy ball:
-  m_{t+1} = βm_t − η_t g_t, θ_{t+1} = θ_t + η_s m_{t+1}, m_0 = 0. COVER: c_k = π_k/π(R), with π(R) = Σ_{j∈R}π_j.
+  m_{t+1} = βm_t − η_t g_t, θ_{t+1} = θ_t + η^{srv} m_{t+1}, m_0 = 0. COVER: c_k = π_k/π(R), with π(R) = Σ_{j∈R}π_j.
+  Notation (fixed throughout): η^{srv} is the constant *server* rate; η_t (or η_s at round s) is the *local* rate of
+  round t, which also scales g in the momentum update.
 - **Exact DFC.** v_k = v_k* := H(θ* − θ_k) (equivalently 08's gauge-free form δ_k − Σ_jπ_jδ_j).
 - **Filter.** For x ∈ (0, 2) and u = 1 − x, define S_a(x) = Σ_{i<a} u^i, Q_a(x) = Σ_{i<a} u^{2i} and
   φ_a(x) = S_a(x)/a = (1 − u^a)/(a x).
@@ -57,7 +59,7 @@ use any coefficients c_k ≥ 0 (functions of the round metadata) such that the m
    = τ𝓜H(θ − θ*).
 3. Taking expectations of the heavy-ball recursion (M4), which is linear in (θ, m), gives a linear recursion for
    (Eθ_t, Em_t) whose forcing term is −η_t τ𝓜H(Eθ_t − θ*).
-4. A fixed point requires Em = βEm − η_t τ𝓜H(Eθ − θ*) and Eθ = Eθ + η_s Em.
+4. A fixed point requires Em = βEm − η_t τ𝓜H(Eθ − θ*) and Eθ = Eθ + η^{srv} Em.
 5. The second equation gives Em = 0. The first then gives 𝓜H(Eθ − θ*) = 0.
 6. 𝓜 ≻ 0 by assumption and H ≻ 0 by (M1). Both are diagonal in the same basis, so 𝓜H ≻ 0 and Eθ = θ*. ∎
 
@@ -126,13 +128,13 @@ the common rescaling 1/Σ_k S_k, has variance at most (9/8)× that of the best l
 9. With M/m = 1+u =: κ ≤ 2: 4κ/(1+κ)² is decreasing in κ ≥ 1, so ε ≥ 4·2/9 = 8/9. ∎
 
 *Remark (COVER's own efficiency).* COVER's coefficients on ĝ_k are ∝ π_kφ_k. Then t_k ∝ φ_kQ_k/S_k² ranges over a
-factor of about 80 at x = .045 (from a = 1 to a = 40), and the efficiency is .22 with all five clients present
+factor of about 67 at x = .045 (from a = 1 to a = 40; 75 at x = .12; `audit/numeric_checks_1.py`), and the efficiency is .22 with all five clients present
 (`handcalc.md` H4). This is a variance statement only. Under COVER (no DFC), changing the coefficients moves the fixed
 point (T1/T1c). Under EB-DFC with estimated corrections, it moves the memory-error exposure (O3).
 
 ---
 
-## O3. Gauge identity for correction errors — PROVEN (self-checked; `verify.py` V3, `verify_o3b.py`: 6/6 within 1–2 se)
+## O3. Gauge identity for correction errors — PROVEN (self-checked; `verify_o3b.py`: 6/6 within 1–2 se; `verify.py` V3: 3 more cases, two exact, gpt2 x = .12 single chain 22 % off; that instance was not re-run, but the x = .12 setting is re-checked with 8 chains on three fresh draws in `verify_o3b.py`)
 
 **Statement.** Assume (M1)–(M4), common η, and frozen corrections v_k = v_k* + ε_k with Σ_kπ_kε_k = 0. The gauge
 holds for every EB-DFC correction v_k = λ_kδ̂_k − Σ_jπ_jλ_jδ̂_j, because v* has the same form with λ = 1 and exact δ.
@@ -237,7 +239,7 @@ sequence. Then pathwise, for 1 ≤ t_0 ≤ t_1:
 Σ_{s=t0}^{t1} G_s e_s = −Σ_{s=t0}^{t1} ζ_s − B,  with B = (e_{t1+1} − e_{t0}) − β(e_{t1} − e_{t0−1}).
 
 Under exact DFC in M0, the recursion holds with:
-- G_s = η_sη_s^{srv}τhM_s, where M_s = Σ_{R_s}c_kφ_{a_k}(η_sh);
+- G_s = η_sη^{srv}τhM_s, where M_s = Σ_{R_s}c_kφ_{a_k}(η_sh);
 - ζ_s = η_sη^{srv}τ n_s, where n_s = Σ_{R_s}c_k·(path noise of y_k), a martingale difference.
 
 Consequences:
@@ -333,11 +335,19 @@ corrections to a single R are the participation factor P_k and saturation (n_eff
 clients' effective factor P_k·R_HB is about 9 at the evaluation window. This is consistent with the hand-picked R = 10
 being best. At h = .2, R_HB is 3× larger, which explains why the fixed R = 10 loses 4–8 % there (bayes caveat 2).
 
-**Statement (c), capped weights (fairness).** Add the constraint ω_k ≤ κ. KKT for this separable strictly convex QP
-with one equality constraint and box constraints gives ω_k = min(κ, max(0, (π_km_k + μ/2)/(m_k + v_k))), with μ the
-unique root of Σω(μ) = 1 (Σω(μ) is continuous and nondecreasing in μ). Proof: standard water-filling. Each ω_k(μ)
-minimises its own term of the Lagrangian over [0, κ]; because the unconstrained per-coordinate minimiser is affine
-increasing in μ, the clipped value is the box-constrained minimiser. — PROVEN (self-checked).
+**Statement (c), capped weights (fairness).** Add the box constraints 0 ≤ ω_k ≤ κ (non-negativity is part of the
+constraint set here; it is not implied by (b)), and assume m_k + v_k > 0 for all k and feasibility Kκ ≥ 1. KKT for
+this separable strictly convex QP with one equality constraint and box constraints gives
+ω_k = min(κ, max(0, (π_km_k + μ/2)/(m_k + v_k))), with μ any root of Σ_kω_k(μ) = 1.
+- Existence of a root: Σω(μ) is continuous and nondecreasing, equals 0 for μ small enough and Kκ ≥ 1 for μ large
+  enough.
+- μ need not be unique (Σω(μ) can be flat at level 1), but ω is: on a flat stretch every ω_k(μ) is nondecreasing
+  and their sum is constant, so each ω_k is constant there. (Uniqueness of ω also follows from strict convexity.)
+
+Proof: standard water-filling. Each ω_k(μ) minimises its own term of the Lagrangian over [0, κ]; because the
+unconstrained per-coordinate minimiser is affine increasing in μ, the clipped value is the box-constrained minimiser,
+and the KKT conditions with multiplier μ hold at a root. — PROVEN (self-checked; hypotheses completed 2026-11-22,
+audit A13).
 
 ---
 
@@ -354,7 +364,15 @@ for s_k ≠ s_j.
 1. Each local step multiplies the error by a matrix that is affine in H: (I − ηH), or, with momentum, a 2×2 block
    companion matrix whose entries are affine in H.
 2. Hence after a steps, θ − E x_a = P(H)(θ − θ_k) with P a polynomial in H of degree ≤ a.
-3. For plain SGD, P(h) = 1 − (1 − ηh)^a. Its leading coefficient is −(−η)^a ≠ 0, so the degree is exactly a.
+3. The degree is exactly a (per eigen-direction h, error e_j := E x_j − θ_k, e_0 = e_{−1} = θ − θ_k, P = 1 − e_a/e_0):
+   - plain SGD: e_{j+1} = (1 − ηh)e_j, so P(h) = 1 − (1 − ηh)^a, leading coefficient −(−η)^a ≠ 0;
+   - heavy ball: e_{j+1} = (1 + β − ηh)e_j − βe_{j−1}. By induction e_j/e_0 has degree j with leading coefficient
+     (−η)^j (only the first term raises the degree), so P has leading coefficient −(−η)^a ≠ 0;
+   - Nesterov: e_{j+1} = (1 − ηh)((1 + β)e_j − βe_{j−1}). The first step gives e_1 = (1 − ηh)e_0 (since
+     e_{−1} = e_0); afterwards each step multiplies the leading coefficient by −η(1+β). So e_a/e_0 has degree a with
+     leading coefficient (−η)(−η(1+β))^{a−1}, and P's leading coefficient is its negative, ≠ 0 for β ≠ −1.
+
+   (Completed 2026-11-22, audit A14: the first version showed exactness only for plain SGD.)
 4. For a random step law, E[P_{a}(h)·(normalisation)] is a polynomial whose degree is the largest a in the support.
    Its top coefficient is the positive probability of that a times a nonzero number.
 5. By T1's step 2, the fixed-point weights are ω_k(h) ∝ ν_k·(E P_{a_k}(h)/(η_ka_k h)). The ratio ω_k/ω_j constant on an
@@ -371,12 +389,14 @@ DFC the question is moot: O1 makes η_k a variance-only knob.
 ## O8. Server-side un-filtering (direction 1) — REFUTED as a standalone fix; PROVEN memoryless consistency with HT weights
 
 **Statement (a) — PROVEN (self-checked).** In COVER under (M1)–(M4), replacing y_k by the exactly de-filtered
-ŷ_k = φ_{a_k}(ηH)⁻¹y_k moves the mean fixed point to ω = ν (the participation tilt alone, independent of h).
+ŷ_k = φ_{a_k}(ηH)⁻¹y_k moves the mean fixed point to ω = ν/Σν (the participation tilt alone, independent of h;
+ω = ν on the GPT-2 law, where client 0 always reports and so Σν = P(R ≠ ∅) = 1).
 
 *Proof.*
 1. E[ŷ_k|θ,a] = φ⁻¹φH(θ − θ_k) = H(θ − θ_k) (Cor. 0a with v = 0).
 2. Mean aggregate τΣ_kE[1{k∈R}π_k/π(R)]H(θ − θ_k) = τΣ_kν_kH(θ − θ_k), using 08's definition of ν.
-3. The mean fixed point is θ° = Σ_kν_kθ_k, since Σν_k = 1 (O1 steps 3–5 with 𝓜 = I·Σν). ∎
+3. The mean fixed point solves Σ_kν_kH(θ − θ_k) = 0 (O1 steps 3–5 with 𝓜 = I·Σν, which is ≻ 0 iff P(R ≠ ∅) > 0),
+   i.e. θ° = Σ_kν_kθ_k/Σ_kν_k. In general Σ_kν_k = P(R ≠ ∅) ≤ 1, not 1. ∎
 
 **(a′) Consequence — REFUTED (as an improvement in X).** By T1b, the fixed-point excess becomes τ²/(2h)‖ν − π‖².
 On the GPT-2 law ‖ν − π‖² = .0285, against COVER's ‖ω(h) − π‖² = .0095–.0120 (`handcalc.md` H5). The tilts cancel
@@ -399,8 +419,8 @@ f(n) = min(1, c/‖s+n‖)(s+n). Then E f = κ(s)s with κ(s) ≥ 0, and κ(s) >
 *Proof.*
 1. Let R be any orthogonal reflection with Rs = s. Then Rn has the law of n (spherical symmetry), and
    ‖s+Rn‖ = ‖R(s+n)‖ = ‖s+n‖, so f(Rn) = Rf(n).
-2. Hence E f = E f(Rn) = R E f for every such R. The only vectors fixed by all reflections fixing s are multiples of s.
-   So E f = κs.
+2. Hence E f = E f(Rn) = R E f for every such R. For d ≥ 2, the only vectors fixed by all reflections fixing s are
+   multiples of s. So E f = κs. (For d = 1 this is trivial: every vector is a multiple of s ≠ 0.)
 3. Positivity: κ‖s‖² = E⟨f(n), s⟩. Pair n with n′ = n − 2(⟨n,s⟩/‖s‖²)s, the reflection across s^⊥, which has the
    same law.
 4. Write α = ⟨n,s⟩/‖s‖ ≥ 0, p = ‖n_⊥‖ and σ_s = ‖s‖. Then ⟨s+n, s⟩ = σ_s(σ_s + α), ⟨s+n′, s⟩ = σ_s(σ_s − α), and
@@ -413,13 +433,17 @@ f(n) = min(1, c/‖s+n‖)(s+n). Then E f = κ(s)s with κ(s) ≥ 0, and κ(s) >
    - Otherwise c ≥ ‖s+n′‖ = √((α−σ_s)²+p²) gives α − σ_s ≤ c·g(α−σ_s) ≤ c·g(σ_s+α), so the sum is ≥ 0.
 8. (n clipped, n′ not) is the only mixed case, since ‖s+n‖ ≥ ‖s+n′‖.
 9. So every pair contributes ≥ 0, and κ ≥ 0.
-10. If n has a density positive near 0 and c > 0: the event {‖n‖ < min(σ_s, c, |c − σ_s|)/2} has positive probability.
-    - If c > σ_s, both members of the pair are unclipped there, and the pair sum is 2σ_s² > 0 (case 5).
-    - If c ≤ σ_s, both are clipped there and α < σ_s, so g(σ_s+α) > 0 and g(σ_s−α) > 0, giving a strictly positive
-      pair sum.
+10. Strict positivity (if n has a density positive near 0 and c > 0). Let P(n) := ⟨f(n) + f(n′), s⟩ be the pair sum.
+    - κ‖s‖² = E⟨f(n), s⟩ = ½E[P(n)], because n′ has the law of n.
+    - f(z) = min(1, c/‖z‖)z is continuous on ℝ^d (also at z = 0, with value 0, since c > 0), and n ↦ n′ is linear, so
+      P is continuous.
+    - At n = 0: P(0) = 2⟨f(s), s⟩ = 2 min(σ_s, c)·σ_s > 0.
+    - So P > 0 on some ball {‖n‖ < r}, r > 0, which has positive probability. Together with P ≥ 0 everywhere
+      (steps 5–9), E[P] > 0, so κ > 0. ∎
 
-    In both cases κ > 0. ∎ *(Self-check found and fixed a defect here: the first draft claimed κ > 0 always. A
-    two-point noise ±2 with s = 1, c = 1 in d = 1 gives κ = 0.)*
+    This argument covers every c > 0, including c = σ_s. (Corrected 2026-11-22, audit A12: the first version used the
+    event {‖n‖ < min(σ_s, c, |c − σ_s|)/2}, which is empty when c = σ_s.) *(An earlier self-check had already fixed a
+    defect here: the first draft claimed κ > 0 always. A two-point noise ±2 with s = 1, c = 1 in d = 1 gives κ = 0.)*
 
 **Consequences.**
 - (i) The current rule's cap 2·median over ≤ 2 reporters is ≥ the largest norm, so it never binds (`08` §1 row 7).
@@ -462,7 +486,7 @@ part of the bias that is still converging. That part is the memory term of O3 un
 drift as η_t decays under COVER. PA wins when the noise dominates (S1, where λ ≈ 0) and loses when a converging bias
 dominates (X). Polynomially increasing weights (∝ s^p) interpolate: as p → ∞, κ → 1 and the noise gain disappears.
 
-**Corollary O5c (polynomial-decay weights) — PROVEN in the continuum limit (self-checked; `verify_o5b.py`: t = 30
+**Corollary O5c (polynomially increasing weights, w_s ∝ s^p) — PROVEN in the continuum limit (self-checked; `verify_o5b.py`: t = 30
 discrete values within 2 % of the limits).** Take weights w_s ∝ s^p on s ∈ (0, t] and the running-mean bias of O5b.
 - The bias-variance inflation is κ_p = 2(p+1)/(2p+1).
 - The noise-window fraction (Σw)²/(tΣw²) for independent equal-variance terms is (2p+1)/(p+1)².

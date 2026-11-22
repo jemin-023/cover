@@ -127,7 +127,9 @@ version claimed the floor through training for every per-block rule, with no sep
 Take `F_k(x, z) = ½(x² + z²) + c·x·z + b_k (x + z)`, with x the lower and z the top block, client 1 full depth,
 client 2 top-only, b_k iid N(0, 1). After one FedNova step from 0, client 1's lower reports r_0, r_1 give
 `z_1 = (r_1 − (1 − η) r_0)/c` and hence b_2. The target lower gradient is then known exactly from lower-block reports
-alone: squared error ≈ 1e-30 against the static floor 0.5. Two things are needed together: offsets correlated across
+alone, to machine precision: squared error 1.6e-30 against the static floor 0.5 (WORKLOG reproduction; no retained
+script). The retained check [7] (`code/results/check_07_coverage.txt`) shows the same effect on its own instance
+(ρ = 1, c = 0.5, π = 1/3): −1.4e-17 (i.e. 0 up to rounding) against the per-block floor 0.111. Two things are needed together: offsets correlated across
 blocks (here perfectly), and curvature coupling the blocks (c ≠ 0), which carries top-block information into later
 lower-block reports through the shared trajectory. Check [7] measures this for FedNova + heavy ball over 6 rounds. With
 lower/top correlation ρ = 0.8 and c = 0.5, the best lower-reports-only rule reaches 0.067 against the per-block floor
@@ -269,7 +271,7 @@ statement for the server we actually run is Prop 7.5.
 Our server is FedAvgM-style: `buf = β buf + Δ, θ += η_s buf`, with `Δ = −η τ_eff ĝ`. This is heavy ball
 `θ_{t+1} = θ_t − α ĝ_t + β(θ_t − θ_{t−1})` with `α = η_s η τ_eff`. Take a block with locally quadratic F_π (curvature h
 along a direction), and an aggregated direction `ĝ_t = ∇F_π(θ_t) + b + ξ_t` with constant bias b (the coverage error)
-and iid noise of variance σ². For `0 < αh < 2(1+β)`, the stationary law has
+and iid noise of variance σ². For `|β| < 1` and `0 < αh < 2(1+β)` (together: the stability region), the stationary law has
 
 ```
 mean  θ* − b/h                                      (the bias shift: independent of α and β)

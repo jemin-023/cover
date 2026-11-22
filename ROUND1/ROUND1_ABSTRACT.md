@@ -27,7 +27,7 @@ with v the per-step gradient noise. The numerator is the noise price of fewer st
 ## 3. The scheme, and why it meets each requirement
 - **R2.** A weak device runs ⌊c·s⌋ full-depth steps at the cost of s top-only steps (c = 0.52 with activation checkpointing if memory-bound), removing its share of the floor.
 - **R3.** Each report is divided by the steps actually run, y = (θ − B)/(η · steps), so a device that crashes after one step still gives a valid gradient. The server averages whoever reported, per block, with heavy-ball momentum.
-- **R4.** FedAvg's first-order effective weight on device k scales with local steps × availability-weighted data share, roughly quadratic in data share. Uniform π and step normalisation remove the data and step channels, coverage the depth channel, and clipping each report at twice the median norm caps any one device.
+- **R4.** FedAvg's first-order effective weight on device k scales with local steps × availability-weighted data share, roughly quadratic in data share. Uniform π removes the data channel and step normalisation removes the step channel to first order in ηh only, coverage removes the depth channel, and clipping each report at twice the median norm limits large norms. *[Corrected 2026-11-22 (`02_math/08` §1 rows 6–7): at COVER's fixed point the effective weights are ω_k(h) ∝ ν_kφ̄_k(ηh) (Theorem T1), so a curvature tilt from saturated long local runs and the availability tilt ν both remain; the clip is not an influence ceiling, since with ≤ 2 reporters 2·median ≥ max and it never binds. The submitted PDF already states the clipping caveat.]*
 - **Lightweight.** A is frozen (FFA-LoRA); only B is trained and sent, so averaging B exactly averages weight updates (1.5 MB per round).
 
 ## 4. Evaluation plan

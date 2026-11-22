@@ -1,0 +1,93 @@
+# Lean 4 formalisation — status and faithfulness record
+
+Toolchain: Lean 4.36.0, Mathlib `v4.36.0` (commit fc4f59e5…), project `lean/` (`lake build Audit`).
+`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 main theorems (helpers are used transitively): **every one uses only `propext`,
+`Classical.choice`, `Quot.sound`**. No `sorry`, `admit`, `axiom`, `native_decide` anywhere (`grep` in `lean/Audit/`).
+Memory-guarded builds only (`lean/chk.sh` wraps `tools/memguard.sh`). Final unfiltered `lake build Audit`: exit 0, 3526 jobs.
+
+Reproduce (the Mathlib sources were unpacked from GitHub archives and given a stub `.git` pointing at the pinned
+commit because `git clone` ran at ~50 KB/s here; a normal `lake update && lake exe cache get` works too):
+`cd lean && lake build Audit && lake env lean Audit/Axioms.lean`.
+
+## What "formalised" means here
+A Lean theorem proves *the statement written in Lean*. Where the Lean statement had to add a hypothesis the document
+does not state, that is recorded below and, if it matters, in `AUDIT_DISCREPANCIES.md`. Probabilistic content (laws of
+total variance, Gaussian minimax, Wishart moments, stationarity of SGD chains, Monte-Carlo claims) is **not**
+formalised: only the deterministic/algebraic core is. Those parts were checked by hand and by the numeric re-checks in
+`audit/numeric_checks_1.py` and the existing `code/check_*.py` outputs.
+
+## Formalised (Lean file → doc item)
+| Doc item | Lean theorem | Hypotheses added beyond the doc |
+|---|---|---|
+| 02 Prop 1 (FedAvg-LoRA = factor cross-covariance) | `Algebra1.lora_identity` | none (`Σp=1` is p∈Δ_K) |
+| 02 Prop 4 (one-step removal identity) | `Algebra1.removal_identity` | `P_{S∖j} ≠ 0`, `P_S ≠ 0` (A06) |
+| 03 Thm 3.1: `Σ_k ω_k = 1` | `Chorus.sum_om` | J nonempty, v≥0 on J, τ²>0 (doc: "assume nonempty… positive variances") |
+| 03 Cor 3.3 (influence factorisation) | `Chorus.factorisation` | same |
+| 04 Thm 1 floor `π_kλ_k ≤ ω_k` | `Chorus.lower_bound` | π ≥ 0 |
+| 04 Thm 1 ceiling `ω_k ≤ π_k + Λ₋ₖ/(1+τ²W₋ₖ)` | `Chorus.upper_bound` | π ≥ 0 |
+| 03 Cor 3.2 / 04 Thm 2(b),(c) (KKT, exact excess risk) | `Chorus.kkt`, `Chorus.excess_risk` | `a` supported on J, `Σa=1`, π∈Δ |
+| 04 Thm 3(a) `‖ω−π‖₁ ≤ 2Λ` | `Chorus.l1_bound` | none (written chain incomplete: A07) |
+| 04 Thm 4, weight step `‖ω^p−ω^a‖₂ ≤ ω_j^a|v_j^p−v_j^a|/τ²` | `Chorus.weight_perturbation` | π∈Δ, v≥0, `j∈J`; squared form proved |
+| 03 Lemma 5.1 (noise transmission) | `Algebra1.noise_transmission`, `noise_transmission_mse` | `μ≠0`, `0<ημ<2` (doc) |
+| 06 Prop 6.3 (protected radius, scaling √(q/r)) | `Algebra1.protected_radius`, `radius_scaling` | D>0, τ²>0 |
+| 08 Lemma T3 (shrinkage; min value ≤ min(τ²,V)) | `Algebra1.shrinkage_identity`, `shrinkage_min_le` | τ²>0, V≥0 (and E δ_k=0 for the *meaning*; A04) |
+| 07 Prop 7.3 (R*, general cost ratio c) | `Algebra1.crossover_half`, `crossover_general` | positivity of D_low, τ², s, R, c |
+| 07 Prop 7.5 / theory O6(a) (AR(2) variance, R_HB, α_eff form, doc numbers) | `Misc.ar2_variance`, `hb_variance`, `RHB_form`, `RHB_alpha_eff` + two `example`s | nondegeneracy (`|β|<1` is used only for stability, not in the algebra: A09) |
+| theory O6(b) KKT of Prop W | `Misc.propW_kkt` | `m+v>0` |
+| 07 Prop 7.4 consequence `R² > r/(n−1)`, factor `(n−1)/(n−r−1)` | `Misc.borrow_iff`, `borrow_factor` | `n ≥ r+2` (doc) |
+| 07 Cor 7.1a (`Σx² ≥ 1/n`) | `Misc.sq_sum_ge` | N nonempty |
+| 08 T1 fixed point `ω_k ∝ ν_kφ̄_k` | `Misc.t1_fixed_point` | `Σν_jφ_j > 0` |
+| 08 T1c core (ratio independent of k) | `Misc.t1c_ratio` | positivity |
+| 08 T2 steps 1–2 (`g_k−v_k = ∇F_π`) | `Misc.dfc_oracle` | Σπ=1 |
+| 04 Thm 5 descent step (Young, γ≤1/(4L)) and telescoped constants 8, 4, 18 | `Misc.descent_step`, `Misc.averaged_bound` | Cauchy–Schwarz and `‖e‖²≤3‖A‖²+…`, `‖A‖²≤χ²(κ²+(β²−1)‖∇F‖²)` taken as hypotheses (doc marks Thm 5 [sketch]) |
+| theory O2: `n_eff ≤ a`, closed form, cap `(2−x)/x` for x∈(0,1] | `Optim.neff_le`, `neff_closed`, `neff_cap` | `a≥1`, `x∈(0,2)` / `(0,1]` |
+| theory O2b: Kantorovich step, `4κ/(1+κ)² ≥ 8/9`, `Q/S=(1+u^a)/(2−x)`, bounds `[1/(2−x),1]` | `Optim.kantorovich`, `eight_ninths`, `Q_div_S`, `Q_div_S_bounds` | `m ≤ M` (implicit), `x∈(0,1]` for the bounds |
+| theory O3 gauge identity | `Optim2.gauge_identity` | none |
+| theory O5 averaging identity (pathwise) | `Optim2.averaging_identity` | `1 ≤ t0 ≤ t1`; `e_{−1}:=e_0` is Lean's `0−1=0` |
+| theory O5b: pair-sum recursion, odd-number sum, `κ ≥ 1` | `Optim2.Tsum_closed`, `odd_sum`, `kappa_ge_one` | `t0 ≥ 1` |
+| theory O9 core: monotone `g`, pair inequality (`pair sum ≥ 0`) | `Optim2.gclip_mono`, `pair_sum_nonneg` | the geometric reduction to `(α,p)` coordinates is hand-checked |
+| theory O7 step 3: `deg(1−(1−ηh)^a)=a` | `Optim2.degree_P` | `η≠0`, `a≥1` |
+| 04 Thm 1: `ω_k` non-increasing in own `v_k` (others fixed, via `Function.update`) | `Extra.antitone_in_vk` | π ≥ 0, v ≥ 0 on J, J nonempty, `0 ≤ x ≤ y` |
+| 03 Cor 3.2: `R(ω) = Var(g_π|y) = Σ_J π²λv + Σ_{∉J} π²τ² + Λ²/W` | `Extra.risk_eq_posterior_var` | as Thm 3.1 |
+| 03 Lemma 1.1 (exactness of core aggregation) | `Extra.lora_core_exact` | none |
+| 05 item 10 (`⟨B_iA_i,B_jA_j⟩_F = tr((B_iᵀB_j)(A_jA_iᵀ))`) | `Extra.gram_factored` | none |
+| theory Lemma 0 (unrolled local run, scalar induction) | `Extra.unroll` | none |
+
+## After the 2026-11-22 fix pass — every changed statement checked in Lean
+The documents were corrected (see `AUDIT_DISCREPANCIES.md` §G), then each change was formalised in
+`Audit/Fixes1.lean`, `Fixes2.lean`, `Fixes3.lean` (29 new main theorems, plus `example`s for quoted numbers).
+Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 theorems, all on
+`propext, Classical.choice, Quot.sound`; no `sorry`/`admit`/`axiom`/`native_decide`.
+
+| Fix | Lean | Hypotheses / scope |
+|---|---|---|
+| A01 `08` §4 gauge-centred fixed point | `Fixes1.a01_fixed_point`, `a01_gauge_free`, `a01_split` | Σν̃ = 1 (and Σπ = 1 for gauge-freeness) |
+| A01 excess (1−λ)²T + λ²E_ε, minimiser T/(T+E) | `Fixes1.a01_excess` (measure-theoretic), `a01_min`, helper `integral_sq_sum_orth` | "independent, mean zero" taken as pairwise orthogonality E[Y_iY_j]=0 + integrability |
+| A02 T1c(ii) interval ⇒ identical step laws | `Fixes2.t1c_interval`, `mix_inj` | bounded step counts (≤ N), c, ν, π > 0 |
+| A03 Σν = P(R≠∅); GPT-2 law Σν = 1; O8(a) fixed point Σνθ/Σν | `Fixes1.a03_sum_nu`, `a03_gpt2`, `a03_unfilter_fixed_point` + witness | finite client set, π > 0 |
+| A04 T3 second moment, centred gauge, common-component caveat | `Fixes1.a04_second_moment`, `a04_gauge_centred`, `a04_common_cancels` + 2 witnesses | E[δε] = 0 |
+| A05, A08 numbers (0.9; χ² = 49/16 and ∈ (3.520, 3.522)) | `example`s in `Fixes1` | exact rationals |
+| A06, A07 | already `Algebra1.removal_identity`, `Chorus2.l1_bound` | — |
+| A09 |β|<1 needed in Prop 7.5 | `Fixes1.a09_jury` (conditions ⇔ Jury), `a09_necessary` (|β| ≥ 1 ⇒ a root with |z| ≥ 1) + witness β=2, G=1 | sufficiency of the Jury test itself is cited, not formalised |
+| A11 cap fails for x ∈ (1,2) | `Fixes1.a11_cap_fails` (a = 3, every x ∈ (1,2)) | — |
+| A12 O9 κ > 0 for every c > 0 | `Fixes3.kappa_pos` (+ `clip_eq`, `pairSum_nonneg`, which also formalises the reduction to `Optim2.pair_sum_nonneg`) | noise law invariant under the reflection across s^⊥ and charging every ball at 0 (implied by spherical symmetry + density positive near 0); real inner-product space, any dimension |
+| A13 O6(c) existence of μ, uniqueness of ω, optimality | `Fixes1.a13_exists`, `a13_omega_unique`, `a13_optimal` | m_k+v_k > 0, κ ≥ 0, Kκ ≥ 1 |
+| A14 O7 exact degree, heavy ball and Nesterov | `Fixes2.hb_degree`, `nest_degree` | η ≠ 0; β ≠ −1 for Nesterov |
+| A16, A17, A18, A21, A22, R4 ω-numbers | `example`s in `Fixes1` (A16 via closed forms of S, Q) | exact rationals |
+| C01 κ_p = 2(p+1)/(2p+1) (continuum double integral) | `Fixes3.kappa_p` (p ≥ 1), `kappa_0` (p = 0: value 2) + std-shortcut example | integer p (the table's p = 0, 2, 4, 8) |
+| B03 step normalisation exact to first order only | `Fixes2.phiP_first_order` (φ_a = 1 − ((a−1)/2)x + O(x²)) | — |
+
+Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
+
+## Counterexamples / discrepancies witnessed by Lean `example`s
+- A01: `Optim2` (first `example`): K=2 numbers where 08 §4's un-centred fixed-point formula gives −7/2, the true
+  value (and the O3 gauge form) 1/2.
+- (context for A02, not a doc claim): `Optim` `example`: `φ₃(3/2) < φ₃(19/10)` (φ_a is not decreasing for odd a ≥ 3; the doc only uses φ₄₀).
+- A11: `Optim` `example`: `n_eff(3, 3/2) = 3/7 > (2−x)/x = 1/3`.
+- A12 (boundary c=σ): `Optim2` `example` (pair sum strictly positive at a point); O9 self-check `example` (κ=0 for ±2 noise).
+
+## Not formalised (hand-checked; see `AUDIT_DISCREPANCIES.md` for the outcome)
+Thm 3.1 posterior law (total-variance/Gaussian conjugacy), 04 Thm 2(a), 7.1(a)(b) (independence + Gaussian minimax),
+7.1s, 7.1′, 7.2 (Schur complement / Gaussian conditioning), 7.4 (inverse-Wishart moments, Belkin–Hsu–Xu), 7.6 (smoothness /
+PL — trivial given the hypotheses), T1 (mean recursion under random participation), T1b/O3(ii)/O4 (second moments of
+random effects), O4 Jensen/Bayes bound, O5c (continuum integrals), O6 stationarity claims, Prop 6.2 (FTC), Cor 0a (hand-checked), all Monte-Carlo and training results (empirical).

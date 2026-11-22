@@ -85,7 +85,7 @@ So $y_k=\varphi_{a_k}(\eta H)H(\theta-\theta_k)+\text{noise}$.
 \begin{itemize}
 \item \textbf{T1a.} As $\eta h\to0$, $\omega\to\nu=(.298,.256,.217,.136,.093)$: the participation tilt. For $a\eta h\gg1$, $\varphi_a\approx1/(a\eta h)$, so strong clients are \emph{down}-weighted.
 \item \textbf{T1b.} If $\theta_k=c+o_k$ with iid $o_k$ of covariance $\mathrm{diag}(\tau_i^2/h_i^2)$, then $\E[F_\pi(\theta^\circ)-F^\star]=\sum_i\frac{\tau_i^2}{2h_i}\|\omega(h_i)-\pi\|^2$. Proof: $\theta^\circ-\theta^\star=\sum_k(\omega_k-\pi_k)o_k$, and the $o_k$ are independent.
-\item \textbf{T1c.} No per-client scalar reweighting $c_k$ fixes this. Equality $\omega=\pi$ at two curvatures would force $\bar\varphi_k(x_1)/\bar\varphi_k(x_2)$ to be the same for every $k$, but $\varphi_1\equiv1$ while $\varphi_{40}$ is strictly decreasing.
+\item \textbf{T1c.} No per-client scalar reweighting $c_k$ fixes this. Equality $\omega=\pi$ at two curvatures would force $\bar\varphi_k(x_1)/\bar\varphi_k(x_2)$ to be the same for every $k$; this fails for a 1-step against a 40-step client ($\varphi_1\equiv1$ while $\varphi_{40}$ is strictly decreasing), though at one fixed pair $x_1,x_2$ two different step laws can coincide. Equality on an \emph{interval} of curvatures forces identical conditional step laws, since $\varphi_a$ is a polynomial of degree $a-1$ with $\varphi_a(0)=1$.
 \end{itemize}
 
 \textbf{Check} (fixed world, chain mean, constant learning rate). Predicted vs Monte Carlo:
@@ -212,19 +212,20 @@ Agent report in \texttt{swarm/optim/REPORT.md}; proofs O1--O9 in \texttt{swarm/o
 \]
 Training continues from $\theta_t$. Cost: one adapter-sized server buffer; no client cost, no extra payload. With FFA-LoRA ($A$ frozen), averaging $B$ is exactly averaging $\Delta W=BA$.
 
-\textbf{O4 (sample floor).} No algorithm with COVER's per-client query counts can do better than X $.00298$, H $.00273$, S1 $.00131$ in this model. An oracle-Bayes Monte Carlo gives $.00311/.00281/.00131\ge$ the closed form. EB-DFC sits at $1.8$--$2.9\times$ the floor, so the remaining headroom is variance, not bias.
+\textbf{O4 (sample floor).} No algorithm with COVER's per-client query counts can do better than X $.00298$, H $.00273$, S1 $.00131$ in this model. An oracle-Bayes Monte Carlo gives $.00311/.00281/.00131\ge$ the closed form. EB-DFC sits at $1.8$--$2.9\times$ the floor (development seeds 7000; \texttt{handcalc.md} H2, on another seed block, gives $1.9/1.9/3.3$), so the remaining headroom is variance, not bias.
 
 \textbf{O5 (averaging identity).} For heavy ball with random gains $G_s$ under exact DFC, pathwise $\sum_sG_se_s=-\sum_s\zeta_s-B$ (checked to $3\times10^{-16}$). So the averaged iterate's noise does not depend on $(\eta_s,\beta)$. This is why averaging moves the tuned optimum to large $\eta_s$ and $\beta=0$.
 
 \textbf{O5b/O5c (why polynomial weights, re-derived).}
 \begin{itemize}
-\item EB-DFC's fixed point drifts as the offset memory sharpens: the memory error after $s$ rounds has standard deviation $\propto s^{-1/2}$.
-\item With weights $w(s)=s^p$ on $[0,t]$, the averaged bias relative to the final bias is
+\item EB-DFC's fixed point drifts as the offset memory sharpens: the memory error after $s$ rounds behaves like a running mean $b_s=\frac1s\sum_{r\le s}\xi_r$ of iid errors (variance $\varsigma^2$), so $\mathrm{Cov}(b_s,b_u)=\varsigma^2/\max(s,u)$.
+\item With weights $w(s)=s^p$ on $[0,t]$, the \emph{variance} of the averaged bias relative to that of the final bias $b_t$ is (scale $t$ to $1$)
 \[
-\frac{\int_0^t s^{p}\,s^{-1/2}\,ds\big/\!\int_0^t s^{p}\,ds}{t^{-1/2}}=\frac{p+1}{p+\tfrac12}=\frac{2(p+1)}{2p+1}.
+\kappa_p=\frac{\int_0^1\!\int_0^1 \frac{s^p u^p}{\max(s,u)}\,ds\,du}{\big(\int_0^1 s^p\,ds\big)^2}=\frac{2/((p+1)(2p+1))}{1/(p+1)^2}=\frac{2(p+1)}{2p+1}.
 \]
+(Averaging standard deviations $\propto s^{-1/2}$, as if the errors were perfectly correlated, happens to give the same expression for the \emph{standard-deviation} ratio, but it is a different quantity: its square would give a variance factor of $4$ at $p=0$, not $2$. The covariance calculation above is the one proved in \texttt{theory.md} O5b/O5c.)
 \item The variance of the averaged iid noise is $\frac{\int w^2}{(\int w)^2}=\frac{(p+1)^2}{(2p+1)t}$, i.e.\ an effective window $\frac{2p+1}{(p+1)^2}\,t$.
-\item Uniform averaging ($p=0$) doubles the drifting bias, which is why it \emph{hurt} EB-DFC in X by $6$--$14\%$. With $p=2$ the bias factor is $1.2$ and $56\%$ of the noise window is kept.
+\item Uniform averaging ($p=0$) doubles the variance of the drifting bias term, which is why it \emph{hurt} EB-DFC in X by $6$--$14\%$. With $p=2$ the bias-variance factor is $1.2$ and $56\%$ of the noise window is kept.
 \end{itemize}
 
 \textbf{O6 (where Prop W's horizon comes from, re-derived).} The heavy-ball stationary variance (Prop 7.5) with $G=\alpha h$ is $\frac{\sigma^2}{h^2}\cdot\frac{G(1+\beta)}{(1-\beta)(2(1+\beta)-G)}$. So the effective number of rounds averaged is

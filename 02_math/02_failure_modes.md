@@ -49,7 +49,7 @@ FedAu's Thm 1 (`∝ ω_n p_n`). The renormalised form with ρ_k is what Flower's
 ### Corollary 2a (quadratic dominance in the epoch-based special case)
 Quadratic data weighting holds in the epoch-based special case tau_k proportional to n_k. The experimental step budgets are not proportional to data size, so their dominance must be calculated from the actual schedule.
 If local work is set in epochs (`τ_k = E n_k/b`) and `p_k = n_k/n`, then for `q ≡ 1`:
-`w̃_k = n_k² / Σ_j n_j²`. A client with 60% of the data among four with 10% each gets **0.90**
+`w̃_k = n_k² / Σ_j n_j²`. With five clients, one holding 60% of the data and four holding 10% each, the large client gets **0.90**
 of the objective. If the others are available half the time, **0.9506** (ρ = 0.762). Amplification
 over its nominal weight: 0.95/0.60 = 1.58×; over a uniform constitution: 4.75×.
 
@@ -92,7 +92,7 @@ Proof: 1/v_k is proportional to n_k τ_k exactly under that variance relation. T
 ---
 
 ## Proposition 4 (FedAvg reacts to dropout in proportion to heterogeneity)
-For reporting set S and j ∈ S with S∖{j} nonempty, with `P_S = Σ_{k∈S} p_k` and `Agg(S) = Σ_{S} p_kΔ_k/P_S`:
+For reporting set S and j ∈ S with `P_{S∖{j}} > 0` (S∖{j} nonempty is not enough when p has zero entries), with `P_S = Σ_{k∈S} p_k` and `Agg(S) = Σ_{S} p_kΔ_k/P_S`:
 
 ```
 Agg(S) − Agg(S∖{j}) = (p_j / P_S) · (Δ_j − Agg(S∖{j})).
@@ -100,7 +100,7 @@ Agg(S) − Agg(S∖{j}) = (p_j / P_S) · (Δ_j − Agg(S∖{j})).
 
 *Proof.* `Agg(S) = (P_{S∖j}Agg(S∖j) + p_jΔ_j)/P_S`. ∎
 
-The exact one-step removal identity holds for a nonempty remaining reporting set. Persistent heterogeneity can create participation noise; its absolute magnitude need not persist under decaying step sizes or at coincident gradients.
+The exact one-step removal identity holds whenever the remaining reporting set has positive mass P_{S∖{j}} > 0. Persistent heterogeneity can create participation noise; its absolute magnitude need not persist under decaying step sizes or at coincident gradients.
 
 The one-step change is proportional to update disagreement. Fixed nonzero steps and heterogeneous gradients can sustain jitter; decreasing steps or coincident gradients can make it vanish. The stored MIFA comparisons are configuration-specific.
 

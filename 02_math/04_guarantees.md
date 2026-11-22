@@ -47,8 +47,9 @@ each pay an explicit, computable penalty. Monte Carlo ([5]): EB 0.263 < FE 0.274
     `χ²(ω‖π) ≤ ‖ω − π‖₁² / min_k π_k ≤ 4Λ²/π_min`.
 (c) The mismatch bound vanishes if all target clients are represented and max_k v_k/tau^2 tends to zero. No exact vanishing claim follows from v_k->0 without controlling tau^2 and implementation floors.
 
-*Proof.* (a) `ω_k − π_k = −π_k(1−λ_k) + Λw_k/W`; summing absolute values over k gives
-`≤ Σπ_k(1−λ_k) + Λ ≤ 2Λ`, since `1 − λ_k = v_k/(τ²+v_k)`. (b) `Σ_k(ω_k−π_k) = 0` lets us centre at ∇F_π;
+*Proof.* (a) For k ∈ J, `ω_k − π_k = −π_k(1−λ_k) + Λw_k/W`; summing absolute values over J gives
+`≤ Σ_{k∈J}π_k(1−λ_k) + Λ·Σ_{k∈J}w_k/W = Σ_{k∈J}π_k(1−λ_k) + Λ`. For k ∉ J, ω_k = 0, so `|ω_k − π_k| = π_k`.
+Adding both parts, `‖ω − π‖₁ ≤ [Σ_{k∈J}π_k(1−λ_k) + Σ_{k∉J}π_k] + Λ = 2Λ`, since `1 − λ_k = v_k/(τ²+v_k)`. (b) `Σ_k(ω_k−π_k) = 0` lets us centre at ∇F_π;
 then Hölder. The χ² bound uses `Σ x_k²/π_k ≤ (Σ|x_k|)²/π_min`. (c) With no absent target mass, each v_k/(τ²+v_k) tends to zero under the ratio condition. ∎ **[(a) verified: [12], worst ratio 0.84 ≤ 1]**
 
 If offsets vanish, misweighting costs nothing in that model because the client gradients coincide. The limit of λ still depends on v_k/τ²; τ²→0 alone does not fix it.
@@ -99,7 +100,7 @@ both vanishing with the step size. ∎
 
 | method | χ̄²(ω‖π) in the floor | vanishes? |
 |---|---|---|
-| FedAvg-n (example of `02` Cor. 2a) | 3.52 (fixed) | **no** |
+| FedAvg-n (example of `02` Cor. 2a, uniform π) | 3.06 with all clients present (w̃₀ = 0.90); 3.52 when the four small clients are available half the time (w̃₀ = 0.9506) | **no** |
 | FedNova-π | from participation bias (renormalisation over present) | **no** |
 | MIFA-π | ≈ 0, but s̄ (equal-weight stale replay) and V̄ (noisy weak updates at full weight) are large | partially |
 | **CHORUS** | `≤ 4Λ̄²/π_min` if the sketch assumptions hold; Thm 2 concerns fixed model inputs | only under Thm 3(c); unproved for the implementation |
