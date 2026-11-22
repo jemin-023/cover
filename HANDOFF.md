@@ -4,6 +4,21 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first) and the long-range work list is
 `NEXT_STEPS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 0. RUNNING OVERNIGHT (started 2026-11-23 02:17 IST): LM3 on d1, the first official large-scale GPT-2 run
+- **What:** preregistered `code/results/lm/prereg_lm3.md` (commit 863f4ea, pushed before the run): COVER-clip vs
+  FedNova-clip, GPT-2 small, world X, seeds 80–99, LM2 tuned hp (`--tune_tag lm2t`), bf16 on d1's A400.
+  - Expected ~3 runs/h, so ~19–20 seed pairs in the 12.5 h cap.
+- **Launcher:** `code/lm/run_lm3.sh` in tmux session `lm3` on d1. It runs seed by seed, is resumable, retries with
+  FEDLORA_COMPILE=0 on failure, and stops at the cap.
+- **Outputs (local on d1):** `~/iitb/code/results/lm/lm3_wd0.jsonl` (one JSON line per run) and the log
+  `~/iitb/code/results/lm/lm3_d1.log`.
+- **Next session:**
+  1. `ssh d1 'tmux ls; tail ~/iitb/code/results/lm/lm3_d1.log'`.
+  2. Copy back with `ssh d1 'cd ~/iitb && tar czf - code/results/lm/lm3_*' | tar xzf -`.
+  3. Write the analysis script that applies L1–L3 exactly, then commit and push.
+- Healthy at the 4-minute check: GPU 100 %, 2.45 GB, no errors. If it died, the log shows why; rerunning the
+  launcher resumes from the finished runs.
+
 ## 1. Where the science stands
 Everything is presented as improvements to **COVER** (the Round-1 method).
 
