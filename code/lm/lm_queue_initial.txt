@@ -1,0 +1,80 @@
+lm3 X 80 lm2t
+lm3 X 81 lm2t
+lm3 X 82 lm2t
+lm3 X 83 lm2t
+lm3 X 84 lm2t
+lm3 X 85 lm2t
+lm3 X 86 lm2t
+lm3 X 87 lm2t
+lm3 X 88 lm2t
+lm3 X 89 lm2t
+lm3 X 90 lm2t
+lm3 X 91 lm2t
+lm3 X 92 lm2t
+lm3 X 93 lm2t
+lm3 X 94 lm2t
+lm3 X 95 lm2t
+lm3 X 96 lm2t
+lm3 X 97 lm2t
+lm3 X 98 lm2t
+lm3 X 99 lm2t
+lm5 X 80 lm2t --sketch reach
+lm5 X 81 lm2t --sketch reach
+lm5 X 82 lm2t --sketch reach
+lm5 X 83 lm2t --sketch reach
+lm5 X 84 lm2t --sketch reach
+lm5 X 85 lm2t --sketch reach
+lm5 X 86 lm2t --sketch reach
+lm5 X 87 lm2t --sketch reach
+lm5 X 88 lm2t --sketch reach
+lm5 X 89 lm2t --sketch reach
+lm5 X 90 lm2t --sketch reach
+lm5 X 91 lm2t --sketch reach
+lm5 X 92 lm2t --sketch reach
+lm5 X 93 lm2t --sketch reach
+lm5 X 94 lm2t --sketch reach
+lm5 X 95 lm2t --sketch reach
+lm5 X 96 lm2t --sketch reach
+lm5 X 97 lm2t --sketch reach
+lm5 X 98 lm2t --sketch reach
+lm5 X 99 lm2t --sketch reach
+lm4 H 80 lm2t
+lm4 H 81 lm2t
+lm4 H 82 lm2t
+lm4 H 83 lm2t
+lm4 H 84 lm2t
+lm4 H 85 lm2t
+lm4 H 86 lm2t
+lm4 H 87 lm2t
+lm4 H 88 lm2t
+lm4 H 89 lm2t
+lm4 H 90 lm2t
+lm4 H 91 lm2t
+lm4 H 92 lm2t
+lm4 H 93 lm2t
+lm4 H 94 lm2t
+lm4 H 95 lm2t
+lm4 H 96 lm2t
+lm4 H 97 lm2t
+lm4 H 98 lm2t
+lm4 H 99 lm2t
+lm4 S1 80 lm2t
+lm4 S1 81 lm2t
+lm4 S1 82 lm2t
+lm4 S1 83 lm2t
+lm4 S1 84 lm2t
+lm4 S1 85 lm2t
+lm4 S1 86 lm2t
+lm4 S1 87 lm2t
+lm4 S1 88 lm2t
+lm4 S1 89 lm2t
+lm4 S1 90 lm2t
+lm4 S1 91 lm2t
+lm4 S1 92 lm2t
+lm4 S1 93 lm2t
+lm4 S1 94 lm2t
+lm4 S1 95 lm2t
+lm4 S1 96 lm2t
+lm4 S1 97 lm2t
+lm4 S1 98 lm2t
+lm4 S1 99 lm2t

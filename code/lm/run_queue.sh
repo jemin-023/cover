@@ -6,7 +6,7 @@
 cd ~/iitb
 export FEDLORA_AMP=bf16 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 Q=lm_queue.txt; M=lm_queue_done; LOG=code/results/lm/queue_d1.log; mkdir -p $M
-while pgrep -f "[f]edlora.py run" > /dev/null; do sleep 60; done     # let a running job finish first
+while pgrep -f "[r]un_lm3.sh" > /dev/null || pgrep -f "[f]edlora.py run" > /dev/null; do sleep 60; done   # wait for LM3 launcher + any job
 while true; do
   job=""
   while read -r tag world seed tune extra; do
