@@ -1,5 +1,44 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-22 (part 3) — drift-aware (Kalman) offset memory, Lean rule
+
+Note: `02_math/09_drift_aware_memory.md`. Lean: `lean/Audit/DriftMemory.lean`. Code: `code/kill/dfc_smallnet.py`,
+arms `-k<r>` (fixed drift q = r·s²) and `-ka[<rho>]` (q = κ̂·M_t, κ̂ estimated online). Dev seeds 0–4 only
+(exploratory, not preregistered).
+
+- **WORKED (theory, Lean-verified):** local-level Kalman memory for the offsets.
+  - Steady-state gain K*²/(1−K*) = q/R.
+  - The gain floor g underestimates the predicted variance by (2−g)/(1−g), a factor of 3 at g = .5.
+  - Absent clients age continuously: λ = τ̂²/(τ̂² + V + Σq).
+  - The constant-gain error is X(g) − K*R = R(g−K*)²/((1−K*)g(2−g)).
+  - The τ̂² identity (unbiased only with the pre-prediction V).
+  - Status: 29 Lean theorems, standard axioms only. The steady state, K1a and K5 were also checked by Monte Carlo.
+- **New rule (`agent.md`, imported by `CLAUDE.md`, linked as `AGENTS.md`):** every new derivation must be verified
+  in Lean before it is called proved.
+- **DIDN'T (bug), dev v1 (`dev_kalman.txt`):** the first version used the predicted variance P = V + q in τ̂².
+  - Effect: τ̂² was biased low by exactly q and often driven to 0. Prop-W weights then fell back to precision weights.
+  - Results: −W-k0.5 S2 +.072, O +.064, L +.087; −ka unstable.
+  - Fixed: τ̂² now uses V, λ uses P. κ̂'s forgetting factor raised from .95 to .99 (it was jumping 153 → 0).
+- **MIXED, dev v2 (`dev_kalman2.txt`; Δ xent vs COVER plain, seeds better /5):**
+  - EBDFC-k0.5 (π weights), plain: S2 −.035 (5), REV −.046 (5), S1 −.001 (3), O −.030 (5), L −.003 (3).
+    Never worse than COVER, including IID.
+  - **EBDFC-k0.5 + PP2: S2 −.054, REV −.099, S1 −.022, O −.043, L −.039 (4–5/5 each), with no blow-ups.** The
+    DFC+PP2 heavy tail (REV +1.19 for −W-g0.5-a10+PP2) is gone. Against COVER+PP2 the gain is small, −.01 to −.02
+    (L tied).
+  - Bias-aware weights still clash with the Kalman memory: −W-k0.5 REV +.059, L +.087.
+  - −ka (online κ̂) fails: divergences, O +2.5. Likely cause: aligned (momentum) steps make the drift increments
+    correlated, which biases κ̂ upward (caveat in 09 §4). Shelved.
+  - The −k0.5 gain is .538, not .5, because R = .8 s² (Lean `k05_gain_gt_half`). The −k0.4 dev sweep is running.
+- **Reproducibility problem:** the committed `dfc_smallnet.py` does not regenerate `conf_sn80.json` /
+  `dev_s2_s1.json` / `dev_age_L_REV.json`.
+  - Example: COVER S2 seed 80 gives 1.8344 now vs 1.8368 stored, and the tuning optimum differs.
+  - The current code is deterministic across processes, BLAS threads and run order, and today's edit leaves the old
+    arms bit-identical.
+  - So the stored files came from an earlier code state. Before new preregistered claims, rerun the old arms on the
+    current code.
+- **Next:** M0 check of the Kalman memory (24 worlds of `swarm/robust/`). The risk is that a fixed q/s² forgets in M0,
+  where the 1/n memory won. Then the q grid, and the preregistered retest on seeds 120–139.
+
 ## Session 2026-11-22 (part 2) — computation pass: robustness, small nets, GPT-2 curvature, reproducibility
 
 - **WORKED (reproducibility, audit C03/B02):** re-ran `swarm/conductor2/check_tilt.py`, `check_tilt2.py`, `t0–t2`;

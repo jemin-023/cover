@@ -25,7 +25,9 @@ import numpy as np  # noqa: E402
 import smallnet as sm  # noqa: E402
 import harness as h  # noqa: E402
 
-ARMS = ["FedNova", "COVER", "EBDFC", "EBDFC-W"]   # variants: EBDFC[-W][-g<gmin>], e.g. EBDFC-g0.5
+ARMS = ["FedNova", "COVER", "EBDFC", "EBDFC-W"]   # variants: EBDFC[-W][-g<gmin>][-a<age>][-k<r>|-ka[<rho>]]
+# -k<r>: drift-aware Kalman memory with fixed drift q = r*s2 per round; -ka: q = kappa_l * M_t (M_t = mean-square
+# server movement of round t), kappa_l estimated online from consecutive reports (02_math/09_drift_aware_memory.md)
 DEPLOYS = ("plain", "PP2")
 GRID = h.MOM_GRID
 GMIN, RH = 0.05, 10.0
@@ -77,6 +79,12 @@ def run(world, arm, seed, hp, T=200, lr0=0.15, decay=60.0, eval_every=5):
     baw = arm.startswith("EBDFC-W")
     gmin = float(arm.split("-g")[1].split("-")[0]) if "-g" in arm else GMIN
     age = int(arm.split("-a")[1]) if "-a" in arm else None      # drop offsets of clients absent > age rounds
+    kal = arm.split("-k")[1].split("-")[0] if "-k" in arm else None  # drift-aware (Kalman) memory, 02_math/09
+    kada = kal is not None and kal.startswith("a")               # -ka: q_l,t = kappa_l * M_t, kappa_l online
+    kr = None if (kal is None or kada) else float(kal)          # -k<r>: q_l = r * s2_l per round (fixed)
+    KRHO = float(kal[1:]) if (kada and len(kal) > 1) else 0.99   # -ka<rho>: EWMA factor of the kappa estimate
+    kap_num = np.zeros(L); kap_den = np.zeros(L); kap = np.zeros(L); s2last = np.zeros(L)
+    e_prev = [[None] * L for _ in range(K)]; r_prev = np.zeros((K, L)); m_prev = np.zeros((K, L)); Mcum = 0.0
     last = np.full((K, L), -10 ** 9)
     dh = [[np.zeros_like(S[l]) for l in range(L)] for _ in range(K)]
     nn = np.zeros((K, L)); Vv = np.full((K, L), 1e6); lam = np.zeros((K, L)); tau2 = np.zeros(L)
@@ -90,6 +98,7 @@ def run(world, arm, seed, hp, T=200, lr0=0.15, decay=60.0, eval_every=5):
             cbar = [sum(pi[j] * lae[j, l] * dh[j][l] for j in range(K)) for l in range(L)]
             corr = [[-(lae[k, l] * dh[k][l] - cbar[l]) for l in range(L)] for k in range(K)]
         reps, zs, s2s, steps_k = {}, {}, {}, {}
+        kobs, S_old = {}, [x.copy() for x in S]
         for k in range(K):
             if not present[t, k]:
                 continue
@@ -124,7 +133,9 @@ def run(world, arm, seed, hp, T=200, lr0=0.15, decay=60.0, eval_every=5):
             else:
                 buf[l] = mom * buf[l] + delta
                 S[l] = S[l] + slr * buf[l]
-            if dfc:                                                # offset memory, after the step (as in osim)
+            if dfc and kal is not None:                            # Kalman memory: update after the full step
+                kobs[l] = (ks, {k: zs[k][l] for k in ks}, np.mean([s2s[k][l] for k in ks]))
+            if dfc and kal is None:                                # offset memory, after the step (as in osim)
                 s2l = np.mean([s2s[k][l] for k in ks])
                 pr = np.array([pi[k] for k in ks])
                 chat = sum(p * (zs[k][l] - dh[k][l]) for p, k in zip(pr, ks)) / pr.sum()
@@ -147,6 +158,51 @@ def run(world, arm, seed, hp, T=200, lr0=0.15, decay=60.0, eval_every=5):
                     DIAG.append(dict(t=t, l=l, tau2=tau2[l], s2=s2l, lam=lam[:, l].copy(), V=Vv[:, l].copy(),
                                      w=dict(zip(ks, np.round(w / w.sum(), 3))), gnorm=float(np.sqrt(np.mean(g ** 2))),
                                      dhn=[float(np.sqrt(np.mean(dh[k][l] ** 2))) for k in range(K)]))
+        if dfc and kal is not None:
+            Mt = sum(float(((S[l] - S_old[l]) ** 2).sum()) for l in range(L)) / sum(x.size for x in S)
+            for l in range(L):
+                if l in kobs:
+                    ks, zl, s2l = kobs[l]
+                    s2last[l] = s2l
+                    pr = np.array([pi[k] for k in ks]); pn = pr / pr.sum()
+                    chat = sum(p * (zl[k] - dh[k][l]) for p, k in zip(pn, ks))
+                    sp2 = float((pn ** 2).sum())
+                    for p, k in zip(pn, ks):
+                        e = zl[k] - chat
+                        Robs = s2l * (1 - 2 * p + sp2)              # noise variance of z_k - chat
+                        if kada and e_prev[k][l] is not None:       # consecutive-report difference -> kappa
+                            kap_num[l] = KRHO * kap_num[l] + float(np.mean((e - e_prev[k][l]) ** 2)) \
+                                - (Robs + r_prev[k, l])
+                            kap_den[l] = KRHO * kap_den[l] + (Mcum - m_prev[k, l])
+                            kap[l] = max(kap_num[l] / kap_den[l], 0.0) if kap_den[l] > 0 else 0.0
+                        if kada:
+                            e_prev[k][l], r_prev[k, l], m_prev[k, l] = e.copy(), Robs, Mcum
+                        nn[k, l] += 1
+                        last[k, l] = t
+                        if nn[k, l] == 1:                           # flat prior: first report taken as is
+                            gain, Vpost = 1.0, Robs
+                        else:                                       # Vv holds the predicted variance P^-
+                            gain = Vv[k, l] / (Vv[k, l] + Robs); Vpost = (1 - gain) * Vv[k, l]
+                        dh[k][l] = dh[k][l] + gain * (e - dh[k][l])
+                        Vv[k, l] = Vpost
+                seen = [k for k in range(K) if nn[k, l] > 0]
+                if not seen:
+                    continue
+                q = kap[l] * Mt if kada else kr * s2last[l]
+                # tau2 = spread of the offsets at theta_t: use the error variance w.r.t. delta_t (before prediction)
+                pk = np.array([pi[k] for k in seen]); pk = pk / pk.sum()
+                dbar = sum(p * dh[k][l] for p, k in zip(pk, seen))
+                Q = float(sum(p * np.mean((dh[k][l] - dbar) ** 2) for p, k in zip(pk, seen)))
+                Vt = float(sum(p * (1 - p) * min(Vv[k, l], 1e3) for p, k in zip(pk, seen)))
+                dd = 1 - float((pk ** 2).sum())
+                tau2[l] = max((Q - Vt) / dd, 0.0) if dd > 1e-9 else 0.0
+                for k in seen:                                      # predict to theta_{t+1}: absent clients age
+                    Vv[k, l] += q
+                    lam[k, l] = tau2[l] / (tau2[l] + Vv[k, l])      # shrinkage at the point of use
+                if DIAG is not None:
+                    DIAG.append(dict(t=t, l=l, tau2=tau2[l], q=q, kap=kap[l], Mt=Mt, lam=lam[:, l].copy(),
+                                     V=Vv[:, l].copy(), dhn=[float(np.sqrt(np.mean(dh[k][l] ** 2))) for k in range(K)]))
+            Mcum += Mt
         es = lr0 / (1 + (t + 1) / decay) * (t + 2) ** 2              # PP2 weight of S_{t+1}
         num = [num[l] + es * S[l] for l in range(L)]; den += es
         if t % eval_every == eval_every - 1:

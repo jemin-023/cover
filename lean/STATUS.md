@@ -1,7 +1,7 @@
 # Lean 4 formalisation — status and faithfulness record
 
 Toolchain: Lean 4.36.0, Mathlib `v4.36.0` (commit fc4f59e5…), project `lean/` (`lake build Audit`).
-`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 main theorems (helpers are used transitively): **every one uses only `propext`,
+`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 + 29 (DriftMemory) main theorems (helpers are used transitively): **every one uses only `propext`,
 `Classical.choice`, `Quot.sound`**. No `sorry`, `admit`, `axiom`, `native_decide` anywhere (`grep` in `lean/Audit/`).
 Memory-guarded builds only (`lean/chk.sh` wraps `tools/memguard.sh`). Final unfiltered `lake build Audit`: exit 0, 3526 jobs.
 
@@ -76,6 +76,17 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | A16, A17, A18, A21, A22, R4 ω-numbers | `example`s in `Fixes1` (A16 via closed forms of S, Q) | exact rationals |
 | C01 κ_p = 2(p+1)/(2p+1) (continuum double integral) | `Fixes3.kappa_p` (p ≥ 1), `kappa_0` (p = 0: value 2) + std-shortcut example | integer p (the table's p = 0, 2, 4, 8) |
 | B03 step normalisation exact to first order only | `Fixes2.phiP_first_order` (φ_a = 1 − ((a−1)/2)x + O(x²)) | — |
+| 09 K1 steady state: `P*=(q+√(q²+4qR))/2`, `P²−qP−qR=0`, Riccati fixed point; uniqueness of the positive root | `DriftMemory.ss_quadratic`, `ss_unique` | q, R > 0 (q = 0 is M0, excluded) |
+| 09 K1 steady state: `K*=(−r+√(r²+4r))/2`, `K*²/(1−K*)=r`, `V*=K*R`, `P*=K*R/(1−K*)`, `0<K*<1` | `DriftMemory.ss_gain` | q, R > 0; r = q/R |
+| 09 K1a: `V_run = gR/(2−g)` (unique fixed point of `V←(1−g)²V+g²R`); `P*/V_run=(2−g)/(1−g)`; `P*=gR/(1−g)` is the Riccati steady state for `q=g²R/(1−g)` with gain g; 3 at g=1/2, 39/19≈2 at g=1/20 | `DriftMemory.gainfloor_V`, `gainfloor_ratio`, `gainfloor_Pstar` (+ `example`s) | 0<g<1, R>0 |
+| 09 §0/§6 "`-k0.5` has the same steady-state gain as `-g0.5`" | `DriftMemory.k05_gain_gt_half` (R=0.8s², q=0.5s² ⇒ r=5/8 ⇒ K*>1/2) | **doc correction**: gain is ≈0.538, not 0.5, unless R = s² |
+| 09 K5: `X(g)=((1−g)²q+g²R)/(g(2−g))` unique fixed point of `X=(1−g)²(X+q)+g²R`; `X(g)−K R = R(g−K)²/((1−K)g(2−g)) ≥ 0`, `X(K)=KR`, equality iff g=K (for `q=K²R/(1−K)`); minimiser is `K*(q/R)` of K1 | `DriftMemory.constgain_X`, `constgain_opt`, `constgain_min_at_Kstar` | 0<g<2 (doc: a gain), R>0, 0<K<1 |
+| 09 K2: `λ(m)=τ²/(τ²+V+mq)` antitone, `λ(m)≤τ²/(mq)`, `λ→0`, `λ(m)=λ(0)/2 ⇔ mq=τ²+V`; non-constant q: antitone in m for q_r ≥ 0 | `DriftMemory.ageing_antitone`, `ageing_antitone_nat`, `ageing_bound`, `ageing_tendsto`, `ageing_half`, `ageing_antitone_seq` | τ²>0, V≥0, q>0 (antitone: q≥0); m real ≥ 0 (or ℕ) |
+| 09 K3 core: `E‖Au‖²=tr(A E[uu^T]A^T)`, `E[uu^T]=cI ⇒ c‖A‖_F²`; `E‖w‖²/D_l = κM`, `κ=‖A‖_F²/D_l`, `M=‖Δθ‖²/D` | `DriftMemory.iso_trace`, `second_moment_trace` (finite law), `drift_variance_K3` | D, D_l > 0; isotropy `E[uu^T]=I/D` is the doc's own assumption. Mean-value theorem in integral form and C² not formalised |
+| 09 K4 core: pooled ratio `Σw·num/Σw·den = κ` when `num_i=κ den_i`; truncation `max(0,·)`; `Σ κM_r = κΣM_r` | `DriftMemory.pooled_ratio`, `pooled_ratio_trunc`, `drift_sum` | `Σ w·den > 0`; κ ≥ 0 for truncation. The moment identity `E d² = κΣM+R+R'` itself (independence, gauge term neglected) is NOT formalised |
+| 09 K1 step 5: `E Q=(1−Σp²)τ²+Σp(1−p)V`; pooled `τ̂²` unbiased before truncation | `DriftMemory.spread_expand`, `tau_moment_law` (finite law, common mean), `tau_moment_diag`, `tau_unbiased`, `one_sub_sq_pos` | Σp=1; `1−Σp²≠0` (iff ≥2 reporters); independence encoded as diagonal second-moment matrix `C=diag(τ²+V)` |
+| 09 K1 step 5 erratum (P in τ̂² biases it low by "about q") | `DriftMemory.tau_bias_eq_q` | Σp=1, `1−Σp²≠0`; the bias is **exactly q** when q is common to all clients |
+| 09 §1 `R_k = s²(1−2p_k+Σp²)`; 5 equal clients ⇒ 0.8 s² | `DriftMemory.obs_noise` (+ `example`) | Σp=1; independence = diagonal covariance `s²I` |
 
 Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
 
