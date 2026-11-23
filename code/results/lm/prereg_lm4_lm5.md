@@ -52,3 +52,13 @@ transformers 5.20.2 / peft 0.21.2 on Kaggle (torch is Kaggle's stock build).
 - If the per-machine Δ disagree in sign, or the Kaggle fp16 pairs alone move the pooled N1 verdict, the report says so
   and the pooled verdict is flagged as machine-dependent.
 - Retries: a job that fails or stalls is retried with FEDLORA_COMPILE=0 (as on d1); the log records every attempt.
+
+## ADDENDUM 2 (2026-11-23 21:05 IST, written BEFORE seeds 90-99 of LM4-H were run anywhere): Kaggle seeds moved to the laptop
+
+The Kaggle kernel `jeminm/iitb-lm4-h-k` (LM4-H seeds 90-99, fp16) stayed in Kaggle's queue ("QUEUED", no GPU assigned) for
+about 4.5 hours after its push at 12:36 UTC, and produced no run. It is cancelled and none of its output will be used.
+LM4-H seeds 90-99 are run on the **laptop (RTX 4050, bf16)** instead, queued after the laptop's seeds 85-89, with the same
+launcher (`code/lm/run_queue_laptop.sh`), `--tune_tag lm2t`, and per-seed pairs on one machine.
+
+Revised LM4-H assignment: 80-84 d1 (bf16), 85-99 laptop (bf16). LM4-S1 and LM5 are unchanged. Nothing runs in fp16 now, so
+the fp16 deviation of Addendum 1 no longer applies. Decision rules (N1) and the per-machine reporting are unchanged.
