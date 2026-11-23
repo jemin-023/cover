@@ -1,32 +1,24 @@
 # HANDOFF — start here (written 2026-11-23, end of session; overwrite at the end of each session)
 
 The binding rules are in `agent.md`: every derivation is Lean-verified before it is called proved; memguard; WORKLOG;
-fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first) and the long-range work list is
-`NEXT_STEPS.md`. Deadline: venue / hackathon 2026-12-15.
+fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
+the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
-## 0. RUNNING OVERNIGHT (started 2026-11-23 02:17 IST): LM3 on d1, the first official large-scale GPT-2 run
-- **What:** preregistered `code/results/lm/prereg_lm3.md` (commit 863f4ea, pushed before the run): COVER-clip vs
-  FedNova-clip, GPT-2 small, world X, seeds 80–99, LM2 tuned hp (`--tune_tag lm2t`), bf16 on d1's A400.
-  - Expected ~3 runs/h, so ~19–20 seed pairs in the 12.5 h cap.
-- **Launcher:** `code/lm/run_lm3.sh` in tmux session `lm3` on d1. It runs seed by seed, is resumable, retries with
-  FEDLORA_COMPILE=0 on failure, and stops at the cap.
-- **Outputs (local on d1):** `~/iitb/code/results/lm/lm3_wd0.jsonl` (one JSON line per run) and the log
-  `~/iitb/code/results/lm/lm3_d1.log`.
-- **Next session:**
-  1. `ssh d1 'tmux ls; tail ~/iitb/code/results/lm/lm3_d1.log'`.
-  2. Copy back with `ssh d1 'cd ~/iitb && tar czf - code/results/lm/lm3_*' | tar xzf -`.
-  3. Write the analysis script that applies L1–L3 exactly, then commit and push.
-- **Standing queue (runs until interrupted):** tmux `lmq` runs `code/lm/run_queue.sh`.
-  - It waits for the LM3 launcher, then works through `~/iitb/lm_queue.txt`: LM3 X → LM5 X reach sketch → LM4 H →
-    LM4 S1, seeds 80–99 each, 80 lines (~2.5–3 days at ~20 min/run).
-  - Preregistrations are `prereg_lm3.md` and `prereg_lm4_lm5.md`, both committed before running.
-  - Markers in `~/iitb/lm_queue_done/` (`.ok` / `.failed`); log `code/results/lm/queue_d1.log`.
-  - **To add jobs, append lines** `<tag> <world> <seed> <tune_tag> [extra args]` (preregister first if
-    confirmatory). When the queue is empty, the launcher re-checks every 5 min.
-  - **The GPU is shared:** pause it (`tmux kill-session -t lmq` after the current job, or let it finish) before
-    using d1's A400 for engine development, then restart it with `tmux new -d -s lmq "bash code/lm/run_queue.sh"`.
-- Healthy at the 4-minute check: GPU 100 %, 2.45 GB, no errors. If it died, the log shows why; rerunning the
-  launcher resumes from the finished runs.
+## 0. GPT-2 LM3 / LM4 / LM5 are FINISHED (2026-11-23); nothing is running anywhere
+Final numbers and the per-machine breakdown: `code/results/lm/lm345_analysis.txt` (script `code/lm/analyze_lm345.py`,
+run with `.venv-lm/bin/python` on the laptop). Preregistrations: `prereg_lm3.md`, `prereg_lm4_lm5.md` (+ Addenda 1 and 2:
+the three-machine split, then Kaggle's seeds moved to the laptop). 80 seed pairs = 160 runs, 0 failures.
+- **LM3 (X, d1): L1, L2, L3 all PASS.** Delta -0.145 nats, 19/20 pairs, p 1.9e-6; weak clients -0.387, 20/20.
+- **LM5 (X, reach sketch, d1): P1, P2 PASS.** Delta -0.151, 20/20, p 9.5e-7.
+- **LM4 (no-regret): N1 FAILS in H (+0.0255, 0/20) and S1 (+0.0241, 0/20)**, consistent across machines; it reproduces LM2.
+  Claim to make: COVER-clip wins by ~0.15 when devices differ (X) and costs ~0.025 when they do not (H, S1).
+- **Not tested by any of this:** the theorems themselves (see `TODOS.md` item 2). Present the coverage mechanism as empirical.
+- Untested draft, never run: `code/lm/fedlora_fast.py` + `code/lm/test_fast_equiv.py` (batched engine; acceptance bars are in
+  the test header). Step 1 of `TODOS.md` item 1 continues from there.
+- Machines: laptop `.venv-lm` is now a clone of d1's pip freeze (RTX 4050 does an arm in ~215-250 s, ~2x d1's A400);
+  laptop queue `code/lm/run_queue_laptop.sh` (tmux `lmL`, done); d1 queue closed. Kaggle CLI works
+  (`uv tool install --with six kaggle`) but its GPU queue stalled for 4.5 h today; dataset `jeminm/iitb-lm-code` holds the
+  frozen `fedlora.py`, data and `lm2t_*`; the kernel template is `code/lm/kaggle_lm4/` (the kernel itself was deleted).
 
 ## 1. Where the science stands
 Everything is presented as improvements to **COVER** (the Round-1 method).
@@ -91,7 +83,7 @@ Everything is presented as improvements to **COVER** (the Round-1 method).
   - 7300: used confirmation
   - 7400: **used** (COVER+DQ)
   - 7500: reserved for the swarm/robust rerun with the final memory rule
-- **GPT-2:** 60–79 used (LM1/LM2), 100–101 tuning, **80–99 in use by LM3** (overnight). Next confirmatory set: 110+ (skip 100–101).
+- **GPT-2:** 60–79 used (LM1/LM2), 100–101 tuning, **80–99 USED (LM3, LM4, LM5)**. Next confirmatory set: 110+ (skip 100–101).
 
 ## 4. Next steps, in priority order
 1. **Build the model-agnostic PyTorch LLM engine** (phase 2; decided: worth it).

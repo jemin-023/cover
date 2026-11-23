@@ -1,0 +1,31 @@
+====================================================================================================
+LM3  X, COVER-clip vs FedNova-clip, seeds 80-99  (prereg_lm3.md)
+  F_pi: n=20 mean -0.1449 median -0.1719 better 19/20 boot95 [-0.1666,-0.1162]
+  L1 (mean<0, >=70% better, one-sided Wilcoxon p<.05): mean -0.1449, better 95%, p 1.91e-06  -> PASS
+  L2 weak-client CE: n=20 mean -0.3874 median -0.4327 better 20/20 boot95 [-0.4256,-0.3381]  one-sided p 9.54e-07 -> PASS
+  L3 COVER-clip non-finite runs 0/20 [] -> PASS   (stricter LM2 definition, any eval above pretrained: 2 [89, 91])
+  LM3 overall: ALL PASS  [L1 True, L2 True, L3 True]
+    d1      seeds 80-99 n=20 mean -0.1449 median -0.1719 better 19/20 boot95 [-0.1666,-0.1162]
+  (no rule) worst-client CE Delta: n=20 mean +0.0043 median -0.0031 better 11/20 boot95 [-0.0137,+0.0276]
+  (no rule) run time per arm: mean 486s
+====================================================================================================
+LM5  X, reach sketch, COVER-clip vs FedNova-clip, seeds 80-99  (prereg_lm4_lm5.md)
+  F_pi: n=20 mean -0.1508 median -0.1604 better 20/20 boot95 [-0.1632,-0.1352]
+  P1: mean -0.1508, better 100%, one-sided Wilcoxon p 9.54e-07 -> PASS
+  P2 COVER-clip blow-ups (non-finite) 0/20 [] -> PASS   (stricter definition: 0 [])
+    d1      seeds 80-99 n=20 mean -0.1508 median -0.1604 better 20/20 boot95 [-0.1632,-0.1352]
+====================================================================================================
+LM4  no-regret test, sketch all, COVER-clip vs FedNova-clip, seeds 80-99  (N1: mean Delta <= +0.005)
+  world H: pooled n=20 mean +0.0255 median +0.0132 better 0/20 boot95 [+0.0154,+0.0381]
+    N1 (pooled): mean +0.0255 vs bound +0.005 -> FAIL;  two-sided Wilcoxon p 1.91e-06
+    d1      seeds 80-84 n=5 mean +0.0236 median +0.0147 better 0/5 boot95 [+0.0111,+0.0360]
+    laptop  seeds 85-99 n=15 mean +0.0262 median +0.0130 better 0/15 boot95 [+0.0130,+0.0423]
+    COVER-clip non-finite runs 0/20 []; stricter definition 0 []
+    (no rule) worst-client CE Delta: n=20 mean +0.0347 median +0.0234 better 0/20 boot95 [+0.0240,+0.0482]
+    (no rule) weak-client CE Delta: n=20 mean +0.0268 median +0.0129 better 1/20 boot95 [+0.0144,+0.0418]
+  world S1: pooled n=20 mean +0.0241 median +0.0167 better 0/20 boot95 [+0.0169,+0.0341]
+    N1 (pooled): mean +0.0241 vs bound +0.005 -> FAIL;  two-sided Wilcoxon p 1.91e-06
+    laptop  seeds 80-99 n=20 mean +0.0241 median +0.0167 better 0/20 boot95 [+0.0169,+0.0341]
+    COVER-clip non-finite runs 0/20 []; stricter definition 0 []
+    (no rule) worst-client CE Delta: n=20 mean +0.0252 median +0.0177 better 0/20 boot95 [+0.0174,+0.0361]
+    (no rule) weak-client CE Delta: n=20 mean +0.0235 median +0.0170 better 0/20 boot95 [+0.0166,+0.0334]

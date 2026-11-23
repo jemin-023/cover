@@ -1,0 +1,177 @@
+Mon Nov 23 06:08:19 PM IST 2026 START lm4_S1_80 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 5941.11it/s]
+W1123 18:08:38.834000 30598 torch/_inductor/utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+[w0] S1 COVER-clip seed 80 hp (1.0, 0.5): F_pi 2.7498  248s
+[w0] S1 FedNova-clip seed 80 hp (1.0, 0.5): F_pi 2.7362  214s
+Mon Nov 23 06:16:15 PM IST 2026 DONE lm4_S1_80
+Mon Nov 23 06:16:15 PM IST 2026 START lm4_S1_81 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14009.09it/s]
+[w0] S1 COVER-clip seed 81 hp (1.0, 0.5): F_pi 2.7469  205s
+[w0] S1 FedNova-clip seed 81 hp (1.0, 0.5): F_pi 2.7326  200s
+Mon Nov 23 06:23:07 PM IST 2026 DONE lm4_S1_81
+Mon Nov 23 06:23:07 PM IST 2026 START lm4_S1_82 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 15329.23it/s]
+[w0] S1 COVER-clip seed 82 hp (1.0, 0.5): F_pi 2.7678  209s
+[w0] S1 FedNova-clip seed 82 hp (1.0, 0.5): F_pi 2.7509  204s
+Mon Nov 23 06:30:08 PM IST 2026 DONE lm4_S1_82
+Mon Nov 23 06:30:08 PM IST 2026 START lm4_S1_83 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12656.37it/s]
+[w0] S1 COVER-clip seed 83 hp (1.0, 0.5): F_pi 2.7867  211s
+[w0] S1 FedNova-clip seed 83 hp (1.0, 0.5): F_pi 2.7608  205s
+Mon Nov 23 06:37:11 PM IST 2026 DONE lm4_S1_83
+Mon Nov 23 06:37:11 PM IST 2026 START lm4_S1_84 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 16314.67it/s]
+[w0] S1 COVER-clip seed 84 hp (1.0, 0.5): F_pi 2.7910  203s
+[w0] S1 FedNova-clip seed 84 hp (1.0, 0.5): F_pi 2.7583  197s
+Mon Nov 23 06:43:59 PM IST 2026 DONE lm4_S1_84
+Mon Nov 23 06:43:59 PM IST 2026 START lm4_S1_85 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 15540.29it/s]
+[w0] S1 COVER-clip seed 85 hp (1.0, 0.5): F_pi 2.7424  211s
+[w0] S1 FedNova-clip seed 85 hp (1.0, 0.5): F_pi 2.7341  205s
+Mon Nov 23 06:51:03 PM IST 2026 DONE lm4_S1_85
+Mon Nov 23 06:51:03 PM IST 2026 START lm4_S1_86 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14827.23it/s]
+[w0] S1 COVER-clip seed 86 hp (1.0, 0.5): F_pi 2.8539  208s
+[w0] S1 FedNova-clip seed 86 hp (1.0, 0.5): F_pi 2.7567  202s
+Mon Nov 23 06:58:03 PM IST 2026 DONE lm4_S1_86
+Mon Nov 23 06:58:03 PM IST 2026 START lm4_S1_87 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12982.75it/s]
+[w0] S1 COVER-clip seed 87 hp (1.0, 0.5): F_pi 2.7990  210s
+[w0] S1 FedNova-clip seed 87 hp (1.0, 0.5): F_pi 2.7814  204s
+Mon Nov 23 07:05:05 PM IST 2026 DONE lm4_S1_87
+Mon Nov 23 07:05:05 PM IST 2026 START lm4_S1_88 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12243.97it/s]
+[w0] S1 COVER-clip seed 88 hp (1.0, 0.5): F_pi 2.7799  210s
+[w0] S1 FedNova-clip seed 88 hp (1.0, 0.5): F_pi 2.7645  204s
+Mon Nov 23 07:12:06 PM IST 2026 DONE lm4_S1_88
+Mon Nov 23 07:12:06 PM IST 2026 START lm4_S1_89 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13136.60it/s]
+[w0] S1 COVER-clip seed 89 hp (1.0, 0.5): F_pi 2.7771  207s
+[w0] S1 FedNova-clip seed 89 hp (1.0, 0.5): F_pi 2.7488  201s
+Mon Nov 23 07:19:02 PM IST 2026 DONE lm4_S1_89
+Mon Nov 23 07:19:02 PM IST 2026 START lm4_S1_90 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 15150.02it/s]
+[w0] S1 COVER-clip seed 90 hp (1.0, 0.5): F_pi 2.7570  212s
+[w0] S1 FedNova-clip seed 90 hp (1.0, 0.5): F_pi 2.7424  207s
+Mon Nov 23 07:26:09 PM IST 2026 DONE lm4_S1_90
+Mon Nov 23 07:26:09 PM IST 2026 START lm4_S1_91 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14734.67it/s]
+[w0] S1 COVER-clip seed 91 hp (1.0, 0.5): F_pi 2.7720  200s
+[w0] S1 FedNova-clip seed 91 hp (1.0, 0.5): F_pi 2.7167  195s
+Mon Nov 23 07:32:51 PM IST 2026 DONE lm4_S1_91
+Mon Nov 23 07:32:51 PM IST 2026 START lm4_S1_92 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 17487.59it/s]
+[w0] S1 COVER-clip seed 92 hp (1.0, 0.5): F_pi 2.7369  203s
+[w0] S1 FedNova-clip seed 92 hp (1.0, 0.5): F_pi 2.7221  198s
+Mon Nov 23 07:39:40 PM IST 2026 DONE lm4_S1_92
+Mon Nov 23 07:39:40 PM IST 2026 START lm4_S1_93 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 15742.87it/s]
+[w0] S1 COVER-clip seed 93 hp (1.0, 0.5): F_pi 2.7586  210s
+[w0] S1 FedNova-clip seed 93 hp (1.0, 0.5): F_pi 2.7441  204s
+Mon Nov 23 07:46:42 PM IST 2026 DONE lm4_S1_93
+Mon Nov 23 07:46:42 PM IST 2026 START lm4_S1_94 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11861.67it/s]
+[w0] S1 COVER-clip seed 94 hp (1.0, 0.5): F_pi 2.7674  210s
+[w0] S1 FedNova-clip seed 94 hp (1.0, 0.5): F_pi 2.7456  205s
+Mon Nov 23 07:53:48 PM IST 2026 DONE lm4_S1_94
+Mon Nov 23 07:53:48 PM IST 2026 START lm4_S1_95 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12692.60it/s]
+[w0] S1 COVER-clip seed 95 hp (1.0, 0.5): F_pi 2.7590  208s
+[w0] S1 FedNova-clip seed 95 hp (1.0, 0.5): F_pi 2.7241  202s
+Mon Nov 23 08:00:47 PM IST 2026 DONE lm4_S1_95
+Mon Nov 23 08:00:47 PM IST 2026 START lm4_S1_96 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13615.78it/s]
+[w0] S1 COVER-clip seed 96 hp (1.0, 0.5): F_pi 2.7715  204s
+[w0] S1 FedNova-clip seed 96 hp (1.0, 0.5): F_pi 2.7553  199s
+Mon Nov 23 08:07:38 PM IST 2026 DONE lm4_S1_96
+Mon Nov 23 08:07:38 PM IST 2026 START lm4_S1_97 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 16103.90it/s]
+[w0] S1 COVER-clip seed 97 hp (1.0, 0.5): F_pi 2.7605  209s
+[w0] S1 FedNova-clip seed 97 hp (1.0, 0.5): F_pi 2.7438  203s
+Mon Nov 23 08:14:37 PM IST 2026 DONE lm4_S1_97
+Mon Nov 23 08:14:37 PM IST 2026 START lm4_S1_98 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14520.29it/s]
+[w0] S1 COVER-clip seed 98 hp (1.0, 0.5): F_pi 2.7389  212s
+[w0] S1 FedNova-clip seed 98 hp (1.0, 0.5): F_pi 2.7221  207s
+Mon Nov 23 08:21:44 PM IST 2026 DONE lm4_S1_98
+Mon Nov 23 08:21:44 PM IST 2026 START lm4_S1_99 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12599.85it/s]
+[w0] S1 COVER-clip seed 99 hp (1.0, 0.5): F_pi 2.7417  211s
+[w0] S1 FedNova-clip seed 99 hp (1.0, 0.5): F_pi 2.7351  205s
+Mon Nov 23 08:28:48 PM IST 2026 DONE lm4_S1_99
+Mon Nov 23 08:28:48 PM IST 2026 START lm4_H_85 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14149.92it/s]
+[w0] H COVER-clip seed 85 hp (1.0, 0.5): F_pi 2.7756  212s
+[w0] H FedNova-clip seed 85 hp (1.0, 0.5): F_pi 2.7668  205s
+Mon Nov 23 08:35:52 PM IST 2026 DONE lm4_H_85
+Mon Nov 23 08:35:52 PM IST 2026 START lm4_H_86 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12849.19it/s]
+[w0] H COVER-clip seed 86 hp (1.0, 0.5): F_pi 2.7662  208s
+[w0] H FedNova-clip seed 86 hp (1.0, 0.5): F_pi 2.7537  203s
+Mon Nov 23 08:42:50 PM IST 2026 DONE lm4_H_86
+Mon Nov 23 08:42:50 PM IST 2026 START lm4_H_87 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14231.34it/s]
+[w0] H COVER-clip seed 87 hp (1.0, 0.5): F_pi 2.7657  210s
+[w0] H FedNova-clip seed 87 hp (1.0, 0.5): F_pi 2.7552  204s
+Mon Nov 23 08:49:53 PM IST 2026 DONE lm4_H_87
+Mon Nov 23 08:49:53 PM IST 2026 START lm4_H_88 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14962.33it/s]
+[w0] H COVER-clip seed 88 hp (1.0, 0.5): F_pi 2.7621  210s
+[w0] H FedNova-clip seed 88 hp (1.0, 0.5): F_pi 2.7486  204s
+Mon Nov 23 08:56:55 PM IST 2026 DONE lm4_H_88
+Mon Nov 23 08:56:55 PM IST 2026 START lm4_H_89 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11566.61it/s]
+[w0] H COVER-clip seed 89 hp (1.0, 0.5): F_pi 2.8282  207s
+[w0] H FedNova-clip seed 89 hp (1.0, 0.5): F_pi 2.7747  202s
+Mon Nov 23 09:03:52 PM IST 2026 DONE lm4_H_89
+Mon Nov 23 09:03:52 PM IST 2026 START lm4_H_90 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11653.03it/s]
+[w0] H COVER-clip seed 90 hp (1.0, 0.5): F_pi 2.7962  213s
+[w0] H FedNova-clip seed 90 hp (1.0, 0.5): F_pi 2.7691  207s
+Mon Nov 23 09:10:59 PM IST 2026 DONE lm4_H_90
+Mon Nov 23 09:10:59 PM IST 2026 START lm4_H_91 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14635.66it/s]
+[w0] H COVER-clip seed 91 hp (1.0, 0.5): F_pi 2.8646  200s
+[w0] H FedNova-clip seed 91 hp (1.0, 0.5): F_pi 2.7593  195s
+Mon Nov 23 09:17:41 PM IST 2026 DONE lm4_H_91
+Mon Nov 23 09:17:41 PM IST 2026 START lm4_H_92 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14528.45it/s]
+[w0] H COVER-clip seed 92 hp (1.0, 0.5): F_pi 2.7478  204s
+[w0] H FedNova-clip seed 92 hp (1.0, 0.5): F_pi 2.7354  198s
+Mon Nov 23 09:24:31 PM IST 2026 DONE lm4_H_92
+Mon Nov 23 09:24:31 PM IST 2026 START lm4_H_93 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13080.69it/s]
+[w0] H COVER-clip seed 93 hp (1.0, 0.5): F_pi 2.7627  210s
+[w0] H FedNova-clip seed 93 hp (1.0, 0.5): F_pi 2.7497  205s
+Mon Nov 23 09:31:34 PM IST 2026 DONE lm4_H_93
+Mon Nov 23 09:31:34 PM IST 2026 START lm4_H_94 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14843.90it/s]
+[w0] H COVER-clip seed 94 hp (1.0, 0.5): F_pi 2.7512  209s
+[w0] H FedNova-clip seed 94 hp (1.0, 0.5): F_pi 2.7355  203s
+Mon Nov 23 09:38:33 PM IST 2026 DONE lm4_H_94
+Mon Nov 23 09:38:33 PM IST 2026 START lm4_H_95 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 16267.22it/s]
+[w0] H COVER-clip seed 95 hp (1.0, 0.5): F_pi 2.8502  206s
+[w0] H FedNova-clip seed 95 hp (1.0, 0.5): F_pi 2.7695  201s
+Mon Nov 23 09:45:28 PM IST 2026 DONE lm4_H_95
+Mon Nov 23 09:45:28 PM IST 2026 START lm4_H_96 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 18526.74it/s]
+[w0] H COVER-clip seed 96 hp (1.0, 0.5): F_pi 2.7966  203s
+[w0] H FedNova-clip seed 96 hp (1.0, 0.5): F_pi 2.7773  197s
+Mon Nov 23 09:52:15 PM IST 2026 DONE lm4_H_96
+Mon Nov 23 09:52:15 PM IST 2026 START lm4_H_97 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14892.33it/s]
+[w0] H COVER-clip seed 97 hp (1.0, 0.5): F_pi 2.7564  207s
+[w0] H FedNova-clip seed 97 hp (1.0, 0.5): F_pi 2.7454  203s
+Mon Nov 23 09:59:13 PM IST 2026 DONE lm4_H_97
+Mon Nov 23 09:59:13 PM IST 2026 START lm4_H_98 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11873.47it/s]
+[w0] H COVER-clip seed 98 hp (1.0, 0.5): F_pi 2.7441  216s
+[w0] H FedNova-clip seed 98 hp (1.0, 0.5): F_pi 2.7405  210s
+Mon Nov 23 10:06:29 PM IST 2026 DONE lm4_H_98
+Mon Nov 23 10:06:29 PM IST 2026 START lm4_H_99 attempt 1 compile=1
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14134.78it/s]
+[w0] H COVER-clip seed 99 hp (1.0, 0.5): F_pi 2.7682  215s
+[w0] H FedNova-clip seed 99 hp (1.0, 0.5): F_pi 2.7628  209s
+Mon Nov 23 10:13:41 PM IST 2026 DONE lm4_H_99
+Mon Nov 23 10:13:41 PM IST 2026 QUEUE EMPTY

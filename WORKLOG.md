@@ -13,6 +13,24 @@
 - Laptop `.venv-lm` rebuilt as a clone of d1's `pip freeze` (torch 2.14.1+cu130). Kaggle CLI works with
   `~/.kaggle/access_token` (`uv tool install --with six kaggle`); the kernel is `code/lm/kaggle_lm4/`.
 - The `lm2t` tuning files are byte-identical on d1 and the laptop.
+- **Addendum 2 (21:05 IST, committed before use):** the Kaggle kernel sat QUEUED ~4.5 h with no GPU and was deleted; LM4-H
+  seeds 90-99 ran on the laptop instead (bf16). Final LM4-H: d1 80-84, laptop 85-99. No fp16 run exists.
+- **FINAL RESULTS (all 80 seed pairs = 160 runs finished, 0 failures; `code/results/lm/lm345_analysis.txt`,
+  `code/lm/analyze_lm345.py`; Delta = COVER-clip - FedNova-clip, F_pi, nats/token):**
+  - **LM3 (X, d1 bf16, 20 pairs): L1 PASS, L2 PASS, L3 PASS.** mean -0.1449 (boot95 [-0.167,-0.116]), 19/20 better,
+    Wilcoxon p 1.9e-6; weak-client CE -0.387, 20/20; 0 non-finite runs (2 COVER-clip runs, seeds 89 and 91, had an eval above
+    the pretrained loss at some point; not a blow-up under the LM3 rule). Worst-client CE +0.004 (no rule).
+  - **LM5 (X, reach sketch, d1 bf16, 20 pairs): P1 PASS, P2 PASS.** mean -0.1508 (boot95 [-0.163,-0.135]), 20/20, p 9.5e-7, 0 blow-ups.
+  - **LM4 no-regret (N1: mean Delta <= +0.005): FAIL in both worlds.** H (d1 5 + laptop 15): +0.0255 (boot95 [+0.015,+0.038]),
+    0/20 better; per machine d1 +0.0236, laptop +0.0262 (same sign). S1 (laptop 20): +0.0241 (boot95 [+0.017,+0.034]), 0/20.
+    Reproduces LM2 M4 (+0.024/+0.025). Per the prereg, no new claim is made from LM4: COVER-clip's regret when devices do not
+    differ is about 0.025 nats (worst-client +0.025 to +0.035).
+- Machine speeds: laptop RTX 4050 ~215-250 s per arm (H/S1) vs d1 A400 ~490 s. d1 queue (tmux `lmq`) closed at 21:55 after
+  45/45 jobs; laptop queue `lmL` finished 35/35.
+- **Not done / stopped by the user's request ("no todos today"):** an untested draft of the batched engine
+  (`code/lm/fedlora_fast.py`, `code/lm/test_fast_equiv.py`, acceptance bars fixed in the test header) exists but has NEVER
+  been run; nothing else was started. Theorem-level checks on GPT-2 are listed in `TODOS.md` item 2 (none of LM3-5 tests a
+  theorem; the separability premise of Thm 7.1s fails on GPT-2 and T1's formula is not validated there).
 
 ## Session 2026-11-23 (part 2) — LLM speed-up engine: measurement (checkpoint 1, no build yet)
 

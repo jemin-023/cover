@@ -23,3 +23,13 @@ lm4 H 86 lm2t
 lm4 H 87 lm2t
 lm4 H 88 lm2t
 lm4 H 89 lm2t
+lm4 H 90 lm2t
+lm4 H 91 lm2t
+lm4 H 92 lm2t
+lm4 H 93 lm2t
+lm4 H 94 lm2t
+lm4 H 95 lm2t
+lm4 H 96 lm2t
+lm4 H 97 lm2t
+lm4 H 98 lm2t
+lm4 H 99 lm2t
