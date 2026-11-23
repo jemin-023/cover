@@ -1,5 +1,19 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-23 (part 3) — GPT-2 campaign spread over d1 + laptop + Kaggle (protocol deviation, declared first)
+
+- **LM3 (X, COVER-clip vs FedNova-clip, seeds 80–99, d1 bf16) finished: 20/20 pairs** (`lm3_wd0.jsonl`, `lm3_d1.log`,
+  ~490 s per arm run). Analysis pending (script to be written, applies L1–L3 exactly).
+- **d1 queue died 2026-11-23 16:40 IST** after 12 LM5-X pairs (seeds 80–91): the d1 power key was pressed (journal:
+  "Power key pressed short"), a clean shutdown, not a fault. `lm5_wd0.jsonl` was intact (24 rows, no partial seed 92).
+  The user's `evaloop.py` on d1 died too (not restarted). Queue restarted 17:58 in tmux `lmq` (resumable).
+- **Deviation (ADDENDUM 1 in `prereg_lm4_lm5.md`, committed before any off-d1 job):** LM5 stays 100 % on d1;
+  LM4-H 80–84 d1, 85–89 laptop (bf16), 90–99 Kaggle 2×T4 (fp16, no compile); LM4-S1 80–99 laptop. Pairs never split
+  across machines; per-machine breakdown reported next to the pooled rule.
+- Laptop `.venv-lm` rebuilt as a clone of d1's `pip freeze` (torch 2.14.1+cu130). Kaggle CLI works with
+  `~/.kaggle/access_token` (`uv tool install --with six kaggle`); the kernel is `code/lm/kaggle_lm4/`.
+- The `lm2t` tuning files are byte-identical on d1 and the laptop.
+
 ## Session 2026-11-23 (part 2) — LLM speed-up engine: measurement (checkpoint 1, no build yet)
 
 - **Profile of `code/lm/fedlora.py` on d1's RTX A400 (bf16, COVER, X, seed 100, T = 10):** local steps 80 %

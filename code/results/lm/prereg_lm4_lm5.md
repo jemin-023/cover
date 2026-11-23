@@ -16,3 +16,39 @@ COVER-clip vs FedNova-clip. LM2 M4 failed here (+0.024/+0.025, 0/10).
 - **N1 (per world):** mean Δ ≤ +0.005 (the LM2 bar). Report the mean, the 95 % bootstrap CI and the two-sided
   Wilcoxon p.
 - If N1 fails, the paper reports COVER-clip's regret in H/S1 with this CI. No new claim is made from LM4.
+
+---
+
+## ADDENDUM 1 (2026-11-23, written BEFORE any non-d1 run): distribution over three machines — a declared deviation
+
+**Why.** The d1 queue died on 2026-11-23 16:40 IST (someone pressed the d1 power key; no fault) after 12 LM5 pairs. To
+finish the remaining pairs faster the user asked to use the laptop and Kaggle as well. The frozen setup above says
+"d1 A400, bf16", so every run off d1 is a **deviation from this preregistration**, listed here before it starts.
+Decision rules (P1, P2, N1) are unchanged. No seed is re-run or dropped.
+
+**Assignment (disjoint; one seed pair = both arms back to back on ONE machine; a pair is never split across machines):**
+
+| Job | Seeds | Machine | Precision | Result files |
+|---|---|---|---|---|
+| LM3 X | 80–99 | d1 (done, 20/20 pairs) | bf16 | `lm3_wd0.jsonl` |
+| LM5 X, sketch reach | 80–99 | **d1 only** (all 20 pairs; no deviation) | bf16 | `lm5_wd0.jsonl` |
+| LM4 H | 80–84 | d1 | bf16 | `lm4_wd0.jsonl` |
+| LM4 H | 85–89 | laptop RTX 4050 (6 GB) | bf16 | `lm4_wL0.jsonl` |
+| LM4 H | 90–99 | Kaggle 2×T4 (one worker per GPU) | **fp16**, fixed loss scale, no compile | `lm4_wk00.jsonl`, `lm4_wk10.jsonl` |
+| LM4 S1 | 80–99 | laptop RTX 4050 | bf16 | `lm4_wL0.jsonl` |
+
+**Frozen across machines (verified before launch):** `code/lm/fedlora.py` md5 e5e4be071253ae2d732dcbc2b375e8f0 (same
+file everywhere), the LM2-tuned server steps `--tune_tag lm2t` (the three `lm2t_*.jsonl` files are byte-identical on
+d1 and the laptop and are shipped to Kaggle in the dataset, so `pick` returns the same (eta_s, beta)),
+torch 2.14.1+cu130 / transformers 5.20.2 / peft 0.21.2 on the laptop (a clone of d1's `pip freeze`),
+transformers 5.20.2 / peft 0.21.2 on Kaggle (torch is Kaggle's stock build).
+
+**What differs and how it is handled.**
+- Hardware and precision differ per machine, so a paired Δ is only ever formed within one machine and precision
+  (Δ per seed = COVER-clip − FedNova-clip, both arms from the same machine).
+- The pooled N1 verdict uses all complete pairs from all machines (this is the registered rule on n = 20 per world).
+  The report ALSO prints, for each world, the per-machine mean Δ and n, and the d1-only verdict where d1 has n ≥ 10.
+  LM4-H pooled = d1 (5) + laptop (5) + Kaggle (10); LM4-S1 = laptop only (20, bf16).
+- If the per-machine Δ disagree in sign, or the Kaggle fp16 pairs alone move the pooled N1 verdict, the report says so
+  and the pooled verdict is flagged as machine-dependent.
+- Retries: a job that fails or stalls is retried with FEDLORA_COMPILE=0 (as on d1); the log records every attempt.
