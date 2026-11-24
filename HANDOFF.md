@@ -4,6 +4,16 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 00. UPDATE 2026-11-24 (read first)
+- **d1 is running a ~18-20 h unattended queue** (tmux `d1q`, `ssh d1 'tail ~/iitb/queue_d1_24h.log'`): A engine check (`lmf_check_wf0.jsonl`),
+  B LM6 T=120 X/H (`lm6_wd0.jsonl`), C exploratory separability. Rules: `code/results/lm/prereg_lm6.md`. Copy results back with
+  `ssh d1 'tar czf - -C ~/iitb code/results/lm/lm6_wd0.jsonl code/results/lm/lmf_check_wf0.jsonl code/results/lm/separability.*' | tar xzf -`.
+  Analysis scripts for Parts A and B are NOT written yet (write them applying the prereg rules exactly).
+- **Engine `fedlora_fast.py`: NOT verified.** fp32 test `test_fast_equiv.py` fails the preregistered CE bar on 2/4 (gradients and theta pass;
+  reference-vs-itself noise is 2-3x smaller); post-hoc statistical check = Part A. `run_fast.py` is its CLI. Logs `code/results/lm/fast_equiv/`.
+  The sketch SVD is not reproducible across calls, in `fedlora.py` too.
+- Still to do: T4 profile, port COVER+DC / k0.4 / DQ / PP2 into the engine, new prereg, campaign, tilt and floor checks (TODOS 1-2).
+
 ## 0. GPT-2 LM3 / LM4 / LM5 are FINISHED (2026-11-23); nothing is running anywhere
 Final numbers and the per-machine breakdown: `code/results/lm/lm345_analysis.txt` (script `code/lm/analyze_lm345.py`,
 run with `.venv-lm/bin/python` on the laptop). Preregistrations: `prereg_lm3.md`, `prereg_lm4_lm5.md` (+ Addenda 1 and 2:

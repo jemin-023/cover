@@ -18,6 +18,13 @@
 - **Side finding:** the sketch gauge is not reproducible, so "same seed" never gives identical A, in `fedlora.py` too. The
   paired comparison is unaffected (A is a draw from equally valid sketches) but exact per-seed replay is impossible.
 
+- **d1 24 h queue launched 2026-11-24 15:45 IST (tmux `d1q`, log `~/iitb/queue_d1_24h.log` on d1), preregistered in
+  `code/results/lm/prereg_lm6.md` (tag `prereg-lm6`, pushed before launch):** A engine statistical check (X, seeds 80-99, both
+  arms, T=40, `lmf_check_wf0.jsonl`, vs recorded LM3), B LM6 = frozen `fedlora.py` at T=120, X seeds 110-121 then H 110-117
+  (`lm6_wd0.jsonl`), C exploratory D2 separability on seeds 60-69. Expected ~18-20 h. Chosen because the new arms
+  (COVER+DC / k0.4 / DQ / PP2) do not exist in GPT-2 code yet; this is progress on the frozen method meanwhile.
+- `code/lm/run_fast.py` (engine CLI) written; first R=2 profile on the A400 was still running at launch time.
+
 ## Session 2026-11-23 (part 3) — GPT-2 campaign spread over d1 + laptop + Kaggle (protocol deviation, declared first)
 
 - **LM3 (X, COVER-clip vs FedNova-clip, seeds 80–99, d1 bf16) finished: 20/20 pairs** (`lm3_wd0.jsonl`, `lm3_d1.log`,
