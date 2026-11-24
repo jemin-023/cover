@@ -1,0 +1,20 @@
+[W1124 15:02:07.440523063 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 408944640 bytes (free: 4718592, total: 3943235584).
+ref COVER-clip 100: F_pi 3.322171  steps [80, 40, 10, 3, 1]
+ref COVER-clip 101: F_pi 3.136618  steps [80, 40, 20, 0, 3]
+ref FedNova-clip 100: F_pi 3.093144  steps [80, 40, 10, 4, 2]
+ref FedNova-clip 101: F_pi 3.107871  steps [80, 40, 20, 1, 4]
+saved code/results/lm/fast_equiv_v3/ref.npz
+eng COVER-clip 100: F_pi 3.322168  steps [80, 40, 10, 3, 1]
+eng COVER-clip 101: F_pi 3.136595  steps [80, 40, 20, 0, 3]
+eng FedNova-clip 100: F_pi 3.093144  steps [80, 40, 10, 4, 2]
+eng FedNova-clip 101: F_pi 3.107889  steps [80, 40, 20, 1, 4]
+saved code/results/lm/fast_equiv_v3/eng.npz
+G  run 0 low  0: rel err 4.86e-06  |g_ref| 1.469e+00  PASS
+G  run 0 low 10: rel err 3.27e-06  |g_ref| 2.487e-01  PASS
+G  run 1 low  0: rel err 6.13e-06  |g_ref| 2.165e+00  PASS
+G  run 1 low 10: rel err 4.24e-06  |g_ref| 2.631e-01  PASS
+S  COVER-clip   seed 100: steps equal True  theta rel err per round ['4.5e-05', '4.5e-05']  max|dCE| 1.21e-05  (start CE diff 1.2e-07)  PASS
+S  COVER-clip   seed 101: steps equal True  theta rel err per round ['2.0e-05', '3.4e-04']  max|dCE| 1.47e-04  (start CE diff 1.7e-07)  FAIL
+S  FedNova-clip seed 100: steps equal True  theta rel err per round ['6.3e-06', '8.1e-06']  max|dCE| 1.30e-06  (start CE diff 1.2e-07)  PASS
+S  FedNova-clip seed 101: steps equal True  theta rel err per round ['1.4e-05', '7.6e-04']  max|dCE| 1.28e-04  (start CE diff 1.7e-07)  FAIL
+SOME FAIL

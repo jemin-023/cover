@@ -1,5 +1,23 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-24 — batched GPT-2 engine `code/lm/fedlora_fast.py`: fp32 equivalence test (d1 A400)
+
+- **Tried:** the pre-registered engine-vs-reference test of `code/lm/test_fast_equiv.py` (acceptance bars fixed 2026-11-23).
+- **Runs 1-2 FAILED for test-setup reasons, not engine reasons:** B-gradient rel err ~1 and theta err 0.4-1.0. Cause: (a) `Engine()`
+  turned TF32 back on (start-CE diff 9e-4 instead of 1e-7); (b) the sketch SVD that gives A is not reproducible between calls
+  (two calls in one process, same inputs, gave different A: FedNova seed 100 matched to 5e-6, COVER seed 100 did not). Checked in
+  one process with an identical random A: engine vs `fedlora.Fed.grads` rel err 5e-6 in every block, at low = 0 and 10.
+  Fix (after seeing the failures, bars unchanged): `Engine(tf32=False)`, and `ref` records the A it used, `eng` loads it.
+- **Run 3 (same A): G 4/4 PASS (3-6e-6), steps identical 4/4, theta bar PASS 4/4 (worst 7.6e-4), CE bar FAIL 2/4** (seed 101,
+  1.47e-4 and 1.28e-4 vs 1e-4). **As preregistered: FAIL.**
+- **Control (reference vs itself, identical A):** not bitwise reproducible either (theta up to 3.2e-4, dCE up to 4.0e-5 on
+  seed 101 round 2; the error grows 10-60x in that round in the reference alone). Engine is 2-3x above this floor.
+- **Verdict:** engine is close, NOT verified. Post-hoc amendment (flagged in the test header): a paired statistical check
+  against recorded `fedlora.py` results over >= 10 seeds, production dtype, must pass before the engine is used for any
+  confirmatory run. Logs: `code/results/lm/fast_equiv/eq*.log.txt`.
+- **Side finding:** the sketch gauge is not reproducible, so "same seed" never gives identical A, in `fedlora.py` too. The
+  paired comparison is unaffected (A is a draw from equally valid sketches) but exact per-seed replay is impossible.
+
 ## Session 2026-11-23 (part 3) — GPT-2 campaign spread over d1 + laptop + Kaggle (protocol deviation, declared first)
 
 - **LM3 (X, COVER-clip vs FedNova-clip, seeds 80–99, d1 bf16) finished: 20/20 pairs** (`lm3_wd0.jsonl`, `lm3_d1.log`,

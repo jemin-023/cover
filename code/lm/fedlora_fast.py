@@ -37,10 +37,10 @@ SUPPORTED = ("FedNova", "COVER")
 
 
 class Engine:
-    def __init__(self, dtype=None, dev="cuda"):
+    def __init__(self, dtype=None, dev="cuda", tf32=True):
         from transformers import GPT2LMHeadModel
-        torch.backends.cuda.matmul.allow_tf32 = True          # same flags as fedlora.Fed (the test turns them off)
-        torch.backends.cudnn.allow_tf32 = True
+        torch.backends.cuda.matmul.allow_tf32 = tf32          # tf32=True = same flags as fedlora.Fed; the test passes False
+        torch.backends.cudnn.allow_tf32 = tf32
         self.dev = dev
         self.dt = dtype or FL.AMP_DTYPE
         self.scale = 1024.0 if self.dt == torch.float16 else 1.0
