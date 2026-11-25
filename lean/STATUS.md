@@ -28,8 +28,8 @@ formalised: only the deterministic/algebraic core is. Those parts were checked b
 | 03 Cor 3.2 / 04 Thm 2(b),(c) (KKT, exact excess risk) | `Chorus.kkt`, `Chorus.excess_risk` | `a` supported on J, `Σa=1`, π∈Δ |
 | 04 Thm 3(a) `‖ω−π‖₁ ≤ 2Λ` | `Chorus.l1_bound` (file `Chorus2.lean`) | π ≥ 0, v ≥ 0 on J, τ² > 0, J nonempty (the doc's standing assumptions; written chain incomplete: A07) |
 | 04 Thm 4, weight step `‖ω^p−ω^a‖₂ ≤ ω_j^a|v_j^p−v_j^a|/τ²` | `Chorus.weight_perturbation` | π∈Δ, v≥0, `j∈J`; squared form proved |
-| 03 Lemma 5.1 (noise transmission) | `Algebra1.noise_transmission`, `noise_transmission_mse` | `μ≠0`, `0<ημ<2` (doc) |
-| 06 Prop 6.3 (protected radius, scaling √(q/r)) | `Algebra1.protected_radius`, `radius_scaling` | D>0, τ²>0 |
+| 03 Lemma 5.1 (noise transmission) | `Algebra1.noise_transmission`, `noise_transmission_mse` | `μ≠0` (redundant), `0<ημ<2` (doc); **scalar fixed-point algebra only**: the covariance recursion is the hypothesis `hC`; stationary mean, recursion derivation and trace form are hand-checked |
+| 06 Prop 6.3 (protected radius, scaling √(q/r)) | `Algebra1.protected_radius`, `radius_scaling` | D>0, τ²>0, `0 ≤ P` (needed: P=−10τ², s=0 breaks the ⇔; now stated in the doc), `0 ≤ s` (s=‖δ‖) |
 | 08 Lemma T3 (shrinkage; min value ≤ min(τ²,V)) | `Algebra1.shrinkage_identity`, `shrinkage_min_le` | τ²>0, V≥0 (and E δ_k=0 for the *meaning*; A04) |
 | 07 Prop 7.3 (R*, general cost ratio c) | `Algebra1.crossover_half`, `crossover_general` | positivity of D_low, τ², s, R, c |
 | 07 Prop 7.5 / theory O6(a) (AR(2) variance, R_HB, α_eff form, doc numbers) | `Misc.ar2_variance`, `hb_variance`, `RHB_form`, `RHB_alpha_eff` + two `example`s | nondegeneracy (`|β|<1` is used only for stability, not in the algebra: A09) |
@@ -48,7 +48,7 @@ formalised: only the deterministic/algebraic core is. Those parts were checked b
 | theory O9 core: monotone `g`, pair inequality (`pair sum ≥ 0`) | `Optim2.gclip_mono`, `pair_sum_nonneg` | the geometric reduction to `(α,p)` coordinates is hand-checked |
 | theory O7 step 3: `deg(1−(1−ηh)^a)=a` | `Optim2.degree_P` | `η≠0`, `a≥1` |
 | 04 Thm 1: `ω_k` non-increasing in own `v_k` (others fixed, via `Function.update`) | `Extra.antitone_in_vk` | π ≥ 0, v ≥ 0 on J, J nonempty, `0 ≤ x ≤ y` |
-| 03 Cor 3.2: `R(ω) = Var(g_π|y) = Σ_J π²λv + Σ_{∉J} π²τ² + Λ²/W` | `Extra.risk_eq_posterior_var` | as Thm 3.1 |
+| 03 Cor 3.2: `R(ω) = Σ_J π²λv + Σ_{∉J} π²τ² + Λ²/W` (closed form) | `Extra.risk_eq_posterior_var` | as Thm 3.1. Lean proves R(ω) = closed form only; closed form = Var(g_π|y) is hand-checked (Gaussian/total variance) |
 | 03 Lemma 1.1 (exactness of core aggregation) | `Extra.lora_core_exact` | none |
 | 05 item 10 (`⟨B_iA_i,B_jA_j⟩_F = tr((B_iᵀB_j)(A_jA_iᵀ))`) | `Extra.gram_factored` | none |
 | theory Lemma 0 (unrolled local run, scalar induction) | `Extra.unroll` | none |

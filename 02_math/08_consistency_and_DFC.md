@@ -225,6 +225,8 @@ second moment (1 − λ)²τ² + λ²V_k. It is minimised by
 So the shrunk correction is never worse than "no correction" (τ², i.e. COVER's offsets left in) or "full correction"
 (V_k, i.e. SCAFFOLD's noisy control variate), in residual second moment.
 
+*Lean:* `Algebra1.shrinkage_identity` proves `(1−λ)²τ² + λ²V = τ²V/(τ²+V) + (τ²+V)(λ − τ²/(τ²+V))²` (so the minimiser and minimum value), and `Algebra1.shrinkage_min_le` proves `τ²V/(τ²+V) ≤ min(τ², V)` (hypotheses τ²>0, V≥0). That E δ_k = 0 makes `(1−λ)²τ² + λ²V` the residual second moment (cross term E[δε] = 0, finding A04) is hand-checked: [derived, Lean pending].
+
 **Why the residual second moment is the right target.** (Corrected 2026-11-22, audit A01: the first version used
 the un-centred residuals r_k and omitted the gauge term; at λ = 0 it gave θ° − θ* = Σω_kθ_k − θ_ref, which is wrong
 unless θ_ref = Σπ_kθ_k.) The correction actually sent is v_k = λδ̂_k − Σ_jπ_jλδ̂_j, so the residual that enters the

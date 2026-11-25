@@ -226,7 +226,7 @@ theorem dfc_oracle {ι : Type*} [Fintype ι] (π θ : ι → ℝ) (hπ : ∑ k, 
     simp only [e, Finset.sum_sub_distrib, ← Finset.mul_sum, hπ]; ring
   rw [this]; ring
 
-/-- Lemma T3 min-property is in `Algebra1.shrinkage_identity`.  Cor 2a (02): numbers recomputed exactly. -/
+/-- Lemma T3: the minimiser/minimum identity is `Algebra1.shrinkage_identity`; the bound `≤ min(τ²,V)` is `Algebra1.shrinkage_min_le`.  Cor 2a (02): numbers recomputed exactly. -/
 example : (36 : ℚ) / (36 + 4) = 9 / 10 := by norm_num
 
 /-- Cor 2a half-availability: `ρ₀ = 0.762`, `w̃₀ = 0.9506` (exact rationals). -/
