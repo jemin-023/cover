@@ -1,5 +1,17 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-25 — independent review of all Lean code vs the docs (9 clean-context reviewers)
+
+- **Tried:** a fresh Lean 4.36.0 + Mathlib v4.36.0 build (`lake build Audit`, 5760 jobs, exit 0; `Axioms.lean` prints
+  145 theorems, all on propext/Classical.choice/Quot.sound). 9 independent reviewers re-derived every formalised doc claim.
+- **Numbers:** 0 false Lean theorems, 0 vacuous hypothesis sets, 0 chain-reaction bugs (all root definitions are faithful and
+  every cross-file reuse is correct). 2 doc errors: DQ2 `a_eff ∈ [1,a]`/WOR ≤ WR is false for 1 < ηh < 2 (a=2, B=1, n=6,
+  ηh=1.5: 29/80 > 5/16); the A11 cap fails only for odd a. 1 tautological citation: `client_risk_iid` is `0·x+y=y`.
+  ~10 places where doc text claims more than its cited Lean proves, plus bookkeeping gaps.
+- **Verdict:** the Lean core is sound; the docs need the corrections listed in `lean/REVIEW_2026-11-25.md`.
+- **Consequence:** the doc fixes and the replacement Lean theorems (DQ2 restriction, `client_risk_iid`, uniqueness
+  in `dq_optimal`) are still open; until done, label those items [derived, Lean pending].
+
 ## Session 2026-11-24 — batched GPT-2 engine `code/lm/fedlora_fast.py`: fp32 equivalence test (d1 A400)
 
 - **Tried:** the pre-registered engine-vs-reference test of `code/lm/test_fast_equiv.py` (acceptance bars fixed 2026-11-23).
