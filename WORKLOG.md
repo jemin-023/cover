@@ -9,8 +9,18 @@
   ηh=1.5: 29/80 > 5/16); the A11 cap fails only for odd a. 1 tautological citation: `client_risk_iid` is `0·x+y=y`.
   ~10 places where doc text claims more than its cited Lean proves, plus bookkeeping gaps.
 - **Verdict:** the Lean core is sound; the docs need the corrections listed in `lean/REVIEW_2026-11-25.md`.
-- **Consequence:** the doc fixes and the replacement Lean theorems (DQ2 restriction, `client_risk_iid`, uniqueness
-  in `dq_optimal`) are still open; until done, label those items [derived, Lean pending].
+- **Consequence:** fixes dispatched to 4 agents the same day (below).
+- **Fixes (2026-11-25, same session):** 4 agents with separate file ownership, lead checked every new statement against the doc.
+  New Lean: `DataQuantity` (+8: `dq_unique`, `dq_mono_own`, `client_risk` and a rewritten `client_risk_iid`, `wor_factorised`,
+  `aeff_le`, `aeff_ge_one`, `cpath_dq2`, `dq2_counterexample`), `ReviewDrift.lean` (+9 main: K*=(√185−5)/16 ∈ (0.5375, 0.5377),
+  V-iteration convergence, 1−Σp² iff), `ReviewOptim.lean` (+18: A11 odd/even iff, n_eff equality, κ=1 iff, O2b ≥ 8/9 assembled,
+  YW ⇒ R_HB, Prop W minimiser, Thm 5 chain). Docs fixed: 10 DQ2 restricted to ηh ≤ 1 with the counterexample; A11 wording
+  (REPORT, theory O2(c)); 06 Prop 6.3 states P ≥ 0; scope labels in 03, 04, 07, 08, 09, 10, theory O2b/O5b/O6/O7/O9/Lemma 0;
+  O8(a′) uses ν/Σν; tex T1a/T3 (A03/A04); `chk.sh` relative path. Lead correction: the O7 fixer wrongly marked the heavy-ball/
+  Nesterov degree as not in Lean (`Fixes2.hb_degree`/`nest_degree` exist); wording fixed.
+  **Build:** `lake build Audit` exit 0 (5764 jobs; modules built one at a time because 4 parallel workers exceeded the 5 GB RSS
+  guard, a stand-in for memguard, which needs a systemd bus the container lacks). 182 theorems on the 3 standard axioms
+  (`lean/axioms_2026-11-25.log`). Records: STATUS.md review section, AUDIT_DISCREPANCIES §H (R01–R08).
 
 ## Session 2026-11-24 — batched GPT-2 engine `code/lm/fedlora_fast.py`: fp32 equivalence test (d1 A400)
 

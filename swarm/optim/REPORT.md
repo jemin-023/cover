@@ -141,7 +141,7 @@ for t = 0..T-1:
 | id | statement | tag | numerical check |
 |---|---|---|---|
 | O1 | Under exact DFC, any per-client gains (unnormalised or operator-valued), per-client local lr and step laws keep θ* as the unique mean fixed point. In the smooth heterogeneous case, any positive scalar gains keep stationary fixed points. | PROVEN | implied by the ε=0 case of O3 |
-| O2 | A de-filtered a-step local SGD report estimates ∇F(θ) with variance σ²/n_eff, where n_eff = (Σu^i)²/Σu^{2i} = (2−x)(1−u^a)/(x(1+u^a)) ≤ a for all x ∈ (0,2), and ≤ (2−x)/x for x ∈ (0,1] only (for x ∈ (1,2) the cap fails: x=1.5, a=3 gives 3/7 > 1/3). This is Kish's effective sample size. | PROVEN | `verify.py` V1: 15 cases, ratio .998–1.004 |
+| O2 | A de-filtered a-step local SGD report estimates ∇F(θ) with variance σ²/n_eff, where n_eff = (Σu^i)²/Σu^{2i} = (2−x)(1−u^a)/(x(1+u^a)) ≤ a for all x ∈ (0,2), and ≤ (2−x)/x for x ∈ (0,1]; for x ∈ (1,2) the cap fails exactly for odd a (x=1.5, a=3 gives 3/7 > 1/3) and holds for even a (a=2: 0.20, a=4: 0.29, both < 1/3). This is Kish's effective sample size. | PROVEN | `verify.py` V1: 15 cases, ratio .998–1.004 |
 | O2b | Under exact DFC, sample-weighted aggregation of raw deltas is ≥ 8/9 noise-efficient for any step counts. COVER's π weights are .22-efficient. | PROVEN | V2: worst .916. Oracle DFC π vs sample weights: .00375/.00082 → .22 (X), .21 (H, S1) |
 | O3 | Gauge identity: H(θ°−θ*) = Σ_k(ν̃_k−π_k)e_k, so excess = Σ_i(1/2h_i)Σ_k(ν̃_k−π_k)²m_k. It contains T1/T1b (λ=0) and T2 (e=0). | PROVEN | `verify_o3b.py`: 6/6 cases within 1–2 se; `verify.py` V3: 3 more cases, two exact, one single chain (gpt2 x=.12) 22 % off; that instance was not re-run, the x=.12 setting is re-checked on three fresh draws in `verify_o3b.py` |
 | O4 | Sample floor for any algorithm with COVER's query counts (closed form): X .00298, H .00273, S1 .00131. | PROVEN | `floor.py`: oracle-Bayes MC .00311 / .00281 / .00131, ≥ the closed form (Jensen) |
@@ -149,9 +149,9 @@ for t = 0..T-1:
 | O5b | Suffix averaging inflates a running-mean bias by κ = (t/W²)Σ_m(2(m−t0)+1)/m ∈ [1, 2). | PROVEN | `verify_o5b.py`: within 0.3 % |
 | O5c | With weights s^p: inflation 2(p+1)/(2p+1), noise window (2p+1)/(p+1)². For p=2: 1.2 and .56. | PROVEN (continuum limit) | discrete t=30 within 2 % |
 | O6 | Heavy-ball horizon R_HB = (1−β)(2(1+β)−G)/(G(1+β)). PA deployed MSE = Σ(ω−π)²m + Σω²σ²/N_k, minimised by Prop W with s²/(a_kR) → σ²/N_k. Capped version by KKT. | PROVEN | V6: 4 cases within MC error |
-| O7 | No per-client lr or local momentum makes the filters proportional on an interval when step counts differ (polynomial-degree argument). | PROVEN | hand case with steps (2,1) |
-| O8 | (a) Exact de-filtering in COVER gives fixed point ν. (b) With Horvitz–Thompson weights it gives exactly θ* (memoryless). (a′) As a standalone fix it is 2.4–3× COVER's tilt in X. | (a), (b) PROVEN; (a′) REFUTED as an improvement | COVER-UNF: X 1.88×, H 1.24×, S1 0.52× COVER |
-| O9 | With a cap independent of the current report, E clip(s+n) = κs with κ ≥ 0 (κ > 0 if n has a density near 0), for spherically symmetric n. So clipping is fixed-point-neutral under DFC. | PROVEN (a defect was found and fixed) | V7: κ ∈ [.054, .994], perpendicular part ≤ .0015 |
+| O7 | No per-client lr or local momentum makes the filters proportional on an interval when step counts differ (polynomial-degree argument). | PROVEN (Lean: exact degree for plain SGD, heavy ball and Nesterov, `Optim2.degree_P`, `Fixes2.hb_degree`, `nest_degree`; plain-SGD interval argument `Fixes2.t1c_interval`; momentum steps 4–7 [derived, Lean pending]) | hand case with steps (2,1) |
+| O8 | (a) Exact de-filtering in COVER gives fixed point ν/Σν (= ν on the GPT-2 law, where Σν = 1). (b) With Horvitz–Thompson weights it gives exactly θ* (memoryless). (a′) As a standalone fix it is 2.4–3× COVER's tilt in X. | (a), (b) PROVEN; (a′) REFUTED as an improvement | COVER-UNF: X 1.88×, H 1.24×, S1 0.52× COVER |
+| O9 | With a cap independent of the current report, E clip(s+n) = κs with κ ≥ 0 (κ > 0 if n has a density near 0), for spherically symmetric n. So clipping is fixed-point-neutral under DFC. | PROVEN (a defect was found and fixed). Lean-verified: E⟨f(s+n),s⟩ > 0 (`Fixes3.kappa_pos`); E f = κs is not formalised | V7: κ ∈ [.054, .994], perpendicular part ≤ .0015 |
 
 ---
 

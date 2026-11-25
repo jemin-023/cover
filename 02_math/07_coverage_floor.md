@@ -285,6 +285,13 @@ stationary variance `γ₀ = (1−φ₂)σ_ε² / ((1+φ₂)((1−φ₂)² − �
 the formula. ∎ (S11 found the formula only as approximations in the ML papers checked; the derivation above is
 standard time-series algebra and is checked to ≤ 0.2 % by [4a].)
 
+*Verification status.* **Lean-verified (algebra only):** if (γ₀,γ₁,γ₂) satisfy the Yule–Walker equations of the AR(2) with
+φ₁ = 1+β−αh, φ₂ = −β, σ_ε² = α²σ², then γ₀ = σ²α(1+β)/(h(1−β)(2(1+β)−αh)) = (1/h²)(σ²/R_HB)
+[Lean: `Audit.Misc.ar2_variance`, `Misc.hb_variance`, `Misc.RHB_form`, and the corollary
+`Audit.ReviewOptim.hb_variance_RHB_of_yw`; `Misc.RHB_alpha_eff` for the α_eff form]. **Not Lean-verified (numerical only,
+[4a]–[4c], and standard time-series theory):** the stability region, existence of the stationary law, the Yule–Walker
+equations themselves, the mean θ* − b/h, and the split E(θ−θ*)² = b²/h² + variance (bias/variance decomposition).
+
 Plugging both arms of Prop 7.3 into this law, every term is divided by the same h². **Full depth wins iff
 R_HB > R\* = (2 D_low v_low + D_top v_top)/(s D_low τ_low²)**, the same R* as before. Check [4c] shows the switch on both
 sides, R_HB from 2 to 100, with β ∈ {0, 0.5, 0.9}. What sets R_HB:

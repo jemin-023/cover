@@ -51,7 +51,7 @@ formalised: only the deterministic/algebraic core is. Those parts were checked b
 | 03 Cor 3.2: `R(ω) = Σ_J π²λv + Σ_{∉J} π²τ² + Λ²/W` (closed form) | `Extra.risk_eq_posterior_var` | as Thm 3.1. Lean proves R(ω) = closed form only; closed form = Var(g_π|y) is hand-checked (Gaussian/total variance) |
 | 03 Lemma 1.1 (exactness of core aggregation) | `Extra.lora_core_exact` | none |
 | 05 item 10 (`⟨B_iA_i,B_jA_j⟩_F = tr((B_iᵀB_j)(A_jA_iᵀ))`) | `Extra.gram_factored` | none |
-| theory Lemma 0 (unrolled local run, scalar induction) | `Extra.unroll` | none |
+| theory Lemma 0 (unrolled local run, scalar induction) | `Extra.unroll` | none; step 3 only (recursion ⇒ sum); steps 1, 2, 4, 5 and the matrix form hand-checked |
 
 ## After the 2026-11-22 fix pass — every changed statement checked in Lean
 The documents were corrected (see `AUDIT_DISCREPANCIES.md` §G), then each change was formalised in
@@ -119,6 +119,16 @@ chain-reaction bug. The doc errors and the over-claimed citations they found wer
 | 10 Lemma DQ2 `a_eff ≤ a` (any c), `1 ≤ a_eff` (c ≥ 0) | `DataQuantity.aeff_le`, `aeff_ge_one` | Σc²>0 |
 | 10 Lemma DQ2 for the path weights `c_j=(1−ηh)^{a−1−j}/a`, **ηh ≤ 1**: c≥0, `1≤a_eff≤a`, WOR ≤ WR | `DataQuantity.cpath_dq2` | ηh≤1 (**doc corrected**: was 0<ηh<2), a>0, B≥1, n>1, s≥0 |
 | 10 Lemma DQ2 is false for 1<ηh<2: a=2, B=1, n=6, ηh=3/2 ⇒ a_eff=1/5, Var_WOR=29/80 > 5/16=Var_WR | `DataQuantity.dq2_counterexample` | none (exact, from `Cwor`); numeric `swarm/dq/dq2_counterexample_check.{py,out}` |
+| theory O2(c) / A11: for x∈(1,2), the cap `n_eff ≤ (2−x)/x` fails **iff a is odd** (holds strictly for even a); `n_eff−(2−x)/x = −2(2−x)u^a/(x(1+u^a))` | `ReviewOptim.cap_fails_iff_odd`, `cap_fails_of_odd`, `cap_holds_of_even`, `neff_sub_cap` | a≥1 (**doc corrected**: was "fails for x∈(1,2)") |
+| theory O2(a),(b): `n_eff(1,x)=1`; `n_eff=a ⇔ a=1`; strict `<a` for a≥2 | `ReviewOptim.neff_one`, `neff_eq_iff`, `neff_lt` | x∈(0,2), a≥1 |
+| theory O5b: `κ = 1 ⇔ t = t0` (W = 1) | `ReviewOptim.kappa_eq_one_iff` | 1 ≤ t0 ≤ t |
+| theory O2b: efficiency `(Σq)²/((Σp)(Σq²/p)) ≥ 8/9` with p_k = n_eff,k/σ², q_k = S_k; `Q_a/S_a` antitone in a | `ReviewOptim.O2b_efficiency`, `Q_div_S_antitone` | reporter set nonempty, a_k≥1, 0<x≤1, σ²>0; ε taken as the displayed ratio (its BLUE meaning, steps 3–4, is not in Lean) |
+| 07 Prop 7.5 / O6(a): γ₀ and the `σ²/R_HB` form derived from the Yule–Walker equations via `Misc.ar2_variance` | `ReviewOptim.hb_variance_of_yw`, `hb_variance_RHB_of_yw` | YW equations as hypotheses; α, h ≠ 0, β ≠ 1, 2(1+β)−αh ≠ 0 (and 1+β ≠ 0 for R_HB); stability, mean, bias split numeric only |
+| theory O6(b) Prop W: μ with Σω=1 exists; `obj(w)−obj(ω)=Σ(m+v)(w−ω)²`; ω the unique minimiser | `ReviewOptim.propW_mu_exists`, `propW_obj_sub`, `propW_minimiser` | m_k+v_k>0; ι nonempty (existence); Σw=1. The MSE reduction to this objective is not in Lean |
+| 04 Thm 5: the per-round hypothesis of `averaged_bound` derived from `descent_step`'s form + CS + the e₂ bound; whole chain | `ReviewOptim.hF_of_descent`, `thm5_chain` | descent lemma, e₂ split, CS and `c_t(β²−1) ≤ 1/18` as hypotheses (as in `descent_step`, `averaged_bound`) |
+| theory O7 step 3 heavy ball / Nesterov | already `Fixes2.hb_degree`, `nest_degree` (doc wording corrected to cite them) | — |
+
+Full build after these fixes: `lake build Audit` exit 0, 5764 jobs (modules built one at a time under a 5 GB RSS guard). `Audit/Axioms.lean` prints **182** theorems, all `[propext, Classical.choice, Quot.sound]`; log kept in `lean/axioms_2026-11-25.log`.
 
 ## Counterexamples / discrepancies witnessed by Lean `example`s
 - A01: `Optim2` (first `example`): K=2 numbers where 08 §4's un-centred fixed-point formula gives −7/2, the true
