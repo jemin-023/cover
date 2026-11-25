@@ -1,0 +1,4 @@
+eta*h=3/2, a=2, B=1, n=6, s=1: c = [Fraction(-1, 4), Fraction(1, 2)]
+  a_eff = 1/5  Var_WOR = 29/80  Var_WR = 5/16  WOR>WR: True
+violations for eta*h<=1: 0 (must be 0)
+violations for 1<eta*h<2: 798 of 893

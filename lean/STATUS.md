@@ -98,13 +98,27 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | 10 Thm DQ1: `Σw*=1`; `E(w)−E(w*)=Σ(w−w*)²(τ²+v)` for Σw=1; `w*` optimal; gain `E(π)−E(w*)=Σ(π−w*)²(τ²+v)` | `DataQuantity.dq_sum_one`, `dq_excess`, `dq_optimal`, `dq_gain_pi` | Σπ=1, v≥0, τ²>0 (instances of `Chorus.sum_om`, `Chorus.excess_risk`) |
 | 10 Cor DQ1b (iii) floor `π_kα_k ≤ w*_k`; (iv) ceilings `w*_k ≤ π_k+Λ₋ₖ/(1+τ²W₋ₖ)` and `w*_k−π_k ≤ Σ_{j≠k}π_j(1−α_j)`; (v) monotone in v | `DataQuantity.dq_floor`, `dq_ceiling`, `dq_ceiling_simple`, `dq_mono` | π≥0, Σπ=1, v≥0, τ²>0; mono: π_j=π_k |
 | 10 Cor DQ1b (i) IID: `w*(τ²=0)=v⁻¹/Σv⁻¹`, sums to 1, optimal (`Σa²v−Σw²v=Σ(a−w)²v`), `E*=1/Σv⁻¹`; small-net ratio 131/75 | `DataQuantity.wstar_zero`, `iid_sum_one`, `iid_excess`, `iid_value`, `iid_ratio_smallnet` | v>0, K≥1 (wstar_zero: none) |
-| 10 Lemma DQ1a: `θ°−θ*=Σ(w−π)o+Σwe`; per-client `θ°−θ_i=Σ(w−1_i)o+Σwe`; second moment `τ²Σa²+Σb²v`; IID per-client risk `Σw²v` for every i | `DataQuantity.excess_decomp`, `client_decomp`, `second_moment`, `client_risk_iid` | Σw=Σπ=1; moments stated for a finite law (E = Σ_ω p_ω·) |
+| 10 Lemma DQ1a: `θ°−θ*=Σ(w−π)o+Σwe`; per-client `θ°−θ_i=Σ(w−1_i)o+Σwe`; second moment `τ²Σa²+Σb²v`; IID per-client risk `Σw²v` for every i | `DataQuantity.excess_decomp`, `client_decomp`, `second_moment`; per-client risk `client_risk`, IID `client_risk_iid` (rewritten 2026-11-25: was a tautology `0·x+y=y`) | Σw=Σπ=1; moments stated for a finite law (E = Σ_ω p_ω·) |
 | 10 DQ1d: `[Q−Σp(1−p)(V+v)]/(1−Σp²)` unbiased for τ²; 09's estimator has mean `τ²+Σp(1−p)v/(1−Σp²)` | `DataQuantity.tau_pop_unbiased`, `tau_emp_inflated` | Σp=1, 1−Σp²≠0 |
 | 10 DQ1e: mean fixed point under DC with common λ is `(1−λ)Σν_kθ̂_k+λΣw_jθ̂_j` | `DataQuantity.eff_target` | per direction h≠0, Σν=1 |
 | 10 DQ1 manipulation remark: `C²x ≤ A/κ` given 0≤C≤1, Cτ²≤A, τ²≥κx; ceiling input `τ²Σ_sπ(1−α) ≤ Σ_sπv` | `DataQuantity.liar_harm`, `ceiling_mul_tau_le` | κ>0, x≥0; π,v≥0, τ²>0 |
 | 10 Lemma DQ2: `ΣΣc_ic_jC_ij = s/(n−1)[(n/B)Σc²−(Σc)²]`; full epoch (aB=n, c=1/a) ⇒ 0; ≥0 if aB≤n; ≤ WR variance `(s/B)Σc²` | `DataQuantity.wor_var_identity`, `wor_full_epoch_zero`, `wor_nonneg`, `wor_le_wr` | n≠1, B≠0 (identity); B>0, n>1, s≥0, aB≤n (nonneg); c≥0, B≥1 (≤WR); the WOR covariance structure itself is checked numerically (permutation MC) |
 
 Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
+
+## After the 2026-11-25 independent review (`lean/REVIEW_2026-11-25.md`)
+Nine clean-context reviewers re-derived every formalised claim: no false Lean theorem, no vacuous hypotheses, no
+chain-reaction bug. The doc errors and the over-claimed citations they found were fixed as below (09 rows are inline above).
+
+| Review item | Lean | Hypotheses / scope |
+|---|---|---|
+| 10 Thm DQ1 "minimised **uniquely**" | `DataQuantity.dq_unique` | Σπ=1, v≥0, τ²>0, Σa=1 |
+| 10 Cor DQ1b (v) `w*_k` antitone in its own `v_k` (others fixed, `Function.update`) | `DataQuantity.dq_mono_own` (via `wstar_eq_om` + `Extra.antitone_in_vk`) | π≥0, Σπ=1, v≥0, τ²>0, 0≤x≤y; uniform π not needed |
+| 10 R4 per-client risk `τ²Σ(w−1_i)²+Σw²v`; IID (τ²=0): `Σw²v` for every i | `DataQuantity.client_risk`, `client_risk_iid` | Σw=1; moments as hypotheses on a finite law |
+| 10 Lemma DQ2 factorised form `Var_WOR = Var_WR·(n−B·a_eff)/(n−1)` (all ηh) | `DataQuantity.wor_factorised` | n≠1, B≠0, Σc²≠0 |
+| 10 Lemma DQ2 `a_eff ≤ a` (any c), `1 ≤ a_eff` (c ≥ 0) | `DataQuantity.aeff_le`, `aeff_ge_one` | Σc²>0 |
+| 10 Lemma DQ2 for the path weights `c_j=(1−ηh)^{a−1−j}/a`, **ηh ≤ 1**: c≥0, `1≤a_eff≤a`, WOR ≤ WR | `DataQuantity.cpath_dq2` | ηh≤1 (**doc corrected**: was 0<ηh<2), a>0, B≥1, n>1, s≥0 |
+| 10 Lemma DQ2 is false for 1<ηh<2: a=2, B=1, n=6, ηh=3/2 ⇒ a_eff=1/5, Var_WOR=29/80 > 5/16=Var_WR | `DataQuantity.dq2_counterexample` | none (exact, from `Cwor`); numeric `swarm/dq/dq2_counterexample_check.{py,out}` |
 
 ## Counterexamples / discrepancies witnessed by Lean `example`s
 - A01: `Optim2` (first `example`): K=2 numbers where 08 §4's un-centred fixed-point formula gives −7/2, the true

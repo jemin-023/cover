@@ -138,3 +138,16 @@ retained `.out` for `check_tilt*`, `t0–t2`), C04 (ARCHITECTURE.md mixes LM1/LM
 Lean check of the fix pass: every mathematical change above is formalised in `lean/Audit/Fixes1–3.lean`
 (29 theorems, standard axioms only; table in `lean/STATUS.md`), including the new arguments A02(ii), A12, A13, A14
 and C01. Only A10, A15, A19, A20, C02 (citations/notation) have nothing to formalise.
+
+## H. Independent review (2026-11-25) — findings and fixes
+Nine clean-context reviewers (`lean/REVIEW_2026-11-25.md`). No Lean theorem was false; the items below are doc errors or
+Lean citations that did not support the doc.
+
+| ID | Where | Sev | Discrepancy → fix |
+|---|---|---|---|
+| R01 | `02_math/10_data_quantity.md` Lemma DQ2 | M | Claimed `a_eff=(Σc)²/Σc² ∈ [1,a]` and `Var_WOR ≤ Var_WR` under 0<ηh<2. False for 1<ηh<2 (c_j=(1−ηh)^{a−1−j}/a alternates in sign): a=2, B=1, n=6, ηh=3/2 gives c=(−1/4,1/2), a_eff=1/5, Var_WOR=29/80 σ̂² > Var_WR=5/16 σ̂². Lean `wor_le_wr` was right (assumes c≥0) but the doc never stated it. **Fixed:** claims restricted to ηh≤1 (`cpath_dq2`), counterexample stated (`dq2_counterexample`); identity, factorised form and a_eff≤a hold for all ηh. |
+| R02 | `02_math/10_data_quantity.md` R4 | M | Cited `client_risk_iid`, which was the tautology `0·x+y=y`. **Fixed:** `client_risk` instantiates `client_decomp` + `second_moment`; `client_risk_iid` is its τ²=0 case. |
+| R03 | `02_math/10` DQ1, (v) | L | "minimised uniquely" and "w*_k decreasing in v_k" were cited to Lean that proved only minimality and a cross-client comparison. **Fixed:** `dq_unique`, `dq_mono_own`. |
+| R04 | `02_math/06` Prop 6.3 | L | Lean `protected_radius` needs `P ≥ 0` (P=−10τ², s=0 breaks the ⇔); doc and STATUS omitted it. **Fixed** in both. |
+| R05 | `02_math/09` | L | K*≈0.538 cited to a Lean theorem proving only K*>½; "iff ≥ 2 reporters" proved one way; "bias exactly q" (only before truncation); K4 "unbiased" (ratio of expectations only); τ̂² "Lean-verified" (independence encoded as diagonal C). **Fixed:** `ReviewDrift.k05_*`, `one_sub_sq_*`, `gainfloor_V_tendsto`; wording corrected. |
+

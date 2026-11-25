@@ -165,8 +165,8 @@ E[F_π(θ°(w)) − F_π*] = (1/2h) · E(w),     E(w) = τ² Σ_k (w_k − π_k)
 The first term is the heterogeneity (bias) price of moving away from π. The second is the persistent sample noise.
 Weights π give E(π) = Σπ_k²v_k. That is what COVER+DC (π) pays at its fixed point, and PP2 does not reduce it.
 
-**Theorem DQ1 (optimal weights) [Lean: `wstar_eq_om`, `dq_sum_one`, `dq_excess`, `dq_optimal`, `dq_gain_pi`; Lean adds τ² > 0, v ≥ 0, Σπ = 1; the τ² = 0 case is `wstar_zero`, `iid_*`].** Assume τ² ≥ 0, v_k > 0 (or τ² > 0 with v_k ≥ 0). Over
-{Σw_k = 1}, E is minimised uniquely by
+**Theorem DQ1 (optimal weights) [Lean: `wstar_eq_om`, `dq_sum_one`, `dq_excess`, `dq_optimal`, `dq_unique`, `dq_gain_pi`; Lean adds τ² > 0, v ≥ 0, Σπ = 1; the τ² = 0 case is `wstar_zero`, `iid_*`].** Assume τ² ≥ 0, v_k > 0 (or τ² > 0 with v_k ≥ 0). Over
+{Σw_k = 1}, E is minimised uniquely (uniqueness: `dq_unique`) by
 
 ```
 w*_k = (π_k τ² + μ) / (τ² + v_k),      μ = (1 − Σ_j π_j α_j) / Σ_j (τ² + v_j)⁻¹ ≥ 0,      α_k = τ²/(τ² + v_k).
@@ -198,15 +198,19 @@ to the feasible directions (Σd = 0), so the expansion holds. ∎
   client is statistically optimal and harmless, because all clients share one distribution. If a hard policy cap
   w_k ≤ c·π_k is required, the capped optimum is the same quadratic programme with box constraints: water-filling
   on μ (option DQ1-cap).
-- (v) **Monotonicity:** for uniform π, w*_k is decreasing in v_k, so more data never lowers a client's weight.
+- (v) **Monotonicity [Lean: `dq_mono_own`, `dq_mono`]:** w*_k is non-increasing in client k's own v_k, holding every
+  other v_j, π and τ² fixed (`dq_mono_own`, any π ≥ 0 with Σπ = 1; uniform π is not needed), so more data never lowers
+  a client's weight. The cross-client form is `dq_mono`: if π_j = π_k and v_k ≤ v_j then w*_j ≤ w*_k.
 
-**Domination, stated precisely (R4) [Lean: `client_decomp`, `second_moment`, `client_risk_iid`; expectation numeric].**
+**Domination, stated precisely (R4) [Lean: `client_decomp`, `second_moment`, `client_risk`, `client_risk_iid`; the moments of o, e are hypotheses].**
 Client i's *own* population excess under weights w is (1/2h)·R_i(w), with
 
 ```
 R_i(w) = τ² Σ_k (w_k − 1{k=i})²  +  Σ_k w_k² v_k .
 ```
-- **IID (τ² = 0):** R_i(w) = Σ_k w_k²v_k for *every* client i. One weight vector, w* = v⁻¹/Σv⁻¹, minimises every
+- **IID (τ² = 0):** R_i(w) = Σ_k w_k²v_k for *every* client i (`client_risk_iid`: the second moment of
+  `client_decomp`'s error, via `second_moment` with a = w − 1_i, equals Σw²v for every i; `client_risk` is the
+  general τ² form). One weight vector, w* = v⁻¹/Σv⁻¹, minimises every
   client's risk at once. So a data-rich device gets extra weight only to the extent that the clients are
   exchangeable, i.e. when its extra influence costs no one anything. That is why the ceiling is vacuous there: the
   domination is a Pareto improvement.
@@ -269,16 +273,27 @@ Two different τ² enter, for two different purposes.
 ## 4. DQ2 — without-replacement (reshuffled) local sampling
 
 **Setting.** Client k runs a steps with batch B, aB ≤ n_k, and draws the aB samples without replacement (a fresh
-permutation, or one continuing across rounds with a reshuffle per epoch). Location model, constant lr η, 0 < ηh < 2.
+permutation, or one continuing across rounds with a reshuffle per epoch). Location model, constant lr η, 0 < ηh < 2. **Part (b) below (a_eff ∈ [1, a] and Var_WOR ≤ Var_WR) needs 0 < ηh ≤ 1**;
+for 1 < ηh < 2 it is false (see the counterexample).
 
-**Lemma DQ2 (report-noise reduction) [Lean: `wor_var_identity`, `wor_full_epoch_zero`, `wor_nonneg`, `wor_le_wr`; the WOR covariance structure numeric (permutation MC: 2.994e-3 vs formula 3.004e-3)].** The report's sampling noise
+**Lemma DQ2 (report-noise reduction) [Lean: `wor_var_identity`, `wor_full_epoch_zero`, `wor_nonneg`, `wor_le_wr`, `wor_factorised`, `aeff_le`, `aeff_ge_one`, `cpath_dq2`, `dq2_counterexample`; the WOR covariance structure numeric (permutation MC: 2.994e-3 vs formula 3.004e-3)].** The report's sampling noise
 is Σ_jc_jξ̄_j with c_j = (1 − ηh)^{a−1−j}/a (the T1 filter weights) and batch means ξ̄_j of the centred sample
 (finite-population variance σ̂²). Then:
 - without replacement, Var ξ̄_j = (σ̂²/B)(n − B)/(n − 1) and Cov(ξ̄_j, ξ̄_l) = −σ̂²/(n − 1) for j ≠ l, so
 
 ```
-Var_WOR = σ̂²/(n−1) · [ (n/B) Σc_j² − (Σc_j)² ]  =  Var_WR · (n − B·a_eff)/(n − 1),     a_eff = (Σc_j)²/Σc_j² ∈ [1, a].
+Var_WOR = σ̂²/(n−1) · [ (n/B) Σc_j² − (Σc_j)² ]  =  Var_WR · (n − B·a_eff)/(n − 1),     a_eff = (Σc_j)²/Σc_j²,   Var_WR = (σ̂²/B) Σc_j².
 ```
+  The identity and the factorised form hold for every ηh (`wor_var_identity`, `wor_factorised`; Σc² ≠ 0 holds
+  always since c_{a−1} = 1/a), and a_eff ≤ a holds for any c by Cauchy–Schwarz (`aeff_le`).
+- **For 0 < ηh ≤ 1** all c_j ≥ 0, hence **a_eff ∈ [1, a]** and **Var_WOR ≤ Var_WR** (given aB ≤ n, B ≥ 1;
+  `aeff_ge_one`, `cpath_dq2`, `wor_le_wr`; Var_WOR ≥ 0 by `wor_nonneg`).
+- **For 1 < ηh < 2 this fails** (corrected 2026-11-25; the earlier text claimed it for all 0 < ηh < 2). Then
+  c_j alternates in sign (1 − ηh < 0), Σc² can exceed (Σc)², a_eff < 1, and Var_WOR can exceed Var_WR.
+  Exact counterexample [Lean: `dq2_counterexample`; script `swarm/dq/dq2_counterexample_check.py`]: a = 2, B = 1,
+  n = 6, ηh = 3/2 gives c = (−1/4, 1/2), a_eff = 1/5, Var_WOR = 29/80 σ̂² > Var_WR = 5/16 σ̂² (Var_WOR is still ≥ 0 when
+  aB ≤ n, `wor_nonneg`). The full-epoch zero (aB = n) needs equal weights c = 1/a, i.e. the small-step limit
+  (`wor_full_epoch_zero`); it is not claimed for ηh of order one.
 - At ηh → 0, a_eff = a, giving the classical FPC (n − aB)/(n − 1). A client whose round is exactly one epoch (aB = n)
   reports its empirical gradient path with **zero** sampling noise at small step.
 - Saturation lowers a_eff, so long runs on sharp directions gain less.
@@ -298,7 +313,7 @@ compute and needs a little client state (a permutation pointer).
 
 ## 5. Lean status (`lean/Audit/DataQuantity.lean`, built 2026-11-23)
 
-The module has 27 theorems. Every one depends only on `propext`, `Classical.choice` and `Quot.sound` (checked with
+The module had 27 theorems at the 2026-11-23 build; the 2026-11-25 review pass (this file) adds `dq_unique`, `dq_mono_own`, `client_risk`, `wor_factorised`, `aeff_le`, `aeff_ge_one`, `cpath_dq2`, `dq2_counterexample` (and `client_risk_iid` is now a real theorem), checked with the standard axioms only on 2026-11-25 (single-file check; the full `lake build Audit` and Axioms.lean rows are pending with the lead). Every one depends only on `propext`, `Classical.choice` and `Quot.sound` (checked with
 `lake env lean Audit/Axioms.lean`). The full `lake build Audit` succeeds, and there is no sorry, admit or
 native_decide. The rows are in `lean/STATUS.md`. The plan above changed in one way: the weight theorems are proved
 by **identifying w* with the existing `Chorus.om`** (`wstar_eq_om`) and instantiating the already-verified
@@ -306,13 +321,13 @@ by **identifying w* with the existing `Chorus.om`** (`wstar_eq_om`) and instanti
 
 | Doc item | Lean |
 |---|---|
-| Thm DQ1 | `wstar_eq_om`, `dq_sum_one`, `dq_excess`, `dq_optimal`, `dq_gain_pi` |
-| Cor DQ1b | `wstar_zero`, `iid_sum_one`, `iid_excess`, `iid_value`, `iid_ratio_smallnet`, `dq_floor`, `dq_ceiling`, `dq_ceiling_simple`, `dq_mono` |
-| Lemma DQ1a, domination | `excess_decomp`, `client_decomp`, `second_moment`, `client_risk_iid` |
+| Thm DQ1 | `wstar_eq_om`, `dq_sum_one`, `dq_excess`, `dq_optimal`, `dq_unique`, `dq_gain_pi` |
+| Cor DQ1b | `wstar_zero`, `iid_sum_one`, `iid_excess`, `iid_value`, `iid_ratio_smallnet`, `dq_floor`, `dq_ceiling`, `dq_ceiling_simple`, `dq_mono`, `dq_mono_own` |
+| Lemma DQ1a, domination | `excess_decomp`, `client_decomp`, `second_moment`, `client_risk`, `client_risk_iid` |
 | DQ1d | `tau_pop_unbiased`, `tau_emp_inflated` |
 | DQ1e | `eff_target` |
 | Manipulation | `liar_harm`, `ceiling_mul_tau_le` |
-| Lemma DQ2 | `wor_var_identity`, `wor_full_epoch_zero`, `wor_nonneg`, `wor_le_wr` |
+| Lemma DQ2 | `wor_var_identity`, `wor_full_epoch_zero`, `wor_nonneg`, `wor_le_wr`, `wor_factorised`, `aeff_le`, `aeff_ge_one`, `cpath_dq2` (0 < ηh ≤ 1), `dq2_counterexample` (ηh = 3/2) |
 
 Numeric only:
 - the random-effects expectations, i.e. that o and e have the stated moments (`second_moment` takes them as
