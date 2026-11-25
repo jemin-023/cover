@@ -43,6 +43,11 @@ DIAG = None                      # set to a list to record per-round EB statisti
 #   -tz    (with a dq mode on EBDFC) tau2_pop from the same-round first-step z spread (noise s2 + v measured), as
 #          the COVER arms do, instead of the memory spread minus V + v (the Kalman V is inflated by q -> tau2 = 0)
 #   -rr    local minibatches drawn without replacement (per-client reshuffled permutation, own rng stream; DQ2)
+#          Lemma DQ2 guarantees less report noise than with replacement only when eta*h <= 1 in every direction
+#          (Lean DataQuantity.cpath_dq2); for 1 < eta*h < 2 the filter weights alternate in sign and WOR can be WORSE
+#          (dq2_counterexample: a=2, B=1, n=6, eta*h=3/2 -> 29/80 vs 5/16). Corrected 2026-11-25; check in
+#          code/check_review_2026_11_25.py section E. The rng stream continues across rounds (not a fresh permutation
+#          per round), so the DQ2 formula is approximate here (exact for a fresh permutation).
 DQ_WARM = 5                      # rounds with pi weights before w* is used (tau2pop not yet estimated)
 DQ_EWMA = 0.9                    # EWMA factor of the per-client s2 and (COVER arms) of the z-spread moments
 N_DEFAULT = sm.N_TRAIN.copy()

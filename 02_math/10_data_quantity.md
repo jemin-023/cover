@@ -313,7 +313,7 @@ compute and needs a little client state (a permutation pointer).
 
 ## 5. Lean status (`lean/Audit/DataQuantity.lean`, built 2026-11-23)
 
-The module had 27 theorems at the 2026-11-23 build; the 2026-11-25 review pass (this file) adds `dq_unique`, `dq_mono_own`, `client_risk`, `wor_factorised`, `aeff_le`, `aeff_ge_one`, `cpath_dq2`, `dq2_counterexample` (and `client_risk_iid` is now a real theorem), checked with the standard axioms only on 2026-11-25 (single-file check; the full `lake build Audit` and Axioms.lean rows are pending with the lead). Every one depends only on `propext`, `Classical.choice` and `Quot.sound` (checked with
+The module had 27 theorems at the 2026-11-23 build; the 2026-11-25 review pass (this file) adds `dq_unique`, `dq_mono_own`, `client_risk`, `wor_factorised`, `aeff_le`, `aeff_ge_one`, `cpath_dq2`, `dq2_counterexample` (and `client_risk_iid` is now a real theorem), checked with the standard axioms only on 2026-11-25 (full `lake build Audit` exit 0, all rows in `lean/Audit/Axioms.lean`, log `lean/axioms_2026-11-25.log`). Code conformance of `dq_weights` and the `-rr` sampler: `code/check_review_2026_11_25.py`. Every one depends only on `propext`, `Classical.choice` and `Quot.sound` (checked with
 `lake env lean Audit/Axioms.lean`). The full `lake build Audit` succeeds, and there is no sorry, admit or
 native_decide. The rows are in `lean/STATUS.md`. The plan above changed in one way: the weight theorems are proved
 by **identifying w* with the existing `Chorus.om`** (`wstar_eq_om`) and instantiating the already-verified
