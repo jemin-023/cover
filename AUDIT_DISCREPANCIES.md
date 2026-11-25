@@ -75,7 +75,7 @@ No discrepancy found in those.
 ## E. Coverage — what was and was not verified
 
 Verified step by step (hand + numbers; Lean where the content is deterministic algebra, see `lean/STATUS.md`, 45
-theorems, only the three standard axioms): all numbered results of `02_math/01–08`, `swarm/optim/theory.md` (O1–O9, Lemma 0),
+theorems at the time (145 at the 2026-11-25 rebuild), only the three standard axioms): all numbered results of `02_math/01–08`, `swarm/optim/theory.md` (O1–O9, Lemma 0),
 `swarm/bayes/REPORT.md` (A0–A7, B1, N1/N2, G, W), the proof sketch of Thm 5, the tex session update, ROUND1 abstract,
 the two Round-1 PDFs (theory sections), `03_design/algorithm_spec.md`, `README.md`.
 

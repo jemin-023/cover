@@ -1,9 +1,9 @@
 # Lean 4 formalisation — status and faithfulness record
 
 Toolchain: Lean 4.36.0, Mathlib `v4.36.0` (commit fc4f59e5…), project `lean/` (`lake build Audit`).
-`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 + 30 (DriftMemory) + 8 (MultiModel) + 27 (DataQuantity) main theorems (helpers are used transitively): **every one uses only `propext`,
+`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 + 29 (Fixes1–3) + 30 (DriftMemory) + 8 (MultiModel) + 27 (DataQuantity) = 145 main theorems (count of 2026-11-25, before the review fixes; see the review section at the end) (helpers are used transitively): **every one uses only `propext`,
 `Classical.choice`, `Quot.sound`**. No `sorry`, `admit`, `axiom`, `native_decide` anywhere (`grep` in `lean/Audit/`).
-Memory-guarded builds only (`lean/chk.sh` wraps `tools/memguard.sh`). Final unfiltered `lake build Audit`: exit 0, 3526 jobs.
+Memory-guarded builds only (`lean/chk.sh` wraps `tools/memguard.sh`). Final unfiltered `lake build Audit`: exit 0, 3526 jobs at the first pass, 5754 after the fix pass, 5760 at the 2026-11-25 independent rebuild (fresh Lean 4.36.0 + Mathlib cache).
 
 Reproduce (the Mathlib sources were unpacked from GitHub archives and given a stub `.git` pointing at the pinned
 commit because `git clone` ran at ~50 KB/s here; a normal `lake update && lake exe cache get` works too):
@@ -26,7 +26,7 @@ formalised: only the deterministic/algebraic core is. Those parts were checked b
 | 04 Thm 1 floor `π_kλ_k ≤ ω_k` | `Chorus.lower_bound` | π ≥ 0 |
 | 04 Thm 1 ceiling `ω_k ≤ π_k + Λ₋ₖ/(1+τ²W₋ₖ)` | `Chorus.upper_bound` | π ≥ 0 |
 | 03 Cor 3.2 / 04 Thm 2(b),(c) (KKT, exact excess risk) | `Chorus.kkt`, `Chorus.excess_risk` | `a` supported on J, `Σa=1`, π∈Δ |
-| 04 Thm 3(a) `‖ω−π‖₁ ≤ 2Λ` | `Chorus.l1_bound` | none (written chain incomplete: A07) |
+| 04 Thm 3(a) `‖ω−π‖₁ ≤ 2Λ` | `Chorus.l1_bound` (file `Chorus2.lean`) | π ≥ 0, v ≥ 0 on J, τ² > 0, J nonempty (the doc's standing assumptions; written chain incomplete: A07) |
 | 04 Thm 4, weight step `‖ω^p−ω^a‖₂ ≤ ω_j^a|v_j^p−v_j^a|/τ²` | `Chorus.weight_perturbation` | π∈Δ, v≥0, `j∈J`; squared form proved |
 | 03 Lemma 5.1 (noise transmission) | `Algebra1.noise_transmission`, `noise_transmission_mse` | `μ≠0`, `0<ημ<2` (doc) |
 | 06 Prop 6.3 (protected radius, scaling √(q/r)) | `Algebra1.protected_radius`, `radius_scaling` | D>0, τ²>0 |
@@ -67,7 +67,7 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | A03 Σν = P(R≠∅); GPT-2 law Σν = 1; O8(a) fixed point Σνθ/Σν | `Fixes1.a03_sum_nu`, `a03_gpt2`, `a03_unfilter_fixed_point` + witness | finite client set, π > 0 |
 | A04 T3 second moment, centred gauge, common-component caveat | `Fixes1.a04_second_moment`, `a04_gauge_centred`, `a04_common_cancels` + 2 witnesses | E[δε] = 0 |
 | A05, A08 numbers (0.9; χ² = 49/16 and ∈ (3.520, 3.522)) | `example`s in `Fixes1` | exact rationals |
-| A06, A07 | already `Algebra1.removal_identity`, `Chorus2.l1_bound` | — |
+| A06, A07 | already `Algebra1.removal_identity`, `Chorus.l1_bound` (in `Chorus2.lean`) | — |
 | A09 |β|<1 needed in Prop 7.5 | `Fixes1.a09_jury` (conditions ⇔ Jury), `a09_necessary` (|β| ≥ 1 ⇒ a root with |z| ≥ 1) + witness β=2, G=1 | sufficiency of the Jury test itself is cited, not formalised |
 | A11 cap fails for x ∈ (1,2) | `Fixes1.a11_cap_fails` (a = 3, every x ∈ (1,2)) | — |
 | A12 O9 κ > 0 for every c > 0 | `Fixes3.kappa_pos` (+ `clip_eq`, `pairSum_nonneg`, which also formalises the reduction to `Optim2.pair_sum_nonneg`) | noise law invariant under the reflection across s^⊥ and charging every ball at 0 (implied by spherical symmetry + density positive near 0); real inner-product space, any dimension |
