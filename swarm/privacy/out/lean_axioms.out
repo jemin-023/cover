@@ -1,0 +1,44 @@
+warning: mathlib: repository has local changes:
+  /home/Jemin/Projects/iitb/lean/.lake/packages/mathlib
+warning: plausible: repository has local changes:
+  /home/Jemin/Projects/iitb/lean/.lake/packages/plausible
+warning: LeanSearchClient: repository has local changes:
+  /home/Jemin/Projects/iitb/lean/.lake/packages/LeanSearchClient
+warning: importGraph: repository has local changes:
+  /home/Jemin/Projects/iitb/lean/.lake/packages/importGraph
+warning: proofwidgets: repository has local changes:
+  /home/Jemin/Projects/iitb/lean/.lake/packages/proofwidgets
+warning: aesop: repository has local changes:
+  /home/Jemin/Projects/iitb/lean/.lake/packages/aesop
+warning: Qq: repository has local changes:
+  /home/Jemin/Projects/iitb/lean/.lake/packages/Qq
+warning: batteries: repository has local changes:
+  /home/Jemin/Projects/iitb/lean/.lake/packages/batteries
+warning: Cli: repository has local changes:
+  /home/Jemin/Projects/iitb/lean/.lake/packages/Cli
+'Audit.Privacy.age_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.chat_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.centred_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.delta_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.weighted_var_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.gauge_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.pooled_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.lagged_gauge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.shrink_complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.pooling_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.dp_optimal_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.dp_naive_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.residual_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.residual_le_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.dc_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.gauge_amplified_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.kalman_ss_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.path_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.path_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.first_step_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.first_step_shift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.budget_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.budget_split_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.secagg_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.secagg_no_attribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Privacy.cap_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

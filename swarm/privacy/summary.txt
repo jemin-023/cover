@@ -1,0 +1,16 @@
+Direction #3: privacy and secure aggregation (2026-11-26, dev only; doc 02_math/13_privacy_secagg.md; Lean lean/Audit/Privacy.lean)
+Code: psim.py (SecAgg arms SA-X/SA-L/SA-P/SA-C/SA-0, record-level noise inflation, client-level DP COVER-DP / SA-C-DP(n)),
+      check_eq.py (equivalence check, seed 8390), run.py (campaign: tune 8300, eval 8310), analyze.py (tables).
+Seeds: M0 dev block 8300-8399 only (8300 tune, 8310 eval, 8390 check). Not in the registry; no small-net seeds used.
+
+TRIED -> NUMBERS -> VERDICT
+1. Lean: 26 theorems (P1-P9 algebraic core), all build, all depend on [propext, Classical.choice, Quot.sound] only
+   (out/lean_axioms.out, out/lean_axioms_check.lean). -> Lean-VERIFIED core.
+2. M0 numerics: NOT RUN. d1 offline all session (tailscale "offline, last seen 14m ago", ssh timeout); laptop is Lean-only.
+   -> every numeric claim in doc 13 sec. 5 is UNVERIFIED; the SA-C (centred memory) accuracy is UNKNOWN.
+
+STILL TO DO (when d1 is up)
+  tar czf - swarm/privacy | ssh d1 'tar xzf - -C ~/iitb'
+  ssh d1 'cd ~/iitb/swarm/privacy && tmux new -d -s priv "../../tools/memguard.sh ../../.venv/bin/python check_eq.py 100 16 > out/check_eq.out 2>&1; ../../tools/memguard.sh ../../.venv/bin/python run.py out 16 > out/run.log 2>&1; ../../.venv/bin/python analyze.py out > out/analyze.log 2>&1"'
+  Outputs: out/check_eq.out (expect SA-X vs DC rel.diff ~1e-12), out/campaign.jsonl, out/tables.txt (blocks B/C/D).
+  psim.py has NOT been executed yet: expect possible small bugs. Then fill doc 13 sec. 5 and REPORT.md.

@@ -6,27 +6,22 @@ the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
 ## 000. UPDATE 2026-11-26 — GPT-2 COVER+DC pilot (read first)
 - New: `code/lm/dc_arms.py` + `code/lm/fedlora_dc.py` (COVER+DC = `EBDFC-k0.4-clip`, COVER+DC+DQ = `EBDFC-k0.4-dq-tz-clip`,
-  PP2 rows `<arm>+PP2`; reference path bitwise equal to `fedlora.run` for the baselines; `--engine fast` = batched path).
-- Dev pilot (tuning seeds 100-102, T=40, tag `dcp`), NOT confirmatory: d1 world H (tmux `dcp`, `ssh d1 'tail ~/iitb/dcpilot_d1.log'`,
-  `dcp_wd0.jsonl`); Kaggle X/S1 (`jeminm/iitb-dc1` phase 1 profile+check, then `jeminm/iitb-dcp`). Copy back:
-  `ssh d1 'tar czf - -C ~/iitb code/results/lm/dcp_wd0.jsonl' | tar xzf -`; Kaggle: `kaggle kernels output jeminm/iitb-dcp -p <dir>`.
-- Smoke warning: at T=10 COVER+DC was ~0.35 worse than COVER-clip in X (seed 100); the pilot scans correction scale and q.
+  PP2 rows `<arm>+PP2`, FedAvg-n, worlds Q/QX/L; reference path bitwise equal to `fedlora.run` for the baselines; `--engine fast`
+  = batched path). Analysis: `.venv-lm/bin/python code/lm/analyze_dcpilot.py` -> `code/results/lm/dcpilot_analysis.txt`.
+- **Running (dev pilot, seeds 100-102, T=40, tag `dcp`, 36 runs per world):**
+  - d1 world H, reference path, tmux `dcp` (restarted 19:39 after the Q/L smoke; resumable), ~9 min/run, expected done
+    ~2026-11-27 01:30 IST. Progress `ssh d1 'grep -a seed ~/iitb/dcpilot_d1.log | tail'`. Fetch:
+    `ssh d1 'tar czf - -C ~/iitb code/results/lm/dcp_wd0.jsonl code/results/lm/dcworlds_wd0.jsonl code/results/lm/equiv_d1.jsonl' | tar xzf -`.
+  - Kaggle phase 1 `jeminm/iitb-dc1` (GPU0 engine profile per R -> `profile_k.jsonl`, `dcktime_wk0.jsonl`; GPU1 engine-vs-reference
+    check of COVER-clip / EBDFC-k0.4 / -dq-tz, X, seeds 100-102, T=15 -> `equivfast_k.jsonl`). Was RUNNING at 19:50; fetch with
+    `kaggle kernels output jeminm/iitb-dc1 -p <empty dir>`.
+- **Not yet launched:** Kaggle pilot share (worlds X on GPU0, S1 on GPU1): kernel `code/lm/kaggle_dcp/kernel.py`. Before pushing:
+  set `RUNS_PER_BATCH` from the profile (or `ENGINE="ref"` if the check fails / no gain), upload the current
+  `fedlora_dc.py`/`dc_arms.py` to dataset `jeminm/iitb-lm-code` (staging dir recipe in WORKLOG), then `kaggle kernels push -p code/lm/kaggle_dcp`.
+  If it sits QUEUED > 1 h, run X/S1 on d1 after H (`DCP_WORLDS="X S1" code/lm/run_dcpilot_d1.sh`).
+- **Smoke warning:** full-strength DC is worse than COVER-clip (X T=10: +0.35) and near-diverges in L (7.3 nats at T=6);
+  the pilot scans `-s0.5`, `-s0.25`, `-k1.6`. Draft prereg (uncommitted): `code/results/lm/prereg_lm7_draft.md`.
 - The engine `fedlora_fast.py` passed its statistical check (Part A, `lm6_analysis.txt`); the 2026-11-24 note below is outdated.
-
-## 000. SESSION 2026-11-26 (lead), read first
-- **Finals rules** (official PDF in the repo; summary in 00_problem/problem_statement.md): finals 15–18 Dec need a WORKING DEMO
-  of the MV scope plus stretch goals; **midway 1-page report due 1 Dec** (the Team Leader submits it on Techfest); no prior publication (rule 4).
-- **Team split:** Jemin = research + GPT-2/TinyLlama/Qwen training; Surabhi = Flower (`COVERStrategy` importing `code/lm/dc_arms.py`);
-  Tarun = dashboard UI + backend wiring (JSON event per round), deck, figures. No d1 access for them now.
-- **Done today:** LM6 + engine check ALL PASS (f3b8792: X −0.216 at T=120, H cost +0.0005; engine verified).
-  Research #1 async (b690fb5, Lean 21 thms): async COVER+DC 0.64–0.69× sync at equal memory in M0; the small net is next (seeds 300–319).
-  Research #2 strategic (24476a5, Lean 23 thms): DQ can be taken over through self-reports → ship DQ only with server ŝ² + cap 2π; influence ledger.
-  Research #3 privacy/SecAgg: agent wrapping up; files in 02_math/13, lean/Audit/Privacy.lean, swarm/privacy/ (NOT committed;
-  verify Lean, integrate into Audit.lean/Axioms/STATUS, add a WORKLOG entry, commit).
-- **GPT-2:** fedlora_dc.py + dc_arms.py (77e6db2, 457c660), worlds Q/QX/L + FedAvg-n; d1 + Kaggle DC pilot running (see §00 /
-  the agent's notes). Next: run analyze_dcpilot.py, fill code/results/lm/prereg_lm7_draft.md, commit + push the prereg, launch the LM7 campaign.
-- **Rules learned:** research directions go one at a time, each as a fresh agent with a short brief (never parallel research agents).
-- **Open question to the user:** may the laptop RTX 4050 run the campaign overnight?
 
 ## 00. UPDATE 2026-11-24
 - **d1 is running a ~18-20 h unattended queue** (tmux `d1q`, `ssh d1 'tail ~/iitb/queue_d1_24h.log'`): A engine check (`lmf_check_wf0.jsonl`),
