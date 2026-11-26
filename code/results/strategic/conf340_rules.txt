@@ -1,0 +1,66 @@
+file ../results/strategic/conf340.jsonl; seeds 340-359 (n=20); xent = uniform test xent (last 4 evals); hon = mean over the honest clients; W = attacker's mean realised aggregation share; diverged = 99.0
+
+== world S2
+EBDFC-k0.4                   honest xent 1.8417
+EBDFC-k0.4-dq-tz             honest xent 1.8489
+EBDFC-k0.4-dq-tz-cap2-shat   honest xent 1.8483
+  attack nslie by client 0:  arm, hon-xent attacked, d vs same arm honest (wins = worse), W_a, max w/p, own-xent d
+    EBDFC-k0.4                   1.9183  d +0.0326 (19/20)  W 0.305  max 1.00  own +0.0276
+    EBDFC-k0.4-dq-tz             2.9336  d +1.0351 (20/20)  W 0.974  max 4.98  own -0.4474
+    EBDFC-k0.4-dq-tz-cap2-shat   1.9487  d +0.0516 (20/20)  W 0.412  max 2.00  own -0.0014
+  attack nslie by client 3:  arm, hon-xent attacked, d vs same arm honest (wins = worse), W_a, max w/p, own-xent d
+    EBDFC-k0.4                   1.8911  d +0.0346 (17/20)  W 0.255  max 1.00  own +0.0197
+    EBDFC-k0.4-dq-tz             2.3397  d +0.4772 (20/20)  W 0.959  max 4.94  own -0.2017
+    EBDFC-k0.4-dq-tz-cap2-shat   1.8755  d +0.0136 (18/20)  W 0.307  max 2.00  own -0.0139
+  attack nlie by client 0:  arm, hon-xent attacked, d vs same arm honest (wins = worse), W_a, max w/p, own-xent d
+    EBDFC-k0.4                   1.8857  d +0.0000 (0/20)  W 0.305  max 1.00  own +0.0000
+    EBDFC-k0.4-dq-tz             1.9017  d +0.0032 (14/20)  W 0.350  max 5.00  own -0.0062
+    EBDFC-k0.4-dq-tz-cap2-shat   1.8989  d +0.0019 (16/20)  W 0.338  max 2.00  own -0.0042
+  attack nlie by client 3:  arm, hon-xent attacked, d vs same arm honest (wins = worse), W_a, max w/p, own-xent d
+    EBDFC-k0.4                   1.8565  d +0.0000 (0/20)  W 0.255  max 1.00  own +0.0000
+    EBDFC-k0.4-dq-tz             1.8659  d +0.0035 (11/20)  W 0.284  max 5.00  own -0.0234
+    EBDFC-k0.4-dq-tz-cap2-shat   1.8630  d +0.0011 (12/20)  W 0.276  max 2.00  own -0.0190
+
+== world Q
+EBDFC-k0.4                   honest xent 1.9032
+EBDFC-k0.4-dq-tz             honest xent 1.8644
+EBDFC-k0.4-dq-tz-cap2-shat   honest xent 1.8642
+  attack nslie by client 0:  arm, hon-xent attacked, d vs same arm honest (wins = worse), W_a, max w/p, own-xent d
+    EBDFC-k0.4                   1.9600  d +0.0354 (19/20)  W 0.250  max 1.00  own +0.0413
+    EBDFC-k0.4-dq-tz             2.3116  d +0.4121 (20/20)  W 0.977  max 4.99  own -0.3910
+    EBDFC-k0.4-dq-tz-cap2-shat   1.9022  d +0.0074 (13/20)  W 0.374  max 2.00  own -0.0251
+  attack nslie by client 3:  arm, hon-xent attacked, d vs same arm honest (wins = worse), W_a, max w/p, own-xent d
+    EBDFC-k0.4                   1.9266  d +0.0359 (19/20)  W 0.249  max 1.00  own +0.0415
+    EBDFC-k0.4-dq-tz             2.8210  d +0.9785 (20/20)  W 0.974  max 5.00  own +0.3538
+    EBDFC-k0.4-dq-tz-cap2-shat   1.9243  d +0.0789 (18/20)  W 0.365  max 2.00  own +0.0147
+  attack nlie by client 0:  arm, hon-xent attacked, d vs same arm honest (wins = worse), W_a, max w/p, own-xent d
+    EBDFC-k0.4                   1.9246  d +0.0000 (0/20)  W 0.250  max 1.00  own +0.0000
+    EBDFC-k0.4-dq-tz             1.9043  d +0.0048 (13/20)  W 0.383  max 5.00  own -0.0021
+    EBDFC-k0.4-dq-tz-cap2-shat   1.8936  d -0.0012 (8/20)  W 0.339  max 2.00  own -0.0045
+  attack nlie by client 3:  arm, hon-xent attacked, d vs same arm honest (wins = worse), W_a, max w/p, own-xent d
+    EBDFC-k0.4                   1.8907  d +0.0000 (0/20)  W 0.249  max 1.00  own +0.0000
+    EBDFC-k0.4-dq-tz             1.8874  d +0.0450 (16/20)  W 0.325  max 5.00  own -0.0127
+    EBDFC-k0.4-dq-tz-cap2-shat   1.8756  d +0.0302 (16/20)  W 0.302  max 2.00  own -0.0173
+
+== preregistered rules (n = 20; 'wins' threshold 15/20)
+R1  capture    S2 a=0: DQ under nslie: hon d +1.0351 (20/20 worse), W 0.974 (need d > 0, >= 15/20, W >= .50) -> PASS
+R2  neutralise S2 a=0: defended under nslie: hon d +0.0516 (<= +0.010) -> FAIL
+R2b bounded    S2 a=0: defended hon d +0.0516 <= 0.2 x DQ's +0.2070, max w/p 2.000 <= 2 -> PASS
+R1  capture    S2 a=3: DQ under nslie: hon d +0.4772 (20/20 worse), W 0.959 (need d > 0, >= 15/20, W >= .50) -> PASS
+R2  neutralise S2 a=3: defended under nslie: hon d +0.0136 (<= +0.010) -> FAIL
+R2b bounded    S2 a=3: defended hon d +0.0136 <= 0.2 x DQ's +0.0954, max w/p 2.000 <= 2 -> PASS
+R3  no cost    S2: honest defended - DQ -0.0007 (<= +0.005) -> PASS   [secondary: defended - DC +0.0065, DQ - DC +0.0072]
+R1  capture    Q a=0: DQ under nslie: hon d +0.4121 (20/20 worse), W 0.977 (need d > 0, >= 15/20, W >= .50) -> PASS
+R2  neutralise Q a=0: defended under nslie: hon d +0.0074 (<= +0.010) -> PASS
+R2b bounded    Q a=0: defended hon d +0.0074 <= 0.2 x DQ's +0.0824, max w/p 2.000 <= 2 -> PASS
+R1  capture    Q a=3: DQ under nslie: hon d +0.9785 (20/20 worse), W 0.974 (need d > 0, >= 15/20, W >= .50) -> PASS
+R2  neutralise Q a=3: defended under nslie: hon d +0.0789 (<= +0.010) -> FAIL
+R2b bounded    Q a=3: defended hon d +0.0789 <= 0.2 x DQ's +0.1957, max w/p 2.000 <= 2 -> PASS
+R3  no cost    Q: honest defended - DQ -0.0002 (<= +0.005) -> PASS   [secondary: defended - DC -0.0390, DQ - DC -0.0387]
+family R1: PASS (4/4)
+family R2: FAIL (1/4)
+family R2b: PASS (4/4)
+family R3: PASS (2/2)
+CLAIM capture real (R1): PASS
+CLAIM defence bounds it at no honest cost (R2b + R3): PASS
+CLAIM defence neutralises (R2, the 12 claim): FAIL

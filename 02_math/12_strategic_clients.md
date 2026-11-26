@@ -42,6 +42,12 @@ Main results:
    fake one, so no report-based rule can distinguish it. It can only be bounded by a radius on offsets, and that radius
    also clips genuine unique-domain clients.
 
+**Small-net test (2026-11-27, preregistered, seeds 340–359) [numeric].** Capture of COVER+DC+DQ by the n + s² lie:
+honest-client xent +.41 to +1.04 nats, attacker weight share .96–.98 (4/4 cells, 20/20 seeds). Server ŝ² + cap 2π cuts it to
++.007…+.079 (80–99 % less) at no honest cost (−.0007/−.0002 vs DQ), but does not neutralise it in 3 of 4 cells: the claimed
+n still buys the full cap weight 2p (S4(a)). Main result 1's "neutralise" holds in M0 only with the gate; without it the
+guarantee is the bound. `code/results/strategic/conf340_rules.txt`, WORKLOG 2026-11-27.
+
 ## 1. Model and threat model
 
 **M0, per curvature direction h** (`08` A1–A4: common H, plain local SGD, COVER allocation, random steps and reporter

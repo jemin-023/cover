@@ -2,6 +2,26 @@
 
 
 
+## Session 2026-11-27 (overnight agent) — Task 3: direction #2 (strategic clients) on the small net — preregistered: capture REAL, defence BOUNDS it at no honest cost, does NOT neutralise
+
+- **Tried:** `code/kill/strategic_smallnet.py` (trimmed copy of `dfc_smallnet.run`, reproduces it to 1e-12 for the old arms)
+  with self-report attacks nslie (claims n = 1e9 and s² × 1e4) and nlie (n only) by client 0 or client 3, on COVER+DC
+  (`EBDFC-k0.4`), COVER+DC+DQ (`-dq-tz`) and the defended DQ (`-dq-tz-cap2-shat`: server ŝ² = median of reported s² per
+  layer + cap w ≤ 2p). Worlds S2, Q; hp tuned honest on 100–102. No drafted small-net prereg file existed; written from
+  doc 12: `code/results/strategic/prereg_strategic_sn.md` (dev 330–339; commit 39acf3d pushed BEFORE confirmatory 340–359).
+- **Numbers (confirmatory n = 20, `code/results/strategic/conf340_rules.txt`), honest-client xent change under nslie
+  (attacker share W):** DQ S2 a0 +1.035 (W .97), S2 a3 +.477 (.96), Q a0 +.412 (.98), Q a3 +.979 (.97), all 20/20;
+  defended +.052 (W .41), +.014 (.31), +.007 (.37), +.079 (.37); max w/p exactly 2. Honest cost of the defence vs DQ:
+  −.0007 (S2), −.0002 (Q). DC alone under the s² lie: +.03 (memory switched off, back to COVER; 12 Prop S1). nlie alone
+  is weak on DQ (≤ +.045). Rules: R1 capture 4/4 PASS; R2b bounded (≤ 0.2 × DQ damage, w/p ≤ 2) 4/4 PASS; R3 no honest
+  cost 2/2 PASS; **R2 neutralise (≤ +.010) 1/4 FAIL** (S2 a0 +.052, S2 a3 +.014, Q a3 +.079).
+- **Verdict:** the S2 capture of COVER+DC+DQ is real on a real network (one client takes ~97 % of the weight, honest
+  clients lose up to 1 nat). ŝ² + cap 2π removes 80–99 % of the damage at no honest cost, but the claimed-n lie still buys
+  the full 2× cap weight, which costs up to +.08 nats when the liar is a small-data client. Doc 12 §8's "neutralises"
+  (M0 ×0.99, which included the gate) does not hold on the small net without the gate; only "bounds" does.
+- **Consequence:** ship DQ only with ŝ² + cap (confirmed necessary); state the residual (c − 1)π pull of a claimed-n liar
+  (12 S4(a)) as the guarantee, not neutralisation. The z-lie/gate test was not run (time). Doc 12 gets a small-net note.
+
 ## Session 2026-11-27 (overnight agent) — Task 2: direction #1 (async / wall-clock) on the small net — preregistered: FAIL
 
 - **Tried:** `code/kill/async_smallnet.py`: sync vs buffered-async (FedBuff, M = 3, COVER π weights) COVER and COVER+DC

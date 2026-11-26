@@ -1,0 +1,16 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/Jemin/Projects/iitb/.venv-lm, got /home/Jemin/Projects/iitb/code/kill/../../.venv-lm
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/Jemin/Projects/iitb/.venv-lm, got /home/Jemin/Projects/iitb/code/kill/../../.venv-lm
+tuned Q   EBDFC-k0.4                   hp ('mom', 0.3, 0.9) tune-xent 1.9880
+tuned Q   EBDFC-k0.4-dq-tz             hp ('mom', 0.3, 0.9) tune-xent 1.9183
+tuned Q   EBDFC-k0.4-dq-tz-cap2-shat   hp ('mom', 0.3, 0.9) tune-xent 1.9210
+tuned S2  EBDFC-k0.4                   hp ('mom', 0.1, 0.9) tune-xent 1.9535
+tuned S2  EBDFC-k0.4-dq-tz             hp ('mom', 0.1, 0.9) tune-xent 1.9600
+tuned S2  EBDFC-k0.4-dq-tz-cap2-shat   hp ('mom', 0.1, 0.9) tune-xent 1.9589
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/Jemin/Projects/iitb/.venv-lm, got /home/Jemin/Projects/iitb/code/kill/../../.venv-lm
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/Jemin/Projects/iitb/.venv-lm, got /home/Jemin/Projects/iitb/code/kill/../../.venv-lm
+tuned Q   EBDFC-k0.4                   hp ('mom', 0.3, 0.9) tune-xent 1.9880
+tuned Q   EBDFC-k0.4-dq-tz             hp ('mom', 0.3, 0.9) tune-xent 1.9183
+tuned Q   EBDFC-k0.4-dq-tz-cap2-shat   hp ('mom', 0.3, 0.9) tune-xent 1.9210
+tuned S2  EBDFC-k0.4                   hp ('mom', 0.1, 0.9) tune-xent 1.9535
+tuned S2  EBDFC-k0.4-dq-tz             hp ('mom', 0.1, 0.9) tune-xent 1.9600
+tuned S2  EBDFC-k0.4-dq-tz-cap2-shat   hp ('mom', 0.1, 0.9) tune-xent 1.9589
