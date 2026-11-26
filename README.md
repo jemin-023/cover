@@ -45,18 +45,19 @@ required. The 1-page midway report is due 1 Dec.
   - A dev pilot is running on Kaggle (2 kernels, reference path; the batched engine was removed 2026-11-27).
   - At full strength DC is *worse* than COVER-clip in the smoke run, so the pilot scans weaker settings.
   - The LM7 preregistration is a draft.
-- **Research directions** (status 2026-11-27; none is tested on the small net or GPT-2 yet):
+- **Research directions** (status 2026-11-27 morning; small-net tests preregistered and run overnight):
 
   | # | Direction | Lean | M0 simulator | Small net | GPT-2 |
   |---|---|---|---|---|---|
-  | 1 | async / wall-clock (`02_math/11`) | 21 thms | done (dev) | port `-async` not built; prereg seeds 300–319 | not started |
-  | 2 | strategic clients (`02_math/12`) | 23 thms | done (dev) | prereg drafted, seeds 340–359, not run | ~16 runs planned; DQ cap not ported |
+  | 1 | async / wall-clock (`02_math/11`) | 21 thms | done (dev) | **FAIL** (prereg, seeds 310–329): async DC loses to sync DC in X/H; no wall-clock gain | not started |
+  | 2 | strategic clients (`02_math/12`) | 23 thms | done (dev) | capture **real**; ŝ² + cap 2π **bounds** it at no honest cost; does **not** neutralise (seeds 340–359) | defence ported (`-cap2-shat`); dev attack check: uncapped +.16…+.35, capped ≤ +.005 |
   | 3 | privacy / SecAgg (`02_math/13`) | 26 thms | running on Kaggle CPU (`iitb-priv`) | not started | not started |
 
-  - #1 async / wall-clock (`02_math/11`, Lean `Async`): async COVER+DC reaches 0.64–0.69× the error of sync at
-    equal memory.
-  - #2 strategic clients (`02_math/12`, Lean `Strategic`): clients can capture DQ by misreporting their data size.
-    Ship DQ only with a server-side ŝ² estimate and a 2π cap.
+  - #1 async / wall-clock (`02_math/11`, Lean `Async`): M0 dev 0.64–0.69× sync at equal memory, but the preregistered
+    small-net test FAILS (P1 X +.030, 2/20; H +.007, 6/20; P3 t_hit 180 > 160; P2 passes). Do not present it as a gain.
+  - #2 strategic clients (`02_math/12`, Lean `Strategic`): misreporting n and s² captures DQ (small net: weight share
+    .96–.98, honest clients +.41…+1.04 nats). DQ ships only with server-side ŝ² and the 2π cap (GPT-2 arm
+    `EBDFC-k0.4-dq-tz-cap2-shat-clip`): it removes 80–99 % of the damage; a claimed-n liar keeps the 2× cap weight.
   - #3 privacy / SecAgg (`02_math/13`, Lean `Privacy`): M0 numerics running on Kaggle CPU (2026-11-27).
 - **Small net and M0:**
   - COVER+DC is strong in M0 (0.35 / 0.68 / 0.49× COVER in X / H / S1 with PP2).

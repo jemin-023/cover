@@ -4,6 +4,17 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 000. SESSION 2026-11-27 night (overnight agent), read first
+- **Task 1 (GPT-2 DQ defence):** `dc_arms.py` suffixes `-cap<c>` (water-filled DQ cap) and `-shat` (server-side s²-hat =
+  median of reported s² per layer); `fedlora_dc.py --attack nlie:<a>|nslie:<a>`. Existing arms bitwise unchanged (check
+  `code/lm/check_dqcap.py`). Adopted: `EBDFC-k0.4-dq-tz-cap2-shat-clip`, `COVER-dq-tz-cap2-shat-clip`. Laptop GPU results
+  (tags `dcpL`, `dq2hon`, `dq2att_*`, node L) in `code/results/lm/`; summary `code/lm/analyze_dq2.py` ->
+  `code/results/lm/dq2/dq2_analysis.txt`. Caveat: in world Q the cap also binds on the honest data-rich client.
+- **Task 2 (async, small net): preregistered FAIL** (`code/results/async/conf310_rules.txt`). Seeds used: 300–309 dev, 310–329 conf.
+- **Task 3 (strategic, small net):** capture real, defence bounds it at no honest cost, does not neutralise
+  (`code/results/strategic/conf340_rules.txt`). Seeds used: 330–339 dev, 340–359 conf.
+- Seeds now used on the small net: 300–359. Next free block: 360+.
+
 ## 000. SESSION 2026-11-27 (lead), read first
 - **Batched engine removed.** Kaggle phase 1 (`iitb-dc1`): no speed-up on T4 (R=1 279 s/run, R>=2 ~350 s/run) and the fp16
   engine-vs-reference check FAILED (COVER-clip d up to +2.26; WORKLOG 2026-11-27). Deleted `fedlora_fast.py`, `run_fast.py`,
