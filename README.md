@@ -13,31 +13,50 @@ Problem: Theme 1 / Problem 1 (`00_problem/problem_statement.md`). The goal is fe
 ## Start here
 | Read | What it is |
 |---|---|
-| `updates/2026-11-21_session_update.pdf` | **Latest update** (4 pages): math recheck, tilt theorem T1, EB-DFC, Bayesian limits, COVER-fitted optimizer, with derivations |
-| `SUBMISSION.md` | Round-1 hand-over: method, R2/R3/R4 numbers, theorems, results, limitations, how to reproduce |
+| `HANDOFF.md` | **Current state** (updated every session): what is running, what is next, who owns what |
+| `00_problem/problem_statement.md` | Official PS, finals rules (demo 15–18 Dec, midway 1-page report due 1 Dec) |
+| `updates/2026-11-21_session_update.pdf` | Last team update PDF (4 pages): tilt theorem T1, EB-DFC, Bayesian limits, optimizer |
+| `SUBMISSION.md` | Round-1 hand-over: method, R2/R3/R4 numbers, theorems, limitations, how to reproduce |
 | `ROUND1/COVER_Round1_Submission_v4.pdf`, `Trust_the_Gradient/` | Submitted Round-1 papers (full and 2-page) |
 | `WORKLOG.md` | Lab notebook, newest first: what worked and what didn't, with every number |
+| `lean/STATUS.md` | Which claims are Lean-verified (rule: no claim is "proved" without a Lean proof, see `agent.md`) |
 
-## Current status (2026-11-21)
-- **Coverage floor** (`02_math/07`):
-  - With no lower-block reports, any estimator pays a floor of D_bτ_b²Σ_Out π_k².
-  - The Bayesian study (`swarm/bayes/REPORT.md`, Theorem A0) shows that no prior beats this floor without new
-    information.
-- **Tilt theorem T1** (`02_math/08`):
-  - COVER/FedNova does not converge to argmin F_π. Its limit weights client k by ν_k φ̄_k(ηh): a participation tilt
-    times a step-heterogeneity tilt.
-  - In the simulator this tilt is about 2/3 of tuned COVER's error.
-- **EB-DFC** (`02_math/08`) is a drift-free control variate with empirical-Bayes shrinkage.
-  - Its fixed point is exactly θ\*, at no extra client FLOPs.
-  - Error vs COVER: 0.16–0.78× in heterogeneous worlds, but 1.01–1.24× in IID.
-  - Pooling the heterogeneity estimate and using bias-aware weights (`swarm/bayes/`) bring this to
-    0.38 / 0.75 / 0.57× COVER in worlds X / H / S1.
-- **GPT-2 (LM2, world X):** COVER beats the baseline by −0.116 nats, 9/10 seeds, p = .013. S1 and H get worse.
-- **Not yet done:** EB-DFC on GPT-2; Flower wiring.
-- **Optimizer** (`swarm/optim/REPORT.md`): EB-DFC with Prop-W weights, plus polynomial iterate averaging (PP2) at
-  deployment.
-  - It passed a preregistered fresh-seed test: 0.35 / 0.68 / 0.49× COVER in X / H / S1, with IID non-regret.
-  - A proven sample floor (O4) shows the remaining headroom is under 1.7×.
+## Current status (2026-11-26)
+**Finals:** 15–18 Dec at Techfest, IIT Bombay. A working demo of the minimum-viable scope plus stretch goals is
+required. The 1-page midway report is due 1 Dec.
+
+**Team split:**
+- Jemin: research and LLM training (GPT-2 / TinyLlama / Qwen).
+- Surabhi: Flower implementation (`COVERStrategy`).
+- Tarun: dashboard UI, backend wiring, deck and figures.
+
+**Settled (safe to build on):**
+- **COVER on GPT-2 is confirmed** by preregistered fresh-seed runs (`code/results/lm/lm345_analysis.txt`,
+  `lm6_analysis.txt`):
+  - World X (heterogeneous devices): −0.145 nats vs FedNova-clip (19/20 seeds) at T=40, and −0.216 at T=120.
+  - Weak clients gain −0.387 (20/20).
+  - When devices are alike (H, S1) COVER costs ~+0.025 at T=40. At T=120 the cost in H is +0.0005.
+- **Batched GPT-2 engine** `code/lm/fedlora_fast.py` passed its statistical equivalence check against `fedlora.py`.
+- **Theory, Lean-verified:** coverage floor (`02_math/07`) and tilt theorem T1 (`02_math/08`), plus the audit files
+  under `lean/Audit/`.
+
+**In progress (not settled):**
+- **COVER+DC / COVER+DC+DQ / PP2 on GPT-2** (`code/lm/dc_arms.py`, `fedlora_dc.py`).
+  - A dev pilot is running on d1 and Kaggle.
+  - At full strength DC is *worse* than COVER-clip in the smoke run, so the pilot scans weaker settings.
+  - The LM7 preregistration is a draft.
+- **Research directions** (M0 and Lean done, small-net checks next):
+  - #1 async / wall-clock (`02_math/11`, Lean `Async`): async COVER+DC reaches 0.64–0.69× the error of sync at
+    equal memory.
+  - #2 strategic clients (`02_math/12`, Lean `Strategic`): clients can capture DQ by misreporting their data size.
+    Ship DQ only with a server-side ŝ² estimate and a 2π cap.
+  - #3 privacy / SecAgg (`02_math/13`, Lean `Privacy`): M0 numerics are pending.
+- **Small net and M0:**
+  - COVER+DC is strong in M0 (0.35 / 0.68 / 0.49× COVER in X / H / S1 with PP2).
+  - COVER+DQ's preregistered test was MIXED: it helps under quantity skew but is not shown safe in the
+    unique-domain worlds.
+
+**Not yet done:** the Flower implementation, the demo dashboard, and the theorems tested directly on GPT-2.
 
 All simulator (M0) results are exploratory unless marked pre-registered.
 
@@ -46,7 +65,9 @@ All simulator (M0) results are exploratory unless marked pre-registered.
 00_problem/        problem statement and requirements matrix (R1–R6)
 01_research/       literature notes A–G, references.bib, novelty map (sweep/NOVELTY.md)
 02_math/           01 setup · 02 failure modes · 03–04 CHORUS (negative result) · 05 open problems
-                   06 early departure · 07 coverage floor · 08 tilt theorem T1 + EB-DFC
+                   06 early departure · 07 coverage floor · 08 tilt theorem T1 + EB-DFC · 09 drift-aware memory
+                   10 data quantity (DQ) · 11 async · 12 strategic clients · 13 privacy/SecAgg
+lean/              Lean 4 + Mathlib proofs of the derivations (lean/STATUS.md)
 03_design/         algorithm_spec.md (COVER client/server, PEFT mapping, overhead) · experiment_plan.md
 PROOF_PACKAGE/     notation, assumptions, what is and isn't proved, novelty
 code/              small-net experiments (numpy) and code/lm/ (GPT-2 federated LoRA harness) — see code/README.md
@@ -55,6 +76,7 @@ ROUND1/, Trust_the_Gradient/   submitted Round-1 papers and figures
 updates/           dated team updates (PDF + LaTeX source)
 tools/memguard.sh  run any job in a memory-capped scope so it cannot crash the laptop
 ARCHITECTURE.md    system architecture notes
+HANDOFF.md         current session state · agent.md: binding rules for every agent
 ```
 
 ## Setup
