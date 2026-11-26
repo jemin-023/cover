@@ -29,3 +29,10 @@ Adopt async COVER+DC (COVER allocation, π weights) as a COVER variant, pending 
 fixed-step jobs. Drop the staleness-aware gain. Draft prereg: small-net dev seeds 300–309, confirmatory 310–319, worlds
 X/H/S1/L, arms sync/async × COVER/COVER+DC, budget = 40 COVER rounds. P1: async DC < sync DC in X and H, ≥ 15/20.
 P2: ≤ 1.02× sync COVER in S1 and L. P3: t_hit ≤ 0.8× in X. (Add the q = 0.4 arm before freezing.)
+
+## Small-net test (2026-11-27, preregistered) — FAIL
+`code/kill/async_smallnet.py`, prereg `code/results/async/prereg_async_sn.md`, result `code/results/async/conf310_rules.txt`
+(seeds 310–329). Async COVER+DC (q = 0.4, M = 3) vs sync COVER+DC: X +.030 (2/20 wins), H +.007 (6/20) → P1 FAIL; P2 PASS
+(S1 −.003, L +.008 vs sync COVER); P3 FAIL (t_hit 180 > 160). Async COVER ≈ sync COVER everywhere: no wall-clock gain on
+the small net (async arms tune to η_s .03; buffer composition variance). Secondary: q = 0 async DC beats sync COVER in X/H
+but is stale in L. WORKLOG 2026-11-27.

@@ -2,6 +2,28 @@
 
 
 
+## Session 2026-11-27 (overnight agent) — Task 2: direction #1 (async / wall-clock) on the small net — preregistered: FAIL
+
+- **Tried:** `code/kill/async_smallnet.py`: sync vs buffered-async (FedBuff, M = 3, COVER π weights) COVER and COVER+DC
+  (Kalman memory q = 0.4 s² and q = 0 per time unit, z pooled by download version) on the small net, one wall-clock device
+  model (asim.py port: speed = COVER steps per unit, Gamma(4) jitter, comm 0.1, crashes, offline gaps). Worlds X = S2,
+  H = S2 with shifts halved, S1, L (client 4 stops at t = 15); budget 200 time units; metric = uniform test xent at
+  t = 185–200. Server (η_s, β) tuned per world/arm on 100–102. Dev 300–309 (incl. M = 5) → prereg
+  `code/results/async/prereg_async_sn.md` (commit 8c1051c, pushed BEFORE the confirmatory run) → confirmatory 310–329.
+- **Numbers (confirmatory, n = 20, `code/results/async/conf310_rules.txt`):** diff vs sync COVER (wins/20):
+  X: A-COVER +.002 (8), S-DC0.4 −.034 (14), A-DC0.4 −.004 (8); H: A-COVER −.002, S-DC0.4 −.005 (16), A-DC0.4 +.003 (8);
+  S1: A-DC0.4 −.003; L: A-DC0.4 +.008. Rules: **P1-X FAIL** (A-DC − S-DC +.030, 2/20), **P1-H FAIL** (+.007, 6/20),
+  P2-S1 PASS (−.003), P2-L PASS (+.008 ≤ .010), **P3-X FAIL** (t_hit 180 > 160). OVERALL FAIL (2/5).
+  Secondary (no claim): A-DC0 (q = 0) beats S-COVER in X (−.035, 14/20) and H (−.014, 16/20) but is stale in L (+.131);
+  S-DC0 is stale (+.13 X, +.14 L).
+- **Verdict:** NEGATIVE on the small net. Async gives no wall-clock gain here (A-COVER ≈ S-COVER in every world) and
+  with the adopted memory q = 0.4 async COVER+DC loses to sync COVER+DC. Tuning puts every async arm at a much smaller
+  server step (η_s .03, β .9) than sync: a 3-report buffer of heterogeneous clients has a large composition variance,
+  which eats the time saved by not waiting. The M0 gain (0.64–0.69×) does not transfer.
+- **Consequence:** do not present async COVER+DC as an improvement. Possible follow-ups (untested, would need a new
+  prereg): async with q = 0 memory plus ageing for departures (the secondary q = 0 rows), or buffers that wait for a
+  π-balanced composition. Doc 11 / swarm/async/REPORT.md note the small-net result.
+
 ## Session 2026-11-27 (overnight agent) — Task 1: direction-#2 DQ defence ported to GPT-2 (`-cap<c>`, `-shat`)
 
 - **Built:** `code/lm/dc_arms.py` new suffixes on DQ arms: `-cap<c>` = DQ weights water-filled under w_k <= c p_k (1-D port of

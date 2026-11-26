@@ -1,0 +1,46 @@
+async arm prefix A; file ../results/async/conf310.jsonl; seeds 310-329 (n=20); frozen DC memory q = 0.4; budget B = 200
+
+== world X: target for t_hit = mean S-COVER metric 1.8982
+arm          mean  d vs S-COVER   wins  ratio  t_hit  div
+S-COVER    1.8982       +0.0000   0/20  1.000  191.4    0
+A-COVER    1.9002       +0.0020   8/20  1.001  188.3    0
+S-DC0.4    1.8645       -0.0337  14/20  0.982  114.7    0
+A-DC0.4    1.8947       -0.0035   8/20  0.998  179.9    0
+S-DC0      2.0267       +0.1285   9/20  1.068    inf    0
+A-DC0      1.8628       -0.0354  14/20  0.981  136.4    0
+
+== world H: target for t_hit = mean S-COVER metric 1.5476
+arm          mean  d vs S-COVER   wins  ratio  t_hit  div
+S-COVER    1.5476       +0.0000   0/20  1.000  190.3    0
+A-COVER    1.5458       -0.0018  11/20  0.999  187.9    0
+S-DC0.4    1.5429       -0.0047  16/20  0.997  184.2    0
+A-DC0.4    1.5501       +0.0025   8/20  1.002    inf    0
+S-DC0      1.5576       +0.0100  12/20  1.006    inf    0
+A-DC0      1.5333       -0.0143  16/20  0.991  136.7    0
+
+== world S1: target for t_hit = mean S-COVER metric 1.2128
+arm          mean  d vs S-COVER   wins  ratio  t_hit  div
+S-COVER    1.2128       +0.0000   0/20  1.000  189.4    0
+A-COVER    1.2096       -0.0032  11/20  0.997  169.3    0
+S-DC0.4    1.2134       +0.0005   8/20  1.000  189.5    0
+A-DC0.4    1.2100       -0.0029  11/20  0.998  177.7    0
+S-DC0      1.2252       +0.0124   2/20  1.010    inf    0
+A-DC0      1.2158       +0.0030   8/20  1.002  199.6    0
+
+== world L: target for t_hit = mean S-COVER metric 1.9530
+arm          mean  d vs S-COVER   wins  ratio  t_hit  div
+S-COVER    1.9530       +0.0000   0/20  1.000  169.8    0
+A-COVER    1.9510       -0.0021  11/20  0.999  148.1    0
+S-DC0.4    1.9465       -0.0066  13/20  0.997  167.1    0
+A-DC0.4    1.9613       +0.0083   8/20  1.004    inf    0
+S-DC0      2.0919       +0.1389   1/20  1.071    inf    0
+A-DC0      2.0840       +0.1309   1/20  1.067    inf    0
+
+== preregistered rules (n = 20 seeds; P1 needs >= 15/20 paired wins AND mean diff < 0)
+P1 X: A-DC0.4 - S-DC0.4 mean +0.0302, wins 2/20 -> FAIL
+P1 H: A-DC0.4 - S-DC0.4 mean +0.0073, wins 6/20 -> FAIL
+P2 S1: A-DC0.4 - S-COVER mean -0.0029 (margin +0.010; ratio 0.9976) -> PASS
+P2 L: A-DC0.4 - S-COVER mean +0.0083 (margin +0.010; ratio 1.0042) -> PASS
+P3 X: t_hit(A-DC0.4) = 179.9 vs 0.8 B = 160 -> FAIL
+
+OVERALL: FAIL (2/5 rules)

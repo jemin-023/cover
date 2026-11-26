@@ -43,6 +43,10 @@ result used as a hypothesis, not re-proved. Nothing here is labelled [proved] be
    0.32/0.62/0.77/0.23× sync COVER at a fixed wall-clock budget in X/H/S1/Xh, and it reaches COVER's final error
    1.3–2.6× sooner.
 
+**Small-net test (2026-11-27, preregistered, seeds 310–329): FAIL.** Async COVER+DC (q = 0.4, M = 3) loses to sync
+COVER+DC in X (+.030 nats, 2/20) and H (+.007, 6/20); it is within +.01 of sync COVER in S1/L; async COVER ≈ sync COVER.
+The M0 wall-clock gain does not transfer (`code/results/async/conf310_rules.txt`, WORKLOG 2026-11-27). [numeric]
+
 ## Hypotheses used throughout
 
 - (A1)–(A4) of `08` §2 (common Hessian quadratics, local plain SGD at rate η with 0 < ηh < 2, step counts exogenous,
