@@ -1,5 +1,21 @@
 # WORKLOG — what worked, what didn't
 
+
+## Session 2026-11-26 — research direction #1: wall-clock and asynchrony (M0 dev, Lean)
+
+- **Tried:** sync with deadline vs buffered async (FedBuff), HT weights, DC, a staleness-aware gain, and version grouping.
+  Doc `02_math/11_async_wallclock.md`, Lean `lean/Audit/Async.lean` (21 theorems, standard axioms), code and tables
+  `swarm/async/` (REPORT.md). M0 dev block 8100+.
+- **Numbers (X/H, fixed wall-clock budget):** async COVER+DC (q = 0) is 0.32×/0.62× sync COVER, but sync COVER+DC with
+  q = 0 is already 0.50×/0.90×, so the **async-only gain is 0.64×/0.69×**. Fixed-step async jobs give a 3.9–6.9× regression
+  (fast clients dominate: report shares .51 → .03); HT fixes this (DC+HT 0.32×). The staleness-aware gain is NEGATIVE
+  (.0158 vs naive .0120). Version grouping has no effect at normal noise.
+- **Bug found:** the first campaign had a sign bug in the DC correction (`Mem.corr`); it was fixed and the campaign rerun.
+- **Verdict:** promising in M0 (B1 = T1 with ν = report share; the "quiet dominance by fast devices" under async is a new,
+  demo-able point). Not yet on the small net. q = 0 is an M0 artifact risk.
+- **Consequence:** next, the small-net port `-async` (seeds 300–309 dev, 310–319 confirmatory, including q = 0.4), then a
+  GPT-2 wall-clock test. Directions #2 (strategic clients) and #3 (privacy/secure aggregation) follow, one at a time.
+
 ## Session 2026-11-26 — d1 24 h queue finished (03:51): engine statistical check PASS, LM6 (T=120) M1-M5 all PASS
 
 - **Tried:** the preregistered `prereg_lm6.md` rules, applied literally by `code/lm/analyze_lm6.py` (output

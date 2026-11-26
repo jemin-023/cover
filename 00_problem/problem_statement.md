@@ -41,3 +41,17 @@ channel explicit.
 ## Constraints agreed with the user
 - No large-model training; validate on toy problems and small nets (numpy). The math is the deliverable.
 - Keep `WORKLOG.md` updated with what worked and what didn't.
+
+## Competition rules that bind the finals (from `Perceptron_Hackathon_by_optive_PS.pdf`, added 2026-11-26)
+- **Round 2 = finals, in person at Techfest IIT Bombay, 15–18 Dec 2026.** Verbatim: "Teams must bring a working code /
+  prototype demonstrating their Minimum Viable scope (and any stretch goals attempted). Round 1 was plan-only, but
+  Round 2 requires an actual functioning build to present and demo to the judges."
+- **Midway check, 1 Dec 2026:** a 1-page progress report submitted on the Techfest website by the Team Leader only. It is not
+  scored; it confirms the team "has not stalled or pivoted away from its stated plan".
+- Judges: a joint panel from Optiver and IIT Bombay professors. Scores are normalised across all ~30 finalist teams; the top 3
+  overall win.
+- Round-1 criteria (the published rubric; assume the finals look at the same things): problem understanding 20 %,
+  technical soundness & feasibility 25 %, innovation beyond the starter baseline 20 %, clarity 10 %, rigour of the
+  evaluation (metrics/baselines that "actually prove the claim") 15 %, team fit & milestones 10 %. Scale 1–5.
+- General rule 4: "Solutions must be original and not protected by patents, copyrights, or publications."
+- Team: max 3 members. Queries only through the Techfest portal Doubt section.

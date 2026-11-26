@@ -101,6 +101,19 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | 10 DQ1e: mean fixed point under DC with common λ is `(1−λ)Σν_kθ̂_k+λΣw_jθ̂_j` | `DataQuantity.eff_target` | per direction h≠0, Σν=1 |
 | 10 DQ1 manipulation remark: `C²x ≤ A/κ` given 0≤C≤1, Cτ²≤A, τ²≥κx; ceiling input `τ²Σ_sπ(1−α) ≤ Σ_sπv` | `DataQuantity.liar_harm`, `ceiling_mul_tau_le` | κ>0, x≥0; π,v≥0, τ²>0 |
 | 10 Lemma DQ2: `ΣΣc_ic_jC_ij = s/(n−1)[(n/B)Σc²−(Σc)²]`; full epoch (aB=n, c=1/a) ⇒ 0; ≥0 if aB≤n; ≤ WR variance `(s/B)Σc²` | `DataQuantity.wor_var_identity`, `wor_full_epoch_zero`, `wor_nonneg`, `wor_le_wr` | n≠1, B≠0 (identity); B>0, n>1, s≥0, aB≤n (nonneg); c≥0, B≥1 (≤WR); the WOR covariance structure itself is checked numerically (permutation MC) |
+| 11 B1: zero of the mean field per curvature direction (fixed-point identity) | `Audit.Async.async_fixed_point` | s nonempty, w, θ on s (algebraic core; the step from the async recursion to its mean field is standard SA averaging, not formalised) |
+| 11 B1a: which tilt the fixed point picks (fixed steps, fixed time) | `Audit.Async.fixed_steps_tilt`, `fixed_time_tilt` | φ0>0 and Σc_jΛ_j≠0 (steps); Λ0>0 and Σc_jφ_j≠0 (time) |
+| 11 B1 weights `w_k=c_kΛ_kφ_k` normalised | `Audit.Async.fp_weights` | adds w>0 and s nonempty |
+| 11 B2: HT weights `π_k` and noise variance formulas | `Audit.Async.ht_weights`, `ht_noise_var` | adds M>0, Λ_k>0; ht_weights also Σπ_jφ_j≠0 |
+| 11 B2: HT inflation `=` formula and `≥1` | `Audit.Async.ht_inflation_eq`, `ht_inflation_ge_one` | adds Λ_k>0, ΣΛ=1, s.card>0; eq also σ²>0 |
+| 11 B2: composition variance | `Audit.Async.ht_composition_var` | adds M>0, Λ_k>0, Σπ=1 |
+| 11 B3: DC fixed point under asynchrony | `Audit.Async.dc_async_fixed_point` | s nonempty, w on s |
+| 11 C1: mixed-version offset difference bias | `Audit.Async.offset_diff_mixed` | H a real matrix; identity only, no extra hypothesis |
+| 11 C2: staleness-aware gain is the optimum; unique; minimum value | `Audit.Async.stale_opt`, `stale_unique`, `stale_min` | adds P_s+R>0 (and P_s≥0, R>0, Q>0 for the naive case below) |
+| 11 C2: naive gain excess and overconfidence | `Audit.Async.naive_excess`, `naive_overconfident` | adds P_s+R>0 and P_s+Q+R>0 (excess); P_s≥0, R>0, Q>0 (overconfident) |
+| 11 A3a: breakpoint rule (ratio crossing and monotone piece) | `Audit.Async.ratio_cross`, `ratio_mono_piece` | adds D₁≤D₂ and D₁+c>0 (mono piece) |
+| 11 A3b: Lambert-W stationary point, stationarity only (maximality is numeric) | `Audit.Async.lambert_condition`, `lambert_stationary` | adds μ≠0 and u·exp(−u)=exp(−(1+μc)); lambert_stationary also (u−1)/μ−c+c≠0 |
+| 11 A3c: square-root law | `Audit.Async.sqrt_law` | adds A,B,c,D>0 |
 
 Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
 

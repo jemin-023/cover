@@ -154,3 +154,26 @@ open Audit
 #print axioms DataQuantity.wor_full_epoch_zero
 #print axioms DataQuantity.wor_nonneg
 #print axioms DataQuantity.wor_le_wr
+
+-- Async wall-clock (02_math/11_async_wallclock.md)
+#print axioms Audit.Async.async_fixed_point
+#print axioms Audit.Async.fp_weights
+#print axioms Audit.Async.fixed_steps_tilt
+#print axioms Audit.Async.fixed_time_tilt
+#print axioms Audit.Async.ht_weights
+#print axioms Audit.Async.ht_noise_var
+#print axioms Audit.Async.ht_inflation_eq
+#print axioms Audit.Async.ht_inflation_ge_one
+#print axioms Audit.Async.ht_composition_var
+#print axioms Audit.Async.dc_async_fixed_point
+#print axioms Audit.Async.offset_diff_mixed
+#print axioms Audit.Async.stale_opt
+#print axioms Audit.Async.stale_unique
+#print axioms Audit.Async.stale_min
+#print axioms Audit.Async.naive_excess
+#print axioms Audit.Async.naive_overconfident
+#print axioms Audit.Async.ratio_cross
+#print axioms Audit.Async.ratio_mono_piece
+#print axioms Audit.Async.lambert_condition
+#print axioms Audit.Async.lambert_stationary
+#print axioms Audit.Async.sqrt_law

@@ -1,0 +1,5 @@
+Lam (predicted report fractions): [0.2674 0.2674 0.2674 0.0989 0.0989]
+phi_a(eta h): [0.667 0.834 0.94  0.94  1.   ]
+pi                               omega=[0.2112 0.264  0.2976 0.1101 0.1171]  report_frac=[0.2668 0.2668 0.2669 0.0997 0.0997]  predicted F-F*=0.023424  literal=0.022728  |th_lit-th_pred|/|th_pred-th*|=0.0440
+htk                              omega=[0.1523 0.1904 0.2146 0.2146 0.2283]  report_frac=[0.2668 0.2668 0.2669 0.0997 0.0997]  predicted F-F*=0.002831  literal=0.003002  |th_lit-th_pred|/|th_pred-th*|=0.1635
+sync-pi formula (for contrast)   omega=[0.1523 0.1904 0.2146 0.2146 0.2283]  predicted F-F*=0.002831
