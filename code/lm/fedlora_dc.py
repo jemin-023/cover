@@ -6,12 +6,13 @@ Two execution paths, ONE server logic (code/lm/dc_arms.py):
                        (COVER-clip, FedNova-clip) train with Fed.local, i.e. the code path of fedlora.run.
   --engine fast        up to R runs of one (world, family) in lockstep on the batched engine code/lm/fedlora_fast.py
                        (verified against fedlora.py by the preregistered Part A check, lm6_analysis.txt).
-Arms (dc_arms.Arm): COVER-clip, FedNova-clip (baselines); EBDFC-k0.4-clip = COVER+DC (drift-aware memory q = 0.4 s2);
+Arms (dc_arms.Arm): COVER-clip, FedNova-clip, FedAvg-n (naive n-weighted averaging of raw deltas) (baselines); EBDFC-k0.4-clip = COVER+DC (drift-aware memory q = 0.4 s2);
   EBDFC-k0.4-dq-tz-clip = COVER+DC+DQ; COVER-dq-clip = COVER+DQ; other -k<r> values for the memory knob.
 DC/DQ arms use the COVER step allocation, the same RNG streams as COVER (paired), and a first local step computed as two
 half-batch means of the SAME minibatch (gives z_k and s2_k; equal to the full-batch mean in exact arithmetic).
 Every run is evaluated twice from the same trajectory: the plain iterate (row arm=<arm>, deploy=plain) and the PP2
 average (row arm=<arm>+PP2, deploy=PP2; evaluated at the last 4 eval marks only, which is all the metric uses).
+Worlds: X, H, S1 (fedlora.py) and Q / QX (data-rich client 0), L (client 4 departs) - see WSPEC.
 Rows have the fedlora.py format (+ deploy, dc diagnostics), files <tag>_w<node><wid>.jsonl in code/results/lm/.
 
   python code/lm/fedlora_dc.py run --stage tune --arms EBDFC-k0.4-clip --worlds X --seeds 100 101 102 --hps 1.0,0.5 \\
@@ -37,6 +38,30 @@ import dc_arms as DC                                   # noqa: E402
 
 FL_MD5 = "e5e4be071253ae2d732dcbc2b375e8f0"
 L, K, BATCH, PI = FL.L, FL.K, FL.BATCH, FL.PI
+N_DEFAULT = FL.N_TRAIN.copy()
+# Worlds: X/H/S1 exactly as fedlora.py. New (problem statement), same compute budgets / availability as fedlora.py:
+#   Q   data-rich: client 0 (a strong device: 40 steps, full depth) holds 60 % of the data, n = 2400/400/400/400/400
+#       (shares .6/.1/.1/.1/.1), rho = 0.5 (H mixing). QX: the same with rho = 1 (X mixing).
+#   L   permanent departure: X (rho = 1, every client's data unique) and weak client 4 (code) leaves for good at round
+#       int(0.375 T) (= 15 at T = 40, the small-net world L's departure round); it stays in the F_pi metric.
+WSPEC = {"X": dict(rho=1.0), "H": dict(rho=0.5), "S1": dict(rho=0.0),
+         "Q": dict(rho=0.5, n=[2400, 400, 400, 400, 400]), "QX": dict(rho=1.0, n=[2400, 400, 400, 400, 400]),
+         "L": dict(rho=1.0, depart=(4, 0.375))}
+
+
+def setup_world(world):
+    """Sets fedlora's N_TRAIN / N_FRAC for this world (make_world, FedAvg-n weights, mixt metric, DQ n_k read them)
+    and returns (rho, depart). X/H/S1 restore fedlora.py's values exactly."""
+    w = WSPEC[world]
+    FL.N_TRAIN = np.array(w.get("n", N_DEFAULT), dtype=N_DEFAULT.dtype)
+    FL.N_FRAC = FL.N_TRAIN / FL.N_TRAIN.sum()
+    return w["rho"], w.get("depart")
+
+
+def apply_depart(present, depart, T):
+    if depart is not None:
+        present[int(depart[1] * T):, depart[0]] = False
+    return present
 
 
 def check_frozen():
@@ -108,12 +133,13 @@ def run_ref(fed, pools, world, arm_name, seed, hp, T, lr0, decay, eval_every=5, 
     """fedlora.run with the dc_arms server logic and the PP2 deployment. Returns [plain row, PP2 row]."""
     t0 = time.time()
     arm = DC.Arm(arm_name)
-    assert arm_name.removesuffix("-clip") not in ("FedAvg-n", "COVER-ckpt"), "use fedlora.py for these arms"
-    train, test = FL.make_world(pools, FL.WORLDS[world], seed)
+    rho, depart = setup_world(world)
+    train, test = FL.make_world(pools, rho, seed)
     fed.set_sketch(train, np.random.default_rng([seed, 2]), reach=sketch == "reach")
     srng = np.random.default_rng(seed)
     present = srng.random((T, K)) < FL.AVAIL
     drop, frac = srng.random((T, K)) < FL.MIDDROP, srng.random((T, K))
+    present = apply_depart(present, depart, T)
     U = np.random.default_rng([seed, 3]).random((T, K))
     tau_eff = float(PI @ FL.TAU)
     theta, buf = fed.zeros(), fed.zeros()
@@ -127,7 +153,7 @@ def run_ref(fed, pools, world, arm_name, seed, hp, T, lr0, decay, eval_every=5, 
     for t in range(T):
         lr = lr0 / (1 + t / decay)
         corr = st.corrections(t) if st is not None else None
-        reps, zs, s2s = {}, {}, {}
+        reps, raws, zs, s2s = {}, {}, {}, {}
         for k in range(K):
             if not present[t, k]:
                 continue
@@ -136,17 +162,17 @@ def run_ref(fed, pools, world, arm_name, seed, hp, T, lr0, decay, eval_every=5, 
                 continue
             if drop[t, k]:
                 steps = int(frac[t, k] * steps)
-                if steps == 0:
+                if steps == 0 or arm.naive:
                     continue
             steps_log[t, k] = steps
             rng = np.random.default_rng([seed, t, k, 7])
             if arm.needs_z:
-                reps[k], _, zs[k], s2s[k] = local_ref(fed, theta, train[k], steps, low, lr, rng,
+                reps[k], raws[k], zs[k], s2s[k] = local_ref(fed, theta, train[k], steps, low, lr, rng,
                                                       corr[k] if corr is not None else None)
             else:
-                reps[k], _ = fed.local(theta, train[k], steps, low, lr, rng)
+                reps[k], raws[k] = fed.local(theta, train[k], steps, low, lr, rng)
         with torch.no_grad():
-            DC.server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff)
+            DC.server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff, raws=raws)
             pp.update(theta, t, lr0, decay)
         e = t + 1
         if e in marks:
@@ -236,7 +262,7 @@ def local_fast(eng, Theta, A, low, lr, steps, data, rngs, corr, need_z):
 
 def family(arm_name):
     """engine batches must share `lowest` per client: FedNova-type arms vs COVER-type arms (incl. all DC/DQ arms)."""
-    return "FedNova" if DC.Arm(arm_name).alloc_arm.removesuffix("-clip") == "FedNova" else "COVER"
+    return "FedNova" if DC.Arm(arm_name).alloc_arm.removesuffix("-clip") in ("FedNova", "FedAvg-n") else "COVER"
 
 
 def run_fast(eng, fed, pools, world, members, T, lr0, decay, eval_every=5, sketch="all", fixedA=None, timing=None):
@@ -253,7 +279,8 @@ def run_fast(eng, fed, pools, world, members, T, lr0, decay, eval_every=5, sketc
     seeds = [m[1] for m in members]
     hps = [tuple(m[2]) for m in members]
     assert len({family(m[0]) for m in members}) == 1, "one family (common lowest) per batch"
-    W = {s: FL.make_world(pools, FL.WORLDS[world], s) for s in sorted(set(seeds))}
+    rho, depart = setup_world(world)
+    W = {s: FL.make_world(pools, rho, s) for s in sorted(set(seeds))}
     train, test = [W[s][0] for s in seeds], [W[s][1] for s in seeds]
     Aseed = {s: (fixedA[s] if fixedA else FF.sketch_A(fed, W[s][0], s, sketch == "reach")) for s in W}
     A32 = [[torch.stack([Aseed[s][l][j] for s in seeds]) for j in range(3)] for l in range(L)]
@@ -261,7 +288,7 @@ def run_fast(eng, fed, pools, world, members, T, lr0, decay, eval_every=5, sketc
     present, drop, frac, U = [], [], [], []
     for s in seeds:
         srng = np.random.default_rng(s)
-        present.append(srng.random((T, K)) < FL.AVAIL)
+        present.append(apply_depart(srng.random((T, K)) < FL.AVAIL, depart, T))
         drop.append(srng.random((T, K)) < FL.MIDDROP)
         frac.append(srng.random((T, K)))
         U.append(np.random.default_rng([s, 3]).random((T, K)))
@@ -287,6 +314,7 @@ def run_fast(eng, fed, pools, world, members, T, lr0, decay, eval_every=5, sketc
         lr = lr0 / (1 + t / decay)
         corr = [st.corrections(t) if st is not None else None for st in sts]
         reps, zs, s2s = [dict() for _ in range(Rn)], [dict() for _ in range(Rn)], [dict() for _ in range(Rn)]
+        raws = [dict() for _ in range(Rn)]
         for k in range(K):
             steps, lows = np.zeros(Rn, int), np.zeros(Rn, int)
             for r in range(Rn):
@@ -297,7 +325,7 @@ def run_fast(eng, fed, pools, world, members, T, lr0, decay, eval_every=5, sketc
                     continue
                 if drop[r][t, k]:
                     st_ = int(frac[r][t, k] * st_)
-                    if st_ == 0:
+                    if st_ == 0 or arms[r].naive:
                         continue
                 steps[r], lows[r] = st_, low
                 steps_log[r][t, k] = st_
@@ -317,13 +345,15 @@ def run_fast(eng, fed, pools, world, members, T, lr0, decay, eval_every=5, sketc
                     if steps[r] > 0:
                         reps[r][k] = {l: [-(Bloc[l][j][r] - Theta[l][j][r]) / (lr * int(steps[r])) for j in range(3)]
                                       for l in range(low, L)}
+                        if arms[r].naive:
+                            raws[r][k] = {l: [Bloc[l][j][r] - Theta[l][j][r] for j in range(3)] for l in range(low, L)}
                         if arms[r].needs_z:
                             zs[r][k], s2s[r][k] = z[r], s2[r]
         with torch.no_grad():
             for r in range(Rn):
                 th = [[Theta[l][j][r] for j in range(3)] for l in range(L)]
                 bu = [[buf[l][j][r] for j in range(3)] for l in range(L)]
-                DC.server_round(arms[r], sts[r], th, bu, reps[r], zs[r], s2s[r], lr, t, hps[r], tau_eff)
+                DC.server_round(arms[r], sts[r], th, bu, reps[r], zs[r], s2s[r], lr, t, hps[r], tau_eff, raws=raws[r])
             pp.update(Theta, t, lr0, decay)
         t_rounds += time.time() - tr0
         e = t + 1
@@ -441,7 +471,7 @@ def main():
         for w in args.worlds:
             for sd in args.seeds:
                 for a in args.arms:
-                    _, restore = fix_sketch(fed, FL.make_world(pools, FL.WORLDS[w], sd)[0], sd, args.sketch)
+                    _, restore = fix_sketch(fed, FL.make_world(pools, setup_world(w)[0], sd)[0], sd, args.sketch)
                     r1 = FL.run(fed, pools, w, a, sd, hp0, args.T, args.lr0, args.decay, keep_theta=True)
                     r2 = run_ref(fed, pools, w, a, sd, hp0, args.T, args.lr0, args.decay, keep_theta=True)[0]
                     r3 = FL.run(fed, pools, w, a, sd, hp0, args.T, args.lr0, args.decay, keep_theta=True)
@@ -493,7 +523,7 @@ def main():
         for w in args.worlds:
             Afix, ref = {}, {}
             for sd in args.seeds:
-                Afix[sd], restore = fix_sketch(fed, FL.make_world(pools, FL.WORLDS[w], sd)[0], sd, args.sketch)
+                Afix[sd], restore = fix_sketch(fed, FL.make_world(pools, setup_world(w)[0], sd)[0], sd, args.sketch)
                 for a in args.arms:
                     ref[(a, sd)] = run_ref(fed, pools, w, a, sd, hp0, args.T, args.lr0, args.decay)
                 restore()

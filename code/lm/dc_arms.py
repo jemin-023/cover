@@ -4,6 +4,7 @@ paths cannot drift. Port of code/kill/dfc_smallnet.py (numpy reference) restrict
 
   COVER-clip / FedNova-clip   baselines: the aggregation below is fedlora.run's, verbatim (pi weights, clip_reports,
                               FedNova delta, heavy ball); no z, no state.
+  FedAvg-n                    naive baseline: n-weighted mean of raw deltas, crashed clients dropped (fedlora.run).
   EBDFC-k<r>[-clip]           COVER+DC: COVER allocation + empirical-Bayes drift-free control (02_math/08) with the
                               drift-aware Kalman offset memory of fixed drift q = r * s2 per round (02_math/09, "-k0.4").
   EBDFC-k<r>-dq-tz[-clip]     COVER+DC+DQ (02_math/10): target weights w* = (pi tau2 + mu)/(tau2 + v_k),
@@ -48,7 +49,9 @@ class Arm:
         elif self.dq:
             assert base in ("COVER-dq", "COVER-dq-tz"), name
         else:
-            assert base in ("FedNova", "COVER", "top-same", "NoWeak", "full-same"), f"unsupported arm {name}"
+            assert base in ("FedNova", "COVER", "FedAvg-n", "top-same", "NoWeak", "full-same"), f"unsupported arm {name}"
+        self.naive = base == "FedAvg-n"
+        assert not (self.naive and self.clip), "FedAvg-n is never clipped"
         self.needs_z = self.dfc or self.dq
         self.alloc_arm = "COVER" if self.needs_z else name       # FL.alloc strips "-clip" itself
 
@@ -193,7 +196,7 @@ class DCState:
             self.diag["tau2_s2"].append(round(float((self.tau2[ok] / self.s2last[ok]).mean()), 5) if ok.any() else 0.0)
 
 
-def server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff):
+def server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff, raws=None):
     """One server step on one run. theta/buf: [l][j] tensors updated IN PLACE (reference lists or engine views).
     For baseline arms (st None) this is fedlora.run's aggregation verbatim (pi weights, clip, FedNova delta, heavy ball;
     the buffer is written in place instead of rebound, same arithmetic)."""
@@ -205,6 +208,16 @@ def server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff):
     for l in range(L):
         ks = [k for k in reps if l in reps[k]]
         if not ks:
+            continue
+        if arm.naive:                                       # FedAvg-n: n-weighted raw deltas (fedlora.run verbatim)
+            w = FL.N_FRAC[ks] / FL.N_FRAC[ks].sum()
+            delta = [sum(float(wi) * raws[k][l][j] for wi, k in zip(w, ks)) for j in range(3)]
+            for j in range(3):
+                if plain:
+                    theta[l][j] += delta[j]
+                else:
+                    buf[l][j].copy_(beta * buf[l][j] + delta[j])
+                    theta[l][j] += eta_s * buf[l][j]
             continue
         if st is not None and arm.dq:
             w = st.dqw(ks, l, t)
