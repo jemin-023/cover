@@ -4,6 +4,24 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 000. SESSION 2026-11-27 (lead), read first
+- **Batched engine removed.** Kaggle phase 1 (`iitb-dc1`): no speed-up on T4 (R=1 279 s/run, R>=2 ~350 s/run) and the fp16
+  engine-vs-reference check FAILED (COVER-clip d up to +2.26; WORKLOG 2026-11-27). Deleted `fedlora_fast.py`, `run_fast.py`,
+  `test_fast_equiv.py`, `kaggle_dc1/`; the `--engine fast` path, `equiv_fast` and `profile` commands are gone from `fedlora_dc.py`
+  (reference path, `run_ref`, `equiv` and everything the Flower code imports are unchanged). Kept: result files/logs
+  (`fast_equiv/`, `lm6_*`, `profile_k`, `equivfast_k`) and `analyze_lm6.py`. Old code is in git history.
+- **DC dev pilot now runs on Kaggle, reference path, 2 kernels x 2 T4 (pushed 2026-11-27 ~03:20 IST):**
+  `jeminm/iitb-dcp` = X (GPU0), S1 (GPU1); `jeminm/iitb-dcp2` = H (GPU0), Q then L (GPU1). Tag `dcp`, seeds 100-102, T=40,
+  grid of `run_dcpilot_d1.sh` (Q/L: smaller grid). Estimate ~4-5 h. Fetch each with `kaggle kernels output <id> -p <empty dir>`,
+  copy `dcp_wk*.jsonl` to `code/results/lm/`, run `analyze_dcpilot.py`. If d1 comes back with its own world-H rows (node d),
+  drop the duplicate H block before analysing (analysis globs every `dcp_w*.jsonl`).
+- **Research #3 M0 numerics** run on Kaggle CPU: kernel `jeminm/iitb-priv` (dataset `jeminm/iitb-swarm-priv` = swarm/privacy +
+  optim/bayes/conductor2 code). Outputs `out/check_eq.out`, `campaign.jsonl`, `tables.txt` -> copy into `swarm/privacy/out/`,
+  then fill doc 13 §5 and `swarm/privacy/REPORT.md`.
+- **Gap:** the GPT-2 DQ arm (`-dq-tz`) is the uncapped DQ of doc 10; direction #2 says DQ ships only with server-side ŝ² +
+  cap 2π. Port that before any confirmatory DQ claim.
+- d1 unreachable all session (ssh timeout).
+
 ## 000. SESSION 2026-11-26 (lead), read first
 - **Finals rules** (official PDF in the repo; summary in 00_problem/problem_statement.md): finals 15–18 Dec need a WORKING DEMO
   of the MV scope plus stretch goals; **midway 1-page report due 1 Dec** (the Team Leader submits it on Techfest); no prior publication (rule 4).

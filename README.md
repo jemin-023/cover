@@ -42,15 +42,22 @@ required. The 1-page midway report is due 1 Dec.
 
 **In progress (not settled):**
 - **COVER+DC / COVER+DC+DQ / PP2 on GPT-2** (`code/lm/dc_arms.py`, `fedlora_dc.py`).
-  - A dev pilot is running on d1 and Kaggle.
+  - A dev pilot is running on Kaggle (2 kernels, reference path; the batched engine was removed 2026-11-27).
   - At full strength DC is *worse* than COVER-clip in the smoke run, so the pilot scans weaker settings.
   - The LM7 preregistration is a draft.
-- **Research directions** (M0 and Lean done, small-net checks next):
+- **Research directions** (status 2026-11-27; none is tested on the small net or GPT-2 yet):
+
+  | # | Direction | Lean | M0 simulator | Small net | GPT-2 |
+  |---|---|---|---|---|---|
+  | 1 | async / wall-clock (`02_math/11`) | 21 thms | done (dev) | port `-async` not built; prereg seeds 300–319 | not started |
+  | 2 | strategic clients (`02_math/12`) | 23 thms | done (dev) | prereg drafted, seeds 340–359, not run | ~16 runs planned; DQ cap not ported |
+  | 3 | privacy / SecAgg (`02_math/13`) | 26 thms | running on Kaggle CPU (`iitb-priv`) | not started | not started |
+
   - #1 async / wall-clock (`02_math/11`, Lean `Async`): async COVER+DC reaches 0.64–0.69× the error of sync at
     equal memory.
   - #2 strategic clients (`02_math/12`, Lean `Strategic`): clients can capture DQ by misreporting their data size.
     Ship DQ only with a server-side ŝ² estimate and a 2π cap.
-  - #3 privacy / SecAgg (`02_math/13`, Lean `Privacy`): M0 numerics are pending.
+  - #3 privacy / SecAgg (`02_math/13`, Lean `Privacy`): M0 numerics running on Kaggle CPU (2026-11-27).
 - **Small net and M0:**
   - COVER+DC is strong in M0 (0.35 / 0.68 / 0.49× COVER in X / H / S1 with PP2).
   - COVER+DQ's preregistered test was MIXED: it helps under quantity skew but is not shown safe in the

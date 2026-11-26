@@ -2,6 +2,22 @@
 
 
 
+## Session 2026-11-27 — Kaggle phase 1 (`jeminm/iitb-dc1`) fetched: batched engine gives NO speed-up on T4 and FAILS the fp16 equivalence check
+
+- **Tried:** GPU0 engine profile (EBDFC-k0.4-clip, X, T=5, R = 1..24); GPU1 engine (`--engine fast`, fp16, no compile, R=9) vs
+  reference path, X, seeds 100-102, T=15, arms COVER-clip / EBDFC-k0.4-clip / EBDFC-k0.4-dq-tz-clip (+PP2). Files
+  `code/results/lm/profile_k.jsonl`, `equivfast_k.jsonl`, `dcktime_wk0.jsonl`, log `kaggle_dc1.log`.
+- **Numbers:** speed: R=1 279 s per T=40 run (12.9 runs/h per GPU); R=2..24 ~350 s per run (10.2-10.3 runs/h). Round time grows
+  linearly with R (4.1 s at R=1, 133.6 s at R=24), peak 3.2 -> 8.0 GB. The projected 2-2.6x (A400, compile) does not appear on a
+  T4 without compile. Equivalence (d = fast - ref, bar |mean d| <= 0.010): COVER-clip -0.004 / +0.50 / +2.26 (seeds 100/101/102;
+  seed 102 fast diverges to 5.66); EBDFC-k0.4 -1.37 / +0.39 / -0.04; DQ arm -1.43 / +0.43 / -0.07. Steps identical in every row.
+  Reference DC itself is unstable at full strength (seed 100: 5.40 at T=15 vs COVER-clip 2.99).
+- **Verdict:** FAIL on both counts. On Kaggle T4 (fp16) the engine is slower than R=1 and does not reproduce the reference path.
+  Part A (lm6) passed in bf16 on d1/laptop only, so the likely culprit is fp16 (fixed loss scale) amplified by the near-unstable
+  runs; not yet diagnosed.
+- **Consequence:** per the LM7 draft rule, the reference path runs everywhere (ENGINE="ref", R=1) unless the engine is fixed and
+  re-checked. Kaggle throughput is then ~1 run per ~140 s at T=10 / ~5-6 min at T=40 per GPU, similar to the laptop.
+
 ## Session 2026-11-26 — research direction #2: strategic clients (M0 dev, Lean)
 
 - **Tried:** manipulation channels against COVER, COVER+DC and COVER+DC+DQ: misreported n/s², report scaling and step gaming,

@@ -1,6 +1,5 @@
-"""dc_arms.py - server-side logic of the new COVER arms on GPT-2, shared by the reference path (fedlora_dc.py, built on
-the frozen fedlora.py) and the batched engine path (fedlora_dc.py --engine fast, built on fedlora_fast.py), so the two
-paths cannot drift. Port of code/kill/dfc_smallnet.py (numpy reference) restricted to the variants adopted there:
+"""dc_arms.py - server-side logic of the new COVER arms on GPT-2, used by the reference path (fedlora_dc.py, built on
+the frozen fedlora.py) and imported by the Flower code (code/fl), so the two cannot drift. Port of code/kill/dfc_smallnet.py (numpy reference) restricted to the variants adopted there:
 
   COVER-clip / FedNova-clip   baselines: the aggregation below is fedlora.run's, verbatim (pi weights, clip_reports,
                               FedNova delta, heavy ball); no z, no state.
