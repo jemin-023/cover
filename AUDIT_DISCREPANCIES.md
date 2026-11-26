@@ -138,3 +138,13 @@ retained `.out` for `check_tilt*`, `t0–t2`), C04 (ARCHITECTURE.md mixes LM1/LM
 Lean check of the fix pass: every mathematical change above is formalised in `lean/Audit/Fixes1–3.lean`
 (29 theorems, standard axioms only; table in `lean/STATUS.md`), including the new arguments A02(ii), A12, A13, A14
 and C01. Only A10, A15, A19, A20, C02 (citations/notation) have nothing to formalise.
+
+## H. 02_math/12_strategic_clients.md vs lean/Audit/Strategic.lean (logged 2026-11-26)
+The Lean statements add premises that the doc does not state explicitly. Until the doc is updated, read the doc
+items with these premises:
+- S0a `clip_displacement_cover`: |y| ≤ C (the clip bound is binding on the report).
+- S6/S7 `clip_displacement`: |y| ≤ C and |β| ≤ B.
+- S2 `capture_threshold`: Q ≤ p_a(1−p_a)V_a.
+- S4 `cap_gain`: w_a ≤ c·p_a (the cap holds for the attacker's weight; the doc says "none").
+- S9 `gate_deterrence`: 1 − π/ω ≤ q (the detection probability is at least this level).
+Action: add these premises to the doc statements at the next edit of 02_math/12.

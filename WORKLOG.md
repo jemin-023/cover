@@ -1,6 +1,25 @@
 # WORKLOG — what worked, what didn't
 
 
+
+## Session 2026-11-26 — research direction #2: strategic clients (M0 dev, Lean)
+
+- **Tried:** manipulation channels against COVER, COVER+DC and COVER+DC+DQ: misreported n/s², report scaling and step gaming,
+  report rate/Sybils, a lie in the first-step gradient (z) that poisons the DC memory, and exaggeration. Defences: server-side
+  ŝ², a cap of w ≤ 2π, a consistency gate, and an influence ledger. Doc `02_math/12_strategic_clients.md`, Lean
+  `lean/Audit/Strategic.lean` (23 theorems, standard axioms), code `swarm/strategic/`. M0 dev seeds 8200/8210/8250.
+- **Numbers (X, attacker client 0, π = .2; weight / F_π ratio):** the n+s² lie takes over plain DQ (.67 / ×14; client 3 .78 / ×23).
+  The cap alone gives .35 / ×2.7; **server ŝ² + cap 2π gives .20 / ×0.99**. A z-lie that ignores its own correction: DC .54 / ×7.9,
+  and the gate brings it to .01. The honest unique-domain client is indistinguishable from a fixed liar, so the gate excludes it
+  at a cost of ×34 → the gate must be opt-in. Clipping relative to the centre was rejected (it costs ×1.16–1.29 and stops nothing).
+  Mean-field predictions match the noisy runs (.399 vs .393; .50/.40/.80 vs .51/.41/.79).
+- **Verdict:** NEGATIVE for DQ as specified in 02_math/10: it can be taken over through self-reports, and its A/κ bound assumed
+  a fixed τ̂². Fix: ŝ² + cap. DC limits weight gaming to COVER's tilt at the fixed point (Lean). The memory is a new channel,
+  but it is visible in the ledger.
+- **Consequence:** COVER+DQ ships only with server-side ŝ² and the cap; the influence ledger is logged every round (flags only;
+  exclusion is a policy setting). Small-net prereg drafted (seeds 340–359, not run). GPT-2 test: ~16 runs. Stage demo: the
+  "claimed 10⁹ samples" attack and its neutralisation. Doc 10's DQ claims need the caveat.
+
 ## Session 2026-11-26 (GPT-2) — COVER+DC / +DQ / PP2 ported to GPT-2; smoke test; dev pilot launched (NOT confirmatory)
 
 - **Built:** `code/lm/dc_arms.py` (server logic shared by both paths, so they cannot drift: DCState = Kalman offset memory
@@ -18,6 +37,12 @@
   over-correction with saturated local runs (lr h s >> 1, curvature note). Hence the pilot also scans `-s0.5`, `-s0.25`, `-k1.6`.
 - **Engine-path crash test (d1 bf16, T=5, mixed batch R=2, shared A):** runs, steps identical; dxent engine-ref +0.03/+0.05
   (one eval at round 5, bf16; Part A tolerances are statistical, so judged on Kaggle with 3 seeds x 3 arms at T=15).
+- **Worlds Q / L + FedAvg-n smoke (d1, seed 100, T=6, hp (1.0,0.0), queue paused between jobs and resumed):** all finite.
+  Q: FedAvg-n 2.830, COVER-clip 2.961 (PP2 2.879), COVER+DC+DQ 3.155 (PP2 2.893, lambda .05). L: FedAvg-n 3.174,
+  COVER-clip 3.071, **COVER+DC+DQ 7.316 (PP2 6.579; lambda .82, correction .64 of z) = near-divergence at full correction
+  scale with the plain server step.** Together with the X smoke this says full-strength DC is unstable on GPT-2's long,
+  saturated local runs (40 steps at lr 0.2); candidate explanation (not tested): a constant correction has no restoring
+  force along low-curvature LoRA directions. The pilot's -s0.5/-s0.25/-k1.6 arms test weaker corrections.
 - **Pilot launched 2026-11-26 19:02 IST (dev, tuning seeds 100-102 only, T=40):** grid per world = COVER-clip, EBDFC-k0.4,
   -k0.4-s0.5, -k0.4-dq-tz at (1.0,0.5) and (1.0,0.0); FedNova-clip, -k0.4-s0.25, -k1.6 at (1.0,0.5) = 36 runs. d1: world H,
   reference path (tmux `dcp`, `~/iitb/dcpilot_d1.log`, tag `dcp`, `dcp_wd0.jsonl`), ~10 min/run -> ~6 h. Kaggle: phase 1

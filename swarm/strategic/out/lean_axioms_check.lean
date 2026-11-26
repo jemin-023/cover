@@ -1,0 +1,24 @@
+import Audit.Strategic
+#print axioms Audit.Strategic.fp_shift
+#print axioms Audit.Strategic.clip_displacement
+#print axioms Audit.Strategic.clip_displacement_cover
+#print axioms Audit.Strategic.dc_eff_between
+#print axioms Audit.Strategic.dc_eff_exact
+#print axioms Audit.Strategic.capture_threshold
+#print axioms Audit.Strategic.dq_capture
+#print axioms Audit.Strategic.report_gain_strict
+#print axioms Audit.Strategic.dq_floor_ceiling
+#print axioms Audit.Strategic.cap_gain
+#print axioms Audit.Strategic.spread_decomp
+#print axioms Audit.Strategic.spread_lower
+#print axioms Audit.Strategic.phi_le_one
+#print axioms Audit.Strategic.step_weight_max
+#print axioms Audit.Strategic.scale_capture
+#print axioms Audit.Strategic.ht_rate_proof
+#print axioms Audit.Strategic.sybil_share
+#print axioms Audit.Strategic.zlie_self_cancel
+#print axioms Audit.Strategic.memory_lie_fixed
+#print axioms Audit.Strategic.ewma_residual
+#print axioms Audit.Strategic.exaggeration_weight
+#print axioms Audit.Strategic.exaggeration_static
+#print axioms Audit.Strategic.gate_deterrence

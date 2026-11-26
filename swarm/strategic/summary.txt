@@ -1,0 +1,37 @@
+Direction #2: clients that game the weights (2026-11-26, dev only; doc 02_math/12, Lean lean/Audit/Strategic.lean 23 thms clean)
+Code: ssim.py (M0-DQ + 13 attacks + 9 server arms; bit-identical to osim/dqsim for honest COVER/DC), run.py, analyze.py, check_s.py
+Outputs: out/tune8200.jsonl, out/eval.jsonl (1404 runs), out/tables.txt, out/check_s.out, out/lean_axioms_check.lean
+Seeds: M0 8200 (tune+eval), 8210 (out-of-sample eval), 8250 (check_s). All in the dev block 8200-8299.
+
+TRIED -> NUMBERS -> VERDICT
+1. Mean-field predictions vs literal noisy M0 (check_s, T=300):
+   - S5 step1 (client 0): predicted .121 -> .399, measured .123 -> .393.
+   - S8 exaggeration: predicted .50 / .40 / .80, measured .51 / .41 / .79.
+   -> theory CONFIRMED.
+2. DQ capture (nslie: n_a=1e9, s2_a x1e4), X, client 0 / client 3:
+   - DC+DQ: om .67 / .78, F_pi x14 / x23.
+   - cap 2 alone: .35 / .38 (x2.7 / x4.2).
+   - server-side s2 + cap 2: .20 / .22 (x0.99 / x1.02).
+   - S1 (IID): the claimed n alone gets the cap .40 (x0.99 for client 0, x2.3 for client 3).
+   -> DQ is MANIPULABLE as specified; the fix works; the cap is the binding guarantee.
+3. Weight channels under DC (X, client 0):
+   - scale5: om .52 -> .37 (F x5.1 -> x2.4).
+   - step1: .36 -> .29 (x2.1 -> x1.4).
+   - rate (client 3): .35 -> .28.
+   -> DC removes about half of the gain at T=40 (zero only at the fixed point); still OPEN.
+4. Memory poisoning (X): z-lie with the own correction applied: om .25, F x1.02 (self-cancelling, S6.3).
+   z-lie with the correction ignored: om .54, F x7.9.
+   -> the strongest attack on COVER+DC.
+5. Gate (ledger y/z consistency, exclusion):
+   - honest cost 0 in X/H/S1 iid (.77 = .77; .98 = .98; 1.00 = 1.00);
+   - zfree / ybias / fake3 om -> .01-.05; F_-a x0.66-0.88;
+   - mild static lie (fakes1) is MISSED: .33;
+   - genuine unique-domain client (uniq4): EXCLUDED, F_pi x34. Its trajectory is bit-identical to fakes3
+     (indistinguishability, S8).
+   -> flag by default, exclude only by policy.
+6. Clips (centred report clip, offset clip): honest cost x1.16-1.29 in X; they do not stop in-spread biases.
+   -> REJECT.
+CONSEQUENCE:
+- Into COVER: DQ only with server-side s2 + cap c=2; the influence ledger (W, M, C, Y) every round; the gate as an opt-in
+  policy.
+- Open: a norm cap against scale/step gaming; the consistent mild lie is irreducible.

@@ -12,3 +12,4 @@ import Audit.DriftMemory
 import Audit.MultiModel
 import Audit.DataQuantity
 import Audit.Async
+import Audit.Strategic

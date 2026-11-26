@@ -114,6 +114,29 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | 11 A3a: breakpoint rule (ratio crossing and monotone piece) | `Audit.Async.ratio_cross`, `ratio_mono_piece` | adds D₁≤D₂ and D₁+c>0 (mono piece) |
 | 11 A3b: Lambert-W stationary point, stationarity only (maximality is numeric) | `Audit.Async.lambert_condition`, `lambert_stationary` | adds μ≠0 and u·exp(−u)=exp(−(1+μc)); lambert_stationary also (u−1)/μ−c+c≠0 |
 | 11 A3c: square-root law | `Audit.Async.sqrt_law` | adds A,B,c,D>0 |
+| 12 S0: fixed point of the shifted weighted-moment equation | `Audit.Strategic.fp_shift` | s nonempty, m>0 on s, h≠0 |
+| 12 S0a: covered-displacement bound, clipped response | `Audit.Strategic.clip_displacement_cover` | s nonempty, m>0 on s, h>0, ν≥0; adds |y|≤C (not in doc) |
+| 12 S6/S7: clipped displacement bound | `Audit.Strategic.clip_displacement` | s nonempty, m>0 on s, h>0, ν≥0; adds \|y\|≤C and \|β\|≤B (not in doc) |
+| 12 S1: DC effective weight lies between ν and π | `Audit.Strategic.dc_eff_between` | λ∈[0,1] |
+| 12 S1: DC effective weight at λ=1 | `Audit.Strategic.dc_eff_exact` | none |
+| 12 S2: capture threshold (rest-noise clamp to 0) | `Audit.Strategic.capture_threshold` | D>0, rest≥0; adds Q ≤ pa(1−pa)Va (not in doc as stated) |
+| 12 S2: DQ capture weight `1/(1+εW)` and linear floor | `Audit.Strategic.dq_capture` | ε>0, W≥0 |
+| 12 S3: strictly decreasing report weight gives strict gain | `Audit.Strategic.report_gain_strict` | w StrictAnti, d>0, r<r0 |
+| 12 S4: capped gain bound | `Audit.Strategic.cap_gain` | adds wa ≤ c·pa (cap hypothesis; not listed among the doc premises, not yet logged in AUDIT_DISCREPANCIES.md) |
+| 12 S4(b): DQ τ̂² floor ceiling (Lean variable `t` = τ̂²) | `Audit.Strategic.dq_floor_ceiling` | Σπ=1, π≥0, v≥0, 0<τ_f≤t; Nonempty ι (redundant given a) |
+| 12 S4(c): spread decomposition | `Audit.Strategic.spread_decomp` | Σp=1; 1−p_a≠0 |
+| 12 S4(c): spread lower bound | `Audit.Strategic.spread_lower` | Σp=1; 0≤p_a<1 |
+| 12 S5: φ(n,x)≤1 | `Audit.Strategic.phi_le_one` | 0<x≤2, n≥1 |
+| 12 S5: step weight maximum | `Audit.Strategic.step_weight_max` | ν,M>0; 0<φ≤1 |
+| 12 S5: scale capture | `Audit.Strategic.scale_capture` | A,M,c>0 |
+| 12 S5: HT rate cancellation | `Audit.Strategic.ht_rate_proof` | r≠0 |
+| 12 S5: Sybil share identity | `Audit.Strategic.sybil_share` | K−1+m>0 |
+| 12 S6: memory-lie fixed point | `Audit.Strategic.memory_lie_fixed` | γ≠0 |
+| 12 S6: self-lie cancellation | `Audit.Strategic.zlie_self_cancel` | Σν=1 |
+| 12 S6: EWMA residual decay | `Audit.Strategic.ewma_residual` | none (recursion is the hypothesis) |
+| 12 S8: exaggeration weight | `Audit.Strategic.exaggeration_weight` | 1+κπ≠0; H is the fixed-point equation |
+| 12 S8: static exaggeration identity | `Audit.Strategic.exaggeration_static` | none |
+| 12 S9: gate deterrence | `Audit.Strategic.gate_deterrence` | ω>0; adds 1−π/ω ≤ q (not in doc as stated) |
 
 Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
 
