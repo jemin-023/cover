@@ -1,0 +1,36 @@
+====================================================================================================
+PART A  engine statistical check (fedlora_fast via run_fast.py) vs recorded LM3 (fedlora.py), X, T=40, seeds 80-99
+  COVER-clip    n=20 mean d +0.0054  t95 half-width 0.0163  (sd 0.0349) | E1 |mean|<=0.010 PASS | E2 hw<=0.020 PASS
+  FedNova-clip  n=20 mean d +0.0004  t95 half-width 0.0006  (sd 0.0012) | E1 |mean|<=0.010 PASS | E2 hw<=0.020 PASS
+  engine paired X effect (COVER-clip - FedNova-clip): n=20 mean -0.1399 median -0.1652 better 20/20 boot95 [-0.1634,-0.1124]  | LM3 reference same seeds: n=20 mean -0.1449 median -0.1719 better 19/20 boot95 [-0.1665,-0.1166]
+  E3 engine effect <= -0.100: mean -0.1399 -> PASS
+  PART A VERDICT: PASS   [E1 True, E2 True, E3 True]
+  per-run seconds: engine mean 579s (LM3 reference runs 486s). Peak VRAM is not stored in the rows; queue log reports peak ~3.2 GB at R=2 (see queue_d1_24h.log).
+====================================================================================================
+PART B  LM6, T=120 (frozen fedlora.py), COVER-clip vs FedNova-clip  (prereg_lm6.md M1-M5)
+  world X: F_pi n=12 mean -0.2163 median -0.2225 better 12/12 boot95 [-0.2285,-0.2018]  (required n >= 8: ok)
+    secs/run mean 1343
+  world H: F_pi n=8 mean +0.0005 median -0.0040 better 7/8 boot95 [-0.0066,+0.0124]  (required n >= 6: ok)
+    secs/run mean 1352
+  M1 (X: mean<0, >=75% better, one-sided Wilcoxon p<.05): mean -0.2163, better 12/12 (100%), p 0.000244 -> PASS
+  M2 (X weak clients 3,4): n=12 mean -0.5351 median -0.5525 better 12/12 boot95 [-0.5576,-0.5092] one-sided p 0.000244 -> PASS
+  M3 (X persistence, mean <= -0.0725): mean -0.2163 -> PASS
+  M4 (H regret does not grow, mean Delta_H <= +0.0255): mean +0.0005 -> PASS
+     also reported N1-style (mean Delta_H <= +0.005): PASS; two-sided Wilcoxon p 0.195; one-sided (COVER worse) p 0.926
+  M5 COVER-clip non-finite runs: X 0/12 [], H 0/8 [] -> PASS
+  PART B summary: M1 PASS, M2 PASS, M3 PASS, M4 PASS, M5 PASS
+  (no rule) worst-client CE Delta:
+    X: n=12 mean -0.0210 median -0.0259 better 10/12 boot95 [-0.0316,-0.0089]
+    H: n=8 mean +0.0104 median +0.0054 better 2/8 boot95 [+0.0019,+0.0235]
+  (no rule) weak-client CE Delta H: n=8 mean -0.0053 median -0.0118 better 7/8 boot95 [-0.0142,+0.0096]
+  (no rule) per-client CE Delta mean, world X: +0.011 -0.021 -0.001 -0.648 -0.422
+  (no rule) per-client CE Delta mean, world H: -0.001 +0.011 +0.003 -0.007 -0.004
+  (no rule) T=40 reference for H: +0.0255 (LM4-H), X: -0.145 (LM3)
+====================================================================================================
+PART C  D2 separability extension (EXPLORATORY, no rule)
+  H COVER    n=10 noise-corrected CV error  within -0.906  new 0.954  (within < new in 9/10)
+  H FedNova  n=10 noise-corrected CV error  within 0.496  new 1.005  (within < new in 9/10)
+  H start    n=10 noise-corrected CV error  within 0.436  new 1.106  (within < new in 10/10)
+  X COVER    n=10 noise-corrected CV error  within 0.182  new 0.759  (within < new in 10/10)
+  X FedNova  n=10 noise-corrected CV error  within 0.137  new 1.006  (within < new in 10/10)
+  X start    n=10 noise-corrected CV error  within 0.114  new 1.074  (within < new in 10/10)

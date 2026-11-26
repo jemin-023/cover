@@ -1,5 +1,27 @@
 # WORKLOG — what worked, what didn't
 
+## Session 2026-11-26 — d1 24 h queue finished (03:51): engine statistical check PASS, LM6 (T=120) M1-M5 all PASS
+
+- **Tried:** the preregistered `prereg_lm6.md` rules, applied literally by `code/lm/analyze_lm6.py` (output
+  `code/results/lm/lm6_analysis.txt`; data `lm6_wd0.jsonl`, `lmf_check_wf0.jsonl`, `separability.*`, `queue_d1_24h.log`). 40/40 runs per file, 0 blow-ups.
+- **Part A (engine `fedlora_fast` vs recorded LM3, X, T=40, seeds 80-99, n=20):** COVER-clip mean d +0.0054 (t95 half-width 0.0163),
+  FedNova-clip +0.0004 (0.0006): E1 PASS, E2 PASS. Engine paired X effect -0.1399 (boot95 [-0.163,-0.112], 20/20 better; LM3 same
+  seeds -0.1449): E3 PASS. **PASS.** Engine 579 s/run at R=2 vs 486 s for the reference; peak VRAM ~3.2 GB (queue log).
+- **Part B (frozen `fedlora.py`, T=120, hp not retuned):** X (n=12) mean Delta **-0.2163** (boot95 [-0.2285,-0.2018], 12/12 better,
+  one-sided Wilcoxon p 2.4e-4): M1 PASS. M2 weak clients 3,4: -0.5351, 12/12, p 2.4e-4: PASS. M3 (<= -0.0725): PASS (the effect
+  grew from -0.145 at T=40). H (n=8) mean Delta **+0.0005** (boot95 [-0.0066,+0.0124], 7/8 better, two-sided p 0.195): M4 (<= +0.0255)
+  PASS, and also <= +0.005 (the N1 bound that failed at T=40). M5 0 blow-ups in X and H: PASS. No-rule: worst-client CE X -0.021,
+  H +0.010 (boot95 [+0.002,+0.024], COVER worse in 6/8); X per-client gain concentrated in clients 3,4 (-0.65, -0.42).
+- **Part C (exploratory, seeds 60-69):** within-client predictability beats new-shard predictability in 57 of 60 (world, model, seed) cases (X 30/30, H 27/30)
+  (start, FedNova, COVER; X and H), same pattern as the earlier `separability.txt`. One H-COVER seed has a noise-corrected
+  within error of -13.3 (noise correction unstable there), so its group mean (-0.906) is not meaningful; use the medians/counts.
+- **Verdict:** every preregistered rule passes. COVER-clip's X effect persists and grows at 3x the length; its H cost fell
+  from +0.0255 (T=40) to +0.0005 (T=120), i.e. no measurable cost in H at T=120. Caveats: hp tuned at T=40 for both arms,
+  H has only 8 pairs, and the T=120 H comparison is on seeds 110-117 (not the T=40 seeds). The engine is now statistically
+  verified against `fedlora.py` at T=40 (X only), cleared for use in confirmatory runs under the amended protocol.
+- **Consequence:** the frozen COVER-clip method is supported at the longer horizon; next: build COVER+DC / drift-memory arms and use
+  the engine for them. Nothing here tests those arms. No Lean content (empirical only).
+
 ## Session 2026-11-24 — batched GPT-2 engine `code/lm/fedlora_fast.py`: fp32 equivalence test (d1 A400)
 
 - **Tried:** the pre-registered engine-vs-reference test of `code/lm/test_fast_equiv.py` (acceptance bars fixed 2026-11-23).
