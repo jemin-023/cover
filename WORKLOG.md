@@ -1,6 +1,29 @@
 # WORKLOG — what worked, what didn't
 
 
+## Session 2026-11-26 (GPT-2) — COVER+DC / +DQ / PP2 ported to GPT-2; smoke test; dev pilot launched (NOT confirmatory)
+
+- **Built:** `code/lm/dc_arms.py` (server logic shared by both paths, so they cannot drift: DCState = Kalman offset memory
+  `-k<r>`, EB shrinkage, DQ weights `-dq-tz`, PP2) and `code/lm/fedlora_dc.py` (reference path on the frozen `fedlora.py`,
+  md5 checked; `--engine fast` = batched engine path; commands `run`, `equiv`, `equiv_fast`, `profile`). Port of
+  `code/kill/dfc_smallnet.py`, block = one GPT-2 layer (3 LoRA-B matrices). Step 0 of a DC/DQ local run = mean of the two
+  half-batch gradients of the same minibatch (gives z_k, s2_k). PP2 is evaluated at the last 4 eval marks of the same run
+  (row `arm+PP2`, `deploy=PP2`). Engine batches = one (world, family) with mixed arms/hps/seeds (common `lowest` only);
+  runs with the same seed share one sketch A. Extra GPT-2 dev knob `-s<c>` (correction x c), not in the small-net spec.
+- **Reference-path equivalence (d1, X seed 100, T=10, shared sketch A):** `fedlora_dc` vs `fedlora.run`: COVER-clip and
+  FedNova-clip **bitwise identical** (dxent 0, theta diff 0; ref-vs-ref also 0). `code/results/lm/equiv_d1.jsonl` (d1).
+- **Smoke (d1, X, seed 100, T=10, hp (1.0,0.5)), no NaN:** COVER-clip 2.9745 (from the equiv run); COVER+DC (EBDFC-k0.4-clip)
+  plain 3.3218 / PP2 3.1464; COVER+DC+DQ plain 3.3926 / PP2 3.1619. Correction rms ~0.43-0.70 of the raw first-step
+  gradient, lambda 0.52-0.62, tau2/s2 0.8-2.5. **At T=10 DC is worse than COVER-clip by ~0.35 (plain)**: possible
+  over-correction with saturated local runs (lr h s >> 1, curvature note). Hence the pilot also scans `-s0.5`, `-s0.25`, `-k1.6`.
+- **Engine-path crash test (d1 bf16, T=5, mixed batch R=2, shared A):** runs, steps identical; dxent engine-ref +0.03/+0.05
+  (one eval at round 5, bf16; Part A tolerances are statistical, so judged on Kaggle with 3 seeds x 3 arms at T=15).
+- **Pilot launched 2026-11-26 19:02 IST (dev, tuning seeds 100-102 only, T=40):** grid per world = COVER-clip, EBDFC-k0.4,
+  -k0.4-s0.5, -k0.4-dq-tz at (1.0,0.5) and (1.0,0.0); FedNova-clip, -k0.4-s0.25, -k1.6 at (1.0,0.5) = 36 runs. d1: world H,
+  reference path (tmux `dcp`, `~/iitb/dcpilot_d1.log`, tag `dcp`, `dcp_wd0.jsonl`), ~10 min/run -> ~6 h. Kaggle: phase 1
+  kernel `jeminm/iitb-dc1` (engine profile per R + engine-vs-reference check), then `code/lm/kaggle_dcp` (X on GPU0, S1 on
+  GPU1, engine at the profiled R).
+
 ## Session 2026-11-26 — research direction #1: wall-clock and asynchrony (M0 dev, Lean)
 
 - **Tried:** sync with deadline vs buffered async (FedBuff), HT weights, DC, a staleness-aware gain, and version grouping.

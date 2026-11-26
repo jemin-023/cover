@@ -4,7 +4,16 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
-## 00. UPDATE 2026-11-24 (read first)
+## 000. UPDATE 2026-11-26 — GPT-2 COVER+DC pilot (read first)
+- New: `code/lm/dc_arms.py` + `code/lm/fedlora_dc.py` (COVER+DC = `EBDFC-k0.4-clip`, COVER+DC+DQ = `EBDFC-k0.4-dq-tz-clip`,
+  PP2 rows `<arm>+PP2`; reference path bitwise equal to `fedlora.run` for the baselines; `--engine fast` = batched path).
+- Dev pilot (tuning seeds 100-102, T=40, tag `dcp`), NOT confirmatory: d1 world H (tmux `dcp`, `ssh d1 'tail ~/iitb/dcpilot_d1.log'`,
+  `dcp_wd0.jsonl`); Kaggle X/S1 (`jeminm/iitb-dc1` phase 1 profile+check, then `jeminm/iitb-dcp`). Copy back:
+  `ssh d1 'tar czf - -C ~/iitb code/results/lm/dcp_wd0.jsonl' | tar xzf -`; Kaggle: `kaggle kernels output jeminm/iitb-dcp -p <dir>`.
+- Smoke warning: at T=10 COVER+DC was ~0.35 worse than COVER-clip in X (seed 100); the pilot scans correction scale and q.
+- The engine `fedlora_fast.py` passed its statistical check (Part A, `lm6_analysis.txt`); the 2026-11-24 note below is outdated.
+
+## 00. UPDATE 2026-11-24
 - **d1 is running a ~18-20 h unattended queue** (tmux `d1q`, `ssh d1 'tail ~/iitb/queue_d1_24h.log'`): A engine check (`lmf_check_wf0.jsonl`),
   B LM6 T=120 X/H (`lm6_wd0.jsonl`), C exploratory separability. Rules: `code/results/lm/prereg_lm6.md`. Copy results back with
   `ssh d1 'tar czf - -C ~/iitb code/results/lm/lm6_wd0.jsonl code/results/lm/lmf_check_wf0.jsonl code/results/lm/separability.*' | tar xzf -`.
