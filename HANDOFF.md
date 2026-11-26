@@ -13,6 +13,21 @@ the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 - Smoke warning: at T=10 COVER+DC was ~0.35 worse than COVER-clip in X (seed 100); the pilot scans correction scale and q.
 - The engine `fedlora_fast.py` passed its statistical check (Part A, `lm6_analysis.txt`); the 2026-11-24 note below is outdated.
 
+## 000. SESSION 2026-11-26 (lead), read first
+- **Finals rules** (official PDF in the repo; summary in 00_problem/problem_statement.md): finals 15–18 Dec need a WORKING DEMO
+  of the MV scope plus stretch goals; **midway 1-page report due 1 Dec** (the Team Leader submits it on Techfest); no prior publication (rule 4).
+- **Team split:** Jemin = research + GPT-2/TinyLlama/Qwen training; Surabhi = Flower (`COVERStrategy` importing `code/lm/dc_arms.py`);
+  Tarun = dashboard UI + backend wiring (JSON event per round), deck, figures. No d1 access for them now.
+- **Done today:** LM6 + engine check ALL PASS (f3b8792: X −0.216 at T=120, H cost +0.0005; engine verified).
+  Research #1 async (b690fb5, Lean 21 thms): async COVER+DC 0.64–0.69× sync at equal memory in M0; the small net is next (seeds 300–319).
+  Research #2 strategic (24476a5, Lean 23 thms): DQ can be taken over through self-reports → ship DQ only with server ŝ² + cap 2π; influence ledger.
+  Research #3 privacy/SecAgg: agent wrapping up; files in 02_math/13, lean/Audit/Privacy.lean, swarm/privacy/ (NOT committed;
+  verify Lean, integrate into Audit.lean/Axioms/STATUS, add a WORKLOG entry, commit).
+- **GPT-2:** fedlora_dc.py + dc_arms.py (77e6db2, 457c660), worlds Q/QX/L + FedAvg-n; d1 + Kaggle DC pilot running (see §00 /
+  the agent's notes). Next: run analyze_dcpilot.py, fill code/results/lm/prereg_lm7_draft.md, commit + push the prereg, launch the LM7 campaign.
+- **Rules learned:** research directions go one at a time, each as a fresh agent with a short brief (never parallel research agents).
+- **Open question to the user:** may the laptop RTX 4050 run the campaign overnight?
+
 ## 00. UPDATE 2026-11-24
 - **d1 is running a ~18-20 h unattended queue** (tmux `d1q`, `ssh d1 'tail ~/iitb/queue_d1_24h.log'`): A engine check (`lmf_check_wf0.jsonl`),
   B LM6 T=120 X/H (`lm6_wd0.jsonl`), C exploratory separability. Rules: `code/results/lm/prereg_lm6.md`. Copy results back with
