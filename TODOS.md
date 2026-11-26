@@ -1,5 +1,24 @@
 # TODOS (short list; the long-range plan is NEXT_STEPS.md, current state is HANDOFF.md)
 
+## 0. Flower implementation: our part  [open, added 2026-11-26]
+
+Split: Surabhi does GitHub issues M1 (`core.py`) and M3 (failures in core + `compare.py` + full-profile GPU demo). The
+Flower runtime M2 (`code/fl/cover_fl/flower_apps.py`, `run.py`) and all tests/spec are ours. Spec: `code/fl/SPEC.md`.
+- **Read the CI probe result**, draft PR #1 (branch `ci-probe`): it runs all three test files against a throwaway core
+  (copy kept only in the session scratchpad). If M1 is green and M2/M3 are red, the Flower runtime needs fixing (below).
+  Then close PR #1 and delete the branch.
+- **Make the Flower runtime reliable** (M2). Validated on the laptop: one Flower run reproduced the in-process numbers.
+  But repeated runs died: SIGTERM to the parent, child exit -6/137. Most likely cause: the memguard scope hit its cap
+  (4 GPT-2 copies; the laptop OOM warnings at the same time). Already applied: each run in a child process
+  (`start_new_session=True`), the node-registration wait, and `max_parallel=1` (caps Ray actors). Debug on CI or d1,
+  NOT on the laptop.
+- **Re-verify M2/M3 tests** once Surabhi's M1 lands (`cd code/fl && pytest tests/`).
+- **Review and merge her PRs** (squash; only Jemin merges). Check the CI guard is green: no test or protected file
+  changed.
+- **M4** after LM7 picks the final arm: write `tests/test_m4_final.py` + a SPEC section (DC state on the server; clients
+  return z, s2 via `fedlora_dc.local_ref`; PP2 deployment), then open M4 for her.
+- Event schema `code/fl/cover_fl/events.py` is the dashboard contract: tell Tarun.
+
 ## 1. Build the batched PyTorch LLM engine — `code/lm/fedlora_fast.py`  [open, added 2026-11-23]
 
 **Why.** A plain `fedlora.py` run (one run at a time, BATCH = 8 x 128 tokens) uses only ~2.4 GB, so most of a 16 GB T4 (or

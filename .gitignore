@@ -6,8 +6,10 @@ __pycache__/
 # dispatcher internals (a git directory of its own)
 .agents/shadow/
 
-# derived third-party text (rebuild with code/lm/prep_data.py)
-code/lm/data/
+# derived third-party text (rebuild with code/lm/prep_data.py). The tokenised .npy pools (3.4 MB) ARE tracked:
+# the Flower tests and CI need byte-identical data, and a re-stream is not guaranteed to reproduce it.
+code/lm/data/*
+!code/lm/data/*.npy
 
 # per-run adapter checkpoints (large; regenerate with fedlora.py --keep_theta)
 code/results/lm/theta_*.npz
