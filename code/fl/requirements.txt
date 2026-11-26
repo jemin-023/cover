@@ -1,0 +1,9 @@
+# PROTECTED (code/fl/SPEC.md §1.1). Python 3.12. On CPU install torch first:
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1
+transformers==5.20.2
+peft==0.21.2
+numpy==2.5.5
+flwr[simulation]==1.45.0
+matplotlib==3.11.2
+pytest==9.2.0
