@@ -126,8 +126,16 @@ def local_ref(fed, theta, data, steps, lowest, lr, rng, corr):
     return rep, raw, z, s2
 
 
-def run_ref(fed, pools, world, arm_name, seed, hp, T, lr0, decay, eval_every=5, keep_theta=False, sketch="all"):
-    """fedlora.run with the dc_arms server logic and the PP2 deployment. Returns [plain row, PP2 row]."""
+ATTACKS = ("nlie", "nslie")
+
+
+def run_ref(fed, pools, world, arm_name, seed, hp, T, lr0, decay, eval_every=5, keep_theta=False, sketch="all",
+            attack=None):
+    """fedlora.run with the dc_arms server logic and the PP2 deployment. Returns [plain row, PP2 row].
+    attack (direction #2, 02_math/12 S2; None = honest, the default and the only mode of every campaign so far):
+    "nlie:<a>"  client a self-reports n_a = 1e9 (the server's DQ v_a = BATCH s2bar_a / n_a -> ~0);
+    "nslie:<a>" nlie + client a reports s2_a x 1e4 (inflates the tau2 noise term -> tau2-hat 0, inverse-variance capture).
+    The attacker trains honestly; only its self-reports change (only DC/DQ arms read them)."""
     t0 = time.time()
     arm = DC.Arm(arm_name)
     rho, depart = setup_world(world)
@@ -141,6 +149,12 @@ def run_ref(fed, pools, world, arm_name, seed, hp, T, lr0, decay, eval_every=5, 
     tau_eff = float(PI @ FL.TAU)
     theta, buf = fed.zeros(), fed.zeros()
     st = DC.DCState(arm, fed.D, fed.dev) if arm.needs_z else None
+    att_k = None
+    if attack is not None:
+        att, att_k = attack.split(":")[0], int(attack.split(":")[1])
+        assert att in ATTACKS, attack
+        if st is not None:
+            st.nk[att_k] = 1e9
     pp = DC.PP2(theta, lr0)
     marks, last4 = eval_marks(T, eval_every)
     te = time.time()
@@ -168,6 +182,8 @@ def run_ref(fed, pools, world, arm_name, seed, hp, T, lr0, decay, eval_every=5, 
                                                       corr[k] if corr is not None else None)
             else:
                 reps[k], raws[k] = fed.local(theta, train[k], steps, low, lr, rng)
+        if att_k is not None and attack.startswith("nslie") and att_k in s2s:
+            s2s[att_k] = {l: v * 1e4 for l, v in s2s[att_k].items()}
         with torch.no_grad():
             DC.server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff, raws=raws)
             pp.update(theta, t, lr0, decay)
@@ -188,11 +204,13 @@ def run_ref(fed, pools, world, arm_name, seed, hp, T, lr0, decay, eval_every=5, 
     secs = time.time() - t0
     dc = st.diag if st is not None else {}
     tm = dict(setup=t_setup, round=(secs - t_setup - t_eval) / T, eval=t_eval / n_eval)
-    rows = [summarize(world, arm_name, seed, hp, T, lr0, decay, sketch, hist, ce0, acc0, steps_log, secs,
-                      dict(deploy="plain", engine="ref", dc=dc, timing=tm))]
+    ex = dict(deploy="plain", engine="ref", dc=dc, timing=tm)
+    if attack is not None:
+        ex["attack"] = attack
+    rows = [summarize(world, arm_name, seed, hp, T, lr0, decay, sketch, hist, ce0, acc0, steps_log, secs, ex)]
     if all(np.all(np.isfinite(h[1])) for h in hist_pp):
         rows.append(summarize(world, arm_name + "+PP2", seed, hp, T, lr0, decay, sketch, hist_pp, ce0, acc0,
-                              steps_log, secs, dict(deploy="PP2", engine="ref")))
+                              steps_log, secs, dict(deploy="PP2", engine="ref", **({"attack": attack} if attack else {}))))
     else:
         rows.append(failed(world, arm_name + "+PP2", seed, hp, deploy="PP2"))
     if keep_theta:
@@ -258,6 +276,7 @@ def main():
     ap.add_argument("--hp_arm", default=None)
     ap.add_argument("--sketch", choices=["all", "reach"], default="all")
     ap.add_argument("--node", default="")
+    ap.add_argument("--attack", default=None, help="direction #2 self-report attack, e.g. nslie:0 (use its own --tag)")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--worker", type=int, default=-1)
     args = ap.parse_args()
@@ -302,7 +321,7 @@ def main():
     J = [j for i, j in enumerate(jobs(args)) if i % nw == wid and FL.key(j) not in done]
     fed = FL.Fed()
     for (w, a, sd, hp) in J:
-        rows = run_ref(fed, pools, w, a, sd, hp, args.T, args.lr0, args.decay, sketch=args.sketch)
+        rows = run_ref(fed, pools, w, a, sd, hp, args.T, args.lr0, args.decay, sketch=args.sketch, attack=args.attack)
         for r in rows:
             out.write(json.dumps(r) + "\n")
         out.flush()

@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1897.10it/s]
+W1127 03:38:56.000000 35787 torch/_inductor/utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+{"check": "bitwise", "arm": "EBDFC-k0.4-dq-tz-clip", "world": "Q", "seed": 100, "T": 5, "theta_new_vs_old": 0.0, "theta_ctrl": 0.0, "xent": [2.975383195051058, 2.975383195051058, 2.975383195051058]}
+{"check": "smoke", "world": "Q", "seed": 100, "T": 6, "arm": "EBDFC-k0.4-dq-tz-clip", "attack": null, "plain": 2.975383195051058, "pp2": 2.902133423812746, "finite": true, "wmax": [1.0, 1.0, 1.0, 1.0, 1.0, 3.4046], "secs": 42.67831778526306}
+{"check": "smoke", "world": "Q", "seed": 100, "T": 6, "arm": "EBDFC-k0.4-dq-tz-cap2-shat-clip", "attack": null, "plain": 3.000418036032849, "pp2": 2.918293976070374, "finite": true, "wmax": [1.0, 1.0, 1.0, 1.0, 1.0, 2.0], "secs": 42.81327223777771}
+{"check": "smoke", "world": "Q", "seed": 100, "T": 6, "arm": "EBDFC-k0.4-dq-tz-clip", "attack": "nslie:0", "plain": 2.9523719895730807, "pp2": 2.8885952206108514, "finite": true, "wmax": [1.0, 1.0, 1.0, 1.0, 1.0, 3.9776], "secs": 46.49208068847656}
+{"check": "smoke", "world": "Q", "seed": 100, "T": 6, "arm": "EBDFC-k0.4-dq-tz-cap2-shat-clip", "attack": "nslie:0", "plain": 2.964784908264641, "pp2": 2.8746354019285185, "finite": true, "wmax": [1.0, 1.0, 1.0, 1.0, 1.0, 2.0], "secs": 42.58625650405884}

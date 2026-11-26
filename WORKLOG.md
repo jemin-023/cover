@@ -2,6 +2,27 @@
 
 
 
+## Session 2026-11-27 (overnight agent) — Task 1: direction-#2 DQ defence ported to GPT-2 (`-cap<c>`, `-shat`)
+
+- **Built:** `code/lm/dc_arms.py` new suffixes on DQ arms: `-cap<c>` = DQ weights water-filled under w_k <= c p_k (1-D port of
+  `swarm/strategic/ssim.py` dq_w_cap; aggregation AND DC gauge); `-shat` = server-side s2-hat: the server ignores self-reported
+  s2 and uses the per-layer median of the round's reports over >= 3 reporters (else previous value, else min), everywhere s2
+  enters (v_k, tau2 noise term, Kalman). Decision (recorded in the docstring): ssim's DC-DQ-SAFE uses the true common s2;
+  the median is its estimable stand-in (12 S4(c) "winsorise at the median"). Adopted arm: `EBDFC-k0.4-dq-tz-cap2-shat-clip`
+  (COVER+DC+DQ defended); also `COVER-dq-tz-cap2-shat-clip`. Self-reported n is still read (unidentifiable, 12 S3): only
+  the cap bounds it. `fedlora_dc.py`: optional `--attack nlie:<a>|nslie:<a>` (default None = unchanged behaviour).
+  Check script `code/lm/check_dqcap.py`, queue `code/lm/run_dq2_laptop.sh`.
+- **Numbers:** existing arm names parse to identical attributes (16 names); capped weights equal ssim's dq_w_cap to 1e-9 on
+  2000 random cases. GPT-2 laptop, world Q seed 100: EBDFC-k0.4-dq-tz-clip new vs pre-edit dc_arms, T=5, shared sketch:
+  **theta diff 0.0 (bitwise), xent 2.975383 both** (control 0.0). Smoke T=6 (`code/results/lm/dq2/check_dqcap.jsonl`):
+  honest uncapped plain 2.9754 / PP2 2.9021, wmax 3.40 at the first DQ round (t=5: honest client 0, 60 % of the data,
+  already gets 3.4 p); capped 3.0004 / 2.9183, wmax 2.00. Under nslie:0: uncapped 2.9524, wmax 3.98; capped 2.9648, wmax 2.00.
+  All finite, ~43 s per T=6 run.
+- **Verdict:** port works; existing arms bitwise unchanged; the cap binds as designed. Caveat seen already: in world Q the
+  cap also binds on the HONEST data-rich client (3.4 p > 2 p), so "no honest cost" is not automatic on GPT-2 Q.
+- **Consequence:** laptop GPU queue (tmux `dq2q`, log `code/results/lm/dq2/queue.log`): dcpL pilot (Q, seeds 100-102, T=40,
+  hp 1.0,0.5, the two capped arms), then the exploratory attack check (tags `dq2hon`, `dq2att_*`). Results to follow below.
+
 ## Session 2026-11-27 — Kaggle phase 1 (`jeminm/iitb-dc1`) fetched: batched engine gives NO speed-up on T4 and FAILS the fp16 equivalence check
 
 - **Tried:** GPU0 engine profile (EBDFC-k0.4-clip, X, T=5, R = 1..24); GPU1 engine (`--engine fast`, fp16, no compile, R=9) vs

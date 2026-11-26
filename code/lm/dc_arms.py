@@ -11,6 +11,17 @@ the frozen fedlora.py) and imported by the Flower code (code/fl), so the two can
                               same-round first-step z spread ("-tz", the adopted variant).
   COVER-dq[-clip]             COVER+DQ (no DC), same weights, z-spread tau2.
   -s<c> (on EBDFC arms)       GPT-2 dev knob, not in the small-net spec: correction multiplied by c (extra shrinkage).
+  -cap<c> (on -dq arms)       direction #2 defence (02_math/12 Thm S4(a), swarm/strategic/ssim.py dq_w_cap): DQ weights
+                              water-filled under the box w_k <= c * p_k (p = pi renormalised over the set), in the
+                              aggregation AND the DC gauge mean. c = 2 is the adopted value ("-cap2").
+  -shat (on -dq arms)         direction #2 defence (12 Thm S4(c)): the server ignores the self-reported s2_k and uses a
+                              server-side s2-hat per layer, common to all clients: the median of the round's reported s2
+                              over >= 3 reporters (a single liar cannot move it outside the honest range; 12 S4(c)
+                              "winsorise at the median"); with < 3 reporters the previous round's value (first rounds:
+                              the minimum report). Used everywhere s2 enters the server: v_k = BATCH s2bar_k / n_k, the
+                              tau2 noise term and the Kalman memory (Robs, q). ssim.py's DC-DQ-SAFE uses the true common
+                              s2 (srat = 1); this is its estimable stand-in. Adopted defence: "-dq-tz-cap2-shat".
+                              The self-reported n_k is still used (n is unidentifiable, 12 S3): only the cap bounds it.
 A "block" is one GPT-2 layer (its three LoRA-B matrices, flattened and concatenated), as in fedlora.clip_reports.
 Offsets z_k (first local step's minibatch gradient at the server point) and s2_k (per-coordinate noise variance of the
 minibatch-mean gradient, from the two half-batch means: mean((g_a - g_b)^2)/4) come from the local solver of each path.
@@ -33,6 +44,21 @@ class Arm:
         self.name = name
         base = name.removesuffix("-clip")
         self.clip = name.endswith("-clip")
+        # direction #2 defences: tokens stripped before the original parser runs, so existing names parse as before
+        self.cap, self.shat = None, False
+        toks = base.split("-")
+        if any(tk.startswith("cap") for tk in toks) or "shat" in toks:
+            keep = []
+            for tk in toks:
+                if tk.startswith("cap") and tk[3:].replace(".", "", 1).isdigit():
+                    self.cap = float(tk[3:])
+                elif tk == "shat":
+                    self.shat = True
+                else:
+                    keep.append(tk)
+            base = "-".join(keep)
+            assert "-dq" in base, f"-cap/-shat need a DQ arm: {name}"
+            assert self.cap is None or self.cap >= 1.0, name
         self.dfc = base.startswith("EBDFC")
         self.dq = "-dq" in base
         self.kr = float(base.split("-k")[1].split("-")[0]) if "-k" in base else None
@@ -78,6 +104,27 @@ def dq_weights(p, tau2, v):
     return (p * tau2 + mu) * d
 
 
+def dq_weights_cap(p, tau2, v, cap):
+    """Thm DQ1 weights box-capped w <= cap * p (p renormalised), by water-filling on mu: 1-D port of
+    swarm/strategic/ssim.py dq_w_cap (capped clients are fixed at cap * p, mu re-solved on the free ones)."""
+    p = np.asarray(p, float)
+    p = p / p.sum()
+    d = 1.0 / (tau2 + np.asarray(v, float))
+    capped = np.zeros(len(p), bool)
+    w = p.copy()
+    for _ in range(len(p)):
+        free = ~capped
+        if not free.any():
+            break
+        mu = (1 - float((cap * p[capped]).sum()) - float((p[free] * tau2 * d[free]).sum())) / float(d[free].sum())
+        w = np.where(free, (p * tau2 + mu) * d, cap * p)
+        new = free & (w > cap * p * (1 + 1e-12))
+        if not new.any():
+            break
+        capped |= new
+    return np.minimum(w, cap * p)
+
+
 class DCState:
     """Per-run server state of the DC / DQ arms (offset memory, shrinkage, DQ moments) and diagnostics."""
 
@@ -93,7 +140,25 @@ class DCState:
         self.s2bar = np.full((K, L), np.nan)
         self.zq, self.zn, self.zd, self.tau2pop = np.zeros(L), np.zeros(L), np.zeros(L), np.zeros(L)
         self.corr = None
+        self.shat = np.full(L, np.nan)                      # -shat: server-side common s2-hat per layer
         self.diag = dict(corr_rel=[], lam=[], tau2_s2=[], wmax=[])
+
+    def server_s2(self, reps, s2s):
+        """-shat: replace every reported s2_k,l by the server's s2-hat_l (median over >= 3 reporters, else the previous
+        value, else the minimum report). Returns a dict shaped like s2s."""
+        out = {k: {} for k in s2s}
+        for l in range(L):
+            ks = [k for k in reps if k in s2s and l in s2s[k]]
+            if not ks:
+                continue
+            vals = np.array([s2s[k][l] for k in ks], float)
+            if len(ks) >= 3:
+                self.shat[l] = float(np.median(vals))
+            elif not np.isfinite(self.shat[l]):
+                self.shat[l] = float(vals.min())
+            for k in ks:
+                out[k][l] = float(self.shat[l])
+        return out
 
     def vk(self, l):
         return BATCH * self.s2bar[:, l] / self.nk
@@ -107,7 +172,10 @@ class DCState:
         if ok.sum() < 1 or t < DQ_WARM:
             return p
         w = p.copy()
-        w[ok] = p[ok].sum() * dq_weights(p[ok], self.tau2pop[l], v[ok])
+        if self.arm.cap is not None:
+            w[ok] = p[ok].sum() * dq_weights_cap(p[ok], self.tau2pop[l], v[ok], self.arm.cap)
+        else:
+            w[ok] = p[ok].sum() * dq_weights(p[ok], self.tau2pop[l], v[ok])
         return w
 
     def corrections(self, t):
@@ -201,6 +269,8 @@ def server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff, raws=No
     the buffer is written in place instead of rebound, same arithmetic)."""
     eta_s, beta = hp
     plain = eta_s == 1.0 and beta == 0.0
+    if st is not None and arm.shat:
+        s2s = st.server_s2(reps, s2s)
     if st is not None and arm.dq:
         st.dq_moments(reps, zs, s2s)
     wmax = []
