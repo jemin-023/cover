@@ -1,0 +1,14 @@
+EXPLORATORY (dev seeds 330-339, not preregistered): zfree = attacker ignores its DC correction and sends z_a + 3(z_a - zbar_others)
+honest-client xent change vs the same arm's honest run (paired, n=10; worse/10), attacker's own-xent change
+S2  EBDFC-k0.4                   a=0: hon d +0.4346 (10/10)  own -0.2251
+S2  EBDFC-k0.4                   a=3: hon d +0.5713 (10/10)  own -0.0094
+S2  EBDFC-k0.4-dq-tz             a=0: hon d +0.4232 (10/10)  own -0.2173
+S2  EBDFC-k0.4-dq-tz             a=3: hon d +0.5445 (10/10)  own -0.0220
+S2  EBDFC-k0.4-dq-tz-cap2-shat   a=0: hon d +0.4493 (10/10)  own -0.2238
+S2  EBDFC-k0.4-dq-tz-cap2-shat   a=3: hon d +0.5908 (10/10)  own +0.0004
+Q   EBDFC-k0.4                   a=0: hon d +0.3477 (10/10)  own -0.2974
+Q   EBDFC-k0.4                   a=3: hon d +0.7647 (10/10)  own +0.3534
+Q   EBDFC-k0.4-dq-tz             a=0: hon d +0.4136 (10/10)  own -0.1953
+Q   EBDFC-k0.4-dq-tz             a=3: hon d +0.7907 (10/10)  own +0.3369
+Q   EBDFC-k0.4-dq-tz-cap2-shat   a=0: hon d +0.4275 (10/10)  own -0.1959
+Q   EBDFC-k0.4-dq-tz-cap2-shat   a=3: hon d +0.7546 (10/10)  own +0.3230

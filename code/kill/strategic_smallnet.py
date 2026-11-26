@@ -9,6 +9,9 @@ suffix it reproduces dfc_smallnet.run exactly, checked by `check`) plus:
 Attacks (one strategic client a, 12 §3), self-reports only; the attacker trains honestly:
   nlie   reports n_a = 1e9   (v_a = B s2bar_a / n_a -> ~0)
   nslie  nlie + reports s2_a x 1e4 (inflates the tau2 noise term -> tau2-hat = 0 -> inverse-variance capture, Thm S2)
+  zfree  (exploratory, 12 §6 channel iv) the attacker ignores its own DC correction and sends the exaggerated first-step
+         gradient z_a <- z_a + 3 (z_a - zbar_others) (zbar_others = pi-mean of the other reporters' z this round, oracle
+         worst case): a lie in the offset memory; its y is honest (uncorrected local SGD).
 Measures per run: uniform test xent (F_pi stand-in, last 4 evals, plain iterate), honest-only xent (mean over k != a),
 attacker's own xent, and the attacker's realised aggregation share W_a (mean over rounds and layers of w_a / sum w over
 rounds where a reported) and its max weight ratio w_a / p_a.
@@ -103,7 +106,13 @@ def run(world, arm, seed, hp, attack="none", a_idx=None, T=200, lr0=0.15, decay=
                 steps = int(frac[t, k] * steps)
                 if steps == 0:
                     continue
-            reps[k], zs[k], s2s[k] = dfc.local(core, S, k, steps, lr, train, rng, corr[k], low)
+            reps[k], zs[k], s2s[k] = dfc.local(core, S, k, steps, lr, train, rng,
+                                               None if (attack == "zfree" and k == a_idx) else corr[k], low)
+        if attack == "zfree" and a_idx in zs and len(zs) >= 2:
+            oth = [k for k in zs if k != a_idx]
+            po = np.array([pi[k] for k in oth]); po = po / po.sum()
+            zs[a_idx] = {l: zs[a_idx][l] + 3.0 * (zs[a_idx][l] - sum(p_ * zs[k][l] for p_, k in zip(po, oth)))
+                         for l in zs[a_idx]}
         if attack == "nslie" and a_idx in s2s:
             s2s[a_idx] = {l: v * 1e4 for l, v in s2s[a_idx].items()}
         if shat_on:                                              # server-side common s2-hat per layer
@@ -247,6 +256,12 @@ if __name__ == "__main__":
     elif mode == "tune":
         jobs = [(w, a, sd, hp, "none", None) for w in worlds for a in arms for hp in GRID for sd in TUNE_SEEDS]
         pool_map(jobs, sys.argv[2], procs)
+    elif mode == "zfree":                                      # exploratory: zfree ATTACK_FILE TUNE SEED0 NSEEDS OUT
+        best = best_hp(sys.argv[2])
+        s0, ns = int(sys.argv[3]), int(sys.argv[4])
+        jobs = [(w, a, sd, best[(w, a)][0], att, ai) for w in worlds for a in arms for sd in range(s0, s0 + ns)
+                for att, ai in (("none", None), ("zfree", 0), ("zfree", 3)) if (w, a) in best]
+        pool_map(jobs, sys.argv[5], procs)
     elif mode == "eval":
         best = best_hp(sys.argv[2])
         s0, ns = int(sys.argv[3]), int(sys.argv[4])

@@ -2,6 +2,18 @@
 
 
 
+## Session 2026-11-27 (overnight agent) — exploratory: z-lie on COVER+DC, small net (dev seeds 330–339, NOT preregistered)
+
+- **Tried:** attack `zfree` in `code/kill/strategic_smallnet.py` (12 §6 channel iv): the attacker ignores its own DC correction
+  and sends z_a + 3(z_a − z̄_others) (oracle centre); its report y is honest uncorrected SGD. Arms DC, DQ, defended DQ;
+  worlds S2, Q; attackers 0 and 3. Output `code/results/strategic/zfree330.jsonl`, `zfree330_summary.txt`.
+- **Numbers:** honest-client xent change, 10/10 seeds worse in every cell: S2 +.42…+.59, Q +.35…+.79 (DC, DQ and defended
+  DQ alike; the attacker's own xent improves when it is client 0: −.20…−.30).
+- **Verdict:** the memory lie is the strongest attack on COVER+DC on the small net too (as M0: ×7.9); ŝ² + cap does nothing
+  against it (by design). Exploratory only.
+- **Consequence:** COVER+DC needs the consistency gate / influence ledger of 12 §7 (not ported to the small net or GPT-2 yet);
+  next step = port the gate and preregister zfree + uniq (honest unique client) on fresh seeds (360+).
+
 ## Session 2026-11-27 (overnight agent) — Task 3: direction #2 (strategic clients) on the small net — preregistered: capture REAL, defence BOUNDS it at no honest cost, does NOT neutralise
 
 - **Tried:** `code/kill/strategic_smallnet.py` (trimmed copy of `dfc_smallnet.run`, reproduces it to 1e-12 for the old arms)
