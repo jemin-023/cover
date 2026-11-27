@@ -27,6 +27,19 @@ RUN python -c "from transformers import GPT2LMHeadModel; GPT2LMHeadModel.from_pr
 COPY --chown=appuser:appuser code/lm/fedlora.py code/lm/dc_arms.py code/lm/fedlora_dc.py /workspace/code/lm/
 COPY --chown=appuser:appuser code/lm/data/*.npy /workspace/code/lm/data/
 
+# Normalize fedlora.py to LF line endings inside the image.
+# check_frozen() in fedlora_dc.py verifies the raw-byte MD5 of fedlora.py against the
+# LF-normalized frozen hash (e5e4be07…).  Windows Git checkouts may produce CRLF endings,
+# causing the MD5 check to fail.  This step converts CRLF→LF on the copy inside the image
+# only; the protected source file on the host is never touched.
+RUN python -c "\
+import pathlib, hashlib; \
+p = pathlib.Path('/workspace/code/lm/fedlora.py'); \
+p.write_bytes(p.read_bytes().replace(b'\r\n', b'\n')); \
+digest = hashlib.md5(p.read_bytes()).hexdigest(); \
+assert digest == 'e5e4be071253ae2d732dcbc2b375e8f0', f'fedlora.py MD5 mismatch after normalization: {digest}' \
+"
+
 # Copy the Flower implementation and test suite last so code edits keep earlier layers cached.
 COPY --chown=appuser:appuser code/fl/ /workspace/code/fl/
 
