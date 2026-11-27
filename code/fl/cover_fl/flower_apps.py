@@ -138,9 +138,10 @@ def run_flower(cfg, num_cpus_per_client=2, max_parallel=1):
     with tempfile.TemporaryDirectory() as d:
         out = os.path.join(d, "events.jsonl")
         here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        # Own process group, so the simulation's shutdown cannot signal the caller (start_new_session is a no-op on Windows).
+        kw = {"start_new_session": True} if os.name == "posix" else {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
         r = subprocess.run([sys.executable, "-m", "cover_fl.flower_apps", json.dumps(cfg.to_flat()), out,
-                            str(num_cpus_per_client), str(max_parallel)], cwd=here,
-                           start_new_session=True)
+                            str(num_cpus_per_client), str(max_parallel)], cwd=here, **kw)
         if r.returncode != 0:
             raise RuntimeError(f"Flower simulation process exited with {r.returncode}")
         return [json.loads(x) for x in open(out) if x.strip()]
