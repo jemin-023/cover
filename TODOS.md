@@ -1,8 +1,12 @@
 # TODOS (short list; the long-range plan is NEXT_STEPS.md, current state is HANDOFF.md)
 
 ## Next session (from 2026-11-27), in priority order
-1. **Fetch and analyse LM8** (Kaggle iitb-lm8 ~22:00, d1 lm8s1 ~01:45). If P1–P3 pass: COVER-tr2-clip becomes the method.
-   Update the README "Settled" section and WORKLOG.
+1. **Fix the trust-region warm-up (LM8 FAILED P1, 2026-11-27; Jemin will do it later).** LM8 X/H: P2/P3 pass, P1-X/P1-H fail
+   (tr2 D1 X 168, H 159; WORKLOG 2026-11-27 night). Cause: no reference at round 0 (f_0 = 1) and capped norms re-enter
+   the 5-entry history, so the reference ratchets during warm-up. Candidate: non-ratcheting reference (store min(‖u‖, ρ))
+   + a round-0 reference (`-wu5` or a cap from round-0 report norms). Dev on used seeds (H 159, X 168, X 148), Lean the
+   new cap lemmas, then prereg LM9 (seeds 170-189). S1 of LM8 still running on d1 (tmux lm8s1, ETA ~04:40 28 Nov):
+   fetch and rerun `analyze_lm8.py` (secondary only). M4 waits for this fix.
 2. **M4 for Surabhi:** write `code/fl/tests/test_m4_final.py` plus a SPEC section: COVER-tr2-clip (state on the Arm object; see
    `03_design/algorithm_spec.md` §3a), PP2 as a deployment option, capped DQ (`-dq-tz-cap2-shat`) as an opt-in flag; DC
    dropped. Also update core.py's TUNED_HP table if LM8 changes the server step. Unblock issue #4.
