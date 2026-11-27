@@ -49,7 +49,8 @@ def _build_summary(world, arms, rows):
     for arm in arms[1:]:
         deltas = [r["xent"] - base_by_seed[r["seed"]] for r in rows if r["arm"] == arm and r["seed"] in base_by_seed]
         paired[arm] = {
-            "mean_delta_xent": float(np.mean(deltas)) if deltas else 0.0,
+            # None (JSON null) when no seed is paired with the baseline: 0.0 would read as "no difference"
+            "mean_delta_xent": float(np.mean(deltas)) if deltas else None,
             "n": int(len(deltas)),
             "wins": int(sum(1 for d in deltas if d < 0.0)),
         }
