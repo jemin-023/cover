@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11514.90it/s]
+[w0] X EBDFC-k1.6-s0.5-clip seed 100 hp (1.0, 0.5): plain 2.9086 PP2 2.8474  252s  corr_rel 0.000 lam 0.000
+[w0] X EBDFC-k1.6-s0.5-clip seed 101 hp (1.0, 0.5): plain 2.8251 PP2 2.8358  229s  corr_rel 0.026 lam 0.057
+[w0] X EBDFC-k1.6-s0.5-clip seed 102 hp (1.0, 0.5): plain 2.8019 PP2 2.8059  231s  corr_rel 0.077 lam 0.146
+[w0] X EBDFC-k0.4-s0.5-dq-tz-cap2-shat-clip seed 100 hp (1.0, 0.5): plain 2.8955 PP2 2.8912  223s  corr_rel 0.068 lam 0.144
+[w0] X EBDFC-k0.4-s0.5-dq-tz-cap2-shat-clip seed 101 hp (1.0, 0.5): plain 2.8826 PP2 2.9160  231s  corr_rel 0.050 lam 0.139
+[w0] X EBDFC-k0.4-s0.5-dq-tz-cap2-shat-clip seed 102 hp (1.0, 0.5): plain 2.8238 PP2 2.8422  233s  corr_rel 0.114 lam 0.297
+[w0] S1 EBDFC-k1.6-s0.5-clip seed 100 hp (1.0, 0.5): plain 2.7790 PP2 2.7719  224s  corr_rel 0.000 lam 0.000
+[w0] S1 EBDFC-k1.6-s0.5-clip seed 101 hp (1.0, 0.5): plain 2.7582 PP2 2.7458  228s  corr_rel 0.000 lam 0.000
+[w0] S1 EBDFC-k1.6-s0.5-clip seed 102 hp (1.0, 0.5): plain 2.7431 PP2 2.7332  231s  corr_rel 0.000 lam 0.000
+[w0] S1 EBDFC-k0.4-s0.5-dq-tz-cap2-shat-clip seed 100 hp (1.0, 0.5): plain 2.7756 PP2 2.7722  224s  corr_rel 0.000 lam 0.000
+[w0] S1 EBDFC-k0.4-s0.5-dq-tz-cap2-shat-clip seed 101 hp (1.0, 0.5): plain 2.7481 PP2 2.7442  231s  corr_rel 0.000 lam 0.000
+[w0] S1 EBDFC-k0.4-s0.5-dq-tz-cap2-shat-clip seed 102 hp (1.0, 0.5): plain 2.7291 PP2 2.7297  233s  corr_rel 0.000 lam 0.000
