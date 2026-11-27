@@ -14,6 +14,10 @@ the frozen fedlora.py) and imported by the Flower code (code/fl), so the two can
   -cap<c> (on -dq arms)       direction #2 defence (02_math/12 Thm S4(a), swarm/strategic/ssim.py dq_w_cap): DQ weights
                               water-filled under the box w_k <= c * p_k (p = pi renormalised over the set), in the
                               aggregation AND the DC gauge mean. c = 2 is the adopted value ("-cap2").
+  -tr<c> / -wu<R> (LM8)       server safeguards on any non-naive arm (e.g. COVER-tr2-clip), sg_step below: trust region
+                              |eta_s buf_t| <= c x median of the last TR_WIN accepted update norms (global over the
+                              updated blocks; the buffer is rescaled), and server-step warm-up eta_t = eta_s min(1,(t+1)/R).
+                              State lives on the Arm object (one Arm per run), so code/fl's st=None call needs no change.
   -shat (on -dq arms)         direction #2 defence (12 Thm S4(c)): the server ignores the self-reported s2_k and uses a
                               server-side s2-hat per layer, common to all clients: the median of the round's reported s2
                               over >= 3 reporters (a single liar cannot move it outside the honest range; 12 S4(c)
@@ -44,6 +48,23 @@ class Arm:
         self.name = name
         base = name.removesuffix("-clip")
         self.clip = name.endswith("-clip")
+        # LM8 server safeguards (-tr<c>, -wu<R>): stripped first, so existing names parse exactly as before
+        self.tr, self.wu, self.sg_diag, self._tr_hist = None, None, None, []
+        toks = base.split("-")
+        if any(_num(tk, "tr") or _num(tk, "wu") for tk in toks[1:]):
+            keep = [toks[0]]
+            for tk in toks[1:]:
+                if _num(tk, "tr"):
+                    self.tr = float(tk[2:])
+                elif _num(tk, "wu"):
+                    self.wu = int(tk[2:])
+                else:
+                    keep.append(tk)
+            base = "-".join(keep)
+            assert self.tr is None or self.tr >= 1.0, name
+            assert self.wu is None or self.wu >= 1, name
+            self.sg_diag = []
+        self.sg = self.tr is not None or self.wu is not None
         # direction #2 defences: tokens stripped before the original parser runs, so existing names parse as before
         self.cap, self.shat = None, False
         toks = base.split("-")
@@ -78,7 +99,43 @@ class Arm:
         self.naive = base == "FedAvg-n"
         assert not (self.naive and self.clip), "FedAvg-n is never clipped"
         self.needs_z = self.dfc or self.dq
-        self.alloc_arm = "COVER" if self.needs_z else name       # FL.alloc strips "-clip" itself
+        self.alloc_arm = "COVER" if self.needs_z else (base + ("-clip" if self.clip else ""))  # FL.alloc strips "-clip"
+        assert not (self.sg and self.naive), "the LM8 safeguards are not defined for FedAvg-n"
+
+
+def _num(tk, pre):
+    s = tk[len(pre):]
+    return tk.startswith(pre) and len(s) > 0 and s.replace(".", "", 1).isdigit()
+
+
+TR_WIN = 5          # -tr<c>: the trust-region reference is the median of the last TR_WIN accepted update norms
+
+
+def sg_step(arm, theta, buf, deltas, t, hp):
+    """LM8 server safeguard step (arms with -tr<c> and/or -wu<R>), replacing the heavy-ball loop of server_round.
+    deltas: {l: [3 tensors]} FedNova deltas of the layers with reporters. With nb = beta*buf + delta (delta if plain):
+      -wu<R>  server-step warm-up: eta_t = eta_s * min(1, (t+1)/R);
+      -tr<c>  trust region: u = eta_t * nb over all updated layers; if |u| > c * median(last TR_WIN accepted |u|),
+              nb is scaled by f = cap/|u| (the stored buffer too, so momentum does not carry the excess).
+              No cap before the first accepted update (round 0).
+    theta += eta_t * f * nb; buf <- f * nb (layers without reporters keep theta and buf, as in server_round)."""
+    eta_s, beta = hp
+    plain = eta_s == 1.0 and beta == 0.0
+    eta = eta_s * (min(1.0, (t + 1) / arm.wu) if arm.wu is not None else 1.0)
+    nb = {l: [d[j] if plain else beta * buf[l][j] + d[j] for j in range(3)] for l, d in deltas.items()}
+    un = eta * float(sum(float((v.float() ** 2).sum()) for vs in nb.values() for v in vs)) ** 0.5
+    f, cap = 1.0, None
+    if arm.tr is not None and arm._tr_hist:
+        cap = arm.tr * float(np.median(arm._tr_hist[-TR_WIN:]))
+        f = min(1.0, cap / max(un, 1e-30))
+    if arm.tr is not None and nb:
+        arm._tr_hist.append(un * f)
+    for l, vs in nb.items():
+        for j in range(3):
+            if not plain:
+                buf[l][j].copy_(vs[j] * f if f != 1.0 else vs[j])
+            theta[l][j] += (eta * f) * vs[j]
+    arm.sg_diag.append((t, round(eta, 5), round(un, 5), None if cap is None else round(cap, 5), round(f, 5)))
 
 
 def flat(ts):
@@ -273,7 +330,7 @@ def server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff, raws=No
         s2s = st.server_s2(reps, s2s)
     if st is not None and arm.dq:
         st.dq_moments(reps, zs, s2s)
-    wmax = []
+    wmax, sg_deltas = [], {}
     for l in range(L):
         ks = [k for k in reps if l in reps[k]]
         if not ks:
@@ -297,12 +354,17 @@ def server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff, raws=No
         if arm.clip:
             ys = FL.clip_reports(ys)
         delta = [-lr * tau_eff * sum(float(wi) * y[j] for wi, y in zip(w, ys)) for j in range(3)]
+        if arm.sg:                                          # LM8 safeguard: applied after all layers (global norm)
+            sg_deltas[l] = delta
+            continue
         for j in range(3):
             if plain:
                 theta[l][j] += delta[j]
             else:
                 buf[l][j].copy_(beta * buf[l][j] + delta[j])
                 theta[l][j] += eta_s * buf[l][j]
+    if arm.sg:
+        sg_step(arm, theta, buf, sg_deltas, t, hp)
     if st is not None:
         if arm.dq:
             st.diag["wmax"].append(round(float(np.max(wmax)), 4) if wmax else 1.0)

@@ -207,6 +207,8 @@ def run_ref(fed, pools, world, arm_name, seed, hp, T, lr0, decay, eval_every=5, 
     ex = dict(deploy="plain", engine="ref", dc=dc, timing=tm)
     if attack is not None:
         ex["attack"] = attack
+    if getattr(arm, "sg", False):                       # LM8 safeguard trace: (t, eta_t, |u|, cap, factor) per round
+        ex["sg"] = arm.sg_diag
     rows = [summarize(world, arm_name, seed, hp, T, lr0, decay, sketch, hist, ce0, acc0, steps_log, secs, ex)]
     if all(np.all(np.isfinite(h[1])) for h in hist_pp):
         rows.append(summarize(world, arm_name + "+PP2", seed, hp, T, lr0, decay, sketch, hist_pp, ce0, acc0,

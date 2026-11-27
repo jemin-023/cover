@@ -1,0 +1,7 @@
+{"check": "bitwise", "arm": "COVER-clip", "world": "X", "seed": 100, "T": 5, "theta_new_vs_old": 0.0, "theta_ctrl": 0.0, "xent": [3.019651772806964, 3.019651772806964, 3.019651772806964], "ok": true}
+{"check": "bitwise", "arm": "FedNova-clip", "world": "X", "seed": 100, "T": 5, "theta_new_vs_old": 0.0, "theta_ctrl": 0.0, "xent": [3.0782562534602613, 3.0782562534602613, 3.0782562534602613], "ok": true}
+{"check": "bitwise", "arm": "EBDFC-k0.4-dq-tz-cap2-shat-clip", "world": "X", "seed": 100, "T": 5, "theta_new_vs_old": 0.0, "theta_ctrl": 0.0, "xent": [3.7587265586552663, 3.7587265586552663, 3.7587265586552663], "ok": true}
+{"check": "sg-path", "arm": "COVER-tr1000-clip vs COVER-clip", "T": 5, "theta_rel": 0.0, "ok": true}
+{"check": "smoke", "arm": "COVER-tr2-clip", "T": 5, "xent": 3.019651772806964, "sg": [[0, 1.0, 0.68957, null, 1.0], [1, 1.0, 0.57876, 1.37913, 1.0], [2, 1.0, 0.63121, 1.26833, 1.0], [3, 1.0, 0.6999, 1.26242, 1.0], [4, 1.0, 0.6572, 1.32077, 1.0]], "ok": true}
+{"check": "smoke", "arm": "COVER-wu5-clip", "T": 5, "xent": 3.2230753010426922, "sg": [[0, 0.2, 0.13791, null, 1.0], [1, 0.4, 0.26295, null, 1.0], [2, 0.6, 0.47251, null, 1.0], [3, 0.8, 0.69353, null, 1.0], [4, 1.0, 0.73592, null, 1.0]], "ok": true}
+{"check": "all", "ok": true}

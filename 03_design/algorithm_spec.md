@@ -56,6 +56,33 @@ aggregate (EXPERIMENTAL worst-client mode, not recommended; `ofs_plugin(ck=True,
         used only while |J| ≥ 3 and its leave-one-device-out R² > 0                               ← empirical heuristic guard (not the population guarantee of Prop 7.4)
 log: per-block objective weights (who the round optimised for), guard decisions, steps run
 ```
+### 3a. Server trust region (LM8, arm `COVER-tr2-clip`; preregistered test `code/results/lm/prereg_lm8.md`)
+**Why it is needed.** Under COVER, a weak device runs 1–3 full-depth steps. Its report y = Δ/(lr·s) is then a
+1–3-step gradient, 10–40× the norm of a 40-step device's average report. The 2×median clip normally caps it. But the
+median breaks down when weak devices are at least half of a round's reporters: with 2 reporters, max ≤ 2·median always
+holds (Lean: `Audit.TrustRegion.clip_two_vacuous`). GPT-2 X seed 148, round 2: only devices 0 and 3 report, the clip is inactive, and the server step is 12× its
+running median. Test loss goes from 3.1 to 10.5, and the run ends at 3.16 instead of ~2.85. This affected 6 of 20 LM7 X
+seeds (WORKLOG 2026-11-27).
+
+**Rule.** It runs once per round, after the per-block aggregation above and before θ is touched. It uses one global
+norm over all blocks updated this round:
+```
+n_t = β·buf + Δ_t              (Δ_t = the per-block FedNova deltas −η τ_eff ĝ_l, stacked; blocks without reporters excluded)
+u   = η_s·‖n_t‖
+ρ_t = median of the last 5 accepted norms (empty at t = 0)
+f_t = 1 if t = 0 else min(1, c·ρ_t / u)            c = 2
+buf ← f_t·n_t ;  θ ← θ + η_s·buf ;  append f_t·u to the history
+```
+The stored buffer is the rescaled one, so momentum does not carry the excess. The accepted norm is ≤ c·ρ_t and ≤ u
+(Lean: `Audit.TrustRegion.tr_accepted_le_cap`, `tr_accepted_le_u`). Log (t, u, c·ρ_t, f_t) in the round's
+MetricRecord. On normal seeds the cap binds in few rounds: in dev it bound only in the predicted few-reporter rounds
+(X 148: rounds 2–6; X 144: round 1).
+
+**Flower.** Keep `hist` (a list of floats) as strategy state next to `buf`. Construct one `dc_arms.Arm("COVER-tr2-clip")`
+per run (the state lives on it) and keep calling `dc_arms.server_round(arm, None, ...)`. The reference implementation is
+`dc_arms.sg_step`, and `code/lm/check_lm8.py` checks it (existing arms bitwise unchanged). Also in `dc_arms`, as a dev
+knob only, not recommended: `-wu<R>`, a linear server-step warm-up.
+
 Why borrowing is not in the default: on plain FedNova it is inert (|Δ worst| ≤ 0.001; WP2a H6, WP2b world M H8). Inside the
 OFS target it helped the worst client on the core-adapter testbed (+1.0 to +3.4 pts, 8–9/10) at 0.04–0.09 nats of F_π
 (WP2a; the guard removes the REV harm, −1.1 → −0.0 pts). On FFA with a memory-bound device it did not help (worst +0.1,

@@ -163,6 +163,10 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | 13 P9a: secure-aggregation transfer invariance | `Audit.Privacy.secagg_transfer` | a,k∈s |
 | 13 P9a: no per-round attribution under SecAgg | `Audit.Privacy.secagg_no_attribution` | a,k∈s; F arbitrary (any function of the secure sum) |
 | 13 P9d: DQ cap as a verifiable norm bound | `Audit.Privacy.cap_norm_bound` | 0≤w, w≤c·π, \|y\|≤C (the bound on y is a hypothesis, not derived) |
+| spec §3a / prereg_lm8: 2×median clip vacuous with 2 reporters | `Audit.TrustRegion.clip_two_vacuous` | a,b≥0 (report norms) |
+| spec §3a: trust-region accepted norm ≤ cap | `Audit.TrustRegion.tr_accepted_le_cap` | u>0, cap≥0 (u = 0: no update, nothing to cap) |
+| spec §3a: trust region only shrinks | `Audit.TrustRegion.tr_accepted_le_u` | u≥0 |
+| spec §3a: factor 1 inside the region | `Audit.TrustRegion.tr_inactive` | u>0, u≤cap |
 
 Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
 

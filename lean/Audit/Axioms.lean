@@ -230,3 +230,7 @@ open Audit
 #print axioms Audit.Privacy.secagg_transfer
 #print axioms Audit.Privacy.secagg_no_attribution
 #print axioms Audit.Privacy.cap_norm_bound
+#print axioms Audit.TrustRegion.clip_two_vacuous
+#print axioms Audit.TrustRegion.tr_accepted_le_cap
+#print axioms Audit.TrustRegion.tr_accepted_le_u
+#print axioms Audit.TrustRegion.tr_inactive
