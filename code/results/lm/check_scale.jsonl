@@ -1,0 +1,15 @@
+{"check": "A.consts", "ok": true, "c_ratio": 0.7035458360522266}
+{"check": "A.sketch_subspace", "max_proj_rel_diff": 0.0, "ok": true, "secs": 18.0}
+{"check": "A.COVER-clip", "hp": [1.0, 0.5], "T": 2, "xent_ref": 3.0420403187669165, "xent_scale": 3.0420403187669165, "xent_pp2_ref": 3.0534085010919045, "xent_pp2_scale": 3.0534085010919045, "steps": [8, 6, 2, 2, 0], "maxdiff_plain": 0.0, "maxdiff_PP2": 0.0, "theta_rel": 0.0, "bitwise": true, "ok": true, "secs": 245.7}
+{"check": "A.FedNova-clip", "hp": [0.3, 0.5], "T": 2, "xent_ref": 3.157684950941191, "xent_scale": 3.157684950941191, "xent_pp2_ref": 3.1693540317805735, "xent_pp2_scale": 3.1693540317805735, "steps": [8, 6, 2, 2, 1], "maxdiff_plain": 0.0, "maxdiff_PP2": 0.0, "theta_rel": 0.0, "bitwise": true, "ok": true, "secs": 240.0}
+{"check": "A.FedAvg-n", "hp": [1.0, 0.0], "T": 2, "xent_ref": 3.087555892824188, "xent_scale": 3.087555892824188, "xent_pp2_ref": 3.0991446667768825, "xent_pp2_scale": 3.0991446667768825, "steps": [8, 6, 2, 2, 1], "maxdiff_plain": 0.0, "maxdiff_PP2": 0.0, "theta_rel": 0.0, "bitwise": true, "ok": true, "secs": 251.8}
+{"check": "B.consts", "L": 6, "adapters_per_layer": 4, "groups": [[0, 1], [2], [3]], "top_k": 1, "lowest": 5, "c_ratio": 0.9215973238553209, "dl": "data_llama", "ok": true}
+{"check": "B.macs_ratio_gpt2", "value": 0.7035458360522266, "frozen": 0.7035458360522266, "ok": true}
+{"check": "B.group_roundtrip", "err": 0.0, "block_shapes": [[768], [32, 8], [64, 8]], "ok": true}
+{"check": "B.sketch_energy", "min_captured_over_top_r": 0.999999444094132, "max_orth_err": 2.123998228853452e-06, "ok": true}
+{"check": "B.run.COVER-clip", "xent": 10.33620714402887, "xent_pp2": 10.342589531044947, "base": 10.387796429010827, "steps": [12, 9, 4, 4, 1], "ok": true, "secs": 16.1}
+{"check": "B.run.FedNova-clip", "xent": 10.36812548699967, "xent_pp2": 10.373159013082349, "base": 10.387796429010827, "steps": [12, 9, 4, 4, 1], "ok": true, "secs": 16.2}
+{"check": "B.run.FedAvg-n", "xent": 10.337057535166505, "xent_pp2": 10.343101457410599, "base": 10.387796429010827, "steps": [12, 9, 4, 4, 1], "ok": true, "secs": 14.6}
+{"check": "B.run.COVER-rtr2-r0-clip", "xent": 10.33620714402887, "xent_pp2": 10.342589531044947, "base": 10.387796429010827, "steps": [12, 9, 4, 4, 1], "ok": true, "secs": 16.0}
+{"check": "B.grouping_invariance", "groups": [[[0, 1], [2], [3]], [[0], [1], [2, 3]]], "maxdiff": 0.0, "theta_rel": 6.70093242879069e-08, "ok": true}
+{"check": "all", "ok": true, "tol": 1e-06}

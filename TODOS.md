@@ -14,6 +14,11 @@
    dropped. Also update core.py's TUNED_HP table if LM8 changes the server step. Unblock issue #4.
 3. **Scale check:** COVER-tr2 on TinyLlama 1.1B or Qwen 0.5B (PEFT), few seeds, exploratory. Use the teammate's Kaggle
    (~60 h; their kaggle.json goes in `~/.kaggle/teammate.json`, never the repo; use KAGGLE_CONFIG_DIR).
+   **2026-11-28: built and RUNNING** (TinyLlama-1.1B-Chat, X, COVER-clip / FedNova-clip / COVER-rtr2-r0-clip / FedAvg-n, seeds 100-102,
+   T=40, after an in-kernel local-lr pilot because GPT-2's lr0 = 0.2 diverges). Kernel `pandeyysurabhi/iitb-lm-scale`, expected
+   finish ~06:45 IST 28 Nov; fetch: `kaggle-surabhi kernels output pandeyysurabhi/iitb-lm-scale -p <empty dir>`, copy
+   `scale*.jsonl` to `code/results/lm/` (HANDOFF top). Next: fetch, write a paired summary (F_pi, worst, weak), WORKLOG, decide
+   whether a preregistered TinyLlama campaign (untuned server HP is the main caveat) is worth GPU time before the venue.
 4. **Mechanism tests on GPT-2** (item 2 below): coverage floor and tilt, as the theorems predict.
 5. **Midway 1-page report** (due 1 Dec): DRAFTED 2026-11-28 in `updates/2026-12-01_midway_report.md`; fill the [LM9]
    slot on 30 Nov, render to PDF, Team Leader submits on Techfest.

@@ -4,6 +4,23 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 0000000. UPDATE 2026-11-28 ~02:00 IST (read first): TinyLlama scale check running on Surabhi's Kaggle (TODOS item 3, EXPLORATORY)
+- **Kaggle `pandeyysurabhi/iitb-lm-scale`** pushed 01:52 IST 28 Nov (dataset `pandeyysurabhi/iitb-lm-code`, new; code md5
+  `fedlora_scale.py` fb73d2d2). In-kernel order: smoke (T=2) -> **local-lr pilot** (the GPT-2 lr0 = 0.2 DIVERGES on TinyLlama:
+  base F_pi 2.35 -> 11.06 after 2 rounds, `code/results/lm/scalesmoke_lr0.2_k.jsonl`; grid 0.05/0.02/0.01/0.005/0.002, X seed 100,
+  T=20, COVER-clip + FedNova-clip, lowest mean F_pi that beats the base) -> main plan: world X, seeds 100,101,102, arms COVER-clip,
+  FedNova-clip, COVER-rtr2-r0-clip, FedAvg-n, T=40 (auto-cut to 2 seeds / T=30 if the estimate exceeds 9 h). Server steps are
+  GPT-2's (UNTUNED for TinyLlama). Timing measured on a T4 in the smoke: setup 65 s, 30 s/round, 29 s/eval -> ~33 min per run,
+  est. 3.2 h for the 12 runs on 2 T4s. **Expected finish ~06:45 IST 28 Nov.**
+  Fetch: `D=$(mktemp -d) && kaggle-surabhi kernels output pandeyysurabhi/iitb-lm-scale -p $D`, then copy `scaleX_wk*.jsonl`,
+  `scalepilot*_w*.jsonl`, `scalesmoke16_w0.jsonl` to `code/results/lm/`; the log (`iitb-lm-scale.log`) has the lines `PILOT ...`,
+  `PLAN chosen ...` and one result line per run. Analysis: paired by seed (COVER-clip vs FedNova-clip vs FedAvg-n vs rtr2-r0), F_pi
+  (`xent`), also `worst`/`weak`; only 3 seeds, so descriptive only.
+- Code: `code/lm/fedlora_scale.py` (runner, `--model gpt2|tinyllama|llama-tiny`, imports `fedlora_dc.run_ref` and `dc_arms` unchanged),
+  `code/lm/check_scale.py` (acceptance A: GPT-2 through ScaleFed is BITWISE equal to the frozen path; B: Llama structure),
+  `code/lm/prep_data_llama.py` (+ `code/lm/data_llama/`, TinyLlama-tokenised twin of the data), `code/lm/kaggle_scale/`.
+  Details and numbers in WORKLOG 2026-11-28 "TinyLlama scale check".
+
 ## 000000. UPDATE 2026-11-28 ~01:30 IST (read first): LM9 dev running (TODOS item 1)
 - **Fix for the TR warm-up implemented:** `dc_arms -rtr<c>[-r0]` (robust trust region: capped rounds store the reference,
   so no ratchet; redescending accepted norm max((cρ)²/u, ρ); `-r0` = round-0 reference from the per-layer minimum

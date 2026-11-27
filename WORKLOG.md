@@ -1,6 +1,39 @@
 # WORKLOG — what worked, what didn't
 
 
+## 2026-11-28 ~02:10 — TinyLlama-1.1B scale check of COVER (EXPLORATORY, TODOS 3): runner built, acceptance A passed, kernel running
+
+- **Tried:** `code/lm/fedlora_scale.py` = Fed-compatible class `ScaleFed` (GPT-2 or Llama-family, PEFT LoRA r=8, FFA-LoRA) + the
+  existing `fedlora_dc.run_ref` / `dc_arms` unchanged (frozen files untouched; `FL.L/LOWEST/C_RATIO/DATA` and `DC.L` set at
+  runtime). TinyLlama-1.1B-Chat, LoRA on q,k,v,o of 22 layers (0.81 M B params; MLP optional `--targets all`).
+  - Data: `prep_data_llama.py` streams the same 5 HF corpora (same docs, order, filters, CAP 512, N_TEST 300 / N_TRAIN 2400,
+    128-token blocks) with the TinyLlama tokenizer (`[BOS] + tokens[:CAP-1] + [EOS]` per doc) -> `code/lm/data_llama/` (uint16, 3.4 MB).
+  - Depth mapping: weak clients' top-only depth by fraction of depth: GPT-2 top 2 of 12 -> top_k = 4 of 22, lowest = 18.
+    COVER step ratio C_RATIO from fedlora.macs_per_token's formula with TinyLlama dims: 0.6136 (GPT-2 0.7035; the formula
+    reproduces GPT-2's exactly, checked).
+  - dc_arms hard-codes 3 LoRA-B tensors per block; a Llama layer has 4 adapters, so ScaleFed shows each layer to the server as 3
+    tensors (adapters split in 3 contiguous groups; all server maths is elementwise or whole-block norms, so no arithmetic changes).
+- **Numbers (CPU laptop, memguard, `code/results/lm/check_scale.jsonl`, last row ok):**
+  - **Acceptance A (GPT-2 via ScaleFed vs frozen fedlora.Fed + run_ref, X seed 100, T=2, steps 4/3/2/2/1, same sketch A):**
+    COVER-clip xent 3.0420403187669165 vs 3.0420403187669165, FedNova-clip 3.157684950941191 = 3.157684950941191, FedAvg-n
+    3.087555892824188 = 3.087555892824188; PP2 rows, per-client pc/acc, hist, step counts and final theta all **bitwise equal**
+    (max diff 0.0). ScaleFed's own sketch spans the same subspaces as fedlora's (projector diff 0.0).
+  - B (random 6-layer GQA Llama, no download): block round trip exact; Llama A sketch captures 0.9999994 of the top-r input-space
+    energy, orthonormal to 2e-6; another 3-way grouping gives the same trajectory (metrics diff 0.0, theta rel 6.7e-8); COVER-clip,
+    FedNova-clip, FedAvg-n, COVER-rtr2-r0-clip all run finite.
+  - **Smoke on Kaggle T4 (Surabhi's account, fp16 autocast, loss scale 1024, T=2, COVER-clip):** setup (load + sketch) 65 s, round
+    29.9 s (~0.45 s/step, 67 steps/round), eval 29 s (1000 blocks); ~33 min per T=40 run, est. 3.2 h for 12 runs on 2 T4s.
+    **GPT-2's local lr0 = 0.2 DIVERGES on TinyLlama:** base F_pi 2.354, after round 0 10.09, after round 1 11.06 (PP2 10.05)
+    (`code/results/lm/scalesmoke_lr0.2_k.jsonl`). The first kernel (lr0 0.2) was deleted (no quota wasted beyond ~8 min).
+- **Verdict:** harness accepted (GPT-2 reproduction is exact; Llama path structurally checked). The scale question is NOT answered
+  yet: a local-lr pilot is needed because the GPT-2 lr0 does not transfer.
+- **Consequence:** Kaggle `pandeyysurabhi/iitb-lm-scale` (pushed 01:52 IST; dataset `pandeyysurabhi/iitb-lm-code`) runs smoke -> lr0
+  pilot (grid 0.05/0.02/0.01/0.005/0.002, X seed 100, T=20, COVER-clip (1.0,0.5) + FedNova-clip (0.3,0.5); pick = lowest mean F_pi that
+  beats the base) -> X, seeds 100-102 (tuning seeds, already used), COVER-clip / FedNova-clip / COVER-rtr2-r0-clip / FedAvg-n, T=40
+  (auto-cut if > 9 h). Server HP are GPT-2's (UNTUNED for TinyLlama); lr0 tuned on the same seed 100 it is evaluated on (exploratory,
+  no prereg). ETA ~06:45 IST 28 Nov; fetch in HANDOFF top. Caveats: fp32 weights + fp16 autocast (T4), eval fp16 body + fp32 head;
+  results are descriptive only (3 seeds).
+
 ## 2026-11-28 ~01:30 — LM9 candidate: robust server trust region (`-rtr2[-r0]`), Lean core, dev kernel on used seeds
 
 - **Tried:** reasoning on the LM8 `sg` traces (all 40 tr2 runs + dev rows) to fix the TR warm-up (TODOS 1).
