@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 6539.65it/s]
+W1127 13:48:59.175000 4656 torch/_inductor/utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+[w0] X COVER-tr2-clip seed 149 hp (1.0, 0.5): plain 2.8514 PP2 2.8426  572s
+[w0] X COVER-clip seed 149 hp (1.0, 0.5): plain 3.2361 PP2 3.3322  530s

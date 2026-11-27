@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 22138.27it/s]
+[w0] X COVER-tr2-clip seed 148 hp (1.0, 0.5): plain 2.8775 PP2 2.9161  861s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 20275.57it/s]
+[w0] X COVER-tr2-clip seed 130 hp (1.0, 0.5): plain 2.8404 PP2 2.8030  539s
+[w0] X COVER-clip seed 130 hp (1.0, 0.5): plain 2.8628 PP2 2.8008  531s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 18227.54it/s]
+[w0] X COVER-tr2-clip seed 140 hp (1.0, 0.5): plain 2.8006 PP2 2.7787  528s
+[w0] X COVER-clip seed 140 hp (1.0, 0.5): plain 2.8207 PP2 2.7804  518s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 23375.40it/s]
+[w0] H COVER-tr2-clip seed 148 hp (1.0, 0.5): plain 2.8183 PP2 2.8491  532s
+[w0] H COVER-clip seed 148 hp (1.0, 0.5): plain 6.8782 PP2 6.9610  523s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 21036.19it/s]

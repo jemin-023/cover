@@ -25,16 +25,16 @@
 - **Dev numbers (plain F, X, (1.0, 0.5); COVER-clip → COVER-tr2-clip):**
   - Bad seeds: 148 3.156 → 2.844 (laptop bf16); 144 3.045 → 2.846 (laptop); 149 3.236 → 2.851 (d1).
   - Seed 148 in fp16 on d1: 2.878 (Kaggle fp16 COVER-clip: 5.94).
-  - Normal seed 130: 2.863 → 2.840 (d1).
+  - Normal seeds 130: 2.863 → 2.840; 140: 2.821 → 2.801 (d1).
+  - H 148 (d1 bf16): 6.878 (blow-up in bf16 too) → 2.818. Rows came in after the prereg commit; dev only.
   - The cap bound only in the predicted rounds (148: rounds 2–6; 144: round 1). In the T=5 smoke test on seed 100 it
     never bound.
   - Check: COVER-clip, FedNova-clip and EBDFC-k0.4-dq-tz-cap2-shat-clip are bitwise equal to the pre-edit dc_arms.
     COVER-tr1000-clip equals COVER-clip bitwise.
-  - More d1 dev pairs were still running at prereg time (X 140/143/131/139, H 148, fp16 COVER-clip 148, FedNova-clip
-    130/140). Rows: `lm8dev_wd0.jsonl` and `lm8dev16_wd0.jsonl` on d1.
+  - Still running on d1 after the prereg: X 143/131/139 pairs, fp16 COVER-clip 148, FedNova-clip 130/140. Rows: `lm8dev_wd0.jsonl` and `lm8dev16_wd0.jsonl` on d1.
 - **Verdict (dev):** the blow-ups are a breakdown of the median clip in few-reporter rounds, and a smaller server step
   does not address it (the jump is in the FedNova delta). A 2× trust region on the server update fixes every bad seed
-  tested and costs nothing on the one normal seed.
+  tested and gains about 0.02 on both normal seeds (it removes their small bumps).
 - **Consequence:**
   - `prereg_lm8.md` committed (26023bd) before any run: COVER-tr2-clip vs COVER-clip vs FedNova-clip, fresh seeds 150–169.
   - Launched 14:41 IST: Kaggle `jeminm/iitb-lm8` (X then H, T4 fp16, dataset version with dc_arms f4c54ddb) and d1 tmux
