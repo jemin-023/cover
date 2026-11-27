@@ -23,9 +23,10 @@ jobs:
         env:
           AUTHOR: ${{ github.event.pull_request.user.login }}
           BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           if [ "$AUTHOR" = "jemin-023" ]; then echo "lead PR: guard skipped"; exit 0; fi
-          changed=$(git diff --name-only "$BASE"...HEAD)
+          changed=$(git diff --name-only "$BASE"..."$HEAD_SHA")
           echo "$changed"
           bad=$(echo "$changed" | grep -E '^(code/fl/SPEC\.md|code/fl/tests/|code/fl/cover_fl/profiles\.py|code/fl/cover_fl/events\.py|code/fl/requirements\.txt|code/fl/cover_fl/flower_apps\.py|code/fl/cover_fl/run\.py|\.github/|code/lm/fedlora\.py|code/lm/dc_arms\.py|code/lm/fedlora_dc\.py)' || true)
           if [ -n "$bad" ]; then
@@ -38,10 +39,16 @@ jobs:
 
   flower-tests:
     needs: guard
-    runs-on: ubuntu-latest
-    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run: { shell: bash }
     env:
-      COVER_FL_THREADS: "2"
+      COVER_FL_THREADS: ${{ matrix.os == 'windows-latest' && '1' || '2' }}
       TOKENIZERS_PARALLELISM: "false"
     steps:
       - uses: actions/checkout@v4
@@ -52,7 +59,9 @@ jobs:
           pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -r code/fl/requirements.txt
       - uses: actions/cache@v4
-        with: { path: ~/.cache/huggingface, key: hf-gpt2-v1 }
+        with:
+          path: ~/.cache/huggingface
+          key: hf-gpt2-v1-${{ runner.os }}
       - name: Fetch GPT-2
         run: python -c "from transformers import GPT2LMHeadModel; GPT2LMHeadModel.from_pretrained('gpt2')"
       - name: M1 core tests

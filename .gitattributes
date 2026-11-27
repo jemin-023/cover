@@ -1,0 +1,8 @@
+# Keep LF on every checkout (Windows too): the frozen reference code/lm/fedlora.py is checked by md5 of its bytes.
+*.py   text eol=lf
+*.sh   text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.toml text eol=lf
+*.txt  text eol=lf
+*.npy  binary

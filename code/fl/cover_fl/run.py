@@ -1,11 +1,18 @@
 """PROTECTED FILE (Jemin). CLI: one run -> JSONL event stream (code/fl/SPEC.md section 8). run_one() is also used by
 compare.py (M3)."""
-import argparse, json, os, sys
+import argparse, importlib.util, json, os, sys
+
+
+def resolve_engine(engine):
+    """'auto' = Flower when Ray is installed (Linux, Windows with Python <= 3.12), else the in-process engine."""
+    if engine != "auto":
+        return engine
+    return "flower" if importlib.util.find_spec("ray") is not None else "inprocess"
 
 
 def parse(argv=None):
     ap = argparse.ArgumentParser(prog="python -m cover_fl.run")
-    ap.add_argument("--engine", choices=["inprocess", "flower"], default="flower")
+    ap.add_argument("--engine", choices=["auto", "inprocess", "flower"], default="auto")
     ap.add_argument("--world", default="X"); ap.add_argument("--arm", default="COVER-clip")
     ap.add_argument("--seed", type=int, default=100); ap.add_argument("--T", type=int, default=40)
     ap.add_argument("--eval-every", type=int, default=5); ap.add_argument("--lr0", type=float, default=0.2)
@@ -18,7 +25,7 @@ def parse(argv=None):
 
 def run_one(cfg, engine, out):
     from . import core
-    if engine == "flower":
+    if resolve_engine(engine) == "flower":
         from . import flower_apps
         evs = flower_apps.run_flower(cfg)
     else:
