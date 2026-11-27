@@ -4,6 +4,31 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 0000. START HERE — end of lead session 2026-11-27 (~15:30 IST)
+
+**Running (do not restart; fetch when done):**
+- **LM8** (prereg `code/results/lm/prereg_lm8.md`, 26023bd): COVER-tr2-clip (server trust region, `dc_arms.sg_step`) vs
+  COVER-clip vs FedNova-clip, seeds 150–169.
+  - Kaggle `jeminm/iitb-lm8`: X then H, ~21:45–22:00 IST 27 Nov.
+  - d1 tmux `lm8s1`: S1, until ~01:45 IST 28 Nov.
+  - Fetch commands are in the LM7/LM8 block below. Then run `analyze_lm8.py` and write WORKLOG plus the README "Settled" section.
+- Nothing runs on the laptop. Train on d1 and Kaggle only.
+
+**State of the science (details in README "Current status" and WORKLOG 2026-11-27):**
+- COVER > FedNova in X on typical seeds. The early instability (the clip goes vacuous when weak clients are ≥ half the
+  reporters) is fixed in dev by the trust region; LM8 confirms or refutes it.
+- PP2 helps COVER in H/S1/Q, not X (LM7).
+- COVER+DC does not transfer to GPT-2. Async small-net FAIL. Strategic: the defence bounds the attack (small net, preregistered).
+- Privacy simulator fixed (SA-P was a NaN bug): SecAgg is free without DP; with DP the gap equals the budget spent on the memory.
+- Lean: + Privacy (26) and TrustRegion (4) are in the build.
+
+**Team:**
+- Surabhi: M1 (#5) and M3 (#6) merged. M5c/M5a/M5b Docker + Windows issues (#7, #8, #9) assigned (order: #7, #8, #9).
+  M4 (#4, final method in Flower) waits for LM8; then Jemin writes the M4 tests and the SPEC section, from `03_design/algorithm_spec.md` §3a.
+- Tarun: dashboard (done in ~2 days). Send him the event schema `code/fl/cover_fl/events.py` and the M5b compose design.
+
+**Next session, in order:** see `TODOS.md` "Next session (from 2026-11-27)".
+
 ## 000. LM7 RUNNING (2026-11-27 07:45 IST)
 - Prereg `code/results/lm/prereg_lm7.md` (718fb1a): PP2 deployment for COVER; DC dropped after the pilot (WORKLOG).
 - Kaggle `jeminm/iitb-lm7a` (X then H, ~12:45) and `jeminm/iitb-lm7b` (S1, ~10:15): fetch `kaggle kernels output <id> -p <empty dir>`,

@@ -1,5 +1,25 @@
 # TODOS (short list; the long-range plan is NEXT_STEPS.md, current state is HANDOFF.md)
 
+## Next session (from 2026-11-27), in priority order
+1. **Fetch and analyse LM8** (Kaggle iitb-lm8 ~22:00, d1 lm8s1 ~01:45). If P1–P3 pass: COVER-tr2-clip becomes the method.
+   Update the README "Settled" section and WORKLOG.
+2. **M4 for Surabhi:** write `code/fl/tests/test_m4_final.py` plus a SPEC section: COVER-tr2-clip (state on the Arm object; see
+   `03_design/algorithm_spec.md` §3a), PP2 as a deployment option, capped DQ (`-dq-tz-cap2-shat`) as an opt-in flag; DC
+   dropped. Also update core.py's TUNED_HP table if LM8 changes the server step. Unblock issue #4.
+3. **Scale check:** COVER-tr2 on TinyLlama 1.1B or Qwen 0.5B (PEFT), few seeds, exploratory. Use the teammate's Kaggle
+   (~60 h; their kaggle.json goes in `~/.kaggle/teammate.json`, never the repo; use KAGGLE_CONFIG_DIR).
+4. **Mechanism tests on GPT-2** (item 2 below): coverage floor and tilt, as the theorems predict.
+5. **Midway 1-page report: draft 30 Nov** (due 1 Dec), from the latest results.
+6. **CI guard false positive** (`.github/workflows/flower.yml`, seen on PR #6): diff `"$BASE"..."$HEAD_SHA"` with
+   `HEAD_SHA: ${{ github.event.pull_request.head.sha }}` instead of `...HEAD` (the test-merge commit). The auto-mode
+   classifier blocked the agent from editing the guard; Jemin applies it.
+7. **Restructure (audit `audit/STRUCTURE_AUDIT_2026-11-27.md`, top-10 actions):** one owner module per algorithm (DQ has 5
+   copies, DC 4), a results index (tag → prereg, commit, device, precision), shared stats helper, delete dead scripts.
+   Later: the `cover/` framework package (M6).
+8. Optional: reduce COVER's +0.02 cost vs FedNova when devices are alike (H/S1).
+9. Housekeeping: untracked `lm_queue_done_laptop/` and `code/results/lm/prereg_lm7_draft.md` (superseded) can be deleted after a check.
+   The M3 squash commit d3e951f has a wrong Co-authored-by (Surabhi twice; should name Jemin); leave it.
+
 ## 0. Flower implementation: our part  [open, added 2026-11-26]
 
 Split: Surabhi does GitHub issues M1 (`core.py`) and M3 (failures in core + `compare.py` + full-profile GPU demo). The
