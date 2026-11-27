@@ -20,7 +20,7 @@ No WSL2 is required for Python 3.12 CPU runs. Ensure Python 3.12 is installed (c
 
 ### 1. Create virtual environment & install dependencies
 
-From the repository root (`iitb_perceptron`):
+From the repository root:
 
 ```powershell
 py -3.12 -m venv .venv-fl
@@ -139,9 +139,9 @@ docker run --rm cover-fl:cpu python -m cover_fl.run \
 docker run --rm cover-fl:cpu python -m pytest tests -q
 ```
 
-### B. CUDA Image (`Dockerfile.cuda`, `nvidia/cuda:12.6.3-runtime-ubuntu24.04`)
+### B. CUDA Image (`Dockerfile.cuda`, `ubuntu:24.04` + CUDA torch wheel)
 
-Uses `nvidia/cuda:12.6.3-runtime-ubuntu24.04` (CUDA 12.6 runtime + native Ubuntu 24.04 Python 3.12) and installs `torch==2.14.1` from `https://download.pytorch.org/whl/cu126` (the CUDA 12.x wheel published for PyTorch 2.14.1 `cp312`, matching the project's `2.14.1+cu126` baseline). Requires a host NVIDIA driver supporting CUDA 12.6+ (`>= 560`).
+Uses plain `ubuntu:24.04` (native Python 3.12) and installs `torch==2.14.1` from `https://download.pytorch.org/whl/cu126`. The wheel bundles its own CUDA 12.6 runtime, cuBLAS and cuDNN, so no `nvidia/cuda` base is needed; the NVIDIA Container Toolkit mounts only the host driver. Any CUDA 12.x driver (`>= 525`, e.g. 551.x on an RTX 4050 laptop) works through CUDA minor-version compatibility.
 
 ```bash
 # Build (from repo root)
@@ -213,7 +213,7 @@ On **Docker Desktop for Windows**:
 ### F. GPT-2 Weights Caching & Image Size
 
 - **Default (build-time caching):** Both Dockerfiles pre-fetch GPT-2 (`~550 MB`) into `HF_HOME=/opt/hf_cache` during `docker build` so containers are self-contained and run tests offline without downloading weights again.
-  - Measured image sizes (`docker images`): **`3.45 GB`** for `cover-fl:cpu` and **`16.6 GB`** for `cover-fl:cuda` (includes Python, PyTorch, dependencies, `code/lm/data/*.npy` ~3.3 MB, and cached GPT-2 ~550 MB).
+  - Measured image sizes (`docker images`): **`3.45 GB`** for `cover-fl:cpu`; `cover-fl:cuda` measured **`16.6 GB`** on the old `nvidia/cuda` base and should be smaller on `ubuntu:24.04` (re-measure) (includes Python, PyTorch, dependencies, `code/lm/data/*.npy` ~3.3 MB, and cached GPT-2 ~550 MB).
 - **Alternative (`HF_HOME` persistent volume):** To override the cache directory with a reusable named Docker volume `cover-fl-hf-cache`:
   ```bash
   docker volume create cover-fl-hf-cache

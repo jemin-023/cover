@@ -1,20 +1,21 @@
 # CUDA image for COVER-FedLoRA (build context = repository root):
 #   docker build -f code/fl/docker/Dockerfile.cuda -t cover-fl:cuda .
 #
-# Base & CUDA selection:
-# - nvidia/cuda:12.6.3-runtime-ubuntu24.04 provides CUDA 12.6 runtime libraries and
-#   Ubuntu 24.04's native Python 3.12 (matches requirements.txt without PPAs or compilers).
-# - PyTorch 2.14.1 publishes Linux cp312 CUDA wheels on whl/cu126 (and whl/cu130; cu124/cu128
-#   do not host 2.14.1). cu126 matches the project's local 2.14.1+cu126 environment and supports
-#   wider CUDA 12.x host drivers (e.g., Kaggle T4, RTX 4050, d1) than cu130.
-FROM nvidia/cuda:12.6.3-runtime-ubuntu24.04
+# Base: plain ubuntu:24.04 (native Python 3.12), NOT nvidia/cuda. The torch==2.14.1+cu126 wheel already ships its own
+# CUDA runtime, cuBLAS and cuDNN as pip packages; only the host driver is mounted by the NVIDIA Container Toolkit.
+# The nvidia/cuda:12.6 base would add a second copy of the CUDA libraries and set NVIDIA_REQUIRE_CUDA=cuda>=12.6,
+# which makes the toolkit refuse drivers < 560 (e.g. an RTX 4050 laptop on 551.x). CUDA 12.x minor-version
+# compatibility lets the cu126 wheel run on any driver >= 525.
+FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
     TOKENIZERS_PARALLELISM=false \
     COVER_FL_THREADS=2 \
     PIP_NO_CACHE_DIR=1 \
-    HF_HOME=/opt/hf_cache
+    HF_HOME=/opt/hf_cache \
+    NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         python3 \
