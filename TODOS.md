@@ -4,7 +4,7 @@
 
 Split: Surabhi does GitHub issues M1 (`core.py`) and M3 (failures in core + `compare.py` + full-profile GPU demo). The
 Flower runtime M2 (`code/fl/cover_fl/flower_apps.py`, `run.py`) and all tests/spec are ours. Spec: `code/fl/SPEC.md`.
-- **Read the CI probe result**, draft PR #1 (branch `ci-probe`): it runs all three test files against a throwaway core
+- **CI probe result (read 2026-11-27): flower-tests and guard both PASS** against the throwaway core, so M2 works on CI and the laptop crashes were memory-cap kills. Still to do: close PR #1 and delete `ci-probe` (needs the user's OK). Original note: it runs all three test files against a throwaway core
   (copy kept only in the session scratchpad). If M1 is green and M2/M3 are red, the Flower runtime needs fixing (below).
   Then close PR #1 and delete the branch.
 - **Make the Flower runtime reliable** (M2). Validated on the laptop: one Flower run reproduced the in-process numbers.
