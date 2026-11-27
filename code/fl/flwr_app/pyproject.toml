@@ -1,0 +1,39 @@
+# Flower app for deployment mode (docker compose): `flwr run code/fl/flwr_app local-deployment --run-config "..."`.
+# PROTECTED (code/fl/SPEC.md section 10). The app is only a shim: the real code is the cover_fl package, which must be
+# importable in every container (PYTHONPATH=/workspace/code/fl, set in the image). Do not put cover_fl in this folder:
+# Flower unpacks the app elsewhere, where cover_fl would not find ../../lm (the frozen reference).
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cover-app"
+version = "1.0.0"
+description = "COVER federated LoRA: deployment-mode entry points"
+license = "Apache-2.0"
+dependencies = ["flwr==1.45.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.flwr.app]
+publisher = "iitb"
+
+[tool.flwr.app.components]
+serverapp = "cover_app.server_app:server_app"
+clientapp = "cover_app.client_app:client_app"
+
+# Defaults of the run configuration (override with --run-config). eta_s / beta = -1 means resolve_hp(world, arm).
+[tool.flwr.app.config]
+world = "X"
+arm = "COVER-clip"
+seed = 100
+T = 40
+lr0 = 0.2
+decay = 20.0
+eval_every = 5
+eta_s = -1.0
+beta = -1.0
+profile = "full"
+device = "cpu"
+fail = ""

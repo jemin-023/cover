@@ -6,6 +6,11 @@
 # The nvidia/cuda:12.6 base would add a second copy of the CUDA libraries and set NVIDIA_REQUIRE_CUDA=cuda>=12.6,
 # which makes the toolkit refuse drivers < 560 (e.g. an RTX 4050 laptop on 551.x). CUDA 12.x minor-version
 # compatibility lets the cu126 wheel run on any driver >= 525.
+# Why cu126 and not cu124: the PyTorch index has no 2.14.x build for cu124 (it stops at 2.6.0; 2.14.1 exists only for
+# cu126 and cu130), and torch==2.14.1 is pinned in requirements.txt. cu126 is the lowest usable CUDA build.
+# If `docker run --gpus all` fails with "unsatisfied condition: cuda>=12.6", the image was built from the older
+# nvidia/cuda:12.6.3 base (it sets NVIDIA_REQUIRE_CUDA=cuda>=12.6); rebuild from this file: this image sets no
+# NVIDIA_REQUIRE_CUDA, so the toolkit checks nothing and any driver >= 525 is accepted.
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive \

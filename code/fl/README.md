@@ -197,6 +197,8 @@ On Linux, CPU containers require Docker Engine (`docker build` / `docker run` co
    ```
 3. Verify with `docker run --rm --gpus all cover-fl:cuda python -c "import torch; print(torch.cuda.is_available())"`.
 
+**Troubleshooting: `nvidia-container-cli: requirement error: unsatisfied condition: cuda>=12.6`** (typical on driver 551.x, which reports CUDA 12.4). This comes from an image built from the older `nvidia/cuda:12.6.3-runtime` base, which sets `NVIDIA_REQUIRE_CUDA=cuda>=12.6`. The current `Dockerfile.cuda` uses `ubuntu:24.04` and sets no such requirement, so rebuild from the current checkout (`git pull`, then `docker build --no-cache -f code/fl/docker/Dockerfile.cuda -t cover-fl:cuda .`; use `--no-cache` only if an old base layer is cached). The cu126 wheel runs on drivers `>= 525` via CUDA minor-version compatibility. A cu124 wheel is not an option: the PyTorch index has no `torch==2.14.1` for cu124 (only cu126 and cu130).
+
 ### E. Docker Memory Allocation
 
 Per [`SPEC.md`](SPEC.md) §3, M2 and M3 Flower/Ray tests concurrently hold ~3 GPT-2 copies (controller, Flower server, and 1 Ray client actor at `max_parallel=1`), requiring **~5 GB RAM** inside the container.

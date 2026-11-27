@@ -60,6 +60,7 @@ arms). The tests check this on every PR.
 code/fl/SPEC.md                 code/fl/tests/**               code/fl/cover_fl/profiles.py
 code/fl/cover_fl/events.py      code/fl/requirements.txt       .github/**
 code/fl/cover_fl/flower_apps.py code/fl/cover_fl/run.py
+code/fl/cover_fl/deploy.py      code/fl/flwr_app/**
 code/lm/fedlora.py              code/lm/dc_arms.py             code/lm/fedlora_dc.py
 ```
 
@@ -369,3 +370,26 @@ Server main:
   `flwr run`. Ignore it: it works in 1.45 (pinned), and the tests and the demo use it.
 - **GPU memory on the demo box.** In simulation all 5 clients may share one GPU. Use `num_gpus` 0.2 per client
   (5 actors), or `num_cpus_per_client` so that only 1–2 actors run at once.
+
+---
+
+## 10. Deployment mode (M5b) — `cover_fl/deploy.py`, `flwr_app/`
+
+Same `ServerApp` / `ClientApp` as section 7, run by a SuperLink and 5 SuperNodes (separate processes or containers)
+instead of `run_simulation`. Protected; the compose files in `code/fl/docker/` are not.
+
+| Need | Where |
+|---|---|
+| server entry point | `cover_fl.deploy:server_app` (module-level `ServerApp`; builds the `RunConfig` from the Flower run config and calls `make_server_app`) |
+| client entry point | `cover_fl.deploy:client_app` (the object `flower_apps.client_app`) |
+| Flower app | `flwr_app/pyproject.toml` (shim package `cover_app`; components point at `cover_fl.deploy`). `cover_fl` itself must be importable in **every** container: `PYTHONPATH=/workspace/code/fl`. It must not be copied into the app, because Flower unpacks the app elsewhere and `profiles.py` needs `../../lm` |
+| connection | `flwr_app/flwr-config.toml` -> copy to `$FLWR_HOME/config.toml` (`~/.flwr/config.toml`) in the container that runs `flwr run`; connection `local-deployment` = `server:8000` |
+| run configuration | `flwr run flwr_app local-deployment --run-config 'world="X" arm="FedAvg-n" seed=100 T=5 eval_every=1 profile="tiny"'`; strings need the quotes; keys = the `RunConfig` fields (defaults in the pyproject; `eta_s=-1`/`beta=-1` = `resolve_hp`) |
+| partition | `flower-supernode --node-config "partition-id=<k> num-partitions=5"`, one SuperNode per client k |
+| events | the server process writes the section 6 stream as JSONL to `$COVER_FL_EVENTS` (default `/events/events.jsonl`), truncated at run start, appended and flushed after `run_start` and after every round. Clients write nothing; only the server needs the events volume |
+| dropout | `$COVER_FL_ROUND_TIMEOUT` seconds (also used as message TTL): a client with no reply by then is `failed` for the round (invariant 6). Unset (simulation, tests) = wait for all |
+
+Flower 1.45 notes: one HTTP port (8000) for all SuperLink APIs; start the SuperLink with
+`--insecure --disable-runtime-dependency-installation --host 0.0.0.0` and each SuperNode with
+`--insecure --superlink server:8000`. `flwr run` rewrites the app's `pyproject.toml` if it still has
+`[tool.flwr.federations]`, so keep connections in `flwr-config.toml` only.

@@ -21,6 +21,13 @@ def _threads():
     torch.set_num_threads(int(os.environ.get("COVER_FL_THREADS", "2")))
 
 
+def _round_timeout():
+    """Deployment only (docker compose): seconds to wait for the replies of one round; a client that has not replied
+    by then is `failed` for the round. Unset (simulation, tests) = wait for every reply, as before."""
+    v = os.environ.get("COVER_FL_ROUND_TIMEOUT")
+    return float(v) if v else None
+
+
 client_app = ClientApp()
 
 
@@ -95,6 +102,9 @@ def make_server_app(cfg, sink):
             grads[k] = {l: arrs[3 * i: 3 * i + 3] for i, l in enumerate(range(low, FL.L))}
         srv.finish_sketch(grads)
         srv.begin()
+        progress = getattr(sink, "progress", None)   # optional live hook (deploy.EventSink); plain lists have none
+        if progress:
+            progress(srv.events)
         for t in range(cfg.T):
             plan = srv.plan_round(t)
             msgs = []
@@ -104,9 +114,9 @@ def make_server_app(cfg, sink):
                     "job": ConfigRecord({"task": "fit", "k": k, "t": t, "steps": p["steps"], "lowest": p["lowest"],
                                          "lr": p["lr"]}),
                     "theta": ArrayRecord(numpy_ndarrays=p["theta"]), "A": ArrayRecord(numpy_ndarrays=p["A"])}),
-                    dst_node_id=node_of[k], message_type=MessageType.TRAIN))
+                    dst_node_id=node_of[k], message_type=MessageType.TRAIN, ttl=_round_timeout()))
             res, failed = {}, set()
-            for r in (grid.send_and_receive(msgs) if msgs else []):
+            for r in (grid.send_and_receive(msgs, timeout=_round_timeout()) if msgs else []):
                 k = cid_of[r.metadata.src_node_id]
                 if r.has_error():
                     failed.add(k)
@@ -116,6 +126,8 @@ def make_server_app(cfg, sink):
                               rep=r.content["rep"].to_numpy_ndarrays(), raw=r.content["raw"].to_numpy_ndarrays())
             failed |= set(plan) - set(res) - failed
             srv.aggregate_round(t, res, failed)
+            if progress:
+                progress(srv.events)
             if not srv.ok:
                 break
         srv.end()

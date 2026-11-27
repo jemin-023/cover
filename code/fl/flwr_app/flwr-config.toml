@@ -1,0 +1,9 @@
+# Flower connection config for deployment mode. Copy to $FLWR_HOME/config.toml (default ~/.flwr/config.toml) in the
+# container that runs `flwr run`:  flwr run code/fl/flwr_app local-deployment --run-config "..."
+# `server` is the docker compose service that runs the SuperLink (all SuperLink APIs, one HTTP port, 8000). Without compose use 127.0.0.1.
+[superlink]
+default = "local-deployment"
+
+[superlink.local-deployment]
+address = "server:8000"
+insecure = true
