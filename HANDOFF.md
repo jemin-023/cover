@@ -4,6 +4,19 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 000000. UPDATE 2026-11-28 ~01:30 IST (read first): LM9 dev running (TODOS item 1)
+- **Fix for the TR warm-up implemented:** `dc_arms -rtr<c>[-r0]` (robust trust region: capped rounds store the reference,
+  so no ratchet; redescending accepted norm max((cρ)²/u, ρ); `-r0` = round-0 reference from the per-layer minimum
+  clipped report norm). Spec `03_design/algorithm_spec.md` §3b; Lean `lean/Audit/RobustTR.lean` (9 theorems, full build OK).
+  Existing arms bitwise unchanged (synthetic CPU check; GPT-2 check_lm8 runs first in the kernel below).
+- **Kaggle `jeminm/iitb-lm9dev`** pushed 01:10 IST 28 Nov (dataset `jeminm/iitb-lm-code` new version, dc_arms md5
+  047ac69c). 30 runs (H 159, X 168/148/130/140 x COVER-rtr2-r0-clip, COVER-rtr2-clip, COVER-tr2-clip, COVER-clip,
+  FedNova-clip, FedAvg-n) + check_lm8 on GPU0. **Expected finish ~03:15 IST** (7 min/run/T4).
+  Fetch: `mkdir -p <empty dir> && kaggle kernels output jeminm/iitb-lm9dev -p <empty dir>`, then copy `lm9dev_wk*.jsonl`
+  to `code/results/lm/` and `check_lm8.jsonl` to `code/results/lm/lm9dev/`. Check `check_lm8.jsonl` last row `"check": "all", "ok": true`.
+- **Draft prereg** `code/results/lm/prereg_lm9.md` (seeds 170–189 reserved for LM9, NOT used yet): fill the dev table,
+  apply its arm-decision rule, decide P4-Q vs L (risk noted there), write `analyze_lm9.py`, then commit before any run.
+
 ## 00000. UPDATE 2026-11-27 ~22:40 IST (read first)
 - **LM8 X/H done (Kaggle): NOT ADOPTED.** P2-X, P3-X, P3-H pass; P1-X (tr2 D1 seed 168) and P1-H (D1/D2 seed 159) fail.
   `code/results/lm/lm8_analysis.txt`, WORKLOG "2026-11-27 night". Cause: TR warm-up (no round-0 reference, ratcheting
@@ -210,7 +223,7 @@ Everything is presented as improvements to **COVER** (the Round-1 method).
   - 7500: reserved for the swarm/robust rerun with the final memory rule
 - **Small net (2026-11-27):** 300–329 used (async), 330–359 used (strategic). Next free: 360+.
 - **GPT-2:** 60–79 used (LM1/LM2), 100–102 tuning, **80–99 USED (LM3, LM4, LM5)**, 110–121 used (LM6), 130–149 used (LM7,
-  LM7 Q/L extension 140–149), **150–169 USED (LM8, launched 2026-11-27 14:41)**. Next free: 170+.
+  LM7 Q/L extension 140–149), **150–169 USED (LM8, launched 2026-11-27 14:41)**. 170–189 reserved for LM9 (draft prereg, not used). Next free: 170+ (190+ after LM9).
 
 ## 4. Next steps, in priority order
 1. **Build the model-agnostic PyTorch LLM engine** (phase 2; decided: worth it).

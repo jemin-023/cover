@@ -1,6 +1,28 @@
 # WORKLOG — what worked, what didn't
 
 
+## 2026-11-28 ~01:30 — LM9 candidate: robust server trust region (`-rtr2[-r0]`), Lean core, dev kernel on used seeds
+
+- **Tried:** reasoning on the LM8 `sg` traces (all 40 tr2 runs + dev rows) to fix the TR warm-up (TODOS 1).
+  - Round-0 norms: X 0.51–0.99, H 0.59–1.40 on clean seeds; H 159 2.25. Pre-cap norms would make the ratchet worse
+    (H 159 history would be 2.25, 13.3, 14.8). Storing min(|u|, ρ) makes the reference non-increasing forever (can freeze).
+  - Storing the accepted norm under a redescending cap is bistable: the reference either recovers or collapses to 0
+    (fixed point ρ = u/c²; X 148's trace would reach it). Rejected.
+  - Chosen rule (`dc_arms -rtr<c>`): capped round stores ρ (neutral), accepted norm max((cρ)²/u, ρ) outside the region
+    (redescending, floor ρ so it cannot stall); `-r0`: round-0 reference from the per-layer minimum clipped report
+    norm (X 130 round 0 diag: u_0/ρ_0 ≈ 1.7 per layer, so it should rarely bind on clean seeds; to verify on lm9dev).
+  - `-wu5` not chosen: with an η-scaled history the ramp itself makes the 2× cap bind on clean seeds.
+- **Numbers:** none from GPT-2 yet. Synthetic CPU check (`server_round` on random reports, laptop, 2 s): COVER-clip,
+  FedNova-clip, COVER-tr2-clip, COVER-wu5-clip, COVER-tr2-wu5-clip bitwise equal to the LM8 dc_arms; COVER-rtr1000-r0-clip
+  ≡ COVER-clip. Lean `lean/Audit/RobustTR.lean`: acc_inside, acc_le_cap, acc_le_u, acc_ge_min, acc_antitone, mid_le,
+  stored_le_bound, ref_le_bound, r0_le_reporter; standard axioms only; full `lake build Audit` OK.
+- **Verdict:** design + algebra done; the GPT-2 effect is open (the round-0 reference is a heuristic: Lean only shows it
+  cannot be raised by oversized reports).
+- **Consequence:** Kaggle `jeminm/iitb-lm9dev` (pushed 01:10, ETA ~03:15) runs the two candidates vs COVER-tr2-clip,
+  COVER-clip, FedNova-clip, FedAvg-n on H 159, X 168/148/130/140, plus GPU check_lm8 (extended). Draft
+  `code/results/lm/prereg_lm9.md` (seeds 170–189, worlds X/H/Q primary, S1/L secondary, P4 vs FedAvg-n); not frozen.
+  Spec §3b added (candidate).
+
 ## 2026-11-27 night — LM8 confirmatory result (X, H from Kaggle T4 fp16; S1 on d1 still running)
 
 - **Tried:** prereg `code/results/lm/prereg_lm8.md` as written, seeds 150–169, `analyze_lm8.py` -> `code/results/lm/lm8_analysis.txt`.

@@ -167,6 +167,15 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | spec §3a: trust-region accepted norm ≤ cap | `Audit.TrustRegion.tr_accepted_le_cap` | u>0, cap≥0 (u = 0: no update, nothing to cap) |
 | spec §3a: trust region only shrinks | `Audit.TrustRegion.tr_accepted_le_u` | u≥0 |
 | spec §3a: factor 1 inside the region | `Audit.TrustRegion.tr_inactive` | u>0, u≤cap |
+| spec §3b / prereg_lm9: robust TR unchanged inside the region | `Audit.RobustTR.acc_inside` | u≤cρ |
+| spec §3b: robust TR accepted norm ≤ cρ | `Audit.RobustTR.acc_le_cap` | ρ>0, c≥1 |
+| spec §3b: robust TR only shrinks | `Audit.RobustTR.acc_le_u` | ρ>0, c≥1 |
+| spec §3b: robust TR moves at least min(u, ρ) (no stall) | `Audit.RobustTR.acc_ge_min` | none |
+| spec §3b: redescending outside the region | `Audit.RobustTR.acc_antitone` | ρ>0, c≥1, cρ<u≤u' |
+| spec §3b: median of an even window ≤ bound | `Audit.RobustTR.mid_le` | a,b≤B |
+| spec §3b: no ratchet (stored entries ≤ bound of uncapped proposals) | `Audit.RobustTR.stored_le_bound` | the reference is abstracted: ρ_t≤B whenever every earlier stored entry is ≤B (holds for the window median, an element or midpoint `mid_le`; not proved for numpy's median itself) |
+| spec §3b: no ratchet for the reference | `Audit.RobustTR.ref_le_bound` | same as stored_le_bound |
+| spec §3b: round-0 reference ≤ any full reporter's norm | `Audit.RobustTR.r0_le_reporter` | report norms a≥0; h reports every layer; nonempty reporter sets |
 
 Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
 

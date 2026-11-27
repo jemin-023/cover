@@ -7,16 +7,22 @@
    + a round-0 reference (`-wu5` or a cap from round-0 report norms). Dev on used seeds (H 159, X 168, X 148), Lean the
    new cap lemmas, then prereg LM9 (seeds 170-189). S1 of LM8 still running on d1 (tmux lm8s1, ETA ~04:40 28 Nov):
    fetch and rerun `analyze_lm8.py` (secondary only). M4 waits for this fix.
+   **2026-11-28:** candidate `-rtr2[-r0]` implemented + Lean (`Audit/RobustTR.lean`); dev kernel `jeminm/iitb-lm9dev`
+   running (HANDOFF top); draft `prereg_lm9.md`. Next: fetch lm9dev, fill the draft, decide arm, write analyze_lm9.py, freeze.
 2. **M4 for Surabhi:** write `code/fl/tests/test_m4_final.py` plus a SPEC section: COVER-tr2-clip (state on the Arm object; see
    `03_design/algorithm_spec.md` §3a), PP2 as a deployment option, capped DQ (`-dq-tz-cap2-shat`) as an opt-in flag; DC
    dropped. Also update core.py's TUNED_HP table if LM8 changes the server step. Unblock issue #4.
 3. **Scale check:** COVER-tr2 on TinyLlama 1.1B or Qwen 0.5B (PEFT), few seeds, exploratory. Use the teammate's Kaggle
    (~60 h; their kaggle.json goes in `~/.kaggle/teammate.json`, never the repo; use KAGGLE_CONFIG_DIR).
 4. **Mechanism tests on GPT-2** (item 2 below): coverage floor and tilt, as the theorems predict.
-5. **Midway 1-page report: draft 30 Nov** (due 1 Dec), from the latest results.
-6. **CI guard false positive** (`.github/workflows/flower.yml`, seen on PR #6): diff `"$BASE"..."$HEAD_SHA"` with
-   `HEAD_SHA: ${{ github.event.pull_request.head.sha }}` instead of `...HEAD` (the test-merge commit). The auto-mode
-   classifier blocked the agent from editing the guard; Jemin applies it.
+5. **Midway 1-page report** (due 1 Dec): DRAFTED 2026-11-28 in `updates/2026-12-01_midway_report.md`; fill the [LM9]
+   slot on 30 Nov, render to PDF, Team Leader submits on Techfest.
+5a. **[from PS audit, P0] COVER vs naive FedAvg, preregistered** on GPT-2 (worlds X, H, S1, Q, L; paired seeds; FedNova
+   as second baseline). The PS stretch goal says "naive averaging"; our preregistered campaigns are vs FedNova only.
+   See `00_problem/PS_COVERAGE_AUDIT.md` Part 3.
+5b. **[from PS audit, P0] Influence metric for "quietly dominate":** per-client effective weight on GPT-2 (world Q/QX,
+   FedAvg vs COVER, vs 0.20 target) + a per-client influence field in `code/fl/cover_fl/events.py` for the dashboard.
+6. ~~CI guard false positive~~ DONE (checked 2026-11-28: `flower.yml` already diffs `"$BASE"..."$HEAD_SHA"`).
 7. **Restructure (audit `audit/STRUCTURE_AUDIT_2026-11-27.md`, top-10 actions):** one owner module per algorithm (DQ has 5
    copies, DC 4), a results index (tag → prereg, commit, device, precision), shared stats helper, delete dead scripts.
    Later: the `cover/` framework package (M6).

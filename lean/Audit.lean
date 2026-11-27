@@ -15,3 +15,4 @@ import Audit.Async
 import Audit.Strategic
 import Audit.Privacy
 import Audit.TrustRegion
+import Audit.RobustTR

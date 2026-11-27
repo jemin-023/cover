@@ -18,6 +18,9 @@ the frozen fedlora.py) and imported by the Flower code (code/fl), so the two can
                               |eta_s buf_t| <= c x median of the last TR_WIN accepted update norms (global over the
                               updated blocks; the buffer is rescaled), and server-step warm-up eta_t = eta_s min(1,(t+1)/R).
                               State lives on the Arm object (one Arm per run), so code/fl's st=None call needs no change.
+  -rtr<c>[-r0] (LM9)          robust trust region (sg_step): a capped round stores the reference itself (no ratchet),
+                              the accepted norm redescends to max((c rho)^2/|u|, rho) outside the region, and -r0 gives
+                              round 0 a reference from the per-layer minimum clipped report norm. Exclusive with -tr.
   -shat (on -dq arms)         direction #2 defence (12 Thm S4(c)): the server ignores the self-reported s2_k and uses a
                               server-side s2-hat per layer, common to all clients: the median of the round's reported s2
                               over >= 3 reporters (a single liar cannot move it outside the honest range; 12 S4(c)
@@ -50,21 +53,29 @@ class Arm:
         self.clip = name.endswith("-clip")
         # LM8 server safeguards (-tr<c>, -wu<R>): stripped first, so existing names parse exactly as before
         self.tr, self.wu, self.sg_diag, self._tr_hist = None, None, None, []
+        self.rtr, self.r0 = None, False                     # LM9 robust trust region (-rtr<c>, -r0), see sg_step
         toks = base.split("-")
-        if any(_num(tk, "tr") or _num(tk, "wu") for tk in toks[1:]):
+        if any(_num(tk, "tr") or _num(tk, "wu") or _num(tk, "rtr") or tk == "r0" for tk in toks[1:]):
             keep = [toks[0]]
             for tk in toks[1:]:
                 if _num(tk, "tr"):
                     self.tr = float(tk[2:])
                 elif _num(tk, "wu"):
                     self.wu = int(tk[2:])
+                elif _num(tk, "rtr"):
+                    self.rtr = float(tk[3:])
+                elif tk == "r0":
+                    self.r0 = True
                 else:
                     keep.append(tk)
             base = "-".join(keep)
             assert self.tr is None or self.tr >= 1.0, name
             assert self.wu is None or self.wu >= 1, name
+            assert self.rtr is None or self.rtr >= 1.0, name
+            assert not (self.tr is not None and self.rtr is not None), f"-tr and -rtr are exclusive: {name}"
+            assert not self.r0 or self.rtr is not None, f"-r0 needs -rtr<c>: {name}"
             self.sg_diag = []
-        self.sg = self.tr is not None or self.wu is not None
+        self.sg = self.tr is not None or self.wu is not None or self.rtr is not None
         # direction #2 defences: tokens stripped before the original parser runs, so existing names parse as before
         self.cap, self.shat = None, False
         toks = base.split("-")
@@ -111,13 +122,29 @@ def _num(tk, pre):
 TR_WIN = 5          # -tr<c>: the trust-region reference is the median of the last TR_WIN accepted update norms
 
 
-def sg_step(arm, theta, buf, deltas, t, hp):
+def rtr_accept(un, ref, c):
+    """-rtr<c> accepted norm for a proposal of norm un against reference ref > 0 (Lean Audit.RobustTR): un inside the
+    trust region (un <= c ref); outside it max((c ref)^2/un, ref), i.e. redescending (the further out, the shorter) with
+    the reference length as floor. Returns (accepted norm, capped?)."""
+    cap = c * ref
+    if un <= cap:
+        return un, False
+    return max(cap * cap / un, ref), True
+
+
+def sg_step(arm, theta, buf, deltas, t, hp, rep_ref=None):
     """LM8 server safeguard step (arms with -tr<c> and/or -wu<R>), replacing the heavy-ball loop of server_round.
     deltas: {l: [3 tensors]} FedNova deltas of the layers with reporters. With nb = beta*buf + delta (delta if plain):
       -wu<R>  server-step warm-up: eta_t = eta_s * min(1, (t+1)/R);
       -tr<c>  trust region: u = eta_t * nb over all updated layers; if |u| > c * median(last TR_WIN accepted |u|),
               nb is scaled by f = cap/|u| (the stored buffer too, so momentum does not carry the excess).
               No cap before the first accepted update (round 0).
+      -rtr<c> robust trust region (LM9; fixes the two LM8 warm-up failures, the ratchet and the unprotected round 0):
+              rho = median of the last TR_WIN STORED entries; accepted norm a = rtr_accept(|u|, rho, c), f = a/|u|;
+              stored entry = |u| if uncapped, else rho (a capped round repeats the reference, so it cannot raise it:
+              Lean RobustTR.stored_le_bound). Round 0 (empty history): rho_0 = eta_t * rep_ref with -r0 (rep_ref =
+              lr tau_eff sqrt(sum_l min_k |y_hat_kl|^2), per-layer minimum clipped report norm, from server_round),
+              else no cap.
     theta += eta_t * f * nb; buf <- f * nb (layers without reporters keep theta and buf, as in server_round)."""
     eta_s, beta = hp
     plain = eta_s == 1.0 and beta == 0.0
@@ -130,12 +157,28 @@ def sg_step(arm, theta, buf, deltas, t, hp):
         f = min(1.0, cap / max(un, 1e-30))
     if arm.tr is not None and nb:
         arm._tr_hist.append(un * f)
+    if arm.rtr is not None:
+        if arm._tr_hist:
+            ref = float(np.median(arm._tr_hist[-TR_WIN:]))
+        else:
+            ref = eta * rep_ref if (arm.r0 and rep_ref is not None and rep_ref > 0) else None
+        capped = False
+        if ref is not None and ref > 0:
+            cap = arm.rtr * ref
+            acc, capped = rtr_accept(un, ref, arm.rtr)
+            if capped:
+                f = acc / un
+        if nb:
+            arm._tr_hist.append(ref if capped else un)
     for l, vs in nb.items():
         for j in range(3):
             if not plain:
                 buf[l][j].copy_(vs[j] * f if f != 1.0 else vs[j])
             theta[l][j] += (eta * f) * vs[j]
-    arm.sg_diag.append((t, round(eta, 5), round(un, 5), None if cap is None else round(cap, 5), round(f, 5)))
+    e = (t, round(eta, 5), round(un, 5), None if cap is None else round(cap, 5), round(f, 5))
+    if arm.rtr is not None:                                 # 6th entry: round-0 report reference (eta-free), if computed
+        e = e + (None if rep_ref is None else round(float(rep_ref), 5),)
+    arm.sg_diag.append(e)
 
 
 def flat(ts):
@@ -330,7 +373,7 @@ def server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff, raws=No
         s2s = st.server_s2(reps, s2s)
     if st is not None and arm.dq:
         st.dq_moments(reps, zs, s2s)
-    wmax, sg_deltas = [], {}
+    wmax, sg_deltas, rep_min2 = [], {}, 0.0
     for l in range(L):
         ks = [k for k in reps if l in reps[k]]
         if not ks:
@@ -353,6 +396,8 @@ def server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff, raws=No
         ys = [reps[k][l] for k in ks]
         if arm.clip:
             ys = FL.clip_reports(ys)
+        if arm.rtr is not None and not arm._tr_hist:        # -rtr round-0 reference: per-layer min report norm
+            rep_min2 += min(float(sum(float((v.float() ** 2).sum()) for v in y)) for y in ys)
         delta = [-lr * tau_eff * sum(float(wi) * y[j] for wi, y in zip(w, ys)) for j in range(3)]
         if arm.sg:                                          # LM8 safeguard: applied after all layers (global norm)
             sg_deltas[l] = delta
@@ -364,7 +409,10 @@ def server_round(arm, st, theta, buf, reps, zs, s2s, lr, t, hp, tau_eff, raws=No
                 buf[l][j].copy_(beta * buf[l][j] + delta[j])
                 theta[l][j] += eta_s * buf[l][j]
     if arm.sg:
-        sg_step(arm, theta, buf, sg_deltas, t, hp)
+        if arm.rtr is not None and not arm._tr_hist and sg_deltas:
+            sg_step(arm, theta, buf, sg_deltas, t, hp, rep_ref=lr * tau_eff * rep_min2 ** 0.5)
+        else:
+            sg_step(arm, theta, buf, sg_deltas, t, hp)
     if st is not None:
         if arm.dq:
             st.diag["wmax"].append(round(float(np.max(wmax)), 4) if wmax else 1.0)

@@ -234,3 +234,12 @@ open Audit
 #print axioms Audit.TrustRegion.tr_accepted_le_cap
 #print axioms Audit.TrustRegion.tr_accepted_le_u
 #print axioms Audit.TrustRegion.tr_inactive
+#print axioms Audit.RobustTR.acc_inside
+#print axioms Audit.RobustTR.acc_le_cap
+#print axioms Audit.RobustTR.acc_le_u
+#print axioms Audit.RobustTR.acc_ge_min
+#print axioms Audit.RobustTR.acc_antitone
+#print axioms Audit.RobustTR.mid_le
+#print axioms Audit.RobustTR.stored_le_bound
+#print axioms Audit.RobustTR.ref_le_bound
+#print axioms Audit.RobustTR.r0_le_reporter

@@ -83,6 +83,33 @@ per run (the state lives on it) and keep calling `dc_arms.server_round(arm, None
 `dc_arms.sg_step`, and `code/lm/check_lm8.py` checks it (existing arms bitwise unchanged). Also in `dc_arms`, as a dev
 knob only, not recommended: `-wu<R>`, a linear server-step warm-up.
 
+**LM8 outcome: not adopted** (P1-X and P1-H failed; WORKLOG 2026-11-27 night). The failures are in the warm-up: (i) round 0
+has no reference, and (ii) a capped round stores c·ρ_t, so a run of capped rounds raises the reference by c each time
+(H 159: 2.2 → 4.5 → 6.7 → 9.0). §3b is the candidate fix (LM9, dev stage).
+
+### 3b. Robust server trust region (LM9 candidate, arm `COVER-rtr2-r0-clip`; draft prereg `code/results/lm/prereg_lm9.md`)
+Status: **candidate, not adopted**; dev runs on used seeds pending. Algebraic facts below are Lean-checked
+(`lean/Audit/RobustTR.lean`); the effect on GPT-2 is only an empirical question.
+```
+u   = η_s·‖n_t‖                                   (as §3a)
+ρ_t = median of the last 5 STORED entries; at t = 0 (empty history):
+      ρ_0 = η_s·η·τ_eff·sqrt(Σ_l min_{k reports l} ‖ŷ_{k,l}‖²)   (per-layer minimum clipped report norm; "-r0")
+if u ≤ c·ρ_t:  a = u,                               store u
+else:          a = max((c·ρ_t)²/u, ρ_t),            store ρ_t          c = 2
+f_t = a/u ;  buf ← f_t·n_t ;  θ ← θ + η_s·buf
+```
+- **No ratchet.** A capped round stores the reference itself, so stored entries and references stay below any bound of
+  the uncapped proposals (Lean `Audit.RobustTR.stored_le_bound`, `ref_le_bound`; the window median enters as the
+  hypothesis "ρ_t ≤ B when all earlier stored entries are ≤ B", true for an element or a midpoint, `mid_le`).
+- **Redescending with a floor.** a ≤ c·ρ_t and a ≤ u (`acc_le_cap`, `acc_le_u`); a = u inside (`acc_inside`); outside,
+  a is non-increasing in u (`acc_antitone`): the further a proposal is from the reference, the shorter the accepted step
+  (LM8 X 168: a 6.5× proposal accepted at 2× still made a transient). a ≥ min(u, ρ_t) (`acc_ge_min`), so the safeguard
+  cannot stall the run, even with a frozen reference.
+- **Round 0.** ρ_0 ≤ the report norm of any single client that reports every layer, whatever the others report
+  (`r0_le_reporter`): oversized reports cannot raise it. (The median of the reports would be raised by them in a
+  weak-majority round, the §3a breakdown.)
+- Exclusive with `-tr<c>`; existing arms bitwise unchanged (`code/lm/check_lm8.py`).
+
 Why borrowing is not in the default: on plain FedNova it is inert (|Δ worst| ≤ 0.001; WP2a H6, WP2b world M H8). Inside the
 OFS target it helped the worst client on the core-adapter testbed (+1.0 to +3.4 pts, 8–9/10) at 0.04–0.09 nats of F_π
 (WP2a; the guard removes the REV harm, −1.1 → −0.0 pts). On FFA with a memory-bound device it did not help (worst +0.1,
