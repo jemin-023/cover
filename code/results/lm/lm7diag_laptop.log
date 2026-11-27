@@ -1,0 +1,3 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2272.46it/s]
+[w0] X COVER-clip seed 148 hp (1.0, 0.5): plain 3.1561 PP2 3.3088  420s
+[w0] X COVER-clip seed 144 hp (1.0, 0.5): plain 3.0454 PP2 3.0778  321s

@@ -2,6 +2,17 @@
 
 
 
+## Session 2026-11-27 — LM7 divergence diagnostic (exploratory): COVER-clip instability is REAL, not fp16, not a code bug
+
+- **Tried:** laptop bf16 reruns of Kaggle-degraded COVER-clip seeds via `fedlora_dc.run_ref` (tag lm7diag) and via the frozen
+  `fedlora.run` (tag lm7diagfl), world X, LM2 picks (1.0, 0.5), T=40.
+- **Numbers:** X seed 148: run_ref bf16 3.1561, fedlora.run bf16 3.1561 (identical; eval history identical, 4.77 at round 9 vs
+  ~2.98 for a normal seed), Kaggle fp16 5.94. X seed 144: bf16 3.045 vs Kaggle fp16 3.073.
+- **Verdict:** COVER-clip at server step (1.0, 0.5) is genuinely unstable early (rounds ≤ 9, lr0 0.2) on some seeds; fp16 makes
+  it worse; fedlora_dc and fedlora agree, so no harness bug. LM3's 0/20 bad seeds (80–99) vs LM7's 6/20 (130–149) in X is seed luck.
+- **Consequence:** COVER needs a stability safeguard (server-side) before any further confirmatory claim or the demo; LM3's
+  "X −0.145" headline must carry this caveat. Stability work started (dev on the bad LM7 seeds, confirmatory on fresh seeds 150+).
+
 ## Session 2026-11-27 — LM7 (preregistered, PP2 for COVER on GPT-2) RESULT: P1-H, P1-S1 PASS; P1-X, P2-X, N-H, N-S1 FAIL
 
 - **Tried:** prereg_lm7.md (718fb1a), seeds 130–149 (X/H/S1, Kaggle T4 fp16, COVER-clip on GPU0, FedNova-clip on GPU1) and
