@@ -137,6 +137,32 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | 12 S8: exaggeration weight | `Audit.Strategic.exaggeration_weight` | 1+κπ≠0; H is the fixed-point equation |
 | 12 S8: static exaggeration identity | `Audit.Strategic.exaggeration_static` | none |
 | 12 S9: gate deterrence | `Audit.Strategic.gate_deterrence` | ω>0; adds 1−π/ω ≤ q (not in doc as stated) |
+| 13 P1 (metadata determinism; ageing closed form) | `Audit.Privacy.age_closed` | none |
+| 13 P2: z-lie is a common shift of the gradient estimate | `Audit.Privacy.chat_shift` | Σ_s π≠0, a∈s |
+| 13 P2: centred memory keeps `Σπg(w−ĉ)` = minus the sum noise | `Audit.Privacy.centred_invariant` | Σ_s c≠0 |
+| 13 P3: delta-maintained secure sums | `Audit.Privacy.delta_sum` | d' = d off s (Fintype ι) |
+| 13 P3: weighted variance identity | `Audit.Privacy.weighted_var_identity` | Σ_s p=1 |
+| 13 P4: gauge fixed point with uncentred correction | `Audit.Privacy.gauge_shift` | Σν=1, Σπ=1, H (the gauge fixed-point equation Σν(h(x−θ)−v)=0) |
+| 13 P4(b): pooled λ makes the gauge a secure sum | `Audit.Privacy.pooled_gauge` | none |
+| 13 P4(d): lagged-gauge error bound | `Audit.Privacy.lagged_gauge_bound` | π_k≥0 on s |
+| 13 P5: price of pooling λ (complete square) | `Audit.Privacy.shrink_complete_square` | 0<t+V |
+| 13 P5: price of pooling λ (sum form) | `Audit.Privacy.pooling_price` | 0<t+V_k for all k∈s |
+| 13 P6c: DP noise folded into shrinkage, optimal bound | `Audit.Privacy.dp_optimal_shrink` | 0<t+V, σ²≥0 |
+| 13 P6c: naive DP penalty identity | `Audit.Privacy.dp_naive_penalty` | 0<t+V, σ²≥0 |
+| 13 P6c: residual monotone in V | `Audit.Privacy.residual_mono` | t≥0, 0≤V1≤V2, 0<t+V1 |
+| 13 P6c: residual at most min(t, V) | `Audit.Privacy.residual_le_min` | t≥0, V≥0, 0<t+V |
+| 13 P6c: DC gain `t²/(t+V)` | `Audit.Privacy.dc_gain` | 0<t+V |
+| 13 P6c: amplified λ with DP noise Γ/κ | `Audit.Privacy.gauge_amplified_lambda` | κ>0, t+V+Γ/κ≠0 |
+| 13 P6c: Kalman steady-state monotone in R | `Audit.Privacy.kalman_ss_mono` | q>0, 0≤R1≤R2, P1,P2>0, P_i² = qP_i + qR_i (steady-state equations as hypotheses) |
+| 13 P7a: first-step gradient as a sum of local gradients | `Audit.Privacy.path_sum` | recursion x_{j+1}=x_j−η(g_j+v), x_0=θ (the local SGD model is the hypothesis) |
+| 13 P7a: path average | `Audit.Privacy.path_average` | same recursion; η≠0, a>0 |
+| 13 P7b: first-step shift as a geometric sum | `Audit.Privacy.first_step_shift` | none |
+| 13 P7b: first-step shift bounded by the input shift | `Audit.Privacy.first_step_shift_le` | 0≤ηh≤2 |
+| 13 P6b: zCDP budget split (inequality) | `Audit.Privacy.budget_split` | P>0, Q>0 |
+| 13 P6b: zCDP budget split (equality at equal scale) | `Audit.Privacy.budget_split_eq` | α,β,c>0 |
+| 13 P9a: secure-aggregation transfer invariance | `Audit.Privacy.secagg_transfer` | a,k∈s |
+| 13 P9a: no per-round attribution under SecAgg | `Audit.Privacy.secagg_no_attribution` | a,k∈s; F arbitrary (any function of the secure sum) |
+| 13 P9d: DQ cap as a verifiable norm bound | `Audit.Privacy.cap_norm_bound` | 0≤w, w≤c·π, \|y\|≤C (the bound on y is a hypothesis, not derived) |
 
 Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
 
