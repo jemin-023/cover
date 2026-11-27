@@ -1,0 +1,31 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 8638.78it/s]
+[w0] Q EBDFC-k0.4-dq-tz-cap2-shat-clip seed 100 hp (1.0, 0.5): plain 2.7515 PP2 2.7506  266s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-cap2-shat-clip seed 101 hp (1.0, 0.5): plain 2.7806 PP2 2.7795  233s  corr_rel 0.024 lam 0.029
+[w0] Q EBDFC-k0.4-dq-tz-cap2-shat-clip seed 102 hp (1.0, 0.5): plain 2.7841 PP2 2.7821  234s  corr_rel 0.001 lam 0.002
+[w0] Q COVER-dq-tz-cap2-shat-clip seed 100 hp (1.0, 0.5): plain 2.7424 PP2 2.7335  224s
+[w0] Q COVER-dq-tz-cap2-shat-clip seed 101 hp (1.0, 0.5): plain 2.7756 PP2 2.7692  229s
+[w0] Q COVER-dq-tz-cap2-shat-clip seed 102 hp (1.0, 0.5): plain 2.7871 PP2 2.7704  237s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11270.10it/s]
+[w0] Q EBDFC-k0.4-dq-tz-clip seed 100 hp (1.0, 0.5): plain 2.7467 PP2 2.7484  266s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-clip seed 101 hp (1.0, 0.5): plain 2.7777 PP2 2.7781  232s  corr_rel 0.016 lam 0.019
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 8982.42it/s]
+[w0] Q EBDFC-k0.4-dq-tz-clip seed 100 hp (1.0, 0.5): plain 2.8676 PP2 2.8817  258s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-clip seed 101 hp (1.0, 0.5): plain 3.3798 PP2 2.8539  232s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-cap2-shat-clip seed 100 hp (1.0, 0.5): plain 2.7582 PP2 2.7516  228s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-cap2-shat-clip seed 101 hp (1.0, 0.5): plain 2.7819 PP2 2.7792  235s  corr_rel 0.016 lam 0.017
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11442.95it/s]
+[w0] Q EBDFC-k0.4-dq-tz-clip seed 100 hp (1.0, 0.5): plain 2.8439 PP2 2.8637  261s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-clip seed 101 hp (1.0, 0.5): plain 3.0119 PP2 2.9469  231s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-cap2-shat-clip seed 100 hp (1.0, 0.5): plain 2.7531 PP2 2.7511  226s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-cap2-shat-clip seed 101 hp (1.0, 0.5): plain 2.7806 PP2 2.7797  232s  corr_rel 0.024 lam 0.028
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 8406.22it/s]
+[w0] Q EBDFC-k0.4-dq-tz-clip seed 100 hp (1.0, 0.5): plain 2.7524 PP2 2.7515  265s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-clip seed 101 hp (1.0, 0.5): plain 2.7806 PP2 2.7782  235s  corr_rel 0.015 lam 0.016
+[w0] Q EBDFC-k0.4-dq-tz-cap2-shat-clip seed 100 hp (1.0, 0.5): plain 2.7528 PP2 2.7519  227s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-cap2-shat-clip seed 101 hp (1.0, 0.5): plain 2.7812 PP2 2.7792  231s  corr_rel 0.021 lam 0.025
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 9318.16it/s]
+[w0] Q EBDFC-k0.4-dq-tz-clip seed 100 hp (1.0, 0.5): plain 2.7563 PP2 2.7516  253s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-clip seed 101 hp (1.0, 0.5): plain 2.7793 PP2 2.7783  235s  corr_rel 0.016 lam 0.018
+[w0] Q EBDFC-k0.4-dq-tz-cap2-shat-clip seed 100 hp (1.0, 0.5): plain 2.7531 PP2 2.7512  229s  corr_rel 0.000 lam 0.000
+[w0] Q EBDFC-k0.4-dq-tz-cap2-shat-clip seed 101 hp (1.0, 0.5): plain 2.7825 PP2 2.7793  232s  corr_rel 0.024 lam 0.028
+QUEUE DONE Fri Nov 27 05:24:04 AM IST 2026

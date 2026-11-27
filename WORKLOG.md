@@ -20,6 +20,23 @@
 - **Consequence:** fill doc 13 §5 from `tables.txt` (the doc's numeric claims are now checked, dev only, M0); fix SA-P;
   grid edge in block D needs a wider grid before any DP claim.
 
+## Session 2026-11-27 (overnight agent) — GPT-2 direction #2: dcpL pilot + self-report attack check (laptop RTX 4050, dev seeds, exploratory)
+
+- **Tried:** world Q (client 0 holds 60 % of the data), T=40, hp (1.0, 0.5), node L. Honest: defended DQ arms (tag `dcpL`,
+  seeds 100–102; also worlds X and L for `EBDFC-k0.4-dq-tz-cap2-shat-clip`) and the uncapped `EBDFC-k0.4-dq-tz-clip`
+  (tag `dq2hon`). Attacks nslie/nlie (`--attack`, tags `dq2att_*`) by clients 0, 3, 4 against uncapped vs defended DQ.
+  Summary `code/results/lm/dq2/dq2_analysis.txt` (`code/lm/analyze_dq2.py`).
+- **Numbers (honest-client xent, attacked − honest, same arm and seed):** nslie by client 3: uncapped +.119/+.589/+.289
+  (mean +.332, w/p 4.8), defended +.008/+.002/+.002; by client 4: uncapped +.094/+.231/**+1.993** (seed 102 near-divergent,
+  plain 4.77), defended +.002/+.000/+.003; by client 0 (already data-rich): uncapped +.012, defended −.014. nlie alone:
+  uncapped ≤ +.009, defended ≤ +.002. Honest cost of the defence in Q (capped − uncapped, seeds 100–102): +.0048/+.0029/
+  +.0037 (mean +.004; the cap binds on the honest client 0 early on, w/p 3.4 → 2). Defended DQ honest plain xent: Q 2.752/
+  2.781/2.784 (COVER-dq defended 2.742/2.776/2.787), X 3.029/2.988/2.846, L 3.032/3.061/2.894 (compare with Kaggle `dcp`).
+- **Verdict:** the capture transfers to GPT-2 (a 400-sample client claiming 1e9 samples costs the honest clients +.1 to
+  +2 nats); ŝ² + cap 2π brings it to ≤ +.008 at a small honest cost (+.004 in Q). Dev only (2–3 seeds).
+- **Consequence:** use `EBDFC-k0.4-dq-tz-cap2-shat-clip` (not `-dq-tz-clip`) for any LM7 DQ claim; the stage demo
+  ("claimed 1e9 samples") can use nslie:4, seed 101/102.
+
 ## Session 2026-11-27 (overnight agent) — exploratory: z-lie on COVER+DC, small net (dev seeds 330–339, NOT preregistered)
 
 - **Tried:** attack `zfree` in `code/kill/strategic_smallnet.py` (12 §6 channel iv): the attacker ignores its own DC correction

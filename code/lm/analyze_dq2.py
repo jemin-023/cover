@@ -9,11 +9,11 @@ for f in glob.glob(os.path.join(RES, "dcpL_w*.jsonl")) + glob.glob(os.path.join(
     tag = os.path.basename(f).split("_wL")[0]
     for line in open(f):
         r = json.loads(line); r["tag"] = tag; rows.append(r)
-print("plain / PP2 test xent (uniform mean over clients, last 4 evals), world Q, T=40, hp (1.0, 0.5)")
+print("plain / PP2 test xent (uniform mean over clients, last 4 evals), T=40, hp (1.0, 0.5); attack check in world Q")
 print("\n== dcpL pilot (honest)")
-for r in sorted(rows, key=lambda r: (r["arm"], r["seed"])):
+for r in sorted(rows, key=lambda r: (r["world"], r["arm"], r["seed"])):
     if r["tag"] == "dcpL" and r.get("deploy") == "plain":
-        print(f"  {r['arm']:34s} seed {r['seed']}  plain {r['xent']:.4f}  worst {r['worst']:.4f}  wmax(last) {r['dc']['wmax'][-1] if r['dc'].get('wmax') else '-'}")
+        print(f"  {r["world"]:2s} {r["arm"]:34s} seed {r["seed"]}  plain {r['xent']:.4f}  worst {r['worst']:.4f}  wmax(last) {r['dc']['wmax'][-1] if r['dc'].get('wmax') else '-'}")
 hon = {}
 for r in rows:
     if r.get("deploy") == "plain" and r["tag"] in ("dq2hon", "dcpL"):

@@ -9,7 +9,7 @@ the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
   median of reported s² per layer); `fedlora_dc.py --attack nlie:<a>|nslie:<a>`. Existing arms bitwise unchanged (check
   `code/lm/check_dqcap.py`). Adopted: `EBDFC-k0.4-dq-tz-cap2-shat-clip`, `COVER-dq-tz-cap2-shat-clip`. Laptop GPU results
   (tags `dcpL`, `dq2hon`, `dq2att_*`, node L) in `code/results/lm/`; summary `code/lm/analyze_dq2.py` ->
-  `code/results/lm/dq2/dq2_analysis.txt`. Caveat: in world Q the cap also binds on the honest data-rich client.
+  `code/results/lm/dq2/dq2_analysis.txt`. Attack check (Q, dev): nslie by client 3/4 costs uncapped DQ +.33/+.77 nats, defended ≤ +.008; honest cost of the defence +.004 in Q. Defended arm also run in X/L (dcpL) for comparison with Kaggle dcp. GPU idle since 06:28.
 - **Task 2 (async, small net): preregistered FAIL** (`code/results/async/conf310_rules.txt`). Seeds used: 300–309 dev, 310–329 conf.
 - **Task 3 (strategic, small net):** capture real, defence bounds it at no honest cost, does not neutralise
   (`code/results/strategic/conf340_rules.txt`). Seeds used: 330–339 dev, 340–359 conf.

@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12268.41it/s]
+[w0] X EBDFC-k0.4-dq-tz-cap2-shat-clip seed 100 hp (1.0, 0.5): plain 3.0289 PP2 3.0641  249s  corr_rel 0.280 lam 0.294
+[w0] X EBDFC-k0.4-dq-tz-cap2-shat-clip seed 101 hp (1.0, 0.5): plain 2.9878 PP2 3.0679  228s  corr_rel 0.115 lam 0.161
+[w0] X EBDFC-k0.4-dq-tz-cap2-shat-clip seed 102 hp (1.0, 0.5): plain 2.8458 PP2 2.8749  232s  corr_rel 0.152 lam 0.215
+[w0] L EBDFC-k0.4-dq-tz-cap2-shat-clip seed 100 hp (1.0, 0.5): plain 3.0315 PP2 3.0812  226s  corr_rel 0.000 lam 0.000
+[w0] L EBDFC-k0.4-dq-tz-cap2-shat-clip seed 101 hp (1.0, 0.5): plain 3.0613 PP2 3.1176  230s  corr_rel 0.025 lam 0.028
+[w0] L EBDFC-k0.4-dq-tz-cap2-shat-clip seed 102 hp (1.0, 0.5): plain 2.8939 PP2 2.9097  233s  corr_rel 0.000 lam 0.000
+QUEUE3 DONE Fri Nov 27 06:28:12 AM IST 2026
