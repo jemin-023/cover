@@ -14,3 +14,16 @@ STILL TO DO (when d1 is up)
   ssh d1 'cd ~/iitb/swarm/privacy && tmux new -d -s priv "../../tools/memguard.sh ../../.venv/bin/python check_eq.py 100 16 > out/check_eq.out 2>&1; ../../tools/memguard.sh ../../.venv/bin/python run.py out 16 > out/run.log 2>&1; ../../.venv/bin/python analyze.py out > out/analyze.log 2>&1"'
   Outputs: out/check_eq.out (expect SA-X vs DC rel.diff ~1e-12), out/campaign.jsonl, out/tables.txt (blocks B/C/D).
   psim.py has NOT been executed yet: expect possible small bugs. Then fill doc 13 sec. 5 and REPORT.md.
+
+UPDATE 2026-11-27 (laptop rerun after the SA-P fix; numbers in REPORT.md and doc 13 sec. 5)
+  Kaggle run (iitb-priv, outputs moved to out/kaggle_v0/): SA-P diverged (F ~ 1.5e9); check_eq ran with D=4 by mistake
+  (argument meant as NPROC), so its DC values differ from the D=16 rerun.
+  Root cause: psim.make_sa pooled branch, lambda-bar = 0/0 = NaN while no client of a block is seen (seed whose round 0
+  has <= 1 reporter), and the gauge NaN * A1 reached every client. Fixed (lambda-bar := 0 while pi_seen = 0).
+  Also fixed: the DP-aware accumulators (Gamma_t, kappa-hat) are per seed (were pooled over the S seeds); clip norms are
+  calibrated on the tune seed 8300 (were calibrated on the run's own seed, i.e. in-sample on 8310). Block D uses the
+  wider grid psim.GRID_D (eta_s from 1e-4) and run.py adds the no-training reference F0 (job 'Z').
+  Commands (laptop, 10 cores, 5 GB cap; .venv-lm):
+    cd swarm/privacy; PY=../../.venv-lm/bin/python
+    taskset -c 0-9 ../../tools/memguard.sh $PY check_eq.py 100 16 > out/check_eq.out
+    taskset -c 0-9 ../../tools/memguard.sh $PY run.py out 10 > out/run.log; $PY analyze.py out > out/analyze.log

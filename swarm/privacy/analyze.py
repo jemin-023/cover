@@ -33,15 +33,19 @@ for m in (4.0, 16.0):
         P("  " + "   ".join(row))
 P("")
 P("D. Client-level DP (zCDP, delta 1e-5, eps of the always-reporting client; eps 1e6 = clipping only).")
-P("   F and ratio to COVER-DP at the same eps; COVER / SA-C without DP for reference")
+P("   Grid psim.GRID_D: eta_s from 1e-4 to 1.5 (* = smallest/largest eta_s or beta 0.9); [es] = tuned eta_s.")
+P("   F and ratio to COVER-DP at the same eps; F0 = no training (eta_s = 0, theta = theta_0) on the eval seed")
 for w in W:
-    P(f"  world {w}: no-DP COVER {by[('B', w, 'COVER', None, 1.0)]['F']:.5f}  SA-C {by[('B', w, 'SA-C', None, 1.0)]['F']:.5f}")
+    z = by.get(("Z", w, "NONE", None, 1.0))
+    F0 = z["F"] if z else float("nan")
+    P(f"  world {w}: no-DP COVER {by[('B', w, 'COVER', None, 1.0)]['F']:.5f}  SA-C {by[('B', w, 'SA-C', None, 1.0)]['F']:.5f}"
+      f"  no training F0 {F0:.5f}")
     for e in (1e6, 100.0, 30.0, 10.0, 3.0, 1.0):
         c = by[("D", w, "COVER-DP", e, 1.0)]
-        row = [f"eps {e:g}".ljust(9), f"COVER-DP {f(c)}"]
+        row = [f"eps {e:g}".ljust(9), f"COVER-DP {f(c)} [{c['es']:g}] (F/F0 {c['F'] / F0:.3f})"]
         for a in ("SA-C-DP", "SA-C-DPn"):
             r = by[("D", w, a, e, 1.0)]
-            row.append(f"{a} {f(r)} ({r['F'] / c['F']:.3f})")
+            row.append(f"{a} {f(r)} [{r['es']:g}] ({r['F'] / c['F']:.3f})")
         P("    " + "   ".join(row))
 txt = "\n".join(L)
 print(txt)

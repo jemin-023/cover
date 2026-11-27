@@ -37,8 +37,10 @@ Main results.
    the weights (`gauge_shift`). A per-client offset error enters only through the tilt (ν̃_k − π_k). Pooling λ costs
    exactly Σ_k c_k(τ² + V_k)(λ − λ*_k)² with c_k = (ν̃_k − π_k)² (`pooling_price`).
 3. **DP (P6–P8).** The DP noise on the common-gradient estimate adds to the Kalman observation noise. The
-   DP-aware shrinkage λ* = τ²/(τ² + V_DP) is never worse than COVER in the residual, and its gain τ⁴/(τ² + V_DP) goes
-   smoothly to 0 as ε → 0. A naive rule pays exactly τ⁴σ⁴/((τ²+V)²(τ²+V+σ²)) more. Gauge noise counts 1/κ times,
+   DP-aware shrinkage λ* = τ²/(τ² + V_DP) is never worse than COVER in the residual at equal y-noise, and its gain
+   τ⁴/(τ² + V_DP) goes smoothly to 0 as ε → 0. At equal total ε the budget share of the extra releases outweighs this
+   gain on M0 (§5: SA-C-DP ×1.08 to 1.33 COVER-DP at ε = 30 to 100).
+   A naive rule pays exactly τ⁴σ⁴/((τ²+V)²(τ²+V+σ²)) more. Gauge noise counts 1/κ times,
    with κ = Σ(ν̃−π)² ≈ 0.03 on the GPT-2 law, so the gauge is the privacy-critical aggregate.
    - Under record-level DP-SGD the first-step gradient z_k is post-processing, so it costs no privacy
      (`path_average`). Without DP-SGD, z_k is the most exposed message: a records in step 1 move it a times more than
@@ -131,6 +133,12 @@ included, with their current λ_k(t).
   1, for every step law and weight rule.**
 - (b) **Pooled λ is exact [Lean: `pooled_gauge`].** If λ_k = λ̄ for every seen client (per block), then G = λ̄A1, a
   secure sum (P3).
+  - *Convention (implementation, 2026-11-27).* While no client of a block has been seen (π_seen = 0, e.g. a first
+    round with a lone reporter, which updates no memory), τ̂² = 0 and V̄ = 0, so λ̄ = τ̂²/(τ̂² + V̄) is 0/0. Set
+    λ̄ := 0 there; then A1 = 0 and G = 0, as for every λ̄. This is not a new result and changes no claim of P4. The first
+    M0 run lacked the guard: G = NaN·0 reached every client, and SA-P diverged on the 1–3 seeds in 400 whose round 0
+    had ≤ 1 reporter (F ≈ 1.5·10⁹ = the 10⁶ sentinel averaged over S). That was a code bug, not an instability of
+    pooled λ. After the fix, SA-P's secure-sum gauge matches the oracle Σπ_kλ_kδ̂_k to ≤ 2·10⁻¹⁶ (`check_eq.out`).
 - (c) **Centred memory (new) [Lean: `centred_invariant`].** Estimate the common gradient with the gain-weighted mean
   ĉ_g = Σ_R π_kg_kw_k / Σ_R π_kg_k. The weights π_kg_k are public by P1. Then
   ΔA1 = Σ_R π_kg_k(w_k − ĉ_g) = 0 exactly, so A1 ≡ 0 (Σ_seen πδ̂ stays 0 from the first round on).
@@ -218,7 +226,9 @@ more Gaussian release per round. With a budget c split into the shares P (for y)
 2. *Optimal shrinkage.* λ*_DP = τ²/(τ² + V_DP) minimises the residual (1−λ)²τ² + λ²V_DP (`dp_optimal_shrink`, with
    V_DP = V + σ²_eff). The residual τ²V_DP/(τ² + V_DP) is ≤ min(τ², V_DP) (`residual_le_min`) and non-decreasing in
    σ² (`residual_mono`). The gain over COVER is τ⁴/(τ² + V_DP) (`dc_gain`): positive, and → 0 as ε → 0. **In this
-   model DP-aware COVER+DC is never worse than COVER and degrades smoothly into it.**
+   model, and at equal noise on the y-sum, DP-aware COVER+DC is never worse than COVER and degrades smoothly into it.**
+   At equal *total* budget, the w and A2 releases take a share of ρ (P6b). That raises the y-noise by 1/FRAC_y, which
+   this comparison does not count. On M0 this share is the whole loss of SA-C-DP against COVER-DP (§5, [numeric]).
 3. *Naive rule.* A rule that ignores σ² (λ_n = τ²/(τ²+V)) pays exactly τ⁴σ⁴/((τ²+V)²(τ²+V+σ²)) more
    (`dp_naive_penalty`). Its plug-in τ̂² is also biased upward by the unsubtracted noise. In an IID world (τ² = 0) it
    therefore keeps λ > 0 and injects DP noise that COVER does not have.
@@ -288,7 +298,81 @@ who misbehaved.** The defences of direction #2 that are norm bounds survive. The
 
 ## 5. Numerical results (M0, dev block 8300/8310; `swarm/privacy/summary.txt`)
 
-To be filled from `swarm/privacy/out/tables.txt`.
+**[numeric] M0 dev numerics, not proved.** Seeds: tune 8300, eval 8310 (out of sample), check 8390; S = 400 simulated
+deployments, D = 16, T = 40. Not preregistered. Laptop rerun of 2026-11-27, after fixing `psim.py`; the first (Kaggle)
+run is kept in `swarm/privacy/out/kaggle_v0/`. Files: `swarm/privacy/out/{check_eq.out, tables.txt, campaign.jsonl,
+split_demo.out}`.
+
+**Fixes before these numbers** (`psim.py`; WORKLOG 2026-11-27):
+- (i) SA-P divergence: λ̄ = 0/0 at π_seen = 0 sent a NaN gauge to every client. This was a code bug (P4b convention
+  above), not an instability.
+- (ii) The DP-aware accumulators Γ_t and κ̂ were pooled over the S simulated deployments. They are now per deployment.
+- (iii) The clip norms were calibrated on the evaluation seed. They now use the tune seed.
+- (iv) Block D uses a wider step grid (η_s from 10⁻⁴), and the no-training value F0 is reported.
+
+**Equivalence (P2–P4) [numeric].**
+- SA-X equals DC to a relative difference ≤ 3·10⁻¹⁶ (metric, memories and λ, all worlds, two step settings).
+- SA-P's secure-sum gauge λ̄A1 equals the oracle Σπ_kλ_kδ̂_k to ≤ 2.2·10⁻¹⁶.
+
+**Block B, no DP (eval excess F; ratio to DC).**
+
+| | X | H | S1 |
+|---|---|---|---|
+| COVER | 0.01388 (1.649) | 0.00604 (1.041) | 0.00374 (1.000) |
+| DC | 0.00841 | 0.00580 | 0.00374 |
+| SA-L (lagged gauge) | 0.00773 (0.918) | 0.00575 (0.991) | 0.00375 (1.003) |
+| SA-P (pooled λ) | 0.00839 (0.997) | 0.00581 (1.001) | 0.00374 (1.000) |
+| SA-C (centred memory) | 0.00841 (1.000) | 0.00582 (1.002) | 0.00374 (1.000) |
+| SA-0 (no gauge) | 0.01083 (1.287) | 0.00588 (1.013) | 0.00374 (1.000) |
+
+- Both SecAgg-exact variants match DC within ±0.3 % (se ≈ 2 %). The pooling price of P5 is not measurable.
+- Dropping the gauge costs up to 29 % (X), so P4a matters.
+
+**Block C, record-level noise s² → m s² (ratio to COVER at the same m).**
+- The s²-aware DC and SA-C are at 0.94 to 1.00.
+- The naive rules (base s² in V and τ̂²) are at 1.13 to 1.26 for m = 4 (H, S1) and 1.38 to 1.51 for m = 16. In X at
+  m = 4 they are at 0.85.
+- So P6c item 3 (the naive penalty) shows clearly at large m.
+
+**Block D, client-level DP** (zCDP, δ = 10⁻⁵, ε of the always-reporting client 0). Each cell gives eval F and, for
+SA-C-DP, its ratio to COVER-DP. F0 is the no-training value (X 0.586, H 0.412, S1 0.369).
+
+| ε | X COVER-DP | X SA-C-DP | H COVER-DP | H SA-C-DP | S1 COVER-DP | S1 SA-C-DP |
+|---|---|---|---|---|---|---|
+| clip only | 0.0188 | 0.0111 (0.593) | 0.00619 | 0.00602 (0.972) | 0.00331 | 0.00331 (1.002) |
+| 100 | 0.2549 | 0.3307 (1.298) | 0.1776 | 0.2309 (1.300) | 0.1450 | 0.1925 (1.328) |
+| 30 | 0.4782 | 0.5167 (1.081) | 0.3352 | 0.3626 (1.081) | 0.2947 | 0.3198 (1.085) |
+| 10 | 0.5652 | 0.5733 (1.014) | 0.3969 | 0.4023 (1.014) | 0.3545 | 0.3603 (1.016) |
+| 3 | 0.5836 | 0.5849 (1.002) | 0.4097 | 0.4104 (1.002) | 0.3676 | 0.3683 (1.002) |
+| 1 | 0.5881 | 0.5910 (1.005) | 0.4131 | 0.4152 (1.005) | 0.3704 | 0.3720 (1.004) |
+
+- **The tuned optimum is interior for ε ≥ 3.** The one exception is H SA-C-DP at ε = 3, a flat optimum at the smallest
+  step with F/F0 = 0.997.
+- **At ε = 1, F > F0 at every step ≥ 10⁻⁴.** The optimum is the no-training limit, η_s → 0. At ε ≤ 3 nothing learns
+  (F/F0 ≥ 0.995). At ε = 10, COVER-DP removes 4 % of the initial excess.
+- The first run's ratios of 1.23 to 1.67 at ε ≤ 10 were artefacts of the grid edge.
+- The naive SA-C-DPn is 0.1 to 5 % worse than the aware SA-C-DP in every cell.
+- **SA-C-DP is worse than COVER-DP at every finite ε ≤ 100.** It is better only with clipping alone.
+
+**Why: the budget split [numeric].** SA-C-DP gives the y-sum only the share 0.60 of ρ (P6b), so its y-noise standard
+deviation is ×1/√0.6. COVER-DP-0.6 is COVER-DP with that same y-noise (`split_demo.py`, tuned and evaluated the same way):
+
+| ε | X: COVER-DP-0.6 / SA-C-DP | H: COVER-DP-0.6 / SA-C-DP | S1: COVER-DP-0.6 / SA-C-DP |
+|---|---|---|---|
+| 100 | 0.3317 / 0.3307 | 0.2325 / 0.2309 | 0.1938 / 0.1925 |
+| 30 | 0.5171 / 0.5167 | 0.3632 / 0.3626 | 0.3205 / 0.3198 |
+| 10 | 0.5734 / 0.5733 | 0.4025 / 0.4023 | 0.3605 / 0.3603 |
+
+- At equal y-noise, SA-C-DP is 0.0 to 0.7 % *better* than COVER, as P6c predicts.
+- The whole loss against COVER-DP is the share of the budget that the w and A2 releases take. P6c's "never worse than
+  COVER" holds at equal noise on the y-sum, not at equal total ε (P6c item 2 now says so).
+- With K = 5 and ε ≤ 100, the memory's gain (≤ 0.7 %) is far below the cost of the split (8 to 33 %).
+
+**Consequence.**
+- The privacy mode stays SecAgg + SA-C (or SA-P) without client-level DP, plus optional on-device DP-SGD with the
+  s²-aware rule.
+- If client-level DP is required, use plain COVER-DP.
+- A DP-COVER+DC would need a far smaller w/A2 share or many more clients.
 
 ## 6. Hypotheses Lean adds, and what is not in Lean
 

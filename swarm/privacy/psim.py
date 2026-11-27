@@ -41,6 +41,16 @@ KQ = 0.4
 T_ROUNDS = 40
 DELTA = 1e-5
 FRAC = {"y": 0.6, "w": 0.35, "a2": 0.05}          # zCDP budget split of SA-C-DP (dev default)
+# Block D (client-level DP) grid, 2026-11-27: the first run tuned to the smallest eta_s = 0.007 of osim.GRID for eps <= 30.
+# Seven smaller server steps are added (down to 1e-4); everything else as osim.GRID. eta_s = 0 (no training, F = F(theta_0))
+# is reported separately as a reference by run.py (job 'Z'), since at eps <= 3 the optimum is the no-training limit.
+ES_D = (0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.003, 0.005)
+GRID_D = [(es, be) for be in (0.0, 0.5, 0.8, 0.9) for es in ES_D + tuple(sorted({g[0] for g in osim.GRID}))]
+
+
+def grid_for(eps):
+    """server-step grid: GRID_D under client-level DP (eps not None), osim.GRID otherwise."""
+    return GRID_D if eps is not None else osim.GRID
 
 
 def rho_of_eps(eps, delta=DELTA):
@@ -86,7 +96,10 @@ def make_sa(gauge="exact", pooled=False, centred=False, s2_rule=None, dp=None, c
             st["lam"] = np.zeros((S, K, d)); st["G"] = np.zeros((S, 1, d))
             st["A1"] = np.zeros((S, 1, d)); st["A2"] = np.zeros((S, 1, d))
             st["Gc"] = np.zeros((S, K, d))                     # each client's last contribution to the lagged gauge
-            st["gvar"] = 0.0; st["nush"] = np.zeros(K); st["nr"] = 0
+            # per-seed (per-deployment) accumulators. FIX 2026-11-27: gvar and nush were scalars / a K-vector averaged
+            # over the S simulated seeds, so each seed's aware rule used the other seeds' metadata (kappa-hat from S*t
+            # rounds instead of t). Now each seed sees only its own history.
+            st["gvar"] = np.zeros((S, 1, d)); st["nush"] = np.zeros((S, K)); st["nr"] = 0
         dh = st["dh"]
         wr = pi[None, :, None] * R                            # public
         tot = wr.sum(1, keepdims=True)                        # pi(R), public
@@ -126,7 +139,7 @@ def make_sa(gauge="exact", pooled=False, centred=False, s2_rule=None, dp=None, c
             if dp is not None:
                 xi = dp["sw"] * dp["rng"].standard_normal(Sw.shape)
                 Sw = Sw + np.where(den > 0, xi, 0.0)
-                st["gvar"] = st["gvar"] + dp["sw"] ** 2 * float((den > 0).mean())
+                st["gvar"] = st["gvar"] + dp["sw"] ** 2 * (den > 0)       # Gamma_t of doc 13 P6c, per seed
             chat = Sw / np.where(den > 0, den, 1)
         else:
             Sw = (wr * np.where(R, w, 0)).sum(1, keepdims=True)
@@ -170,11 +183,19 @@ def make_sa(gauge="exact", pooled=False, centred=False, s2_rule=None, dp=None, c
             Vbar = bsim._blockpool((p * np.minimum(V, 1e3)).sum(1, keepdims=True), blk)
             extra = 0.0
             if centred and dp is not None and dp["aware"]:
-                st["nush"] = st["nush"] + (pn[:, :, 0]).mean(0); st["nr"] += 1
+                st["nush"] = st["nush"] + pn[:, :, 0]; st["nr"] += 1
                 nu = st["nush"] / st["nr"]
-                kap = max(float(((nu - pi) ** 2).sum()), 1e-3)
+                kap = np.maximum(((nu - pi[None, :]) ** 2).sum(1), 1e-3)[:, None, None]
                 extra = st["gvar"] / kap
-            lb = tau2 / (tau2 + Vbar + extra)
+            # FIX 2026-11-27 (SA-P divergence). Before any client of a block has been seen (pi_seen = 0: e.g. a seed whose
+            # first round has a lone reporter, so Ru is empty) tau2 = 0 and Vbar = 0, and lb = 0/0 = NaN. lam was masked
+            # by `seen`, but the gauge G = lb * A1 = NaN * 0 = NaN reached EVERY client's correction, local SGD went NaN
+            # and the seed was pinned to the 1e6 sentinel for the rest of the run (F ~ 1.5e9 after averaging over S).
+            # Convention (doc 13 P4b): lambda-bar := 0 while pi_seen = 0 (then A1 = 0 and G = 0 for any lambda-bar).
+            # SA-C was unaffected only because its gauge is set to 0 without using lb.
+            vden = tau2 + Vbar + extra
+            ok = ps > 0
+            lb = np.where(ok, tau2 / np.where(ok, vden, 1.0), 0.0)
             st["lam"] = np.where(seen, lb, 0.0)
             st["G"] = np.zeros((S, 1, d)) if centred else lb * st["A1"]
         else:
@@ -206,6 +227,7 @@ def make_cover_dp(dp):
 
 
 CALIB = {}
+CALIB_SEED = 8300          # clip norms from an honest run on the TUNE seed, also when evaluating on 8310
 
 
 def calibrate(wn, seed, S, D):
@@ -239,7 +261,7 @@ def build(arm, wn, eps, s2mult, seed, S, D, world):
             raise ValueError("DC-naive: use SA-X-naive (identical to DC with base s2)")
         return osim.make_ebdfc_p(weights="pi", kq=KQ)
     if base in ("COVER-DP", "SA-C-DP", "SA-C-DPn"):
-        cal = calibrate(wn, seed, S, D)
+        cal = calibrate(wn, CALIB_SEED, S, D)              # FIX 2026-11-27: was the run's own seed (eval seed in-sample)
         rho_r = rho_of_eps(eps) / T_ROUNDS                   # client 0 reports every round: worst case
         rng = np.random.default_rng([seed, 11])
         if base == "COVER-DP":
@@ -272,11 +294,12 @@ if __name__ == "__main__":
         eps = float(rest[0]) if len(rest) > 0 and rest[0] != "inf" else None
         s2m = float(rest[1]) if len(rest) > 1 else 1.0
         best = None
-        for es, be in osim.GRID:
+        grid = grid_for(eps)
+        for es, be in grid:
             r = run_one(wn, arm, es, be, WS, S, D, eps, s2m)
             if best is None or r["metric"] < best[0]:
                 best = (r["metric"], es, be)
-        esv = sorted({g[0] for g in osim.GRID})
+        esv = sorted({g[0] for g in grid})
         edge = best[1] in (esv[0], esv[-1]) or best[2] == 0.9
         print(json.dumps(dict(world=wn, arm=arm, eps=eps, s2mult=s2m, seed=WS, F=best[0], es=best[1], be=best[2],
                               edge=edge)), flush=True)

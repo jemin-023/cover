@@ -2,6 +2,37 @@
 
 
 
+## Session 2026-11-27 — direction #3 (privacy): SA-P divergence fixed (code bug), psim fixes, laptop rerun (M0 dev)
+
+- **Tried:** debugged SA-P (pooled λ; F ≈ 1.5e9 in every world on Kaggle) and read `swarm/privacy/psim.py` critically.
+  Laptop rerun with 10 cores under memguard: `check_eq.py 100 16` (seed 8390); `run.py` (tune 8300, eval 8310, S=400,
+  D=16, 105 jobs); `analyze.py`; new `split_demo.py`. The Kaggle outputs are moved to `swarm/privacy/out/kaggle_v0/`
+  (its check_eq ran with D=4 by mistake).
+- **Root cause (bug, not instability):**
+  - while no client of a block is seen (π_seen = 0, a deployment whose round 0 has ≤ 1 reporter), λ̄ = τ̂²/(τ̂²+V̄) = 0/0;
+  - λ_k was masked, but the gauge G = λ̄·A1 = NaN·0 went to every client, and the deployment was pinned at the 1e6
+    sentinel: one such deployment out of 400 gives F = 1.5e9, as observed;
+  - such deployments: 3 of 400 on 8300, 1 of 400 on 8310, P = .004;
+  - fix: λ̄ := 0 at π_seen = 0. Doc 13 P4b now states the convention; no claim changes.
+- **Other psim fixes:** the DP-aware Γ_t and κ̂ were averaged over the S simulated deployments (now per deployment); clip
+  norms were calibrated on the eval seed (now on the tune seed 8300). Block D grid widened to η_s ≥ 1e-4 (`GRID_D`),
+  plus the no-training reference F0. DC sign, Kalman, τ̂² identity and DP sensitivities were checked and are correct.
+- **Numbers:**
+  - Regression: SA-X = DC to ≤ 3e-16; SA-P gauge = oracle Σπλδ̂ to ≤ 2.2e-16; all arms finite (asserted in check_eq).
+  - Block B, ratio to DC (X / H / S1): SA-P **.997 / 1.001 / 1.000** (was ≈ 1.5e9); SA-C 1.000 / 1.002 / 1.000;
+    SA-L .918 / .991 / 1.003. Blocks B and C are otherwise unchanged.
+  - Block D (SA-C-DP / COVER-DP): ε=100 1.30 to 1.33; ε=30 1.08; ε=10 1.01 to 1.02; ε≤3 1.00 to 1.005; clip only
+    .593 (X) / .972 (H). The tuned optimum is interior for ε ≥ 3. At ε=1, F > F0 at every step (optimum = no training).
+    At ε ≤ 3 nothing learns (F/F0 ≥ .995). The old 1.23 to 1.67 at ε ≤ 10 were grid-edge artefacts.
+  - split_demo: COVER-DP with SA-C-DP's y-share 0.6 gives F within 0.0 to 0.7 % of SA-C-DP (SA-C-DP slightly better) at
+    ε = 100/30/10 in all worlds.
+- **Verdict:** SA-P is SecAgg-exact and as good as DC (dev). Under client-level DP, the entire loss of SA-C-DP against
+  COVER-DP is the zCDP budget split (w and A2 take 40 %); at equal y-noise the memory gains ≤ 0.7 %.
+- **Consequence:** doc 13 §5 filled (M0 dev numerics, [numeric]). P6c / §0 item 3 now carry the hypothesis "at equal
+  noise on the y-sum". No new derivation, so no Lean change. Recommendation unchanged: SA-C/SA-P without client-level
+  DP; plain COVER-DP when client-level DP is required. `swarm/privacy/REPORT.md` was not written: the agent harness
+  blocked report files. Doc 13 §5 holds the content.
+
 ## Session 2026-11-27 — LM7 divergence diagnostic (exploratory): COVER-clip instability is REAL, not fp16, not a code bug
 
 - **Tried:** laptop bf16 reruns of Kaggle-degraded COVER-clip seeds via `fedlora_dc.run_ref` (tag lm7diag) and via the frozen

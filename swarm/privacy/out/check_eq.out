@@ -1,0 +1,32 @@
+X es=0.3 be=0.5: DC 0.0228568  SA-X rel.diff metric 1.52e-16  dh 2.90e-16  lam 7.22e-16  naive(s2mult=1) 0.00e+00
+   SA-P: gauge lam*A1 vs oracle sum pi lam dh max|diff| 2.22e-16; all arms finite
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 0.9458  SA-P 0.9944  SA-C 0.9930  SA-0 1.1064  COVER 1.5133   (DC run 0.3s)
+X es=1.0 be=0.0: DC 0.0432299  SA-X rel.diff metric 0.00e+00  dh 3.38e-16  lam 1.61e-15  naive(s2mult=1) 0.00e+00
+   SA-P: gauge lam*A1 vs oracle sum pi lam dh max|diff| 1.94e-16; all arms finite
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 0.9753  SA-P 0.9947  SA-C 0.9935  SA-0 1.0598  COVER 1.4447   (DC run 0.3s)
+H es=0.3 be=0.5: DC 0.016931  SA-X rel.diff metric 2.05e-16  dh 3.57e-16  lam 1.14e-15  naive(s2mult=1) 0.00e+00
+   SA-P: gauge lam*A1 vs oracle sum pi lam dh max|diff| 5.81e-17; all arms finite
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 0.9948  SA-P 0.9993  SA-C 0.9996  SA-0 1.0000  COVER 1.0245   (DC run 0.3s)
+H es=1.0 be=0.0: DC 0.0336252  SA-X rel.diff metric 0.00e+00  dh 3.57e-16  lam 1.28e-15  naive(s2mult=1) 0.00e+00
+   SA-P: gauge lam*A1 vs oracle sum pi lam dh max|diff| 5.72e-17; all arms finite
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 0.9965  SA-P 0.9992  SA-C 0.9994  SA-0 1.0009  COVER 1.0192   (DC run 0.3s)
+S1 es=0.3 be=0.5: DC 0.0125046  SA-X rel.diff metric 2.77e-16  dh 4.56e-16  lam 3.05e-16  naive(s2mult=1) 0.00e+00
+   SA-P: gauge lam*A1 vs oracle sum pi lam dh max|diff| 8.67e-18; all arms finite
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 1.0017  SA-P 1.0000  SA-C 1.0000  SA-0 0.9999  COVER 0.9994   (DC run 0.3s)
+S1 es=1.0 be=0.0: DC 0.0264053  SA-X rel.diff metric 0.00e+00  dh 4.10e-16  lam 2.64e-16  naive(s2mult=1) 0.00e+00
+   SA-P: gauge lam*A1 vs oracle sum pi lam dh max|diff| 6.94e-18; all arms finite
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 1.0004  SA-P 1.0000  SA-C 1.0000  SA-0 1.0002  COVER 0.9998   (DC run 0.3s)
+X S=100 seed 8390: 1 seeds with <= 1 reporter in round 0 (no memory update -> pi_seen = 0)
+X S=400 seed 8300: 3 seeds with <= 1 reporter in round 0 (no memory update -> pi_seen = 0)
+X S=400 seed 8310: 1 seeds with <= 1 reporter in round 0 (no memory update -> pi_seen = 0)
+H S=100 seed 8390: 1 seeds with <= 1 reporter in round 0 (no memory update -> pi_seen = 0)
+H S=400 seed 8300: 3 seeds with <= 1 reporter in round 0 (no memory update -> pi_seen = 0)
+H S=400 seed 8310: 1 seeds with <= 1 reporter in round 0 (no memory update -> pi_seen = 0)
+S1 S=100 seed 8390: 1 seeds with <= 1 reporter in round 0 (no memory update -> pi_seen = 0)
+S1 S=400 seed 8300: 3 seeds with <= 1 reporter in round 0 (no memory update -> pi_seen = 0)
+S1 S=400 seed 8310: 1 seeds with <= 1 reporter in round 0 (no memory update -> pi_seen = 0)
+calib X: {'Cy': 4.138997746757152, 'Cw': 5.840985634867954, 'Cd': (0.9151684579302694, 5.112660665473025)}
+eps 1: rho 0.02082  check eps 1
+eps 3: rho 0.1735  check eps 3
+eps 10: rho 1.55  check eps 10
+eps 30: rho 9.302  check eps 30
