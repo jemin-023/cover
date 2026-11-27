@@ -1,0 +1,83 @@
+GPT-2 COVER+DC dev pilot, tag dcp: 132 rows (plain + PP2) from ['dcp_wk00.jsonl', 'dcp_wk10.jsonl']. DEV ONLY (tuning seeds), not confirmatory.
+
+======================================================================================================================
+WORLD S1   seeds [100, 101, 102]   path ['ref']
+arm                            deploy hp          n fail    F_pi   worst    weak  d_vs_COVERclip(same hp)   d_vs_best_COVERclip  PP2-plain  diag(final)
+COVER-clip                     plain  (1,0)       3    0  2.7774  2.8259  2.7896            +0.0000 (0/3)         +0.0185 (0/3)    -0.0093  
+COVER-clip                     plain  (1,0.5)     3    0  2.7588  2.8088  2.7726            +0.0000 (0/3)         +0.0000 (0/3)    -0.0094  
+COVER-clip+PP2                 PP2    (1,0)       3    0  2.7680  2.8159  2.7797            -0.0093 (3/3)         +0.0092 (0/3)          -  
+COVER-clip+PP2                 PP2    (1,0.5)     3    0  2.7494  2.7989  2.7625            -0.0094 (3/3)         -0.0094 (3/3)          -  
+EBDFC-k0.4-clip                plain  (1,0)       3    0  2.7775  2.8268  2.7898            +0.0001 (2/3)         +0.0187 (0/3)    -0.0066  corr 0.000 lam 0.000 tau2/s2 0.00
+EBDFC-k0.4-clip                plain  (1,0.5)     3    0  2.7621  2.8122  2.7749            +0.0033 (0/3)         +0.0033 (0/3)    -0.0042  corr 0.000 lam 0.000 tau2/s2 0.00
+EBDFC-k0.4-clip+PP2            PP2    (1,0)       3    0  2.7709  2.8191  2.7825            -0.0065 (2/3)         +0.0120 (0/3)          -  
+EBDFC-k0.4-clip+PP2            PP2    (1,0.5)     3    0  2.7579  2.8075  2.7698            -0.0009 (2/3)         -0.0009 (2/3)          -  
+EBDFC-k0.4-dq-tz-clip          plain  (1,0)       3    0  2.7578  2.8065  2.7702            -0.0195 (3/3)         -0.0010 (3/3)    +0.0089  corr 0.000 lam 0.000 tau2/s2 0.00 wmax 1.976
+EBDFC-k0.4-dq-tz-clip          plain  (1,0.5)     3    0  2.7477  2.7974  2.7603            -0.0111 (3/3)         -0.0111 (3/3)    +0.0066  corr 0.000 lam 0.000 tau2/s2 0.00 wmax 1.965
+EBDFC-k0.4-dq-tz-clip+PP2      PP2    (1,0)       3    0  2.7667  2.8147  2.7783            -0.0106 (3/3)         +0.0079 (0/3)          -  
+EBDFC-k0.4-dq-tz-clip+PP2      PP2    (1,0.5)     3    0  2.7543  2.8036  2.7660            -0.0045 (2/3)         -0.0045 (2/3)          -  
+EBDFC-k0.4-s0.25-clip          plain  (1,0.5)     3    0  2.7611  2.8111  2.7743            +0.0023 (1/3)         +0.0023 (1/3)    -0.0065  corr 0.000 lam 0.000 tau2/s2 0.00
+EBDFC-k0.4-s0.25-clip+PP2      PP2    (1,0.5)     3    0  2.7546  2.8044  2.7669            -0.0042 (2/3)         -0.0042 (2/3)          -  
+EBDFC-k0.4-s0.5-clip           plain  (1,0)       3    0  2.7762  2.8254  2.7887            -0.0012 (2/3)         +0.0174 (0/3)    -0.0067  corr 0.000 lam 0.000 tau2/s2 0.00
+EBDFC-k0.4-s0.5-clip           plain  (1,0.5)     3    0  2.7601  2.8106  2.7733            +0.0013 (1/3)         +0.0013 (1/3)    -0.0067  corr 0.000 lam 0.000 tau2/s2 0.00
+EBDFC-k0.4-s0.5-clip+PP2       PP2    (1,0)       3    0  2.7695  2.8178  2.7814            -0.0078 (3/3)         +0.0107 (0/3)          -  
+EBDFC-k0.4-s0.5-clip+PP2       PP2    (1,0.5)     3    0  2.7534  2.8034  2.7659            -0.0054 (3/3)         -0.0054 (3/3)          -  
+EBDFC-k1.6-clip                plain  (1,0.5)     3    0  2.7602  2.8106  2.7734            +0.0013 (1/3)         +0.0013 (1/3)    -0.0066  corr 0.000 lam 0.000 tau2/s2 0.00
+EBDFC-k1.6-clip+PP2            PP2    (1,0.5)     3    0  2.7536  2.8035  2.7659            -0.0053 (3/3)         -0.0053 (3/3)          -  
+FedNova-clip                   plain  (1,0.5)     3    0  2.7400  2.7900  2.7538            -0.0188 (3/3)         -0.0188 (3/3)    +0.0022  
+FedNova-clip+PP2               PP2    (1,0.5)     3    0  2.7422  2.7918  2.7551            -0.0166 (3/3)         -0.0166 (3/3)          -  
+-- best server step per (arm, deploy) by mean F_pi over 3 seeds (diff vs COVER-clip plain at its best (1,0.5)):
+   FedNova-clip                   plain  (1,0.5)      F_pi  2.7400  d -0.0188
+   FedNova-clip                   PP2    (1,0.5)      F_pi  2.7422  d -0.0166
+   EBDFC-k0.4-dq-tz-clip          plain  (1,0.5)      F_pi  2.7477  d -0.0111
+   COVER-clip                     PP2    (1,0.5)      F_pi  2.7494  d -0.0094
+   EBDFC-k0.4-s0.5-clip           PP2    (1,0.5)      F_pi  2.7534  d -0.0054
+   EBDFC-k1.6-clip                PP2    (1,0.5)      F_pi  2.7536  d -0.0053
+   EBDFC-k0.4-dq-tz-clip          PP2    (1,0.5)      F_pi  2.7543  d -0.0045
+   EBDFC-k0.4-s0.25-clip          PP2    (1,0.5)      F_pi  2.7546  d -0.0042
+   EBDFC-k0.4-clip                PP2    (1,0.5)      F_pi  2.7579  d -0.0009
+   COVER-clip                     plain  (1,0.5)      F_pi  2.7588  d +0.0000
+   EBDFC-k0.4-s0.5-clip           plain  (1,0.5)      F_pi  2.7601  d +0.0013
+   EBDFC-k1.6-clip                plain  (1,0.5)      F_pi  2.7602  d +0.0013
+   EBDFC-k0.4-s0.25-clip          plain  (1,0.5)      F_pi  2.7611  d +0.0023
+   EBDFC-k0.4-clip                plain  (1,0.5)      F_pi  2.7621  d +0.0033
+
+======================================================================================================================
+WORLD X   seeds [100, 101, 102]   path ['ref']
+arm                            deploy hp          n fail    F_pi   worst    weak  d_vs_COVERclip(same hp)   d_vs_best_COVERclip  PP2-plain  diag(final)
+COVER-clip                     plain  (1,0)       3    0  2.8464  3.7955  2.2781            +0.0000 (0/3)         +0.0098 (1/3)    -0.0071  
+COVER-clip                     plain  (1,0.5)     3    0  2.8365  3.7621  2.2623            +0.0000 (0/3)         +0.0000 (0/3)    -0.0187  
+COVER-clip+PP2                 PP2    (1,0)       3    0  2.8393  3.8060  2.2626            -0.0071 (2/3)         +0.0027 (1/3)          -  
+COVER-clip+PP2                 PP2    (1,0.5)     3    0  2.8178  3.7622  2.2315            -0.0187 (2/3)         -0.0187 (2/3)          -  
+EBDFC-k0.4-clip                plain  (1,0)       3    0  2.9275  3.8719  2.3898            +0.0812 (0/3)         +0.0910 (0/3)    +0.0506  corr 0.127 lam 0.171 tau2/s2 0.20
+EBDFC-k0.4-clip                plain  (1,0.5)     3    0  3.0083  3.8628  2.5871            +0.1718 (0/3)         +0.1718 (0/3)    -0.0691  corr 0.124 lam 0.158 tau2/s2 0.18
+EBDFC-k0.4-clip+PP2            PP2    (1,0)       3    0  2.9781  3.9107  2.4757            +0.1317 (0/3)         +0.1416 (0/3)          -  
+EBDFC-k0.4-clip+PP2            PP2    (1,0.5)     3    0  2.9392  3.8674  2.4175            +0.1026 (0/3)         +0.1026 (0/3)          -  
+EBDFC-k0.4-dq-tz-clip          plain  (1,0)       3    0  2.9165  3.8710  2.3634            +0.0702 (0/3)         +0.0800 (0/3)    +0.0522  corr 0.116 lam 0.159 tau2/s2 0.18 wmax 1.030
+EBDFC-k0.4-dq-tz-clip          plain  (1,0.5)     3    0  2.9115  3.8265  2.3812            +0.0750 (0/3)         +0.0750 (0/3)    +0.0095  corr 0.129 lam 0.162 tau2/s2 0.18 wmax 1.036
+EBDFC-k0.4-dq-tz-clip+PP2      PP2    (1,0)       3    0  2.9687  3.9159  2.4449            +0.1223 (0/3)         +0.1322 (0/3)          -  
+EBDFC-k0.4-dq-tz-clip+PP2      PP2    (1,0.5)     3    0  2.9210  3.8563  2.3826            +0.0844 (0/3)         +0.0844 (0/3)          -  
+EBDFC-k0.4-s0.25-clip          plain  (1,0.5)     3    0  2.8540  3.7619  2.3059            +0.0175 (1/3)         +0.0175 (1/3)    -0.0300  corr 0.037 lam 0.181 tau2/s2 0.20
+EBDFC-k0.4-s0.25-clip+PP2      PP2    (1,0.5)     3    0  2.8240  3.7698  2.2398            -0.0126 (2/3)         -0.0126 (2/3)          -  
+EBDFC-k0.4-s0.5-clip           plain  (1,0)       3    0  2.8427  3.7869  2.2700            -0.0037 (2/3)         +0.0061 (1/3)    +0.0013  corr 0.092 lam 0.213 tau2/s2 0.28
+EBDFC-k0.4-s0.5-clip           plain  (1,0.5)     3    0  2.8545  3.7847  2.2868            +0.0180 (0/3)         +0.0180 (0/3)    +0.0018  corr 0.075 lam 0.178 tau2/s2 0.20
+EBDFC-k0.4-s0.5-clip+PP2       PP2    (1,0)       3    0  2.8440  3.8026  2.2685            -0.0024 (2/3)         +0.0074 (1/3)          -  
+EBDFC-k0.4-s0.5-clip+PP2       PP2    (1,0.5)     3    0  2.8564  3.8005  2.2892            +0.0198 (1/3)         +0.0198 (1/3)          -  
+EBDFC-k1.6-clip                plain  (1,0.5)     3    0  3.1979  4.1111  2.7109            +0.3613 (0/3)         +0.3613 (0/3)    +0.0808  corr 0.051 lam 0.050 tau2/s2 0.13
+EBDFC-k1.6-clip+PP2            PP2    (1,0.5)     3    0  3.2786  4.1974  2.8340            +0.4421 (0/3)         +0.4421 (0/3)          -  
+FedNova-clip                   plain  (1,0.5)     3    0  2.9993  3.7134  2.7027            +0.1628 (0/3)         +0.1628 (0/3)    -0.0188  
+FedNova-clip+PP2               PP2    (1,0.5)     3    0  2.9805  3.7205  2.6626            +0.1440 (0/3)         +0.1440 (0/3)          -  
+-- best server step per (arm, deploy) by mean F_pi over 3 seeds (diff vs COVER-clip plain at its best (1,0.5)):
+   COVER-clip                     PP2    (1,0.5)      F_pi  2.8178  d -0.0187
+   EBDFC-k0.4-s0.25-clip          PP2    (1,0.5)      F_pi  2.8240  d -0.0126
+   COVER-clip                     plain  (1,0.5)      F_pi  2.8365  d +0.0000
+   EBDFC-k0.4-s0.5-clip           plain  (1,0)        F_pi  2.8427  d +0.0061
+   EBDFC-k0.4-s0.5-clip           PP2    (1,0)        F_pi  2.8440  d +0.0074
+   EBDFC-k0.4-s0.25-clip          plain  (1,0.5)      F_pi  2.8540  d +0.0175
+   EBDFC-k0.4-dq-tz-clip          plain  (1,0.5)      F_pi  2.9115  d +0.0750
+   EBDFC-k0.4-dq-tz-clip          PP2    (1,0.5)      F_pi  2.9210  d +0.0844
+   EBDFC-k0.4-clip                plain  (1,0)        F_pi  2.9275  d +0.0910
+   EBDFC-k0.4-clip                PP2    (1,0.5)      F_pi  2.9392  d +0.1026
+   FedNova-clip                   PP2    (1,0.5)      F_pi  2.9805  d +0.1440
+   FedNova-clip                   plain  (1,0.5)      F_pi  2.9993  d +0.1628
+   EBDFC-k1.6-clip                plain  (1,0.5)      F_pi  3.1979  d +0.3613
+   EBDFC-k1.6-clip                PP2    (1,0.5)      F_pi  3.2786  d +0.4421
