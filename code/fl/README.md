@@ -141,7 +141,7 @@ docker run --rm cover-fl:cpu python -m pytest tests -q
 
 ### B. CUDA Image (`Dockerfile.cuda`, `nvidia/cuda:12.6.3-runtime-ubuntu24.04`)
 
-Uses `nvidia/cuda:12.6.3-runtime-ubuntu24.04` (CUDA 12.6 runtime + native Ubuntu 24.04 Python 3.12) and installs `torch==2.14.1` from `https://download.pytorch.org/whl/cu126` (the CUDA 12.x wheel published for PyTorch 2.14.1 `cp312`, matching the project's `2.14.1+cu126` baseline and supporting broader CUDA 12.x GPU drivers than `cu130`).
+Uses `nvidia/cuda:12.6.3-runtime-ubuntu24.04` (CUDA 12.6 runtime + native Ubuntu 24.04 Python 3.12) and installs `torch==2.14.1` from `https://download.pytorch.org/whl/cu126` (the CUDA 12.x wheel published for PyTorch 2.14.1 `cp312`, matching the project's `2.14.1+cu126` baseline). Requires a host NVIDIA driver supporting CUDA 12.6+ (`>= 560`).
 
 ```bash
 # Build (from repo root)
@@ -213,7 +213,7 @@ On **Docker Desktop for Windows**:
 ### F. GPT-2 Weights Caching & Image Size
 
 - **Default (build-time caching):** Both Dockerfiles pre-fetch GPT-2 (`~550 MB`) into `HF_HOME=/opt/hf_cache` during `docker build` so containers are self-contained and run tests offline without downloading weights again.
-  - Expected final image size (uncompressed, includes Python, PyTorch, dependencies, `code/lm/data/*.npy` ~3.3 MB, and cached GPT-2 ~550 MB): roughly **~2.5–3.0 GB** for `cover-fl:cpu` and **~7.5–9.0 GB** for `cover-fl:cuda` (exact `docker images` measurements pending verification on a Docker host).
+  - Measured image sizes (`docker images`): **`3.45 GB`** for `cover-fl:cpu` and **`16.6 GB`** for `cover-fl:cuda` (includes Python, PyTorch, dependencies, `code/lm/data/*.npy` ~3.3 MB, and cached GPT-2 ~550 MB).
 - **Alternative (`HF_HOME` persistent volume):** To override the cache directory with a reusable named Docker volume `cover-fl-hf-cache`:
   ```bash
   docker volume create cover-fl-hf-cache
