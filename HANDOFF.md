@@ -13,6 +13,10 @@ the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
   - d1 tmux `lm8s1`: S1, until ~01:45 IST 28 Nov.
   - Fetch commands are in the LM7/LM8 block below. Then run `analyze_lm8.py` and write WORKLOG plus the README "Settled" section.
 - Nothing runs on the laptop. Train on d1 and Kaggle only.
+- **Second Kaggle account (Surabhi, `pandeyysurabhi`), for when jeminm's weekly GPU quota runs out:** use `kaggle-surabhi <args>`
+  instead of `kaggle` (wrapper `~/.local/bin/kaggle-surabhi`, credentials in `~/.kaggle-surabhi/`, outside the repo; tested).
+  Before the first push: create the code dataset under her account (`kaggle-surabhi datasets create -p <staging>`, id
+  `pandeyysurabhi/iitb-lm-code`), and set `dataset_sources` and the kernel `id` in the kernel-metadata.json to her namespace.
 
 **State of the science (details in README "Current status" and WORKLOG 2026-11-27):**
 - COVER > FedNova in X on typical seeds. The early instability (the clip goes vacuous when weak clients are ≥ half the
