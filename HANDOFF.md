@@ -4,6 +4,13 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 000. LM7 RUNNING (2026-11-27 07:45 IST)
+- Prereg `code/results/lm/prereg_lm7.md` (718fb1a): PP2 deployment for COVER; DC dropped after the pilot (WORKLOG).
+- Kaggle `jeminm/iitb-lm7a` (X then H, ~12:45) and `jeminm/iitb-lm7b` (S1, ~10:15): fetch `kaggle kernels output <id> -p <empty dir>`,
+  copy `lm7_wk*.jsonl` into `code/results/lm/` (rename if both kernels produce the same file name, e.g. lm7_wk00 → lm7_wkb00).
+- Laptop tmux `lm7L` (Q, L; `code/results/lm/lm7_laptop.log`, rows `lm7_wL0.jsonl`).
+- Then `.venv-lm/bin/python code/lm/analyze_lm7.py` → `lm7_analysis.txt`.
+
 ## 000. SESSION 2026-11-27 night (overnight agent), read first
 - **Task 1 (GPT-2 DQ defence):** `dc_arms.py` suffixes `-cap<c>` (water-filled DQ cap) and `-shat` (server-side s²-hat =
   median of reported s² per layer); `fedlora_dc.py --attack nlie:<a>|nslie:<a>`. Existing arms bitwise unchanged (check

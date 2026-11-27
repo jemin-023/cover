@@ -2,6 +2,21 @@
 
 
 
+## Session 2026-11-27 — GPT-2 COVER+DC dev pilot complete (Kaggle, reference path) → DC dropped, LM7 = PP2 for COVER
+
+- **Tried:** tag `dcp` (Kaggle iitb-dcp X/S1, iitb-dcp2 H/Q/L) + `dcpL` (laptop), seeds 100–102, T=40: COVER-clip, FedNova-clip,
+  FedAvg-n, COVER+DC (EBDFC k0.4 at correction scale 1/.5/.25, k1.6), COVER+DC+DQ, defended DQ arms; plain and PP2 rows.
+  `code/results/lm/dcpilot_analysis.txt`.
+- **Numbers (best step, d vs COVER-clip plain):** X: COVER+PP2 −.019; DC s.25+PP2 −.013, s.5 +.006, s1 +.091, k1.6 +.36,
+  DC+DQ +.075, FedNova +.163. H: COVER+PP2 −.011, DC ≥ −.008, FedNova −.019. S1: DC inert (τ̂² = 0, λ = 0), DQ −.011,
+  COVER+PP2 −.009, FedNova −.019. Q: COVER+PP2 −.009, DC ≥ −.005, FedAvg-n −.0003. L: COVER+PP2 −.011, DC s.5 +.045, s1 +.154,
+  FedNova +.168, FedAvg-n +.487.
+- **Verdict:** COVER+DC does not transfer to GPT-2 at T=40 (never beats COVER-clip+PP2; weaker correction only approaches COVER).
+  PP2 deployment helps COVER in all 5 worlds (dev, 3 seeds).
+- **Consequence:** LM7 preregistered (`prereg_lm7.md`, 718fb1a) on PP2 for COVER, seeds 130–149 (Q/L 130–139); launched
+  2026-11-27 ~07:45 IST on Kaggle (iitb-lm7a: X then H; iitb-lm7b: S1; one arm per GPU) and laptop (Q, L; tmux lm7L).
+  Analysis `code/lm/analyze_lm7.py` (written before results).
+
 ## Session 2026-11-27 — research direction #3 (privacy / SecAgg): M0 dev numerics run (Kaggle CPU kernel `iitb-priv`)
 
 - **Tried:** `swarm/privacy/check_eq.py` (seed 8390), `run.py` (tune 8300, eval 8310, S=400, D=16, T=40; 102 jobs), `analyze.py`.
