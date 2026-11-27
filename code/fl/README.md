@@ -234,6 +234,52 @@ Verified 2026-11-27 on Arch Linux, Docker 29.9.3, RTX 4050 Laptop (driver 615): 
 CUDA image `torch.cuda.is_available() == True`, and the tiny profile on `--device cuda` gives identical results with
 `--engine inprocess` and `--engine flower`. Image sizes: `cover-fl:cpu` 3.49 GB, `cover-fl:cuda` 12.9 GB.
 
-### G. Compose Demo
+### G. Compose Demo (M5b)
 
-Multi-container Docker Compose orchestration builds on these images in milestone M5b.
+Multi-container federated deployment lives in [`docker/docker-compose.yml`](docker/docker-compose.yml) with [`docker/compose_server.py`](docker/compose_server.py) and [`docker/dashboard.py`](docker/dashboard.py) using the `cover-fl:cpu` image (`Flower 1.45.0`).
+
+#### Architecture & Resource Limits
+- **`server`:** Starts `flower-superlink --insecure --disable-runtime-dependency-installation --host 0.0.0.0`, initializes `/events` ownership for `appuser` (`uid=1000`), copies `flwr_app/flwr-config.toml` to `$FLWR_HOME/config.toml` (`local-deployment` -> `server:8000`), runs both `FedAvg-n` and `COVER-clip` (`world="X"`, `seed=100`, `T=5`, `eval_every=1`, `profile="tiny"`) via `flwr run`, validates each stream with `validate_stream(events, T)`, and archives each arm's JSONL.
+- **`client0`–`client4`:** Five independent `flower-supernode` containers (`partition-id=0..4`, `num-partitions=5`, `shm_size: 2gb`, `PYTHONPATH=/workspace/code/fl`) with decreasing limits matching `code/lm/fedlora.py` (`TAU` 40/20/10/4/2, availability 1.0/0.9/0.8/0.6/0.5, lowest layer 0/0/0/9/9). CPU caps change wall-clock time, not seeded math; `>= 2g` RAM per client is required because each GPT-2 copy uses ~1.5 GB:
+  - `client0`: `cpus: 2.0`, `mem_limit: 3g`
+  - `client1`: `cpus: 1.5`, `mem_limit: 2560m`
+  - `client2`: `cpus: 1.0`, `mem_limit: 2560m`
+  - `client3`: `cpus: 0.75`, `mem_limit: 2g`
+  - `client4`: `cpus: 0.5`, `mem_limit: 2g`
+- **`dashboard`:** Placeholder service mounting `events:/events:ro` and tailing `/events/events.jsonl` live. To replace it with Tarun's dashboard, swap the `dashboard` image/command in [`docker/docker-compose.yml`](docker/docker-compose.yml) and read `/events/events.jsonl` (read-only).
+
+#### Running the Demo (Linux & Windows PowerShell)
+```bash
+# Build/refresh cover-fl:cpu from repo root
+docker build -f code/fl/docker/Dockerfile.cpu -t cover-fl:cpu .
+
+# Run FedAvg-n vs COVER-clip end-to-end
+docker compose -f code/fl/docker/docker-compose.yml up --abort-on-container-exit --exit-code-from server
+
+# Clean up containers/network (add -v to also remove the events volume)
+docker compose -f code/fl/docker/docker-compose.yml down
+```
+
+#### Events Volume & Files
+- **Volume:** Named volume `events` mounted at `/events` (read-write on `server`, read-only on `dashboard`).
+- **Live stream:** `/events/events.jsonl` (truncated at each run start by `EventSink`, flushed after `run_start` and each round).
+- **Archived per-arm streams:** `/events/X_FedAvg-n_s100.jsonl` and `/events/X_COVER-clip_s100.jsonl`.
+
+#### Live Dropout Demo (`client3`)
+`COVER_FL_ROUND_TIMEOUT` defaults to `120` seconds. During an active round where `client3` is planned (e.g., round 3 in `world="X"`, `seed=100` after round 2 completes):
+```bash
+# 1. Stop client3 mid-run -> server marks client3 as status="failed" after timeout and continues to run_end
+docker compose -f code/fl/docker/docker-compose.yml stop client3
+
+# 2. Restart client3 -> container reconnects to SuperLink for subsequent runs
+#    (Note: in Flower 1.45, a restarted SuperNode registers a new ephemeral node_id, so it
+#    cannot rejoin the existing run under the protected configuration and the already-running
+#    ServerApp's cached node_of[3] keeps marking round 5 as failed; subsequent flwr run
+#    invocations discover the new node_id. Dropout handling and continued training still succeed.)
+docker compose -f code/fl/docker/docker-compose.yml start client3
+```
+
+#### Numerical Reproducibility Note
+- Compose (`flwr run`) matches `--engine flower` with `COVER_FL_THREADS=2` to six decimal places (`FedAvg-n` summary `xent=4.566238` vs `4.566238`).
+- `COVER-clip` remains within `CE_TOL=2e-4` against `--engine inprocess` (`max_ce_diff=1.846e-05`).
+- Unclipped `FedAvg-n` on world `X` is sensitive to PyTorch thread-count differences, so comparison against `--engine inprocess` exceeds `CE_TOL=2e-4` from round 3 onward (`1.818e-03`–`3.774e-02`). This is a numerical reproducibility limitation of unclipped `FedAvg-n`, not a Compose aggregation bug.
