@@ -2,6 +2,24 @@
 
 
 
+## Session 2026-11-27 — research direction #3 (privacy / SecAgg): M0 dev numerics run (Kaggle CPU kernel `iitb-priv`)
+
+- **Tried:** `swarm/privacy/check_eq.py` (seed 8390), `run.py` (tune 8300, eval 8310, S=400, D=16, T=40; 102 jobs), `analyze.py`.
+  First execution of `psim.py`. Outputs in `swarm/privacy/out/` (`check_eq.out`, `campaign.jsonl`, `tables.txt`).
+- **Numbers:** exact SecAgg version SA-X equals DC to rel. diff ≤ 7e-16 in every world (P2 confirmed numerically).
+  Block B (no DP, excess F, ratio to DC): SA-C (centred memory) X 1.000 / H 1.002 / S1 1.000; SA-L (lagged gauge) .918 / .991 /
+  1.003; SA-0 (no gauge) 1.287 / 1.013 / 1.000; DC vs COVER .606 / .960 / 1.000. **SA-P (pooled λ) diverges in every world
+  (F ≈ 1.5e9, the divergence sentinel): suspected implementation bug, not diagnosed.**
+  Block C (record-level noise ×m): the noise-aware SA-C tracks DC (m=4 X .945 vs COVER; m=16 ≈ 1.0); the naive variants
+  that ignore the inflation are worse than COVER (m=16: ×1.38–1.51). Block D (client-level DP, zCDP): clip-only SA-C-DP
+  .595× COVER-DP in X, but at every finite ε ≤ 100 SA-C-DP is WORSE than COVER-DP (×1.08–1.67, all worlds); many tuned
+  points sit at the grid edge (*).
+- **Verdict:** SecAgg-compatible COVER+DC (SA-C) loses nothing without DP (dev, M0). With client-level DP, COVER+DC
+  is worse than COVER at the ε tested; recommend plain COVER(-DP) when client-level DP is required. SA-P must be debugged
+  before any claim about it.
+- **Consequence:** fill doc 13 §5 from `tables.txt` (the doc's numeric claims are now checked, dev only, M0); fix SA-P;
+  grid edge in block D needs a wider grid before any DP claim.
+
 ## Session 2026-11-27 (overnight agent) — exploratory: z-lie on COVER+DC, small net (dev seeds 330–339, NOT preregistered)
 
 - **Tried:** attack `zfree` in `code/kill/strategic_smallnet.py` (12 §6 channel iv): the attacker ignores its own DC correction

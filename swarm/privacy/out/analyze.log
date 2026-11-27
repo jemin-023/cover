@@ -1,0 +1,43 @@
+B. No DP: eval F (excess F_pi, seed 8310, tuned on 8300; * = edge of grid) and ratio to COVER / to DC
+  COVER      X: 0.01388  (1.000 / 1.649)   H: 0.00604  (1.000 / 1.041)   S1: 0.00374  (1.000 / 1.000)
+  DC         X: 0.00841  (0.606 / 1.000)   H: 0.00580  (0.960 / 1.000)   S1: 0.00374  (1.000 / 1.000)
+  SA-L       X: 0.00773  (0.557 / 0.918)   H: 0.00575  (0.952 / 0.991)   S1: 0.00375  (1.004 / 1.003)
+  SA-P       X: 1499999991.47200  (108095009232.674 / 178266954650.232)   H: 1499999942.93956  (248173855092.622 / 258432995108.988)   S1: 1499999904.80934  (401371134066.640 / 401191180447.948)
+  SA-C       X: 0.00841  (0.606 / 1.000)   H: 0.00582  (0.962 / 1.002)   S1: 0.00374  (1.000 / 1.000)
+  SA-0       X: 0.01083  (0.781 / 1.287)   H: 0.00588  (0.973 / 1.013)   S1: 0.00374  (1.000 / 1.000)
+
+C. Record-level DP as minibatch-noise inflation s2 -> m s2; '-naive' = V and tau2 use the base s2. ratio to COVER at the same m
+  m=4 COVER          X: 0.02187  (1.000)   H: 0.01405  (1.000)   S1: 0.01190  (1.000)
+  m=4 DC             X: 0.02060  (0.942)   H: 0.01402  (0.998)   S1: 0.01190  (1.001)
+  m=4 SA-X-naive     X: 0.01855  (0.848)   H: 0.01588  (1.130)   S1: 0.01480  (1.244)
+  m=4 SA-C           X: 0.02068  (0.945)   H: 0.01402  (0.998)   S1: 0.01190  (1.001)
+  m=4 SA-C-naive     X: 0.01875  (0.857)   H: 0.01604  (1.141)   S1: 0.01492  (1.255)
+  m=16 COVER         X: 0.05212  (1.000)   H: 0.04397  (1.000)   S1: 0.04180  (1.000)
+  m=16 DC            X: 0.05198  (0.997)   H: 0.04399  (1.000)   S1: 0.04183  (1.001)
+  m=16 SA-X-naive    X: 0.07191  (1.380)   H: 0.06453  (1.467)   S1: 0.06264  (1.499)
+  m=16 SA-C          X: 0.05200  (0.998)   H: 0.04398  (1.000)   S1: 0.04182  (1.001)
+  m=16 SA-C-naive    X: 0.07231  (1.388)   H: 0.06500  (1.478)   S1: 0.06311  (1.510)
+
+D. Client-level DP (zCDP, delta 1e-5, eps of the always-reporting client; eps 1e6 = clipping only).
+   F and ratio to COVER-DP at the same eps; COVER / SA-C without DP for reference
+  world X: no-DP COVER 0.01388  SA-C 0.00841
+    eps 1e+06   COVER-DP 0.01879    SA-C-DP 0.01118  (0.595)   SA-C-DPn 0.01184  (0.630)
+    eps 100     COVER-DP 0.25437    SA-C-DP 0.33019  (1.298)   SA-C-DPn 0.34823  (1.369)
+    eps 30      COVER-DP 0.47795    SA-C-DP 0.51651* (1.081)   SA-C-DPn 0.52416* (1.097)
+    eps 10      COVER-DP 0.70501*   SA-C-DP 0.87759* (1.245)   SA-C-DPn 0.88935* (1.261)
+    eps 3       COVER-DP 2.84398*   SA-C-DP 4.47756* (1.574)   SA-C-DPn 4.50434* (1.584)
+    eps 1       COVER-DP 21.72034*   SA-C-DP 36.15432* (1.665)   SA-C-DPn 36.18029* (1.666)
+  world H: no-DP COVER 0.00604  SA-C 0.00582
+    eps 1e+06   COVER-DP 0.00619    SA-C-DP 0.00602  (0.971)   SA-C-DPn 0.00636  (1.027)
+    eps 100     COVER-DP 0.17744    SA-C-DP 0.23081  (1.301)   SA-C-DPn 0.23558  (1.328)
+    eps 30      COVER-DP 0.33516    SA-C-DP 0.36249* (1.082)   SA-C-DPn 0.36504* (1.089)
+    eps 10      COVER-DP 0.50446*   SA-C-DP 0.63323* (1.255)   SA-C-DPn 0.63803* (1.265)
+    eps 3       COVER-DP 2.11411*   SA-C-DP 3.34526* (1.582)   SA-C-DPn 3.35869* (1.589)
+    eps 1       COVER-DP 16.39379*   SA-C-DP 27.30935* (1.666)   SA-C-DPn 27.32178* (1.667)
+  world S1: no-DP COVER 0.00374  SA-C 0.00374
+    eps 1e+06   COVER-DP 0.00330    SA-C-DP 0.00331  (1.002)   SA-C-DPn 0.00345  (1.045)
+    eps 100     COVER-DP 0.14434    SA-C-DP 0.19181  (1.329)   SA-C-DPn 0.19481  (1.350)
+    eps 30      COVER-DP 0.29438    SA-C-DP 0.31954* (1.085)   SA-C-DPn 0.32108* (1.091)
+    eps 10      COVER-DP 0.43051*   SA-C-DP 0.53026* (1.232)   SA-C-DPn 0.53329* (1.239)
+    eps 3       COVER-DP 1.68382*   SA-C-DP 2.64028* (1.568)   SA-C-DPn 2.64944* (1.573)
+    eps 1       COVER-DP 12.79661*   SA-C-DP 21.28328* (1.663)   SA-C-DPn 21.29171* (1.664)

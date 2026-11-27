@@ -1,0 +1,17 @@
+X es=0.3 be=0.5: DC 0.0246691  SA-X rel.diff metric 2.81e-16  dh 2.22e-16  lam 9.44e-16  naive(s2mult=1) 0.00e+00
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 0.9630  SA-P 243219428139.6291  SA-C 0.9956  SA-0 1.1313  COVER 1.4381   (DC run 0.3s)
+X es=1.0 be=0.0: DC 0.044472  SA-X rel.diff metric 0.00e+00  dh 3.45e-16  lam 6.66e-16  naive(s2mult=1) 0.00e+00
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 0.9814  SA-P 134916274170.3672  SA-C 0.9972  SA-0 1.0862  COVER 1.3672   (DC run 0.2s)
+H es=0.3 be=0.5: DC 0.0179127  SA-X rel.diff metric 0.00e+00  dh 3.53e-16  lam 8.47e-16  naive(s2mult=1) 0.00e+00
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 1.0132  SA-P 334958474313.8901  SA-C 0.9997  SA-0 1.0108  COVER 1.0151   (DC run 0.2s)
+H es=1.0 be=0.0: DC 0.0334699  SA-X rel.diff metric 2.07e-16  dh 3.14e-16  lam 8.95e-16  naive(s2mult=1) 0.00e+00
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 1.0052  SA-P 179265473302.9809  SA-C 1.0002  SA-0 1.0092  COVER 1.0180   (DC run 0.3s)
+S1 es=0.3 be=0.5: DC 0.0132437  SA-X rel.diff metric 1.31e-16  dh 6.61e-16  lam 4.65e-16  naive(s2mult=1) 0.00e+00
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 1.0137  SA-P 453046406664.5786  SA-C 0.9990  SA-0 1.0014  COVER 0.9917   (DC run 0.2s)
+S1 es=1.0 be=0.0: DC 0.0265552  SA-X rel.diff metric 0.00e+00  dh 4.41e-16  lam 3.82e-16  naive(s2mult=1) 0.00e+00
+   ratios to DC: SA-X 1.0000  SA-X-naive 1.0000  SA-L 1.0060  SA-P 225944355873.9342  SA-C 0.9998  SA-0 1.0001  COVER 0.9977   (DC run 0.2s)
+calib X: {'Cy': 2.0502661812208283, 'Cw': 3.31820695568866, 'Cd': (0.5256876014849483, 2.8835848750236805)}
+eps 1: rho 0.02082  check eps 1
+eps 3: rho 0.1735  check eps 3
+eps 10: rho 1.55  check eps 10
+eps 30: rho 9.302  check eps 30

@@ -1,0 +1,14 @@
+[{"stream_name":"stderr","time":1.399486755,"data":"/kaggle/src/script.py:8: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.399564847,"data":"  tarfile.open(tg[0]).extractall(W)\n"}
+,{"stream_name":"stdout","time":1.4265630950000001,"data":"cpus 4\n"}
+,{"stream_name":"stdout","time":14.912105026,"data":"['check_eq.py', '100', '4'] -\u003e 0\n"}
+,{"stream_name":"stdout","time":7593.158510693,"data":"['run.py', 'out', '4'] -\u003e 0\n"}
+,{"stream_name":"stdout","time":7593.306448716,"data":"['analyze.py', 'out'] -\u003e 0\n"}
+,{"stream_name":"stderr","time":7593.344828192,"data":"tail: option used in invalid context -- 5\n"}
+,{"stream_name":"stderr","time":7596.477563976,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7596.47760741,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7596.91120751,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7596.91123992,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7599.635112208,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7601.015641611,"data":"[NbConvertApp] Writing 279801 bytes to __results__.html\n"}
+]
