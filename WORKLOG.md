@@ -2,6 +2,13 @@
 
 
 
+## Session 2026-11-27 — fix in analyze_dq2.py (GPT-2 attack check)
+- **Bug:** the honest baseline was keyed by (arm, seed) without the world, so the defended arm's attack deltas in world Q were
+  taken against an X/L run (spurious −0.17 to −0.39). Keyed by (world, arm, seed) now. Corrected (Q, defended
+  `EBDFC-k0.4-dq-tz-cap2-shat-clip`): attacker 0 −.014, attacker 3 +.004, attacker 4 +.002, n-lie +.002; uncapped unchanged
+  (+.33 / +.77 under the n+s² lie). The agent's report numbers matched the corrected ones; the saved dq2_analysis.txt did not.
+- analyze_lm7.py: the reported 95 % CI now uses the t quantile for n−1 (was 2.093 for every n). Report-only; no rule uses the CI.
+
 ## Session 2026-11-27 — GPT-2 COVER+DC dev pilot complete (Kaggle, reference path) → DC dropped, LM7 = PP2 for COVER
 
 - **Tried:** tag `dcp` (Kaggle iitb-dcp X/S1, iitb-dcp2 H/Q/L) + `dcpL` (laptop), seeds 100–102, T=40: COVER-clip, FedNova-clip,

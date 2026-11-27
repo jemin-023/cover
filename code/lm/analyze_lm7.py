@@ -4,7 +4,7 @@ import glob
 import json
 import os
 import numpy as np
-from scipy.stats import wilcoxon
+from scipy.stats import wilcoxon, t as tdist
 
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "lm")
 FAIL = 10.0
@@ -27,9 +27,9 @@ def test(F, world, a, b, seeds):
     if len(d) == 0:
         return None
     p = wilcoxon(d, alternative="less", method="exact").pvalue if np.any(d != 0) else 1.0
+    hw = float(tdist.ppf(.975, len(d) - 1) * d.std(ddof=1) / len(d) ** .5) if len(d) > 1 else np.nan
     return dict(n=len(d), mean=float(d.mean()), wins=int((d < 0).sum()), p=float(p),
-                ci=(float(d.mean() - 2.093 * d.std(ddof=1) / len(d) ** .5) if len(d) > 1 else np.nan,
-                    float(d.mean() + 2.093 * d.std(ddof=1) / len(d) ** .5) if len(d) > 1 else np.nan))
+                ci=(float(d.mean()) - hw, float(d.mean()) + hw))
 
 
 def fmt(t):

@@ -1,0 +1,42 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 9409.12it/s]
+[w0] Q COVER-clip seed 130 hp (1.0, 0.5): plain 2.7726 PP2 2.7561  255s
+[w0] Q COVER-clip seed 131 hp (1.0, 0.5): plain 2.7772 PP2 2.7686  227s
+[w0] Q COVER-clip seed 132 hp (1.0, 0.5): plain 2.8510 PP2 2.8245  228s
+[w0] Q COVER-clip seed 133 hp (1.0, 0.5): plain 2.7661 PP2 2.7599  226s
+[w0] Q COVER-clip seed 134 hp (1.0, 0.5): plain 2.7694 PP2 2.7592  229s
+[w0] Q COVER-clip seed 135 hp (1.0, 0.5): plain 2.7616 PP2 2.7535  223s
+[w0] Q COVER-clip seed 136 hp (1.0, 0.5): plain 2.7513 PP2 2.7447  227s
+[w0] Q COVER-clip seed 137 hp (1.0, 0.5): plain 2.7609 PP2 2.7495  227s
+[w0] Q COVER-clip seed 138 hp (1.0, 0.5): plain 2.7334 PP2 2.7313  226s
+[w0] Q COVER-clip seed 139 hp (1.0, 0.5): plain 2.7877 PP2 2.7856  226s
+W1127 08:17:21.571000 55701 torch/_inductor/utils.py:1806] [0/3] Not enough SMs to use max_autotune_gemm mode
+[w0] Q FedNova-clip seed 130 hp (1.0, 0.5): plain 2.7643 PP2 2.7605  275s
+[w0] Q FedNova-clip seed 131 hp (1.0, 0.5): plain 2.7739 PP2 2.7723  228s
+[w0] Q FedNova-clip seed 132 hp (1.0, 0.5): plain 2.7823 PP2 2.7800  228s
+[w0] Q FedNova-clip seed 133 hp (1.0, 0.5): plain 2.7637 PP2 2.7609  225s
+[w0] Q FedNova-clip seed 134 hp (1.0, 0.5): plain 2.7672 PP2 2.7659  231s
+[w0] Q FedNova-clip seed 135 hp (1.0, 0.5): plain 2.7526 PP2 2.7510  225s
+[w0] Q FedNova-clip seed 136 hp (1.0, 0.5): plain 2.7498 PP2 2.7502  228s
+[w0] Q FedNova-clip seed 137 hp (1.0, 0.5): plain 2.7523 PP2 2.7470  228s
+[w0] Q FedNova-clip seed 138 hp (1.0, 0.5): plain 2.7340 PP2 2.7322  225s
+[w0] Q FedNova-clip seed 139 hp (1.0, 0.5): plain 2.7870 PP2 2.7872  227s
+[w0] L COVER-clip seed 130 hp (1.0, 0.5): plain 2.8473 PP2 2.8292  229s
+[w0] L COVER-clip seed 131 hp (1.0, 0.5): plain 3.0496 PP2 3.1351  228s
+[w0] L COVER-clip seed 132 hp (1.0, 0.5): plain 2.8166 PP2 2.8090  229s
+[w0] L COVER-clip seed 133 hp (1.0, 0.5): plain 2.9276 PP2 2.8583  226s
+[w0] L COVER-clip seed 134 hp (1.0, 0.5): plain 2.8233 PP2 2.8087  229s
+[w0] L COVER-clip seed 135 hp (1.0, 0.5): plain 2.8365 PP2 2.8424  223s
+[w0] L COVER-clip seed 136 hp (1.0, 0.5): plain 2.8511 PP2 2.8374  227s
+[w0] L COVER-clip seed 137 hp (1.0, 0.5): plain 2.8422 PP2 2.8316  227s
+[w0] L COVER-clip seed 138 hp (1.0, 0.5): plain 2.8604 PP2 2.8693  226s
+[w0] L COVER-clip seed 139 hp (1.0, 0.5): plain 3.0786 PP2 3.1893  226s
+[w0] L FedNova-clip seed 130 hp (1.0, 0.5): plain 3.0032 PP2 2.9647  229s
+[w0] L FedNova-clip seed 131 hp (1.0, 0.5): plain 3.0062 PP2 2.9835  228s
+[w0] L FedNova-clip seed 132 hp (1.0, 0.5): plain 3.0089 PP2 2.9808  228s
+[w0] L FedNova-clip seed 133 hp (1.0, 0.5): plain 3.0489 PP2 3.0192  224s
+[w0] L FedNova-clip seed 134 hp (1.0, 0.5): plain 3.0085 PP2 2.9788  230s
+[w0] L FedNova-clip seed 135 hp (1.0, 0.5): plain 2.9934 PP2 2.9671  225s
+[w0] L FedNova-clip seed 136 hp (1.0, 0.5): plain 3.0402 PP2 3.0028  228s
+[w0] L FedNova-clip seed 137 hp (1.0, 0.5): plain 3.0418 PP2 3.0054  228s
+[w0] L FedNova-clip seed 138 hp (1.0, 0.5): plain 3.0055 PP2 2.9800  225s
+[w0] L FedNova-clip seed 139 hp (1.0, 0.5): plain 3.0159 PP2 2.9828  225s

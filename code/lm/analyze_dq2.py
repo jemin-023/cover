@@ -17,15 +17,15 @@ for r in sorted(rows, key=lambda r: (r["world"], r["arm"], r["seed"])):
 hon = {}
 for r in rows:
     if r.get("deploy") == "plain" and r["tag"] in ("dq2hon", "dcpL"):
-        hon[(r["arm"], r["seed"])] = r
+        hon[(r["world"], r["arm"], r["seed"])] = r
 print("\n== attack check: honest-client xent (mean over k != attacker) attacked - honest, same arm and seed")
 for att in ("nslie0", "nslie3", "nslie4", "nlie3", "nlie4"):
     a = int(att[-1])
     for arm in ("EBDFC-k0.4-dq-tz-clip", "EBDFC-k0.4-dq-tz-cap2-shat-clip"):
         ds, out = [], []
         for r in rows:
-            if r["tag"] == f"dq2att_{att}" and r["arm"] == arm and r.get("deploy") == "plain" and (arm, r["seed"]) in hon:
-                h = hon[(arm, r["seed"])]
+            if r["tag"] == f"dq2att_{att}" and r["arm"] == arm and r.get("deploy") == "plain" and (r["world"], arm, r["seed"]) in hon:
+                h = hon[(r["world"], arm, r["seed"])]
                 d = np.mean([x for k, x in enumerate(r["pc"]) if k != a]) - np.mean([x for k, x in enumerate(h["pc"]) if k != a])
                 ds.append(d); out.append(f"s{r['seed']} {d:+.4f} (wmax {max(r['dc']['wmax']):.2f})")
         if ds:
