@@ -213,13 +213,24 @@ On **Docker Desktop for Windows**:
 ### F. GPT-2 Weights Caching & Image Size
 
 - **Default (build-time caching):** Both Dockerfiles pre-fetch GPT-2 (`~550 MB`) into `HF_HOME=/opt/hf_cache` during `docker build` so containers are self-contained and run tests offline without downloading weights again.
-  - Measured image sizes (`docker images`): **`3.45 GB`** for `cover-fl:cpu`; `cover-fl:cuda` measured **`16.6 GB`** on the old `nvidia/cuda` base and should be smaller on `ubuntu:24.04` (re-measure) (includes Python, PyTorch, dependencies, `code/lm/data/*.npy` ~3.3 MB, and cached GPT-2 ~550 MB).
+  - Measured image sizes (`docker images`): **`3.45 GB`** for `cover-fl:cpu`; **`12.9 GB`** for `cover-fl:cuda` (16.6 GB on the earlier `nvidia/cuda` base) (includes Python, PyTorch, dependencies, `code/lm/data/*.npy` ~3.3 MB, and cached GPT-2 ~550 MB).
 - **Alternative (`HF_HOME` persistent volume):** To override the cache directory with a reusable named Docker volume `cover-fl-hf-cache`:
   ```bash
   docker volume create cover-fl-hf-cache
   docker run --rm -e HF_HOME=/opt/hf_cache -v cover-fl-hf-cache:/opt/hf_cache cover-fl:cpu \
     python -m pytest tests -q
   ```
+
+### Ray shared memory (`--engine flower`)
+
+Ray's object store wants `/dev/shm` larger than Docker's 64 MB default. For `--engine flower` add `--shm-size=2g` to
+`docker run` (and `shm_size: 2gb` per service in Compose), otherwise Ray falls back to `/tmp/ray` and warns.
+
+Verified 2026-11-27 on Arch Linux, Docker 29.9.3, RTX 4050 Laptop (driver 615): CPU image all 33 tests in the container
+(`--network none`; the Flower tests were OOM-killed at `--memory=5g` and pass at `--memory=6500m`, so give the container
+≥ 6.5 GB for the full suite),
+CUDA image `torch.cuda.is_available() == True`, and the tiny profile on `--device cuda` gives identical results with
+`--engine inprocess` and `--engine flower`. Image sizes: `cover-fl:cpu` 3.49 GB, `cover-fl:cuda` 12.9 GB.
 
 ### G. Compose Demo
 
