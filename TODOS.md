@@ -19,6 +19,10 @@
 8. Optional: reduce COVER's +0.02 cost vs FedNova when devices are alike (H/S1).
 9. Housekeeping: untracked `lm_queue_done_laptop/` and `code/results/lm/prereg_lm7_draft.md` (superseded) can be deleted after a check.
    The M3 squash commit d3e951f has a wrong Co-authored-by (Surabhi twice; should name Jemin); leave it.
+10. **Co-authored merges:** when merging a PR both worked on (e.g. Docker #7–#9, where Jemin applies the protected-file diffs),
+    the squash message must carry BOTH trailers, each with an email tied to the person's GitHub account:
+    `Co-authored-by: Jemin Morabiya <jeminmorabiyawork@gmail.com>` and `Co-authored-by: Surabhi Pandey <surabhipandey0803@gmail.com>`
+    (gives both the Pair Extraordinaire badge).
 
 ## 0. Flower implementation: our part  [open, added 2026-11-26]
 
