@@ -4,6 +4,20 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 00000. UPDATE 2026-11-27 ~22:40 IST (read first)
+- **LM8 X/H done (Kaggle): NOT ADOPTED.** P2-X, P3-X, P3-H pass; P1-X (tr2 D1 seed 168) and P1-H (D1/D2 seed 159) fail.
+  `code/results/lm/lm8_analysis.txt`, WORKLOG "2026-11-27 night". Cause: TR warm-up (no round-0 reference, ratcheting
+  history). Fix queued as TODOS item 1 (Jemin later); M4 waits for it. Kaggle idle.
+- **d1 rebooted ~18:00**; LM8 S1 restarted 20:46 in tmux `lm8s1` (resumable), ETA ~04:40 28 Nov. Fetch
+  `ssh d1 'cd ~/iitb && tar czf - code/results/lm/lm8_wd0.jsonl' | tar xzf -`, rerun `analyze_lm8.py` (S1 is secondary).
+- **Flower PRs:** #10 (M5c README), #12 (protected files: Windows CI matrix, process group, `--engine auto`, guard fix,
+  `.gitattributes`, CI `docker` job), #11 (M5a images; CUDA base now ubuntu:24.04) all merged; #7 and #8 closed.
+  **Surabhi's next: #9 (M5b compose)** — first a comment on #9 with the protected-side hooks she needs.
+- **Docker is installed on the laptop** (29.9.3 + nvidia-container-toolkit; user in group `docker`). Images verified:
+  CPU all 33 tests (Flower tests need container memory >= 6.5 GB), CUDA sees the RTX 4050.
+- Product vision proposed to the user (not yet confirmed): COVER as a drop-in Flower strategy (`cover-fl` package) +
+  on stage a compose "federation in a box" with coordinator/admin dashboard, worker nodes, and an audit (influence) view.
+
 ## 0000. START HERE — end of lead session 2026-11-27 (~15:30 IST)
 
 **Running (do not restart; fetch when done):**
