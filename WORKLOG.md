@@ -1,6 +1,47 @@
 # WORKLOG — what worked, what didn't
 
 
+## Session 2026-11-27 — LM8: why COVER-clip blows up on GPT-2, and a server trust region (dev on used LM7 seeds, then preregistered)
+
+- **Tried:**
+  - Instrumented runs (`code/lm/diag_lm8.py`, same arithmetic as run_ref) of COVER-clip, X, (1.0, 0.5), laptop bf16:
+    seed 148 (bad) vs seed 130 (normal). Logged per round: report norms, clip factors, server-update norm and per-client
+    local losses.
+  - Safeguard `COVER-tr2-clip` (`dc_arms -tr<c>`): |η_s·buf_t| capped at 2× the median of the last 5 accepted update
+    norms, with the buffer rescaled.
+  - Regression check `code/lm/check_lm8.py`.
+  - Dev pairs on the laptop (stopped at 14:05, overheating) and on d1 (A400).
+- **Mechanism (numbers):**
+  - Weak clients run 1–3 full-depth steps under COVER. Their reports are 10–40× client 0's (lower layers 0.7–1.8 vs 0.04).
+    The 2×median clip normally cuts them to 0.1–0.3×.
+  - X 148, round 2: only clients 0 and 3 report, so the clip is vacuous (with 2 reporters, max ≤ 2·median; Lean
+    `Audit.TrustRegion.clip_two_vacuous`). Client 3's own 2 steps overshoot (local loss 2.61 → 3.63). The update norm
+    goes 0.64 → 8.2 (12× its running median). Round 3 (clients 0 and 4) repeats it.
+  - Test loss: 3.14 → 10.5 at round 4, 4.77 at round 10, 3.16 final.
+  - The "normal" X 130 has the same event at small scale (rounds 6 and 34, ratio 2.4 and 2.7): test-loss bumps at
+    rounds 8 and 36.
+  - Weak clients forming at least half of an early round's reporters predicts LM7 bad seeds 148, 144 and 143, plus 139
+    and 149 (two weak out of four). 147 is not explained by an early event.
+- **Dev numbers (plain F, X, (1.0, 0.5); COVER-clip → COVER-tr2-clip):**
+  - Bad seeds: 148 3.156 → 2.844 (laptop bf16); 144 3.045 → 2.846 (laptop); 149 3.236 → 2.851 (d1).
+  - Seed 148 in fp16 on d1: 2.878 (Kaggle fp16 COVER-clip: 5.94).
+  - Normal seed 130: 2.863 → 2.840 (d1).
+  - The cap bound only in the predicted rounds (148: rounds 2–6; 144: round 1). In the T=5 smoke test on seed 100 it
+    never bound.
+  - Check: COVER-clip, FedNova-clip and EBDFC-k0.4-dq-tz-cap2-shat-clip are bitwise equal to the pre-edit dc_arms.
+    COVER-tr1000-clip equals COVER-clip bitwise.
+  - More d1 dev pairs were still running at prereg time (X 140/143/131/139, H 148, fp16 COVER-clip 148, FedNova-clip
+    130/140). Rows: `lm8dev_wd0.jsonl` and `lm8dev16_wd0.jsonl` on d1.
+- **Verdict (dev):** the blow-ups are a breakdown of the median clip in few-reporter rounds, and a smaller server step
+  does not address it (the jump is in the FedNova delta). A 2× trust region on the server update fixes every bad seed
+  tested and costs nothing on the one normal seed.
+- **Consequence:**
+  - `prereg_lm8.md` committed (26023bd) before any run: COVER-tr2-clip vs COVER-clip vs FedNova-clip, fresh seeds 150–169.
+  - Launched 14:41 IST: Kaggle `jeminm/iitb-lm8` (X then H, T4 fp16, dataset version with dc_arms f4c54ddb) and d1 tmux
+    `lm8s1` (S1, secondary, starts after d1's dev queue).
+  - Analysis: `code/lm/analyze_lm8.py`. Spec: `03_design/algorithm_spec.md` §3a, for the Flower strategy.
+  - Lean: `lean/Audit/TrustRegion.lean`, 4 theorems, standard axioms only, full `lake build Audit` OK.
+
 
 ## Session 2026-11-27 — direction #3 (privacy): SA-P divergence fixed (code bug), psim fixes, laptop rerun (M0 dev)
 

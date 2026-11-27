@@ -10,6 +10,9 @@ the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
   copy `lm7_wk*.jsonl` into `code/results/lm/` (rename if both kernels produce the same file name, e.g. lm7_wk00 → lm7_wkb00).
 - Laptop tmux `lm7L` (Q, L; `code/results/lm/lm7_laptop.log`, rows `lm7_wL0.jsonl`).
 - Then `.venv-lm/bin/python code/lm/analyze_lm7.py` → `lm7_analysis.txt`.
+- **LM8 (running, prereg `code/results/lm/prereg_lm8.md`, 26023bd):** Kaggle `jeminm/iitb-lm8` (X then H, ~7 h from 14:41) →
+  `kaggle kernels output jeminm/iitb-lm8 -p <empty dir>`, copy `lm8_wk*.jsonl` to `code/results/lm/`; d1 tmux `lm8s1` (S1) →
+  `ssh d1 'cd ~/iitb && tar czf - code/results/lm/lm8_wd0.jsonl' | tar xzf -`; then `.venv-lm/bin/python code/lm/analyze_lm8.py`.
 
 ## 000. SESSION 2026-11-27 night (overnight agent), read first
 - **Task 1 (GPT-2 DQ defence):** `dc_arms.py` suffixes `-cap<c>` (water-filled DQ cap) and `-shat` (server-side s²-hat =
@@ -164,7 +167,7 @@ Everything is presented as improvements to **COVER** (the Round-1 method).
   - 7500: reserved for the swarm/robust rerun with the final memory rule
 - **Small net (2026-11-27):** 300–329 used (async), 330–359 used (strategic). Next free: 360+.
 - **GPT-2:** 60–79 used (LM1/LM2), 100–102 tuning, **80–99 USED (LM3, LM4, LM5)**, 110–121 used (LM6), 130–149 used (LM7,
-  LM7 Q/L extension 140–149), 150–169 reserved for LM8 (stability). Next free: 170+.
+  LM7 Q/L extension 140–149), **150–169 USED (LM8, launched 2026-11-27 14:41)**. Next free: 170+.
 
 ## 4. Next steps, in priority order
 1. **Build the model-agnostic PyTorch LLM engine** (phase 2; decided: worth it).
