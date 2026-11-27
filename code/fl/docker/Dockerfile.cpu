@@ -6,6 +6,8 @@ ENV PYTHONUNBUFFERED=1 \
     TOKENIZERS_PARALLELISM=false \
     COVER_FL_THREADS=2 \
     PIP_NO_CACHE_DIR=1 \
+    PIP_DEFAULT_TIMEOUT=120 \
+    PIP_RETRIES=10 \
     HF_HOME=/opt/hf_cache
 
 RUN useradd --create-home --shell /bin/bash appuser \
