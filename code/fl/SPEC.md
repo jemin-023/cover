@@ -235,6 +235,47 @@ The exact rules are in `validate_event`. Every stream must pass `validate_stream
 
 Tarun builds against this schema. A new field needs a schema change in `events.py`, made by Jemin.
 
+### 6.1 Influence ledger and cost fields (M6, optional, schema stays `cover-fl/v1`)
+
+Purpose: the demo shows that no client "quietly dominates" the shared model, and what each client costs. All fields
+below are **optional**: a stream without them is valid (old streams, and a core that has not implemented M6). If a
+field is present it is validated by `validate_event`.
+
+Round level (optional): `down_bytes` (int >= 0): bytes of the broadcast model state (theta, all 12 layers x 3 LoRA-B
+matrices) sent to **one** client, as transmitted (float32, 4 bytes per element). The same for every client.
+
+Per entry of `round.clients` (all optional; for a non-reporting client each key, if present, is `null`):
+
+| key | type | meaning |
+|---|---|---|
+| `up_bytes` | int >= 0 | bytes of the report the client sent: (number of LoRA-B elements in layers `lowest`..11) x (bytes per element as transmitted, 4 for float32). Counts the report the arm aggregates once (`rep` for FedNova/COVER, `raw` for FedAvg-n); the other array is a simulation diagnostic, not counted |
+| `train_s` | float >= 0, finite | wall seconds of the client's local training (`client_fit`), measured on the client |
+| `influence` | object or `null` | `{"weight": w_k, "clip": c_k, "share": s_k}`; `null` for non-reporting clients |
+
+Definitions. Let `R_l` be the reporters of block (layer) `l`, `B_k` the blocks client `k` reported, and `rep_{k,l}` its
+report of block `l` (the 3 LoRA-B tensors concatenated; for FedAvg-n the raw delta, since that arm aggregates raw
+deltas).
+
+- **Block weight** `w_{k,l}`: the weight `server_round` actually uses for `k` in block `l`: `pi_k / pi(R_l)` for
+  FedNova-clip and COVER-clip (`pi(R) = sum_{j in R} pi_j`), `n_k / n(R_l)` for FedAvg-n (`n` = `FL.N_FRAC`, so the
+  world's `n_train`). Clients that did not report block `l` are not in `R_l`.
+- **Block clip factor** `c_{k,l}` in (0, 1]: the factor by which the arm's clipping (`FL.clip_reports`, kappa x median
+  block norm) multiplied `rep_{k,l}`; exactly 1.0 for arms without clipping (FedAvg-n) and for reports that were not capped.
+- **Contribution** `C_k` = the concatenation over `l in B_k` of `w_{k,l} * c_{k,l} * rep_{k,l}`, i.e. what `k` adds to
+  the aggregated delta before the server step (heavy ball, trust region, `eta_s`). The common factor `-lr * tau_eff` of
+  the non-naive arms is irrelevant to shares and may be omitted. `Delta = sum_k C_k` (over all reporters, all blocks).
+- Reported values:
+  - `weight` = mean over `l in B_k` of `w_{k,l}`;
+  - `clip` = min over `l in B_k` of `c_{k,l}` (the strongest cut it suffered; 1.0 when no block was clipped);
+  - `share` `s_k = <C_k, Delta> / ||Delta||^2`. The shares of the reporting clients sum to 1 exactly (up to float
+    error) whenever `||Delta|| > 0`. If `Delta = 0` (nobody reported, or exact cancellation) every `share` is `null`
+    (`weight` and `clip` are still given for the reporters). A share can be negative: a client pushing against the
+    aggregate.
+
+Validation: `influence` is present on all 5 client entries of a round or on none; finite numbers; `weight` in [0, 1];
+`clip` in (0, 1]; shares all `null` or all numbers with `|sum - 1| <= 1e-4` over the reporters; `up_bytes` an int >= 0;
+`train_s` finite >= 0; `down_bytes` an int >= 0. Tests: `tests/test_m6_audit.py`.
+
 ---
 
 ## 7. Flower layer (M2) — `cover_fl/flower_apps.py`
@@ -304,6 +345,7 @@ Server main:
 | **M2 Flower** (Jemin, done) | `flower_apps.py`, `run.py` | `test_m2_flower.py` green once M1 is in |
 | **M3 robustness + demo** | failure injection (`cfg.fail`) in `core.py` (the Flower side is done), `compare.py` | all three test files green; plus a `full`-profile GPU run of `compare` (X, FedAvg-n vs COVER-clip, 1 seed, T=40) attached to the PR (summary.json + png) |
 | **M4 final method** | the arm chosen by the LM7 campaign (COVER+DC / +DQ / PP2) through the same path | opens after LM7; tests will be added by Jemin |
+| **M6 influence ledger** (Surabhi) | `core.py` `aggregate_round` / `client_fit` / `plan_round` emit the section 6.1 fields (`influence`, `up_bytes`, `train_s`, `down_bytes`); no change to the numbers | `pytest tests/test_m6_audit.py` all pass (not skip), and M1 still green |
 
 ---
 

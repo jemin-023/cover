@@ -51,6 +51,76 @@ def _finite_list(v, n, where):
             raise ValueError(f"{where}: non-finite or non-numeric entry {x!r}")
 
 
+def _is_int(v, lo):
+    return isinstance(v, int) and not isinstance(v, bool) and v >= lo
+
+
+def _is_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+_EPS = 1e-9          # float slack on the closed ends of the weight / clip ranges
+_SHARE_SUM_TOL = 1e-4
+
+
+def _influence(inf, reported, where):
+    """Optional round.clients[i].influence (SPEC section 6.1)."""
+    if not reported:
+        if inf is not None:
+            raise ValueError(f"{where}.influence must be null for a non-reporting client")
+        return None
+    if not isinstance(inf, dict):
+        raise ValueError(f"{where}.influence must be an object for a reporting client")
+    for key in ("weight", "clip", "share"):
+        if key not in inf:
+            raise ValueError(f"{where}.influence: missing key {key!r} (share may be null, not absent)")
+    w, c, s = inf["weight"], inf["clip"], inf["share"]
+    if not _is_num(w) or not -_EPS <= w <= 1 + _EPS:
+        raise ValueError(f"{where}.influence.weight must be a finite number in [0, 1], got {w!r}")
+    if not _is_num(c) or not 0 < c <= 1 + _EPS:
+        raise ValueError(f"{where}.influence.clip must be a finite number in (0, 1], got {c!r}")
+    if s is not None and not _is_num(s):
+        raise ValueError(f"{where}.influence.share must be a finite number or null, got {s!r}")
+    return s
+
+
+def _optional_client_fields(c, reported, where):
+    if "up_bytes" in c:
+        v = c["up_bytes"]
+        if reported:
+            if not _is_int(v, 0):
+                raise ValueError(f"{where}.up_bytes must be an int >= 0 for a reporting client")
+        elif v is not None:
+            raise ValueError(f"{where}.up_bytes must be null for a non-reporting client")
+    if "train_s" in c:
+        v = c["train_s"]
+        if reported:
+            if not _is_num(v) or v < 0:
+                raise ValueError(f"{where}.train_s must be a finite number >= 0 for a reporting client")
+        elif v is not None:
+            raise ValueError(f"{where}.train_s must be null for a non-reporting client")
+    if "influence" in c:
+        _influence(c["influence"], reported, where)
+
+
+def _influence_all_or_none(ev):
+    """If any client entry has `influence`, all K must (null for non-reporters); the shares of the reporters are all
+    null (Delta = 0) or all numbers summing to 1."""
+    cs = ev["clients"]
+    have = ["influence" in c for c in cs]
+    if not any(have):
+        return
+    if not all(have):
+        raise ValueError(f"round[{ev['round']}]: `influence` must be present on all {K} client entries or on none")
+    shares = [c["influence"]["share"] for c in cs if c["influence"] is not None]
+    nn = [s for s in shares if s is not None]
+    if nn:
+        if len(nn) != len(shares):
+            raise ValueError(f"round[{ev['round']}]: influence shares must be all null or all numbers")
+        if abs(sum(nn) - 1.0) > _SHARE_SUM_TOL:
+            raise ValueError(f"round[{ev['round']}]: influence shares sum to {sum(nn)!r}, expected 1 (+-{_SHARE_SUM_TOL})")
+
+
 def _eval(e, where):
     _need(e, _EVAL_KEYS, where)
     _finite_list(e["ce"], K, where + ".ce")
@@ -111,11 +181,15 @@ def validate_event(ev):
                     raise ValueError(f"{w}: report_norm must be a finite number >= 0 for a reporting client")
             elif c["report_norm"] is not None:
                 raise ValueError(f"{w}: report_norm must be null for a non-reporting client")
+            _optional_client_fields(c, reported, w)
+        _influence_all_or_none(ev)
         rpb = ev["reporters_per_block"]
         if len(rpb) != L or not all(isinstance(x, int) and 0 <= x <= K for x in rpb):
             raise ValueError(f"round.reporters_per_block must be {L} ints in 0..{K}")
         if not math.isfinite(ev["theta_norm"]):
             raise ValueError("round.theta_norm is not finite")
+        if "down_bytes" in ev and not _is_int(ev["down_bytes"], 0):
+            raise ValueError("round.down_bytes must be an int >= 0")
         if "eval" not in ev:
             raise ValueError("round.eval is required (null on rounds without evaluation)")
         if ev["eval"] is not None:

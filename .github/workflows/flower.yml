@@ -67,6 +67,9 @@ jobs:
       - name: M1 core tests
         working-directory: code/fl
         run: python -m pytest tests/test_m1_core.py -q -x --durations=10
+      - name: M6 influence ledger tests (behaviour tests skip until core emits the fields)
+        working-directory: code/fl
+        run: python -m pytest tests/test_m6_audit.py -q -x --durations=10
       - name: M2 Flower runtime tests
         working-directory: code/fl
         run: python -m pytest tests/test_m2_flower.py -q -x --durations=10
