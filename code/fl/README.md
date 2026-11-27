@@ -20,7 +20,7 @@ No WSL2 is required for Python 3.12 CPU runs. Ensure Python 3.12 is installed (c
 
 ### 1. Create virtual environment & install dependencies
 
-From the repository root (`iitb_perceptron`):
+From the repository root:
 
 ```powershell
 py -3.12 -m venv .venv-fl
@@ -113,6 +113,125 @@ For the full GPT-2 LoRA campaign setup (40/20/10/4/2 local steps, batch 8 × 128
 python -m cover_fl.compare --engine flower --world X --arms FedAvg-n COVER-clip --seeds 100 --T 40 --eval-every 5 --profile full --device cuda --out out/demo_X
 ```
 
-## Containers (Docker / Compose)
+## Docker (CPU + CUDA)
 
-Containerized deployment with Docker and Docker Compose will be covered in follow-up milestones M5a and M5b.
+Container definitions live in [`docker/`](docker/) (`Dockerfile.cpu`, `Dockerfile.cuda`) with a repository-root [`.dockerignore`](../../.dockerignore). **All `docker build` commands MUST use the repository root as the build context** so the image receives both `code/fl/` and the frozen reference files `code/lm/{fedlora.py,dc_arms.py,fedlora_dc.py}` and `code/lm/data/*.npy` resolved by `cover_fl/profiles.py` via `../../lm`.
+
+Both images:
+- Run as a non-root user (`appuser`) with `WORKDIR /workspace/code/fl`.
+- Set `ENV PYTHONUNBUFFERED=1`, `TOKENIZERS_PARALLELISM=false`, `COVER_FL_THREADS=2`, and `HF_HOME=/opt/hf_cache`.
+- Pin the exact versions from [`requirements.txt`](requirements.txt) on Python 3.12.
+
+### A. CPU Image (`Dockerfile.cpu`, `python:3.12-slim`)
+
+Installs `torch==2.14.1` from the PyTorch CPU index first, then `requirements.txt`.
+
+```bash
+# Build (from repo root)
+docker build -f code/fl/docker/Dockerfile.cpu -t cover-fl:cpu .
+
+# Run tiny-profile simulation
+docker run --rm cover-fl:cpu python -m cover_fl.run \
+  --engine inprocess --world X --arm COVER-clip --seed 100 --T 4 --eval-every 2 \
+  --profile tiny --device cpu --out /tmp/run.jsonl
+
+# Run the complete tiny-profile test suite (M1 + M2 + M3)
+docker run --rm cover-fl:cpu python -m pytest tests -q
+```
+
+### B. CUDA Image (`Dockerfile.cuda`, `ubuntu:24.04` + CUDA torch wheel)
+
+Uses plain `ubuntu:24.04` (native Python 3.12) and installs `torch==2.14.1` from `https://download.pytorch.org/whl/cu126`. The wheel bundles its own CUDA 12.6 runtime, cuBLAS and cuDNN, so no `nvidia/cuda` base is needed; the NVIDIA Container Toolkit mounts only the host driver. Any CUDA 12.x driver (`>= 525`, e.g. 551.x on an RTX 4050 laptop) works through CUDA minor-version compatibility.
+
+```bash
+# Build (from repo root)
+docker build -f code/fl/docker/Dockerfile.cuda -t cover-fl:cuda .
+
+# Verify GPU availability inside the container (must print True)
+docker run --rm --gpus all cover-fl:cuda python -c "import torch; print(torch.cuda.is_available())"
+
+# Run the full test suite on a GPU host
+docker run --rm --gpus all cover-fl:cuda python -m pytest tests -q
+
+# Run the full-profile GPU comparison demo (mounts local ./out to persist artifacts)
+docker run --rm --gpus all -v "$(pwd)/out:/tmp/out" cover-fl:cuda python -m cover_fl.compare \
+  --engine flower --world X --arms FedAvg-n COVER-clip --seeds 100 --T 40 --eval-every 5 \
+  --profile full --device cuda --out /tmp/out/demo_X
+```
+
+### C. Windows PowerShell (Docker Desktop + WSL2)
+
+Prerequisites on Windows:
+- **Docker Desktop** with the **WSL2 backend** enabled (`wsl --install` on Windows 10/11).
+- For `--gpus all` with `cover-fl:cuda`, install a Windows NVIDIA driver that supports CUDA on WSL2 (no separate Linux driver inside WSL2).
+
+Run from the repository root in PowerShell:
+
+```powershell
+# Build CPU and CUDA images
+docker build -f code/fl/docker/Dockerfile.cpu -t cover-fl:cpu .
+docker build -f code/fl/docker/Dockerfile.cuda -t cover-fl:cuda .
+
+# CPU test suite
+docker run --rm cover-fl:cpu python -m pytest tests -q
+
+# CPU tiny-profile run saving output to .\out
+New-Item -ItemType Directory -Force out | Out-Null
+docker run --rm -v "${PWD}\out:/tmp/out" cover-fl:cpu python -m cover_fl.run `
+  --engine inprocess --world X --arm COVER-clip --seed 100 --T 4 --eval-every 2 `
+  --profile tiny --device cpu --out /tmp/out/run.jsonl
+
+# CUDA availability check and test suite
+docker run --rm --gpus all cover-fl:cuda python -c "import torch; print(torch.cuda.is_available())"
+docker run --rm --gpus all cover-fl:cuda python -m pytest tests -q
+```
+
+### D. Linux & NVIDIA Container Toolkit
+
+On Linux, CPU containers require Docker Engine (`docker build` / `docker run` commands in §A). To pass host GPUs into `cover-fl:cuda` with `--gpus all`:
+1. Install the host NVIDIA driver (CUDA 12.x-compatible) and **NVIDIA Container Toolkit** (`nvidia-container-toolkit`).
+2. Configure the Docker runtime and restart Docker:
+   ```bash
+   sudo nvidia-ctk runtime configure --runtime=docker
+   sudo systemctl restart docker
+   ```
+3. Verify with `docker run --rm --gpus all cover-fl:cuda python -c "import torch; print(torch.cuda.is_available())"`.
+
+### E. Docker Memory Allocation
+
+Per [`SPEC.md`](SPEC.md) §3, M2 and M3 Flower/Ray tests concurrently hold ~3 GPT-2 copies (controller, Flower server, and 1 Ray client actor at `max_parallel=1`), requiring **~5 GB RAM** inside the container.
+
+On **Docker Desktop for Windows**:
+- **WSL2 backend (default):** WSL2 defaults to 50% of host RAM (which may be < 5–6 GB on 8–12 GB laptops). Create or edit `%USERPROFILE%\.wslconfig`:
+  ```ini
+  [wsl2]
+  memory=8GB
+  ```
+  Then apply it in PowerShell with `wsl --shutdown` and restart Docker Desktop.
+- **Hyper-V backend:** Open **Docker Desktop → Settings → Resources → Memory** and allocate at least **6–8 GB**.
+
+### F. GPT-2 Weights Caching & Image Size
+
+- **Default (build-time caching):** Both Dockerfiles pre-fetch GPT-2 (`~550 MB`) into `HF_HOME=/opt/hf_cache` during `docker build` so containers are self-contained and run tests offline without downloading weights again.
+  - Measured image sizes (`docker images`): **`3.45 GB`** for `cover-fl:cpu`; **`12.9 GB`** for `cover-fl:cuda` (16.6 GB on the earlier `nvidia/cuda` base) (includes Python, PyTorch, dependencies, `code/lm/data/*.npy` ~3.3 MB, and cached GPT-2 ~550 MB).
+- **Alternative (`HF_HOME` persistent volume):** To override the cache directory with a reusable named Docker volume `cover-fl-hf-cache`:
+  ```bash
+  docker volume create cover-fl-hf-cache
+  docker run --rm -e HF_HOME=/opt/hf_cache -v cover-fl-hf-cache:/opt/hf_cache cover-fl:cpu \
+    python -m pytest tests -q
+  ```
+
+### Ray shared memory (`--engine flower`)
+
+Ray's object store wants `/dev/shm` larger than Docker's 64 MB default. For `--engine flower` add `--shm-size=2g` to
+`docker run` (and `shm_size: 2gb` per service in Compose), otherwise Ray falls back to `/tmp/ray` and warns.
+
+Verified 2026-11-27 on Arch Linux, Docker 29.9.3, RTX 4050 Laptop (driver 615): CPU image all 33 tests in the container
+(`--network none`; the Flower tests were OOM-killed at `--memory=5g` and pass at `--memory=6500m`, so give the container
+≥ 6.5 GB for the full suite),
+CUDA image `torch.cuda.is_available() == True`, and the tiny profile on `--device cuda` gives identical results with
+`--engine inprocess` and `--engine flower`. Image sizes: `cover-fl:cpu` 3.49 GB, `cover-fl:cuda` 12.9 GB.
+
+### G. Compose Demo
+
+Multi-container Docker Compose orchestration builds on these images in milestone M5b.
