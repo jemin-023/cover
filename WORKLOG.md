@@ -2,6 +2,21 @@
 
 
 
+## Session 2026-11-27 — LM7 (preregistered, PP2 for COVER on GPT-2) RESULT: P1-H, P1-S1 PASS; P1-X, P2-X, N-H, N-S1 FAIL
+
+- **Tried:** prereg_lm7.md (718fb1a), seeds 130–149 (X/H/S1, Kaggle T4 fp16, COVER-clip on GPU0, FedNova-clip on GPU1) and
+  130–139 (Q/L, laptop bf16). `code/results/lm/lm7_analysis.txt`, rows `lm7_wka*/lm7_wkb*/lm7_wL0.jsonl`.
+- **Numbers:** d1 = COVER+PP2 − COVER: X +.048 (11/20, FAIL), H −.0017 (16/20, Holm p .024, PASS), S1 −.0036 (17/20, PASS);
+  Q −.0098 (10/10, PASS), L +.0077 (FAIL). d2 = COVER+PP2 − FedNova: X +.100 (P2 FAIL), H +.218 (N FAIL), S1 +.021 (N FAIL).
+- **What drives the X/H failures: COVER-clip diverged or degraded on some Kaggle seeds.** Seed 148 blew up in both X (5.94) and
+  H (6.90); X seeds 139/143/144/147/149 ended at 2.95–3.15 vs ~2.83 for the rest (PP2 worse still on those: it averages the
+  degrading iterates). FedNova-clip (other GPU, step 0.3 in X) never did. Medians: X COVER-clip 2.845 vs FedNova 2.983, so
+  the typical-seed X gain is intact; LM3 (d1, bf16) had no such blow-up in 20 seeds.
+- **Verdict:** preregistered result as written — PP2 helps COVER in H, S1 (and Q), not in X; COVER+PP2 fails P2-X and the
+  no-regret rules. New risk: COVER-clip at (1.0, 0.5) can diverge on GPT-2 (fp16 T4 at least).
+- **Consequence:** diagnostic (exploratory, not a re-analysis): rerun COVER-clip X seeds 139/143/144/147/148/149 and H 148 on the
+  laptop in bf16, and X 148 in fp16, to tell a precision artifact from a real instability.
+
 ## Session 2026-11-27 — fix in analyze_dq2.py (GPT-2 attack check)
 - **Bug:** the honest baseline was keyed by (arm, seed) without the world, so the defended arm's attack deltas in world Q were
   taken against an X/L run (spurious −0.17 to −0.39). Keyed by (world, arm, seed) now. Corrected (Q, defended

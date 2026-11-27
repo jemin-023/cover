@@ -1,0 +1,22 @@
+LM7 analysis (prereg_lm7.md); 320 rows. d1 = COVER-clip+PP2 - COVER-clip; d2 = COVER-clip+PP2 - FedNova-clip
+
+Primary family (Holm over X, H, S1):
+  P1-X: n=20 mean +0.0476 wins 11/20 p 8.26e-01 95%CI [-0.0062, +0.1013]  Holm p 8.26e-01  -> FAIL
+  P1-H: n=20 mean -0.0017 wins 16/20 p 1.20e-02 95%CI [-0.0109, +0.0074]  Holm p 2.40e-02  -> PASS
+  P1-S1: n=20 mean -0.0036 wins 17/20 p 1.83e-03 95%CI [-0.0120, +0.0048]  Holm p 5.48e-03  -> PASS
+  P2-X : n=20 mean +0.1001 wins 14/20 p 6.15e-02 95%CI [-0.2506, +0.4507]  -> FAIL (needs mean <= -0.10, p < .05)
+  N-H : n=20 mean +0.2180 wins 1/20 p 1.00e+00 95%CI [-0.2225, +0.6584]  -> FAIL (needs mean <= +0.015)
+  N-S1: n=20 mean +0.0211 wins 0/20 p 1.00e+00 95%CI [-0.0012, +0.0433]  -> FAIL (needs mean <= +0.015)
+
+Secondary (n = 10):
+  S-Q: d1 n=10 mean -0.0098 wins 10/10 p 9.77e-04 95%CI [-0.0150, -0.0046]  -> PASS
+       d2 n=10 mean +0.0006 wins 8/10 p 5.27e-02 95%CI [-0.0100, +0.0112]  (reported)
+  S-L: d1 n=10 mean +0.0077 wins 6/10 p 3.48e-01 95%CI [-0.0298, +0.0452]  -> FAIL
+       d2 n=10 mean -0.1162 wins 8/10 p 9.77e-03 95%CI [-0.2187, -0.0137]  (reported)
+
+Also reported: COVER-clip (plain) - FedNova-clip, per world:
+  X : n=20 mean +0.0525 wins 15/20 p 5.34e-03 95%CI [-0.2718, +0.3768]
+  H : n=20 mean +0.2197 wins 0/20 p 1.00e+00 95%CI [-0.2123, +0.6517]
+  S1: n=20 mean +0.0246 wins 0/20 p 1.00e+00 95%CI [+0.0102, +0.0391]
+  Q : n=10 mean +0.0104 wins 1/10 p 9.99e-01 95%CI [-0.0044, +0.0253]
+  L : n=10 mean -0.1239 wins 8/10 p 4.88e-03 95%CI [-0.1929, -0.0549]
