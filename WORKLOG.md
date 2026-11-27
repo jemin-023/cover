@@ -1,6 +1,27 @@
 # WORKLOG — what worked, what didn't
 
 
+## 2026-11-27 night — LM8 confirmatory result (X, H from Kaggle T4 fp16; S1 on d1 still running)
+
+- **Tried:** prereg `code/results/lm/prereg_lm8.md` as written, seeds 150–169, `analyze_lm8.py` -> `code/results/lm/lm8_analysis.txt`.
+  X and H complete (Kaggle `jeminm/iitb-lm8`, rows `lm8_wk00/10.jsonl`). d1 rebooted ~18:00 and killed S1 after 8 runs;
+  restarted 20:46 (resumable), ETA ~04:40 28 Nov.
+- **Numbers:**
+  - X: COVER-tr2-clip D1 1 [168] D2 0; COVER-clip D1 3 [150,159,168] D2 3; FedNova-clip 0/0.
+    P2-X PASS (tr2 − FedNova −0.165, 20/20, p 9.5e-7). P3-X PASS (−0.006 on the 17 clean seeds).
+  - H: COVER-tr2-clip D1 1 [159] D2 1 [159] (F 2.961 vs COVER-clip 6.509, FedNova 2.744). P3-H PASS (−0.004).
+  - The TR binds 1.3 (X) / 0.7 (H) of 40 rounds per run. tr2 rescued X 150 (3.058 -> 2.829) and X 159 (6.514 -> 2.835).
+- **Verdict: P1-X and P1-H FAIL -> NOT ADOPTED as preregistered** (no re-analysis with other margins).
+- **Why it failed (exploratory, from the `sg` trace):**
+  - H 159: the blow-up starts at round 0, where the TR has no reference (f_0 = 1). The oversized round-0 step (‖u‖ 2.25 vs
+    ~0.5 normally) is accepted and seeds the history; capped norms (= the cap) re-enter the 5-entry history, so the
+    reference ratchets 2.2 -> 4.5 -> 6.7 -> 9.0 and the cap barely binds during the warm-up.
+  - X 168: one transient (round 4 capped at 0.31); the round-10 mark sits just above the untrained loss; final F 2.810 is
+    the best of the three arms on that seed.
+- **Consequence:** the remaining failure mode is the TR's warm-up (no or poisoned reference). Candidate fix for a new
+  prereg (dev first on used seeds, Lean before [proved]): a reference that cannot ratchet (store min(‖u_t‖, ρ_t) or the
+  pre-cap norm median) plus a round-0 reference (e.g. the planned `-wu5` warm-up, or a cap from the round-0 report norms).
+
 ## Session 2026-11-27 — LM8: why COVER-clip blows up on GPT-2, and a server trust region (dev on used LM7 seeds, then preregistered)
 
 - **Tried:**
