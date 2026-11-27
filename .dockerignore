@@ -1,0 +1,29 @@
+# Build context is the repository root:
+#   docker build -f code/fl/docker/Dockerfile.cpu -t cover-fl:cpu .
+#   docker build -f code/fl/docker/Dockerfile.cuda -t cover-fl:cuda .
+#
+# Exclude everything by default, then allowlist only code/fl/ and the frozen
+# reference modules/data from code/lm/ needed by cover_fl/profiles.py.
+*
+
+!code/
+code/*
+!code/fl/
+!code/lm/
+code/lm/*
+!code/lm/fedlora.py
+!code/lm/dc_arms.py
+!code/lm/fedlora_dc.py
+!code/lm/data/
+code/lm/data/*
+!code/lm/data/*.npy
+
+# Exclude caches, generated outputs, virtualenvs, and local untracked helpers inside code/fl/
+code/fl/out/
+code/fl/kaggle/
+code/fl/cover_fl/M1_INVESTIGATION.md
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.venv*/
+**/*.jsonl
