@@ -1,7 +1,7 @@
 # Lean 4 formalisation — status and faithfulness record
 
 Toolchain: Lean 4.36.0, Mathlib `v4.36.0` (commit fc4f59e5…), project `lean/` (`lake build Audit`).
-`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 + 30 (DriftMemory) + 8 (MultiModel) + 27 (DataQuantity) main theorems (helpers are used transitively): **every one uses only `propext`,
+`lean/Audit/Axioms.lean` prints `#print axioms` for all 51 + 30 (DriftMemory) + 8 (MultiModel) + 27 (DataQuantity) + 21 (Async) + 23 (Strategic) + 26 (Privacy) main theorems (helpers are used transitively): **every one uses only `propext`,
 `Classical.choice`, `Quot.sound`**. No `sorry`, `admit`, `axiom`, `native_decide` anywhere (`grep` in `lean/Audit/`).
 Memory-guarded builds only (`lean/chk.sh` wraps `tools/memguard.sh`). Final unfiltered `lake build Audit`: exit 0, 3526 jobs.
 

@@ -30,19 +30,22 @@ required. The 1-page midway report is due 1 Dec.
 - Surabhi: Flower implementation (`COVERStrategy`).
 - Tarun: dashboard UI, backend wiring, deck and figures.
 
-**Settled (safe to build on):**
-- **COVER on GPT-2 is confirmed** by preregistered fresh-seed runs (`code/results/lm/lm345_analysis.txt`,
-  `lm6_analysis.txt`):
-  - World X (heterogeneous devices): −0.145 nats vs FedNova-clip (19/20 seeds) at T=40, and −0.216 at T=120.
-  - Weak clients gain −0.387 (20/20).
-  - When devices are alike (H, S1) COVER costs ~+0.025 at T=40. At T=120 the cost in H is +0.0005.
-- **Batched GPT-2 engine** `code/lm/fedlora_fast.py` passed its statistical equivalence check against `fedlora.py`.
-- **Theory, Lean-verified:** coverage floor (`02_math/07`) and tilt theorem T1 (`02_math/08`), plus the audit files
-  under `lean/Audit/`.
+**Settled (safe to build on), updated 2026-11-27:**
+- **COVER beats FedNova on GPT-2 when devices differ, on typical seeds** (preregistered: `lm345_analysis.txt`, `lm6_analysis.txt`):
+  - World X: −0.145 nats vs FedNova-clip (19/20 seeds, LM3) at T=40, −0.216 at T=120 (LM6). Weak clients −0.387 (20/20).
+  - When devices are alike (H, S1) COVER costs ~+0.025 at T=40 (+0.0005 in H at T=120).
+  - **Caveat (LM7, 2026-11-27):** COVER-clip at server step (1.0, 0.5) is unstable early on some seeds (6/20 in X on seeds
+    130–149; seed 148 also in H). Reproduced in bf16 and in the frozen `fedlora.run`, so it is real, not a harness bug; fp16
+    makes it worse. A server-side safeguard is being developed (WORKLOG 2026-11-27). Median X gain vs FedNova on LM7: −0.14.
+- **PP2 deployment helps COVER** when devices are alike or data quantity is skewed (LM7: H −0.0017 16/20, S1 −0.0036 17/20,
+  Q −0.0098 10/10), not in X. `code/results/lm/lm7_analysis.txt`.
+- **Theory, Lean-verified:** coverage floor (`02_math/07`), tilt theorem T1 (`02_math/08`), and directions #1–#3 (Async 21,
+  Strategic 23, Privacy 26 theorems), all under `lean/Audit/`, standard axioms only.
+- **Negative results:** COVER+DC does not transfer to GPT-2 (dev pilot, all 5 worlds); async gives no small-net gain
+  (preregistered FAIL); the batched engine was removed (no T4 speed-up, failed fp16 equivalence).
 
 **In progress (not settled):**
-- **COVER+DC / COVER+DC+DQ / PP2 on GPT-2** (`code/lm/dc_arms.py`, `fedlora_dc.py`).
-  - A dev pilot is running on Kaggle (2 kernels, reference path; the batched engine was removed 2026-11-27).
+- **COVER stability safeguard on GPT-2** (dev, then preregistered LM8 on seeds 150–169).
   - At full strength DC is *worse* than COVER-clip in the smoke run, so the pilot scans weaker settings.
   - The LM7 preregistration is a draft.
 - **Research directions** (status 2026-11-27 morning; small-net tests preregistered and run overnight):

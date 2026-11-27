@@ -19,7 +19,7 @@ Flower runtime M2 (`code/fl/cover_fl/flower_apps.py`, `run.py`) and all tests/sp
   return z, s2 via `fedlora_dc.local_ref`; PP2 deployment), then open M4 for her.
 - Event schema `code/fl/cover_fl/events.py` is the dashboard contract: tell Tarun.
 
-## 1. Build the batched PyTorch LLM engine — `code/lm/fedlora_fast.py`  [open, added 2026-11-23]
+## 1. ~~Build the batched PyTorch LLM engine~~ — CLOSED 2026-11-27: built, no T4 speed-up, failed fp16 equivalence, removed (WORKLOG). Kept below for history.
 
 **Why.** A plain `fedlora.py` run (one run at a time, BATCH = 8 x 128 tokens) uses only ~2.4 GB, so most of a 16 GB T4 (or
 the laptop's 6 GB) sits idle. Running R independent runs in lockstep on the same GPU uses that memory without changing the

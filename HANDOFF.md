@@ -162,7 +162,9 @@ Everything is presented as improvements to **COVER** (the Round-1 method).
   - 7300: used confirmation
   - 7400: **used** (COVER+DQ)
   - 7500: reserved for the swarm/robust rerun with the final memory rule
-- **GPT-2:** 60–79 used (LM1/LM2), 100–101 tuning, **80–99 USED (LM3, LM4, LM5)**. Next confirmatory set: 110+ (skip 100–101).
+- **Small net (2026-11-27):** 300–329 used (async), 330–359 used (strategic). Next free: 360+.
+- **GPT-2:** 60–79 used (LM1/LM2), 100–102 tuning, **80–99 USED (LM3, LM4, LM5)**, 110–121 used (LM6), 130–149 used (LM7,
+  LM7 Q/L extension 140–149), 150–169 reserved for LM8 (stability). Next free: 170+.
 
 ## 4. Next steps, in priority order
 1. **Build the model-agnostic PyTorch LLM engine** (phase 2; decided: worth it).
