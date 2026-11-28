@@ -19,8 +19,11 @@ Nothing below needs a live session: all outputs are stored on Kaggle / d1 until 
   analysing anything. Md5s were filled in both kernels and in the prereg ("Code md5s at launch") at 22:27.
 - **Then:** `.venv-lm/bin/python code/lm/analyze_lm9.py` (all three LM9 legs) and `code/lm/analyze_lm10.py`; WORKLOG verdicts as
   preregistered; fill the midway report's [LM9] slot (`updates/2026-12-01_midway_report.md`, due 1 Dec, render, 1 page).
-- **Open PRs/agents at session end:** demo profile (branch `flower/demo-profile`) and dropout + rejoin (`flower/dropout-rejoin`)
-  were in progress; check `gh pr list` and review/merge when CI is green. Issue #4 (M4) unblocked, unassigned. Panel verdict and
+- **PRs at session end:** #16 demo profile MERGED (squash, CI green). #15 dropout + rejoin (`flower/dropout-rejoin`, rebased on
+  #16) NOT merged: GitHub Actions refuses to start jobs since ~17:35 UTC 28 Nov ("recent account payments have failed or your
+  spending limit needs to be increased"). Fix billing (or wait for the minutes reset), then `gh run rerun` / re-run the `flower`
+  workflow on #15; merge only when green. Its kill-test check (c) rewrite (4ee0696) and the old m2/m3 simulation tests have not run
+  since the last change. Issue #4 (M4) unblocked, unassigned. Panel verdict and
   two-week plan: this session's notes in WORKLOG 2026-11-28; dashboard plan for Tarun: https://claude.ai/artifact/QQ5zGuEDhB4Fm6DLLZvCK2
 
 ## 000000000. UPDATE 2026-11-28 ~22:00 IST (read first): LM10 harness BUILT, acceptance check QUEUED, no LM10 seed run yet
