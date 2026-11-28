@@ -8,7 +8,7 @@ run survives and client3 rejoins.
 Asserts
   (a) the run reaches run_end ok and validate_stream passes;
   (b) client3 is `failed` only in rounds that overlap the time it was down (and in all planned rounds of that time);
-  (c) no round takes much longer than the round timeout (first miss: ~1 timeout; later rounds: no extra wait);
+  (c) rounds with client3 failed cost at most one extra timeout in total over a typical round (first miss only);
   (d) client3 is `ok` again in a round after the restart;
   (f) no other client is ever `failed` (the 0.5-CPU client4 is slow but alive);
   (e) the numbers equal the reference with the same failure pattern (core.simulate_inprocess with cfg.fail = the
@@ -275,12 +275,17 @@ def main():
             if c["cid"] != VICTIM and c["status"] == "failed":
                 problems.append(f"(f) client{c['cid']} marked failed in round {e['round']} although it was never killed")
     waits = [r for r in t_round if r["c3"] == "failed"]  # (c)
+    normal = sorted(r["dt"] for r in t_round if r["c3"] != "failed")
+    base = normal[len(normal) // 2] if normal else 0.0     # typical round time on this host (noisy on shared CI)
+    excess = sum(max(0.0, r["dt"] - base) for r in waits)
+    say(f"typical round {base:.1f} s; extra time spent in rounds with client3 failed: {excess:.1f} s (limit "
+        f"{a.timeout + 15:.0f} s = one timeout for the first miss + noise)")
+    if excess > a.timeout + 15.0:
+        problems.append(f"(c) rounds with client3 failed took {excess:.1f} s more than a typical round; only the first "
+                        f"miss may cost one timeout ({a.timeout} s)")
     for r in waits:
-        if r["dt"] > a.timeout + 25.0:
-            problems.append(f"(c) round {r['round']} took {r['dt']} s (> timeout {a.timeout} s + 25 s)")
-    n_slow = sum(1 for r in waits if r["dt"] > 0.8 * a.timeout + 10)
-    if n_slow > 1:
-        problems.append(f"(c) {n_slow} rounds with client3 failed waited for the timeout; only the first miss may")
+        if r["dt"] > base + a.timeout + 25.0:
+            problems.append(f"(c) round {r['round']} took {r['dt']} s (typical {base:.1f} s + timeout {a.timeout} s + 25 s)")
     # validate_stream, reference
     try:
         sys.path.insert(0, FL_DIR)
