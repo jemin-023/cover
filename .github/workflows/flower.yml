@@ -77,6 +77,9 @@ jobs:
         if: hashFiles('code/fl/cover_fl/compare.py') != ''
         working-directory: code/fl
         run: python -m pytest tests/test_m3_robust.py -q -x --durations=10
+      - name: M5 dropout and rejoin tests (deployment-mode roster, fake Grid)
+        working-directory: code/fl
+        run: python -m pytest tests/test_m5_dropout.py -q -x --durations=10
 
   docker:
     needs: guard
