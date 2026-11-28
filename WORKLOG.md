@@ -1,5 +1,15 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-11-28 22:30 - Judging-panel review (read-only, 3 agents) + session wrap-up
+- Tried: a read-only panel (chair + research + system reviewers) scored the entry against the PS PDF rubric (sponsor: Optiver).
+- Numbers: weighted ~6.0/10 (Understanding 8, Soundness 5, Innovation 6, Clarity 5, Rigor 6, Team fit 5); ~7.5-8 judged reachable by 15 Dec.
+- Gaps named: stability (LM7 6/20, LM8 3/20 X blow-ups), no preregistered win vs naive FedAvg, dominance never measured on GPT-2,
+  tiny demo profile hides compute heterogeneity, live kill stalls 120 s/round + no rejoin, Lean overclaims in README/SUBMISSION.
+- Consequence: LM9 (stability) launched; claims pass done (db49be4); LM10 (naive FedAvg in QX + influence audit) frozen (2eb0f13)
+  and launched 22:27 (715390f); demo-profile and dropout/rejoin PRs in progress; PR #14 (Compose demo) squash-merged; dashboard
+  plan for Tarun at https://claude.ai/artifact/QQ5zGuEDhB4Fm6DLLZvCK2. Still open from the panel's plan: M4 (#4, unassigned),
+  dashboard v1 (Tarun), baselines FedProx/trimmed mean (optional), per-client data mounts in Compose, midway report render (1 Dec).
+
 ## 2026-11-28 ~22:00 - LM10 harness built (fedlora_inf.py, check_inf.py, analyze_lm10.py, kernels); acceptance check QUEUED on Kaggle, no LM10 seed run yet
 
 - **Tried:** implemented the prereg's implementation spec as NEW files only (frozen fedlora.py / fedlora_dc.py / dc_arms.py untouched, md5 checked).
