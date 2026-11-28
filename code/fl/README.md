@@ -287,7 +287,8 @@ What the server does (`cover_fl/flower_apps.py`, class `_Roster`, SPEC section 1
   nodes, asking each new node id for its `partition-id` (hello), and mapping partition k to its newest online node. A
   restarted client3 is therefore used again from the next round in which it is planned (it needs about 10-20 s to start,
   load GPT-2 and register, so the round right after `start` may still count it as `failed`).
-- Sketch round (round -1) is not covered: a client that dies before its sketch reply makes the run wait (as before).
+- Sketch round (before round 1) is not fault tolerant: a client that does not answer it within `max(300 s, 15 x timeout)`
+  makes the run stop with an error (it no longer waits forever). From round 1 on, no wait is unbounded.
 
 Automated kill test (`code/fl/docker/dropout_check.py`; CI runs it in the `docker` job): brings the stack up, kills client3
 right after round 4 (it is planned in round 5, so the kill hits a planned round), restarts it after round 5, and asserts (a) `run_end` ok, (b) client3 `failed`

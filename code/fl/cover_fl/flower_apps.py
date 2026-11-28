@@ -274,7 +274,11 @@ def make_server_app(cfg, sink):
                                 dst_node_id=node_of[k], message_type=MessageType.TRAIN))
         grads = {}
         if roster is not None:       # same exchange, but remember how long each client took (seeds its first wait)
-            got, _, _, lat = _exchange(grid, msgs, [float("inf")] * len(msgs))
+            sketch_wait = max(300.0, 15 * timeout)          # cold start included; never wait forever
+            got, miss, _, lat = _exchange(grid, msgs, [sketch_wait] * len(msgs))
+            if miss:
+                raise RuntimeError(f"clients {[sketch_ks[i] for i in miss]} did not answer the sketch round within "
+                                   f"{sketch_wait:.0f} s")
             for i, k in enumerate(sketch_ks):
                 roster.sketch_s[k] = lat[i]
             replies = list(got.values())
