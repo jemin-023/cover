@@ -279,8 +279,9 @@ What the server does (`cover_fl/flower_apps.py`, class `_Roster`, SPEC section 1
 - **No repeated waiting.** The first round in which a planned client does not answer costs at most one timeout (less if the
   SuperLink already reports its node offline: the wait stops as soon as the node leaves the online list). The client is then
   marked silent and later rounds mark it `failed` at once, without sending it anything and without waiting.
-- **Slow is not dead.** The wait for a client is `max(timeout, 4 x steps x its last seconds-per-step)`, so a 0.5-CPU client
-  that is slow but alive is not marked failed; a hello probe is sent to a silent client every round, and any reply
+- **Slow is not dead.** The wait for a client is `max(timeout, 4 x steps x its last seconds-per-step)` (late replies count;
+  before the first fit round: `max(timeout, 2 x its sketch-round time)`), so a 0.5-CPU client that is slow but alive is
+  not marked failed (on a slow host raise `COVER_FL_ROUND_TIMEOUT`); a hello probe is sent to a silent client every round, and any reply
   (probe or late answer) makes it live again.
 - **Rejoin.** Flower 1.45 gives a restarted SuperNode a new node id. Every round starts by reading the SuperLink's online
   nodes, asking each new node id for its `partition-id` (hello), and mapping partition k to its newest online node. A

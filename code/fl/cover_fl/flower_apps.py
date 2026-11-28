@@ -40,7 +40,8 @@ _MARGIN = 4.0        # per-client wait = max(round timeout, _MARGIN * steps * la
 
 def _exchange(grid, msgs, waits, online_fn=None):
     """Push `msgs`; pull replies until every message is answered, its wait (seconds from the end of the push) is over, or (online_fn
-    given) its destination node is no longer online. Returns ({index: reply}, [indices without a reply]).
+    given) its destination node is no longer online. Returns ({index: reply}, [indices without a reply], message ids,
+    {index: seconds from the end of the push to the reply}).
     Moves messages only; plays the role of grid.send_and_receive with per-message deadlines and a liveness check."""
     dst = [m.metadata.dst_node_id for m in msgs]
     ids = list(grid.push_messages(msgs))
@@ -48,12 +49,13 @@ def _exchange(grid, msgs, waits, online_fn=None):
     deadlines = [pushed + w for w in waits]
     pending = {mid: i for i, mid in enumerate(ids) if mid}
     missing = [i for i, mid in enumerate(ids) if not mid]
-    replies, next_live = {}, time.time() + _LIVE_S
+    replies, lat, next_live = {}, {}, time.time() + _LIVE_S
     while pending:
         for r in grid.pull_messages(list(pending)):
             i = pending.pop(r.metadata.reply_to_message_id, None)
             if i is not None:
                 replies[i] = r
+                lat[i] = time.time() - pushed
         if not pending:
             break
         now = time.time()
@@ -66,7 +68,7 @@ def _exchange(grid, msgs, waits, online_fn=None):
             missing.append(pending.pop(mid))
         if pending:
             time.sleep(_POLL_S)
-    return replies, sorted(missing)
+    return replies, sorted(missing), ids, lat
 
 
 def _train_msg(content, node, ttl=None):
@@ -94,7 +96,9 @@ class _Roster:
         self.silent = {}      # cid -> node id it was silent on
         self.late = {}        # message id -> cid, outstanding messages to silent clients (late replies and probes)
         self.probing = set()  # cids with an outstanding probe
-        self.sec_per_step = {}
+        self.sec_per_step = {}   # cid -> seconds per local step seen on its last reply (also late replies)
+        self.sketch_s = {}       # cid -> seconds its sketch reply took (cold start included): seed for round 0
+        self.late_info = {}      # message id -> (time pushed, steps) of train messages that timed out
 
     def _online_ids(self):
         return [n.node_id for n in self.grid.get_nodes()]
@@ -105,7 +109,7 @@ class _Roster:
         if unknown:
             hello = [Message(RecordDict({"q": ConfigRecord({"x": 1})}), dst_node_id=n, message_type=MessageType.QUERY,
                              ttl=max(self.timeout or 0, 30.0)) for n in unknown]
-            got, _ = _exchange(self.grid, hello, [min(self.timeout or 30.0, 10.0)] * len(hello))
+            got, _, _, _ = _exchange(self.grid, hello, [min(self.timeout or 30.0, 10.0)] * len(hello))
             for i, r in got.items():
                 if not r.has_error():
                     self.cid_of[unknown[i]] = int(r.content["info"]["cid"])
@@ -136,12 +140,17 @@ class _Roster:
         self.probing.discard(k)
         for mid in [m for m, c in self.late.items() if c == k]:
             del self.late[mid]
+            self.late_info.pop(mid, None)
 
     def _reap_late(self):
         if not self.late:
             return
         for r in self.grid.pull_messages(list(self.late)):
-            k = self.late.pop(r.metadata.reply_to_message_id, None)
+            mid = r.metadata.reply_to_message_id
+            k = self.late.pop(mid, None)
+            info = self.late_info.pop(mid, None)
+            if info is not None and not r.has_error():
+                self.sec_per_step[k] = (time.time() - info[0]) / max(1, info[1])
             alive = not r.has_error() or r.error.code == ErrorCode.CLIENT_APP_RAISED_EXCEPTION
             if k in self.silent and alive:
                 log(INFO, "[roster] client %d answered again", k)
@@ -150,7 +159,9 @@ class _Roster:
     def wait_for(self, k, steps):
         """Seconds to wait for client k's reply: the round timeout, or more for a client known to be slow."""
         est = self.sec_per_step.get(k)
-        return max(self.timeout, _MARGIN * est * steps) if est else self.timeout
+        if est:
+            return max(self.timeout, _MARGIN * est * steps)
+        return max(self.timeout, 2.0 * self.sketch_s.get(k, 0.0))
 
     def run(self, contents, steps):
         """contents: {k: message content (dict)}; steps: {k: steps}. Returns ({k: ok reply}, failed set)."""
@@ -165,9 +176,9 @@ class _Roster:
             t0 = time.time()
             waits = [self.wait_for(k, steps[k]) for k in ks]
             msgs = [_train_msg(contents[k], self.node_of[k], ttl=w + 30.0) for k, w in zip(ks, waits)]
-            got, missing = _exchange(self.grid, msgs, waits, self._online_ids)
+            got, missing, ids, lat = _exchange(self.grid, msgs, waits, self._online_ids)
         else:
-            got, missing = {}, []
+            got, missing, ids, lat = {}, [], [], {}
         res = {}
         for i, r in got.items():
             k = ks[i]
@@ -177,11 +188,14 @@ class _Roster:
                     missing.append(i)     # transport-level error (node unavailable, expired): treat as silent
             else:
                 res[k] = r
-                self.sec_per_step[k] = (time.time() - t0) / max(1, steps[k])
+                self.sec_per_step[k] = lat[i] / max(1, steps[k])
         for i in set(missing):
             k = ks[i]
             failed.add(k)
             self.silent[k] = self.node_of[k]
+            if i < len(ids) and ids[i]:           # its late reply is a sign of life and tells how slow it is
+                self.late[ids[i]] = k
+                self.late_info[ids[i]] = (t0, steps[k])
             log(INFO, "[roster] client %d silent (no reply within its deadline or node offline): failed, not waited for again", k)
         return res, failed
 
@@ -252,13 +266,21 @@ def make_server_app(cfg, sink):
         fed = core.make_fed(cfg)
         srv = core.ServerLogic(cfg, fed, engine="flower")
         flat = ConfigRecord(cfg.to_flat())
-        msgs = []
+        msgs, sketch_ks = [], []
         for k, ins in srv.sketch_instructions().items():
+            sketch_ks.append(k)
             msgs.append(Message(RecordDict({"cfg": flat, "job": ConfigRecord({"task": "sketch", "k": k, "lowest": ins["lowest"]}),
                                             "idx": ArrayRecord(numpy_ndarrays=[ins["idx"]])}),
                                 dst_node_id=node_of[k], message_type=MessageType.TRAIN))
         grads = {}
-        for r in grid.send_and_receive(msgs):
+        if roster is not None:       # same exchange, but remember how long each client took (seeds its first wait)
+            got, _, _, lat = _exchange(grid, msgs, [float("inf")] * len(msgs))
+            for i, k in enumerate(sketch_ks):
+                roster.sketch_s[k] = lat[i]
+            replies = list(got.values())
+        else:
+            replies = list(grid.send_and_receive(msgs))
+        for r in replies:
             assert not r.has_error(), r.error
             k = cid_of[r.metadata.src_node_id]
             arrs = r.content["g"].to_numpy_ndarrays()

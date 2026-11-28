@@ -38,6 +38,7 @@ class FakeGrid:
         self.online, self.deaf = set(self.part), set()
         self.replies, self.n, self.hook, self.rounds_seen = {}, 0, hook, set()
         self.sent = []                      # (t, cid, node) of every fit message
+        self.delay = {}                     # node id -> seconds before its replies become visible
         self.busy = 0.0                     # seconds spent running the in-process clients
 
     def get_node_ids(self):
@@ -79,14 +80,20 @@ class FakeGrid:
             r = flower_apps.client_app(m, ctx)
             TaskIdentity.node_id = 0
             r.metadata.__dict__["_message_id"] = f"r{self.n}"
-            self.replies[mid] = r
+            self.replies[mid] = (time.time() + self.delay.get(node, 0.0), r)
         return ids
 
     def pull_messages(self, ids):
-        return [self.replies.pop(i) for i in list(ids) if i in self.replies]
+        now = time.time()
+        ready = [i for i in list(ids) if i in self.replies and self.replies[i][0] <= now]
+        return [self.replies.pop(i)[1] for i in ready]
 
     def send_and_receive(self, msgs, *, timeout=None):
-        return self.pull_messages(self.push_messages(msgs))
+        ids, out = list(self.push_messages(msgs)), []
+        while any(i in self.replies for i in ids):
+            out += self.pull_messages(ids)
+            time.sleep(0.02)
+        return out
 
     def restart(self, k):
         """The container of client k comes back: a new node id, registered later."""
@@ -182,5 +189,17 @@ def test_node_that_goes_offline_fails_without_waiting_for_the_deadline(monkeypat
 def test_all_alive_matches_reference_and_nobody_is_failed():
     T = 3
     evs = serve(cfg_of(T), FakeGrid())
+    assert all(s != "failed" for k in range(5) for s in statuses(evs, k))
+    assert check_same_as_reference(evs, T) == ()
+
+
+def test_slow_but_alive_client_is_not_failed(monkeypatch):
+    """A client far slower than the round timeout (0.5 s) is waited for: the sketch round tells how slow it is, and the
+    wait of its first fit round is long enough."""
+    monkeypatch.setenv("COVER_FL_ROUND_TIMEOUT", "0.5")
+    T = 3
+    g = FakeGrid()
+    g.delay = {104: 1.5}           # client 4: replies appear 1.5 s after the push
+    evs = serve(cfg_of(T), g)
     assert all(s != "failed" for k in range(5) for s in statuses(evs, k))
     assert check_same_as_reference(evs, T) == ()
