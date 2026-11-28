@@ -14,9 +14,11 @@ the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
   Fetch: `D=<new empty dir outside the repo> && mkdir -p $D && kaggle kernels output jeminm/iitb-lm9 -p $D`, copy
   `$D/lm9_wk*.jsonl` to `code/results/lm/`, keep the log in `code/results/lm/lm9/`. If it hit the 12 h limit, rerun the
   missing (world, seed, arm) on the same machine type (prereg: no new seeds).
-- **NOT yet launched (needs a go):** L then Q on Surabhi's account: `kaggle-surabhi kernels push -p code/lm/kaggle_lm9ql`
-  (~9 h; files `lm9_ws*.jsonl`); S1 on d1 (bf16, seeds 170-189, 4 arms, ~12 h; write a `run_lm9_s1_d1.sh` like
-  `run_lm8_s1_d1.sh`, with the hp flags of `kaggle_lm9/kernel.py`). P4-L is primary, so the L kernel is needed for the verdict.
+- **Also running (20:30 IST):** `jeminm/iitb-lm9ql` (L then Q, 160 runs, ~9 h of running; files `lm9_ws*.jsonl`; same kernel
+  as `code/lm/kaggle_lm9ql`, which could not be pushed to Surabhi's account from this session). Fetch like iitb-lm9 and copy
+  `lm9_ws*.jsonl`. Both jeminm kernels were QUEUED for a GPU at 20:30; ETA = start + ~9 h each.
+  **d1 tmux `lm9s1`** (S1, 80 runs, ~12 h -> ~08:30 IST 29 Nov): `ssh d1 'cd ~/iitb && tar czf - code/results/lm/lm9_wd0.jsonl
+  code/results/lm/lm9_s1_d1.log' | tar xzf -`.
 - Then `.venv-lm/bin/python code/lm/analyze_lm9.py` -> `lm9_analysis.txt`; WORKLOG; README "Settled".
 - **Issue #4 (Flower M4) unblocked:** target COVER-rtr2-r0-clip (fallback COVER-clip), PP2 as `RunConfig.pp2`, DC dropped;
   Jemin writes `code/fl/tests/test_m4_final.py` (checklist in the issue body) + SPEC section. Unassigned.
