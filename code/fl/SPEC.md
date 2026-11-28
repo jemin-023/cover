@@ -86,7 +86,7 @@ code/fl/
   requirements.txt        pinned environment (protected)
   cover_fl/
     __init__.py           (exists; leave empty)
-    profiles.py           run sizes "full" / "tiny" (protected, done)
+    profiles.py           run sizes "full" / "demo" / "tiny" (protected, done)
     events.py             event schema + validator (protected, done)
     core.py               M1: framework-free logic. Skeleton with signatures and docstrings is given; fill the bodies
     flower_apps.py        M2 (Jemin, protected, done): ClientApp, ServerApp factory, run_flower()
@@ -115,6 +115,11 @@ code/lm/                  the frozen reference (protected): fedlora.py, dc_arms.
 - **Profiles** (`profiles.py`):
   - `tiny`: the 5 clients, 12 layers, worlds and RNG streams of the real setup, with local steps 4/2/2/2/2,
     2-sequence minibatches, 32-token sequences and 4 test sequences per client.
+  - `demo`: the Docker Compose demo (default of `COMPOSE_PROFILE`). Same 5 clients, 12 layers, worlds and RNG
+    streams, local steps **8/4/2/1/1** (the full ordering, so the compute heterogeneity is visible on stage), lowest
+    layers 0/0/0/10/10, 2-sequence minibatches, 32-token sequences, 8 test sequences per client. The demo runs
+    T = 12 rounds, evaluated every 3rd round (`COMPOSE_EVAL_EVERY`), about 4-5 min per arm on a laptop under the Compose caps. `test_flower_equals_inprocess_demo_profile` and
+    `test_inprocess_equals_reference_demo_profile` check it against the reference like the tiny profile.
   - `full`: the real LM campaign setup (40/20/10/4/2 steps, batch 8 × 128 tokens). Use `full` on a GPU
     (`--device cuda`) for the demo.
 - Every process (server, each Flower client, the in-process simulator) must call `core.prepare(cfg)` before touching
@@ -384,7 +389,7 @@ instead of `run_simulation`. Protected; the compose files in `code/fl/docker/` a
 | client entry point | `cover_fl.deploy:client_app` (the object `flower_apps.client_app`) |
 | Flower app | `flwr_app/pyproject.toml` (shim package `cover_app`; components point at `cover_fl.deploy`). `cover_fl` itself must be importable in **every** container: `PYTHONPATH=/workspace/code/fl`. It must not be copied into the app, because Flower unpacks the app elsewhere and `profiles.py` needs `../../lm` |
 | connection | `flwr_app/flwr-config.toml` -> copy to `$FLWR_HOME/config.toml` (`~/.flwr/config.toml`) in the container that runs `flwr run`; connection `local-deployment` = `server:8000` |
-| run configuration | `flwr run flwr_app local-deployment --run-config 'world="X" arm="FedAvg-n" seed=100 T=5 eval_every=1 profile="tiny"'`; strings need the quotes; keys = the `RunConfig` fields (defaults in the pyproject; `eta_s=-1`/`beta=-1` = `resolve_hp`) |
+| run configuration | `flwr run flwr_app local-deployment --run-config 'world="X" arm="FedAvg-n" seed=100 T=12 eval_every=3 profile="demo"'`; strings need the quotes; keys = the `RunConfig` fields (defaults in the pyproject; `eta_s=-1`/`beta=-1` = `resolve_hp`) |
 | partition | `flower-supernode --node-config "partition-id=<k> num-partitions=5"`, one SuperNode per client k |
 | events | the server process writes the section 6 stream as JSONL to `$COVER_FL_EVENTS` (default `/events/events.jsonl`), truncated at run start, appended and flushed after `run_start` and after every round. Clients write nothing; only the server needs the events volume |
 | dropout | `$COVER_FL_ROUND_TIMEOUT` seconds (also used as message TTL): a client with no reply by then is `failed` for the round (invariant 6). Unset (simulation, tests) = wait for all |

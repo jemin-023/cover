@@ -165,6 +165,26 @@ def test_inprocess_equals_reference(world, arm, seed):
             np.testing.assert_allclose(th[l][j], row["_theta"][l][j], atol=ATOL, rtol=0)
 
 
+def test_inprocess_equals_reference_demo_profile():
+    """The Compose demo profile (TAU 8/4/2/1/1, 32-token sequences, 2-sequence minibatches) is the same reference
+    problem at another size: core == fedlora_dc.run_ref there too."""
+    world, arm, seed, T, ee = "X", "COVER-clip", 100, 2, 1
+    hp = _hp(world, arm)
+    row, _ = reference(world, arm, seed, T, ee, hp, "demo")
+    cfg = core.RunConfig(world=world, arm=arm, seed=seed, T=T, eval_every=ee, eta_s=hp[0], beta=hp[1],
+                         **{**TINY, "profile": "demo"})
+    evs, srv = core.simulate_inprocess(cfg, return_server=True)
+    assert evs[-1]["type"] == "run_end" and evs[-1]["ok"], evs[-1]
+    assert [c["tau"] for c in evs[0]["clients"]] == [8, 4, 2, 1, 1]
+    s = evs[-1]["summary"]
+    np.testing.assert_allclose(s["pc"], row["pc"], atol=ATOL, rtol=0)
+    assert s["steps"] == row["steps"], (s["steps"], row["steps"])
+    th = core.theta_numpy(srv)
+    for l in range(FL.L):
+        for j in range(3):
+            np.testing.assert_allclose(th[l][j], row["_theta"][l][j], atol=ATOL, rtol=0)
+
+
 @pytest.mark.parametrize("world,arm,seed", CASES[:3])
 def test_events_valid_and_consistent(world, arm, seed):
     T = 4

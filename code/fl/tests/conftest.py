@@ -30,11 +30,11 @@ def ref_fed():
 
 
 @functools.lru_cache(maxsize=None)
-def reference(world, arm, seed, T, eval_every, hp):
-    """fedlora_dc.run_ref on the tiny profile -> (plain row incl. "_theta", A matrices as numpy [[3] x L])."""
-    profiles.apply_profile("tiny")
-    pools = profiles.load_pools("tiny")
-    fed = ref_fed()
+def reference(world, arm, seed, T, eval_every, hp, profile="tiny"):
+    """fedlora_dc.run_ref on `profile` (default tiny) -> (plain row incl. "_theta", A matrices as numpy [[3] x L])."""
+    fed = ref_fed()                       # first call applies "tiny"; so apply `profile` only after it
+    profiles.apply_profile(profile)
+    pools = profiles.load_pools(profile)
     rows = FDC.run_ref(fed, pools, world, arm, seed, hp, T, TINY["lr0"], TINY["decay"], eval_every=eval_every,
                        keep_theta=True)
     A = [[a.detach().float().cpu().numpy().copy() for a in fed.A[l]] for l in range(FL.L)]
