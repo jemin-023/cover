@@ -14,9 +14,10 @@ the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
   Fetch: `D=<new empty dir outside the repo> && mkdir -p $D && kaggle kernels output jeminm/iitb-lm9 -p $D`, copy
   `$D/lm9_wk*.jsonl` to `code/results/lm/`, keep the log in `code/results/lm/lm9/`. If it hit the 12 h limit, rerun the
   missing (world, seed, arm) on the same machine type (prereg: no new seeds).
-- **Also running (20:30 IST):** `jeminm/iitb-lm9ql` (L then Q, 160 runs, ~9 h of running; files `lm9_ws*.jsonl`; same kernel
-  as `code/lm/kaggle_lm9ql`, which could not be pushed to Surabhi's account from this session). Fetch like iitb-lm9 and copy
-  `lm9_ws*.jsonl`. Both jeminm kernels were QUEUED for a GPU at 20:30; ETA = start + ~9 h each.
+- **Also running:** `pandeyysurabhi/iitb-lm9ql` (L then Q, 160 runs, ~9 h of running; files `lm9_ws*.jsonl`), pushed
+  21:38 IST 28 Nov from `code/lm/kaggle_lm9ql` (the queued jeminm copy was deleted). Fetch: `mkdir -p <new empty dir> &&
+  kaggle-surabhi kernels output pandeyysurabhi/iitb-lm9ql -p <dir>`, copy `lm9_ws*.jsonl`. Both kernels were QUEUED for a
+  GPU at 21:40; ETA = start + ~9 h each.
   **d1 tmux `lm9s1`** (S1, 80 runs, ~12 h -> ~08:30 IST 29 Nov): `ssh d1 'cd ~/iitb && tar czf - code/results/lm/lm9_wd0.jsonl
   code/results/lm/lm9_s1_d1.log' | tar xzf -`.
 - Then `.venv-lm/bin/python code/lm/analyze_lm9.py` -> `lm9_analysis.txt`; WORKLOG; README "Settled".

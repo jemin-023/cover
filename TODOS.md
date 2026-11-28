@@ -12,7 +12,7 @@
    **2026-11-28 ~20:00:** lm9dev done; rule picked COVER-rtr2-r0-clip; P4 worlds X + L (Q secondary); prereg FROZEN ea85741;
    `analyze_lm9.py` written. **Kaggle `jeminm/iitb-lm9` (X, H; 160 runs) pushed 19:49 IST, ETA ~05:00-05:30 IST 29 Nov.**
    Fetch: `mkdir -p <new empty dir> && kaggle kernels output jeminm/iitb-lm9 -p <dir>`, copy `lm9_wk*.jsonl` to
-   `code/results/lm/`. Also running: `jeminm/iitb-lm9ql` (L, Q; ~9 h after it leaves
+   `code/results/lm/`. Also running: `pandeyysurabhi/iitb-lm9ql` (L, Q; fetch with `kaggle-surabhi`; ~9 h after it leaves
    the queue; copy `lm9_ws*.jsonl`) and S1 on d1 (tmux `lm9s1`, ~08:30 IST 29 Nov; fetch in HANDOFF top). Then `.venv-lm/bin/python code/lm/analyze_lm9.py`.
 2. **M4 for Surabhi:** issue #4 UNBLOCKED 2026-11-28 (body rewritten: target COVER-rtr2-r0-clip, fallback COVER-clip, PP2 as
    `RunConfig.pp2`, DC dropped, capped DQ out of scope since it needs z/s2). Next: Jemin writes `code/fl/tests/test_m4_final.py`
