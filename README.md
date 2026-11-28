@@ -8,7 +8,8 @@ Problem: Theme 1 / Problem 1 (`00_problem/problem_statement.md`). The goal is fe
 **COVER** (FFA-LoRA + FedNova-uniform per-block aggregation + a tuned heavy-ball server):
 - Weak devices give up depth-restricted training. Instead they run *fewer full-depth steps* under the same compute
   budget, so every layer block is covered by every device.
-- The math proves that a block nobody covers leaves an error floor that no server rule can remove.
+- The math (derived, Lean pending for the probabilistic part) shows that a block nobody covers leaves an error floor
+  that no server rule can remove, under the stated independence assumptions (`02_math/07`).
 
 ## Start here
 | Read | What it is |
@@ -21,53 +22,51 @@ Problem: Theme 1 / Problem 1 (`00_problem/problem_statement.md`). The goal is fe
 | `WORKLOG.md` | Lab notebook, newest first: what worked and what didn't, with every number |
 | `lean/STATUS.md` | Which claims are Lean-verified (rule: no claim is "proved" without a Lean proof, see `agent.md`) |
 
-## Current status (2026-11-26)
+## Current status (2026-11-28)
 **Finals:** 15–18 Dec at Techfest, IIT Bombay. A working demo of the minimum-viable scope plus stretch goals is
-required. The 1-page midway report is due 1 Dec.
+required. The 1-page midway report is due 1 Dec (`updates/2026-12-01_midway_report.md`).
 
 **Team split:**
-- Jemin: research and LLM training (GPT-2 / TinyLlama / Qwen).
-- Surabhi: Flower implementation (`COVERStrategy`).
-- Tarun: dashboard UI, backend wiring, deck and figures.
+- Jemin: research, GPT-2 / TinyLlama training, the protected Flower files (runtime, tests, SPEC).
+- Surabhi: Flower implementation (`code/fl/cover_fl`: framework-free core + custom Flower `ServerApp`/`ClientApp`,
+  not a built-in Flower Strategy, see `code/fl/SPEC.md` §7), Docker images and Compose.
+- Tarun: dashboard UI (reads the `cover-fl/v1` event stream), deck and figures.
 
-**Settled (safe to build on), updated 2026-11-27:**
-- **COVER beats FedNova on GPT-2 when devices differ, on typical seeds** (preregistered: `lm345_analysis.txt`, `lm6_analysis.txt`):
-  - World X: −0.145 nats vs FedNova-clip (19/20 seeds, LM3) at T=40, −0.216 at T=120 (LM6). Weak clients −0.387 (20/20).
-  - When devices are alike (H, S1) COVER costs ~+0.025 at T=40 (+0.0005 in H at T=120).
-  - **Caveat (LM7, 2026-11-27):** COVER-clip at server step (1.0, 0.5) is unstable early on some seeds (6/20 in X on seeds
-    130–149; seed 148 also in H). Reproduced in bf16 and in the frozen `fedlora.run`, so it is real, not a harness bug; fp16
-    makes it worse. A server-side safeguard is being developed (WORKLOG 2026-11-27). Median X gain vs FedNova on LM7: −0.14.
-- **PP2 deployment helps COVER** when devices are alike or data quantity is skewed (LM7: H −0.0017 16/20, S1 −0.0036 17/20,
-  Q −0.0098 10/10), not in X. `code/results/lm/lm7_analysis.txt`.
-- **Theory, Lean-verified:** coverage floor (`02_math/07`), tilt theorem T1 (`02_math/08`), and directions #1–#3 (Async 21,
-  Strategic 23, Privacy 26 theorems), all under `lean/Audit/`, standard axioms only.
+One method name on stage: **COVER**. Internal arm names (`COVER-clip`, `-tr2`, `-rtr2-r0`, PP2, DC, DQ) are variants
+of it; DC and async were dropped with evidence (below).
+
+**Settled (preregistered, GPT-2 small, F_π in nats/token, lower is better):**
+- **COVER beats tuned FedNova when devices differ (world X), on typical seeds:** −0.145 (19/20 seeds, LM3, 95% CI
+  [−0.167, −0.116]) at T=40, −0.216 at T=120 (LM6, 12/12). Weak clients −0.387 (20/20). Worst-client CE does *not*
+  improve (+0.004, CI [−0.014, +0.028]): the gain moves loss towards the weak domains (`lm345_analysis.txt`).
+- **When devices are alike (H, S1) COVER costs ~+0.025 at T=40** (0/20 wins; +0.0005 in H at T=120).
+- **Stability is not yet solved.** Plain COVER-clip blows up early on some seeds: 6/20 X seeds in LM7 (seeds 130–149;
+  mean vs FedNova +0.053, CI [−0.27, +0.38]) and 3/20 in LM8 (150, 159, 168). The LM8 server trust region (COVER-tr2)
+  was **not adopted**: its preregistered stability rule P1 failed in X and H. The robust trust region
+  (COVER-rtr2-r0) is under preregistered test now (LM9, seeds 170–189, frozen in ea85741).
+- **Naive FedAvg:** COVER vs FedAvg-n has only dev seeds so far (X: FedAvg-n ~0.45 worse). The confirmatory tests are
+  LM9 P4 (X, L) and LM10 (the other worlds plus the influence audit, `code/results/lm/prereg_lm10.md`).
+- **Data-rich device (world Q):** not yet shown on GPT-2. Plain COVER-clip vs FedNova +0.010 (1/10, LM7 secondary);
+  PP2 deployment −0.0098 vs COVER-clip (10/10). A per-client influence metric is LM10's job.
+- **Departure (world L):** COVER-clip −0.124 vs FedNova (8/10), a *secondary* LM7 result (n=10, no pass rule).
+- **Theory, what is Lean-checked (`lean/STATUS.md`):** the algebraic cores of the theory (180+ main theorems, standard
+  axioms only): equal-compute crossover and heavy-ball horizon (Props 7.3, 7.5), the T1 fixed-point identity, the
+  trust-region and robust-trust-region clamp lemmas, and directions #1–#3 (Async, Strategic, Privacy).
+  **Derived, Lean pending** (hand proof + numerical check only): the coverage floor itself (Thm 7.1, 7.1s, 7.1′:
+  independence, Gaussian minimax, conditioning) and T1's mean recursion under random participation.
 - **Negative results:** COVER+DC does not transfer to GPT-2 (dev pilot, all 5 worlds); async gives no small-net gain
   (preregistered FAIL); the batched engine was removed (no T4 speed-up, failed fp16 equivalence).
 
-**In progress (not settled):**
-- **COVER stability safeguard on GPT-2** (dev, then preregistered LM8 on seeds 150–169).
-  - At full strength DC is *worse* than COVER-clip in the smoke run, so the pilot scans weaker settings.
-  - The LM7 preregistration is a draft.
-- **Research directions** (status 2026-11-27 morning; small-net tests preregistered and run overnight):
+**Flower and demo (2026-11-28):** M1 core, M2 Flower runtime, M3 failures + FedAvg-n vs COVER-clip comparison, M5a
+Docker images, M5b Compose (1 server + 5 SuperNodes with CPU/memory limits) and M5c Windows are merged. Open: M4 (final
+COVER arm in Flower, issue #4), M6 influence/cost event fields (#13), the dashboard (Tarun). The Compose default is
+the `tiny` profile (local steps 4/2/2/2/2, T=5), a systems demo; the evidence is the full-profile GPU campaigns.
 
-  | # | Direction | Lean | M0 simulator | Small net | GPT-2 |
-  |---|---|---|---|---|---|
-  | 1 | async / wall-clock (`02_math/11`) | 21 thms | done (dev) | **FAIL** (prereg, seeds 310–329): async DC loses to sync DC in X/H; no wall-clock gain | not started |
-  | 2 | strategic clients (`02_math/12`) | 23 thms | done (dev) | capture **real**; ŝ² + cap 2π **bounds** it at no honest cost; does **not** neutralise (seeds 340–359) | defence ported (`-cap2-shat`); dev attack check: uncapped +.16…+.35, capped ≤ +.005 |
-  | 3 | privacy / SecAgg (`02_math/13`) | 26 thms | running on Kaggle CPU (`iitb-priv`) | not started | not started |
+**Not yet done:** M4, M6, the dashboard, a measured per-client influence on GPT-2, and the theorems tested directly
+on GPT-2 (TODOS item 2).
 
-  - #1 async / wall-clock (`02_math/11`, Lean `Async`): M0 dev 0.64–0.69× sync at equal memory, but the preregistered
-    small-net test FAILS (P1 X +.030, 2/20; H +.007, 6/20; P3 t_hit 180 > 160; P2 passes). Do not present it as a gain.
-  - #2 strategic clients (`02_math/12`, Lean `Strategic`): misreporting n and s² captures DQ (small net: weight share
-    .96–.98, honest clients +.41…+1.04 nats). DQ ships only with server-side ŝ² and the 2π cap (GPT-2 arm
-    `EBDFC-k0.4-dq-tz-cap2-shat-clip`): it removes 80–99 % of the damage; a claimed-n liar keeps the 2× cap weight.
-  - #3 privacy / SecAgg (`02_math/13`, Lean `Privacy`): M0 numerics running on Kaggle CPU (2026-11-27).
-- **Small net and M0:**
-  - COVER+DC is strong in M0 (0.35 / 0.68 / 0.49× COVER in X / H / S1 with PP2).
-  - COVER+DQ's preregistered test was MIXED: it helps under quantity skew but is not shown safe in the
-    unique-domain worlds.
-
-**Not yet done:** the Flower implementation, the demo dashboard, and the theorems tested directly on GPT-2.
+All simulator (M0) results are exploratory unless marked pre-registered. The 2026-11-27 research-direction details
+(async, strategic, privacy) are in `WORKLOG.md` and `02_math/11`–`13`.
 
 All simulator (M0) results are exploratory unless marked pre-registered.
 

@@ -148,3 +148,20 @@ items with these premises:
 - S4 `cap_gain`: w_a ≤ c·p_a (the cap holds for the attacker's weight; the doc says "none").
 - S9 `gate_deterrence`: 1 − π/ω ≤ q (the detection probability is at least this level).
 Action: add these premises to the doc statements at the next edit of 02_math/12.
+
+## I. Status claims vs `lean/STATUS.md` (logged 2026-11-28, claims pass before the midway report)
+Under the `agent.md` rule (from 2026-11-22) only Lean-checked claims may be called proved. A judging-panel review found
+docs that called hand-proved items "proved" or "Lean-verified". Fixed on 2026-11-28 as follows:
+- `README.md` (status block): "Theory, Lean-verified: coverage floor (`02_math/07`), tilt theorem T1". `lean/STATUS.md`
+  lists 7.1(a)(b), 7.1s, 7.1′, 7.2, 7.4's risk formula, 7.6 and T1's mean recursion as **not formalised**; only
+  `Misc.sq_sum_ge` (Cor 7.1a), `Misc.borrow_iff`/`borrow_factor` (7.4 consequence), Props 7.3/7.5 and
+  `Misc.t1_fixed_point` are in Lean. Now: "derived, Lean pending" for the floor and T1's recursion; algebraic cores named.
+- `SUBMISSION.md` §4 theorem tags and §6 claims table: "[proved]" (hand proofs) relabelled "[derived, Lean pending]",
+  except Props 7.3 + 7.5 ("proved in Lean", theorems named). Claims-table rows 1, 2 (`02_math/02` Thm 2, Cor 2d) have no
+  Lean row and are now "derived, Lean pending".
+- `updates/2026-12-01_midway_report.md`: "coverage lower bound ... all proved in Lean" → algebraic cores only; also
+  removed "converges in all worlds" (contradicted by LM7/LM8 blow-ups) and stated that LM8's trust region was not adopted.
+- `ROUND2/COVER_Submission_v5.tex`: marked SUPERSEDED (its line "Every algebraic step of Theorems 1–3 ... is proved in
+  Lean" is accurate only for the algebraic steps; Theorem 3 is COVER+DC, which was dropped).
+Open gap (cannot be closed in Mathlib at reasonable cost, per `agent.md`): the probabilistic parts of Thm 7.1/7.1s/7.1′
+(independence, Gaussian minimax, conditioning) stay hand-checked + numerically checked (`check_07_coverage.txt`, [1a]–[7]).

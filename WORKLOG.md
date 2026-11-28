@@ -1,6 +1,19 @@
 # WORKLOG — what worked, what didn't
 
 
+## 2026-11-28 ~23:00 — Claims pass (judging-panel review): docs now match `lean/STATUS.md`; midway report corrected
+- **Tried:** a mock 3-judge panel against the PS rubric (scores: understanding 8, soundness 5, novelty 6, clarity 5, rigour 6,
+  team 5 /10; weighted ~6.0). It flagged overclaims, so each claim was compared with `lean/STATUS.md` and the result files.
+- **Found:** README called the coverage floor and T1 "Lean-verified" (STATUS: not formalised beyond the algebraic cores);
+  SUBMISSION used "[proved]" for hand proofs; the midway draft said "converges in all worlds" (LM7 6/20, LM8 3/20 X blow-ups)
+  and cited the LM8 trust region's 20/20 gain without saying it was not adopted; L (−0.124, 8/10) is LM7 *secondary*.
+- **Changed:** README status block rewritten (2026-11-28, one name COVER, custom ServerApp not a Strategy); SUBMISSION tags
+  → "[derived, Lean pending]" except Props 7.3/7.5 ("proved in Lean"); midway report fixed ([LM9] slot kept); v5.tex marked
+  SUPERSEDED; PS_COVERAGE_AUDIT refreshed (#9 merged, flwr_app committed, LM8 not adopted); ARCHITECTURE/SUBMISSION diagram
+  wording. Logged in `AUDIT_DISCREPANCIES.md` §I.
+- **Consequence:** no doc now cites an un-Lean-checked result as proved. Open gaps the panel ranked highest: COVER vs naive
+  FedAvg (LM9 P4 + LM10) and a measured per-client influence on GPT-2 (LM10 prereg, next).
+
 ## 2026-11-28 ~20:00 — LM9 dev fetched, arm chosen by the rule, LM9 FROZEN (ea85741) and launched (X,H); issue #4 unblocked
 
 - **Tried:** fetched Kaggle `jeminm/iitb-lm9dev` (COMPLETE; 30 runs x plain+PP2 rows + GPU `check_lm8`) into a scratch dir;

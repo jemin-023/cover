@@ -37,7 +37,7 @@ flowchart TB
         S0 --> S1 --> S2
     end
 
-    subgraph SERVER["SERVER (Flower strategy)"]
+    subgraph SERVER["SERVER (custom Flower ServerApp, code/fl/SPEC.md §7)"]
         direction TB
         CFG["<b>configure_train</b><br/>pick (lowest_layer, local_steps) per device<br/>FLOP-aware allocator: weak devices get<br/>⌊c·s + u⌋ FULL-depth steps"]
         AGG["<b>aggregate_train</b><br/>1. optional report clipping<br/>2. FedNova mean per block, over reporters only<br/>3. server heavy-ball momentum"]

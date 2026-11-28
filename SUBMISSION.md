@@ -2,8 +2,12 @@
 *Theme 1 / Problem 1, "Cheap fine-tuning across weak, scattered devices". Submission package, 2026-10-24; revised
 2026-10-25 after an independent audit (removed from the repo, see git history; what changed: WORKLOG session 2026-10-25).*
 Revised 2026-10-26 against the independent audit. Later results are independently reducible from stored records; some historical E2–E16 statistics lack per-seed artifacts. The applied corrections were recorded in `AUDIT_FIXES.md` (now in git history).
-Tags: **[proved]**, **[verified]** (numerical check of a closed form), **[measured]** (small-net experiment),
-**[heuristic]**, **[conjecture]**.
+Tags: **[proved in Lean]** (Lean 4 + Mathlib, standard axioms; theorem named, see `lean/STATUS.md`),
+**[derived, Lean pending]** (hand proof + numerical check; not Lean-checked, so not cited as proved), **[verified]**
+(numerical check of a closed form), **[measured]** (small-net experiment), **[heuristic]**, **[conjecture]**.
+*Status pass 2026-11-28 (rule in `agent.md`: no claim is "proved" without a Lean proof): the earlier tag "[proved]"
+meant a hand proof. Every theorem tag below now matches `lean/STATUS.md` exactly. Where only the algebraic core is in
+Lean, the tag names that core and says the probabilistic part (independence, Gaussian minimax, conditioning) is hand-checked. This file is the Round-1 hand-over; the current state is `README.md` "Current status" (log: `AUDIT_DISCREPANCIES.md` §I).*
 
 ## 1. Problem and plain-language summary
 **Problem (verbatim intent).** Specialise a shared model on data spread over many machines, without moving the data, so
@@ -44,7 +48,7 @@ differ only on top. COVER does not fix the departure of a device with unique dat
 
 ## 2. Method (diagram-ready)
 ```
-           ┌────────────── server (Flower Strategy) ──────────────┐
+           ┌─────────── server (custom Flower ServerApp) ──────────┐
 round t →  │ configure_train: per device k                        │
            │   strong            → {lowest_layer: 0,   steps: s_k} │
            │   weak, FLOP-bound  → {lowest_layer: 0,   steps: ⌊c·s_k+u⌋}  ← equal FLOPs: c = 0.70 on GPT-2 (§5.9),
@@ -110,7 +114,7 @@ weight.
 the earlier claim that FedNova + momentum keeps the floor through training for every per-block rule was wrong,
 and Thm 7.1/7.1′ were overstated. What follows is the corrected set.*
 
-- **Thm 7.1 (coverage floor at a fixed θ) [proved; verified [1a]–[1d]].** For any rule whose block-b estimate depends
+- **Thm 7.1 (coverage floor at a fixed θ) [derived, Lean pending: independence + Gaussian minimax are hand-checked; Lean-checked core only `Misc.sq_sum_ge` (Cor 7.1a); verified [1a]–[1d]].** For any rule whose block-b estimate depends
   only on block-b reports of the clients that train b: (a) for any offset distribution with independence across
   clients, `E‖ĝ_b − g_{π,b}‖² ≥ D_b τ_b² Σ_{Out} π_k²` at every μ; (b) for Gaussian offsets, in the worst case over μ_b
   (equivalently, under a flat prior), `≥ D_b τ_b² (Σ_{Out} π_k² + Π_out²/n_b)`, even with infinitely many noiseless
@@ -118,7 +122,7 @@ and Thm 7.1/7.1′ were overstated. What follows is the corrected set.*
   class 𝒞_cov contains FedAvg, FedNova, MIFA, FedVARP, FedAU, CHORUS, IPW/DR and every per-block or coordinate-wise
   server optimizer (heavy ball, Adam, Yogi, LAMB). *Sketch:* Out clients' offsets are independent of everything
   observed, so their best predictor is 0. The common part is estimated from n_b clients. Both risks add.
-- **Thm 7.1s (the floor through training) [proved; verified [7]].** If each client's deviation from the shared loss is
+- **Thm 7.1s (the floor through training) [derived, Lean pending; verified [7]].** If each client's deviation from the shared loss is
   block-separable (independent lower- and top-layer parts), with independent initialization and reports restricted to permitted gradient oracles plus exogenous randomness, then at every round, **any** rule using everything the
   server has received (all blocks, all rounds, any optimizer) has `E‖ĝ_{b,t} − g_{π,b}(θ_t)‖² ≥ Σ_{Out} π_k² E tr Σ_{bb}(θ_t)`.
   No Gaussianity is needed. A positive time-uniform floor also requires covariance bounded away from zero along the trajectory. *Sketch:* by induction the whole history is independent of the Out clients' lower-layer
@@ -127,25 +131,25 @@ and Thm 7.1/7.1′ were overstated. What follows is the corrected set.*
   against the per-block floor 0.111). **Measured on GPT-2 (D2, §5.11): cross-domain heterogeneity is not separable**,
   so this theorem is a statement about the separable case; on GPT-2 the practical barrier is that the cross-block link
   does not transfer to an unseen domain.
-- **Thm 7.1′ (floor for every rule) [proved; verified [6], [7]].** Gaussian offsets: any rule using *all* reports
+- **Thm 7.1′ (floor for every rule) [derived, Lean pending (Gaussian conditioning); verified [6], [7]].** Gaussian offsets: any rule using *all* reports
   satisfies `≥ Σ_{Out} π_k² tr Σ_{b|O_k}`, conditioning on every block O_k that client k trains. For top-only weak
   devices that is `tr(Σ_{bb} − Σ_{bt}Σ_{tt}^+Σ_{tb})`. It holds at a fixed θ, and through training for linear-tilt
   heterogeneity with the same exogenous oracle and initialization assumptions. *Sketch:* total-variance inequality plus Gaussian conditioning on the observed blocks. Hence
   cross-block information can help only through the cross-covariance, and with Σ_{bt} = 0 nothing beats the offset
   floor. Not vacuous: borrowing and coverage escape it.
-- **Thm 7.2 (borrowing) [proved for known Σ; verified [2a], [2b]].** Predicting `β̂_{k,b} = Σ_{bt}Σ_{tt}^+ β_{k,t}`
+- **Thm 7.2 (borrowing) [derived for known Σ, Lean pending (Schur complement / Gaussian conditioning); verified [2a], [2b]].** Predicting `β̂_{k,b} = Σ_{bt}Σ_{tt}^+ β_{k,t}`
   attains Thm 7.1′, cutting the offset floor by (1 − R_b²). It is optimal among linear and (Gaussian) all predictors.
-- **Prop 7.4 (finite-n plug-in; guard) [proved by reduction to Belkin–Hsu–Xu 2020 Thm 1; verified [5a], [5b]].** Rank-r
+- **Prop 7.4 (finite-n plug-in; guard) [derived by reduction to Belkin–Hsu–Xu 2020 Thm 1, Lean pending; the consequence `R² > r/(n−1)` and factor `(n−1)/(n−r−1)` proved in Lean (`Misc.borrow_iff`, `borrow_factor`); verified [5a], [5b]].** Rank-r
   offsets, min-norm least squares on n fitting clients: risk `(1 − R²)·(n − 1)/(n − r − 1)·tr Σ_bb` for n ≥ r + 2, and
   an infinite interpolation peak near n ≈ r only with positive residual noise; noiseless risk is zero for n≥r. Borrowing beats not borrowing iff `R² > r/(n − 1)`. The selected centered-ridge cross-validation guard is a heuristic, not this population test.
-- **Props 7.3 + 7.5 (equal compute; heavy-ball horizon) [proved; verified [3], [4a]–[4c]].** Trade s top-only steps for
+- **Props 7.3 + 7.5 (equal compute; heavy-ball horizon) [proved in Lean, stationary quadratic proxy: `Algebra1.crossover_half`, `crossover_general`, `Misc.ar2_variance`, `hb_variance`, `RHB_form`, `RHB_alpha_eff`; stability needs |β|<1 (`Fixes1.a09_jury`); verified [3], [4a]–[4c]].** Trade s top-only steps for
   s/2 full-depth steps. Full depth wins iff the averaging horizon `R > R* = (2D_low v_low + D_top v_top)/(s D_low τ_low²)`.
   For our FedAvgM-style server, `R_HB = (1−β)(2(1+β) − αh)/(αh(1+β)) ≈ 2/(α_eff h)`, and the bias shift b/h does not
   depend on (α, β). Momentum *at a fixed effective step* lengthens the horizon by less than one round
   (`R_HB = 2/(α_eff h) − (1−β)/(1+β)`); a small effective step and lr decay are what make it long. (This corrects our
   own 2026-10-22 claim.) For a general cost ratio c = c_top/c_full the crossover is
   `R* = [D_low v_low + (1−c) D_top v_top]/(c s D_low τ_low²)`. This is a stationary equal-curvature proxy, not a transient convergence guarantee under learning-rate decay.
-- **Prop 7.6 (loss units) [proved under smoothness/PL].** At a fixed point of the full-participation mean field of
+- **Prop 7.6 (loss units) [derived under smoothness/PL, Lean pending].** At a fixed point of the full-participation mean field of
   top-only FedNova, `∇_low F_π = Π_out ∇_low F_Out` exactly. So re-fitting only the lower layers would still gain at
   least `Π_out²‖∇_low F_Out‖²/(2L)` nats. Measured: the gradients point roughly along the identity (cos 0.66–0.92,
   relative residual 0.38–0.80), and the training-set slack is not a usable predictor of the gain (§5.6).
@@ -478,16 +482,16 @@ Scope: three exploratory diagnostics, two seeds, one domain mix. Twenty shards s
 ## 6. Claims table
 | # | claim | status | evidence |
 |---|---|---|---|
-| 1 | FedAvg's first-order effective objective weights ∝ τ_k ρ_k, ρ_k = E[p_k I_k / Σ_j p_j I_j] (≈ quadratic in data share when τ_k ∝ n_k) | proved (first order; convergence at fixed η not claimed); verified | `02_math/02` Thm 2; E1, E3 |
-| 2 | Top-only training gives strong devices 100 % of the lower-block objective (5th quiet channel) | proved (direct per-block coefficient); measured | `02` Cor 2d; `results/r4_weights.txt` |
-| 3 | Coverage floor at a fixed θ for every coverage-restricted rule: offset part for any estimator; with the mean, Gaussian minimax | proved; verified [1a–d] | `02_math/07` Thm 7.1; `check_07_coverage.txt` |
-| 3s | Floor through training for **every** rule (any history, any server optimizer) under block-separable heterogeneity and exogenous allowed-oracle/initialization assumptions | proved 2026-10-25; verified [7]. The assumption **fails** on GPT-2 cross-domain clients (D2), where the cross-block link exists within a domain but does not transfer to an unseen one | Thm 7.1s; §5.11 |
+| 1 | FedAvg's first-order effective objective weights ∝ τ_k ρ_k, ρ_k = E[p_k I_k / Σ_j p_j I_j] (≈ quadratic in data share when τ_k ∝ n_k) | derived, Lean pending (first order; convergence at fixed η not claimed); verified | `02_math/02` Thm 2; E1, E3 |
+| 2 | Top-only training gives strong devices 100 % of the lower-block objective (5th quiet channel) | derived, Lean pending (direct per-block coefficient); measured | `02` Cor 2d; `results/r4_weights.txt` |
+| 3 | Coverage floor at a fixed θ for every coverage-restricted rule: offset part for any estimator; with the mean, Gaussian minimax | derived, Lean pending (core `Misc.sq_sum_ge` in Lean); verified [1a–d] | `02_math/07` Thm 7.1; `check_07_coverage.txt` |
+| 3s | Floor through training for **every** rule (any history, any server optimizer) under block-separable heterogeneity and exogenous allowed-oracle/initialization assumptions | derived 2026-10-25, Lean pending; verified [7]. The assumption **fails** on GPT-2 cross-domain clients (D2), where the cross-block link exists within a domain but does not transfer to an unseen one | Thm 7.1s; §5.11 |
 | 3x | ~~FedNova + momentum keeps the floor through training, for every per-block rule, with no further assumption~~ | ❌ **withdrawn** (audit counterexample: the trajectory leaks Out clients' information when curvature and offsets couple the blocks) | Remark 7.1b; [7] |
-| 4 | Floor for every rule given the allocation: Σ_Out π² tr Σ_{b\|O_k}, conditioning on every block client k trains (= Σ_{b\|t} for top-only devices) | proved (Gaussian; fixed θ, or linear tilts through training); verified [6], [7] | Thm 7.1′ |
-| 5 | Borrowing attains Thm 7.1′, cutting the floor by (1 − R²) | proved (known Σ); verified [2a,b] | Thm 7.2 |
-| 6 | Finite-n plug-in risk (1−R²)(n−1)/(n−r−1); borrow iff R² > r/(n−1) | proved (reduction to Belkin–Hsu–Xu); verified [5a,b] | Prop 7.4 |
-| 7 | Equal-compute crossover R*; heavy-ball horizon R_HB; at fixed α_eff momentum lengthens it by < 1 round | proved (stationary quadratic proxy); verified [3], [4a–c] | Props 7.3, 7.5 |
-| 8 | Slack identity at the top-only fixed point (loss-unit floor) | proved (smoothness/PL, full-participation mean field); measured gradients only roughly aligned (cos 0.66–0.92, residual 0.38–0.80); as a *predictor* of the gain ❌ (Q2 NOT MET) | Prop 7.6; WP3b; `results/floor_slack_*.txt` |
+| 4 | Floor for every rule given the allocation: Σ_Out π² tr Σ_{b\|O_k}, conditioning on every block client k trains (= Σ_{b\|t} for top-only devices) | derived, Lean pending (Gaussian; fixed θ, or linear tilts through training); verified [6], [7] | Thm 7.1′ |
+| 5 | Borrowing attains Thm 7.1′, cutting the floor by (1 − R²) | derived, Lean pending (known Σ); verified [2a,b] | Thm 7.2 |
+| 6 | Finite-n plug-in risk (1−R²)(n−1)/(n−r−1); borrow iff R² > r/(n−1) | derived (reduction to Belkin–Hsu–Xu), Lean pending; borrow-iff and factor proved in Lean (`Misc.borrow_iff`, `borrow_factor`); verified [5a,b] | Prop 7.4 |
+| 7 | Equal-compute crossover R*; heavy-ball horizon R_HB; at fixed α_eff momentum lengthens it by < 1 round | proved in Lean (stationary quadratic proxy; `Algebra1.crossover_*`, `Misc.RHB_*`); verified [3], [4a–c] | Props 7.3, 7.5 |
+| 8 | Slack identity at the top-only fixed point (loss-unit floor) | derived, Lean pending (smoothness/PL, full-participation mean field); measured gradients only roughly aligned (cos 0.66–0.92, residual 0.38–0.80); as a *predictor* of the gain ❌ (Q2 NOT MET) | Prop 7.6; WP3b; `results/floor_slack_*.txt` |
 | 9 | Equal-cost coverage lowers F_π in every heterogeneous world (3-layer testbed, analytic FFA cost model) | **measured, pre-registered WIN** (20 seeds, 20/20, p = 5.5e-8) | C2; `confirm_c2_analysis.txt` |
 | 10 | The gain is coverage, not step count or extra compute | measured (controls, 20/20 each) | C2 K-a, K-b, K-c |
 | 11 | COVER beats the listed baseline methods on F_π (S2/REV/O/L); its capped-π variant is better in REV; mixture up vs FedNova | **measured, pre-registered H7 MET** (10/10 each) | WP2b; `wp2_table_analysis.txt` |

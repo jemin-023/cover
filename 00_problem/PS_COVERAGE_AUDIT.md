@@ -1,4 +1,4 @@
-# PS coverage audit: every word of Theme 1 / Problem 1, and what we still owe (2026-11-28)
+# PS coverage audit: every word of Theme 1 / Problem 1, and what we still owe (2026-11-28; refreshed 2026-11-28 evening)
 
 Sources: `Perceptron_Hackathon_by_optive_PS.pdf` (official, read in full), `ROUND1/ROUND1_ABSTRACT.md` (our submitted plan),
 code in `code/lm/` and `code/fl/`, results in `code/results/lm/`, `HANDOFF.md`, `TODOS.md`, GitHub issues #2–#9.
@@ -15,16 +15,16 @@ can find · **OPEN** = not done.
 | ID | Exact PS words | What a judge will look for | Status | Evidence / hole |
 |---|---|---|---|---|
 | C1 | "Organizations often want to **specialize a shared model**" | One shared global model, fine-tuned on a task | DONE | GPT-2 small + LoRA, one global adapter (`code/lm/fedlora.py`) |
-| C2 | "using data that **lives on many different machines**" | Data split over separate nodes | DONE in simulation, PARTIAL as "machines" | 5 clients with own shards. Separate machines/containers only in M5b compose (issue #9, OPEN) |
-| C3 | "**without moving the raw data anywhere**" | Only updates leave a node; raw text never sent | PARTIAL | True by construction (only LoRA-B sent). Not *shown*: in simulation all shards sit in one process. Need compose where each container mounts only its own shard. SecAgg/privacy only in M0 (`02_math/13`, Lean `Privacy`) |
+| C2 | "using data that **lives on many different machines**" | Data split over separate nodes | DONE in simulation, PARTIAL as "machines" | 5 clients with own shards. Separate containers in M5b Compose (#9 closed, PR #14 merged): 1 server + 5 SuperNodes with CPU/memory limits |
+| C3 | "**without moving the raw data anywhere**" | Only updates leave a node; raw text never sent | PARTIAL | True by construction (only LoRA-B sent). Not *shown*: in simulation all shards sit in one process. Compose images still bake in every shard (`code/fl/docker/Dockerfile.cpu`); each container should mount only its own shard. SecAgg/privacy only in M0 (`02_math/13`, Lean `Privacy`) |
 | H1 | "Build a **lightweight** fine-tuning scheme" | Few trainable params, small uplink, low memory | PARTIAL | FFA-LoRA, B only, ~1.5 MB/round (Round-1 claim). **Not measured or shown in the demo**: no bytes/round, trainable params, peak RAM per client in `events.py` |
 | H2 | "where **even low-power devices**" | Devices that are actually weak (CPU, little RAM, slow) | PARTIAL | Weakness = local-step budgets 40/20/10/4/2 only. No real resource limit (CPU quota, memory cap, no GPU). M5b per-container device limits OPEN |
 | H3 | "can **meaningfully contribute updates** to a shared model" | Weak nodes' data measurably changes the model | DONE (GPT-2 X) / PARTIAL (demo) | Weak clients −0.387 nats vs FedNova-clip, 20/20 (LM3). No demo view of "weak node's own loss: COVER vs FedAvg vs top-only"; no leave-one-out influence |
-| H4 | "**training stays stable**" | No divergence, no blow-ups, smooth curves | **OPEN (biggest risk)** | COVER-clip diverges early on 6/20 X seeds (LM7, seeds 130–149; seed 148 also H). Trust-region fix LM8 **failed** P1-X/P1-H. Warm-up fix = TODOS item 1, not started |
+| H4 | "**training stays stable**" | No divergence, no blow-ups, smooth curves | **OPEN (biggest risk)** | COVER-clip diverges early on 6/20 X seeds (LM7, seeds 130–149; seed 148 also H). Trust-region fix LM8 **failed** P1-X/P1-H (not adopted). Robust TR (`-rtr2-r0`, Lean `RobustTR`) under preregistered test LM9 (seeds 170–189, frozen ea85741) |
 | H5 | "**even when devices drop out mid-run**" | Dropout injected during training; loss still converges | PARTIAL | Harness: availability 1/.9/.8/.6/.5, mid-round crashes 0/5/10/30/30 %, departure world L (client 4 leaves at 37.5 %). LM7 L: COVER −0.124 vs FedNova (8/10). Flower M3: injected failures. **Missing: live process kill in the demo; 50-round outage world (promised in Round 1); blow-up rate metric** |
 | H6 | "**one data-rich device can't quietly dominate** the result" | A device with much more data does not take over; its influence is visible | **PARTIAL (weak spot)** | Uniform π + step normalisation + 2×median clip. Worlds Q/QX (client 0 has 2400 vs 400) exist. **Missing: measured per-client effective weight on GPT-2** (promised in Round 1 as "effective weight vs 0.20 target"); no influence field in events, no dashboard audit view. Known limit: clip is vacuous with ≤ 2 reporters or when weak ≥ half (Lean `TrustRegion.clip_two_vacuous`); T1 tilt leaves ν·φ̄ tilt |
 | S1 | "**HuggingFace PEFT (LoRA)**" | PEFT library actually used | DONE | peft 0.21.2 in `fedlora.py` |
-| S2 | "an **open federated learning framework (e.g. Flower)**" | Real Flower ServerApp/ClientApp | PARTIAL | `cover_fl/flower_apps.py` (M2), `flwr_app/` (deploy mode, uncommitted), 33 tests. Final method not in Flower (M4 #4 blocked) |
+| S2 | "an **open federated learning framework (e.g. Flower)**" | Real Flower ServerApp/ClientApp | PARTIAL | `cover_fl/flower_apps.py` (M2, custom ServerApp/ClientApp, not a built-in Strategy), `flwr_app/` (deploy mode, committed 9ad8bf9), 33 tests. Final method not in Flower (M4 #4 open, unblocked 2026-11-28) |
 | S3 | "applied to a **small open model (GPT-2 or TinyLlama scale)**" | GPT-2 or TinyLlama | DONE (GPT-2) | ~940 GPT-2 runs. TinyLlama/Qwen scale check = TODOS 3, OPEN (optional, but helps feasibility) |
 | MV1 | "**Simulate 3–5 nodes**" | 3–5 nodes | DONE | 5 nodes |
 | MV2 | "with **different data splits**" | Non-IID splits | DONE | Worlds X (cross-domain), H (half-mixed), S1 (IID), Q/QX (quantity skew), L (departure) |
@@ -39,7 +39,7 @@ can find · **OPEN** = not done.
 |---|---|---|---|
 | F1 | "Teams must bring a **working code / prototype demonstrating their Minimum Viable scope**" | PARTIAL | Flower code runs (33 tests, Docker images). No end-to-end demo script for stage yet |
 | F2 | "**(and any stretch goals attempted)**" | PARTIAL | Dropout and FedAvg comparison must both run *live in the demo*, not only in tables |
-| F3 | "an **actual functioning build to present and demo to the judges**" | PARTIAL | Compose "federation in a box" (#9) + dashboard (Tarun) not merged; no offline fallback recording |
+| F3 | "an **actual functioning build to present and demo to the judges**" | PARTIAL | Compose "federation in a box" merged (PR #14; default `tiny` profile, T=5); dashboard (Tarun) not merged (placeholder tailer `code/fl/docker/dashboard.py`); no offline fallback recording |
 | F4 | Midway: "confirm the team ... **has not stalled or pivoted away from its stated plan**" — 1 page, due **1 Dec** | OPEN | Draft 30 Nov (TODOS 5). Explain kept/added/dropped vs the Round-1 abstract (Part 2) |
 | F5 | "present to a **joint panel of judges from Optiver and IIT Bombay professors**", normalised across ~30 teams, top 3 overall win | OPEN | Deck, talk track, Q&A prep. Optiver judges care about engineering, speed, robustness; professors about rigour |
 | F6 | General rule 4: "Solutions must be **original and not protected by patents, copyrights, or publications**" | DONE so far | Do not post the paper (arXiv etc.) before the finals. Cite FFA-LoRA / FedNova as the base we build on |
@@ -49,8 +49,8 @@ can find · **OPEN** = not done.
 | Criterion (weight) | What reviewers check (verbatim) | What earns a 5 for us | Current risk |
 |---|---|---|---|
 | Problem Understanding & Relevance (20 %) | "correctly identify the actual technical crux ... Is the scope realistic for the problem's Minimum Viable bar?" | Name the crux in one line (weak nodes skip depth → blocks nobody covers → error floor; "quiet" dominance through steps/availability/norms) and hit every MV bullet visibly | Low. Our framing is strong |
-| Technical Soundness & Feasibility (25 %) | "method technically valid? named tools ... appropriate ... Can this be built by 3 people" | Working Flower + PEFT build, stable training, theorems Lean-checked | **High: divergence (H4), M4 not done, demo not assembled** |
-| Innovation / Novelty (20 %) | "go beyond the obvious baseline named in 'Starter Resources'? original ideas in method, evaluation, or framing" | Coverage floor + equal-compute reallocation + Lean-verified proofs + influence audit | Low–medium. Weak on dropout ("inherited from FedNova", Round-1 §6) |
+| Technical Soundness & Feasibility (25 %) | "method technically valid? named tools ... appropriate ... Can this be built by 3 people" | Working Flower + PEFT build, stable training, theorem claims that match `lean/STATUS.md` (coverage floor is derived, Lean pending; only algebraic cores are Lean-checked) | **High: divergence (H4), M4 not done, demo not assembled** |
+| Innovation / Novelty (20 %) | "go beyond the obvious baseline named in 'Starter Resources'? original ideas in method, evaluation, or framing" | Coverage floor (derived, Lean pending) + equal-compute reallocation (Lean-checked) + Lean-checked algebraic cores + influence audit (LM10) | Low–medium. Weak on dropout ("inherited from FedNova", Round-1 §6) |
 | Clarity & Structure (10 %) | "precise and specific ... Can a reviewer picture the actual system" | One architecture picture, one live dashboard, one results slide per requirement | Medium: too many arms/names (DC, DQ, PP2, tr2) |
 | Impact & Rigor of Evaluation (15 %) | "metrics/baselines meaningful? Would the comparison actually prove the claim" | Preregistered, paired seeds, vs FedAvg AND FedNova, a metric per requirement (weak loss, dropout loss, effective weight, cost) | **High: no prereg FedAvg comparison, no effective-weight metric, promised baselines FedAdam/MIFA not run** |
 | Team Fit & Readiness (10 %) | "skill mix plausibly support the plan? credible week-by-week or milestone sense" | Show the 3-person split (research / Flower / dashboard), the milestone board (M1–M5) and dates | Low if shown on a slide |
@@ -80,7 +80,7 @@ The old documents matter only for the midway report (F4), which checks that we "
 1. **Stability (H4, "training stays stable").** Fix the trust-region warm-up (TODOS 1), Lean the cap lemmas, preregister LM9
    (seeds 170–189), run X/H/S1/L. Target: 0 blow-ups in 20 seeds per world. If it cannot be fixed by ~5 Dec, ship
    COVER with a fallback that is stable (e.g. smaller server step) and report the trade-off honestly.
-2. **Naive averaging comparison (SG2).** A preregistered COVER vs **FedAvg-n** campaign on GPT-2, paired seeds, worlds
+2. **Naive averaging comparison (SG2).** Covered by LM9 P4 (X, L) and `code/results/lm/prereg_lm10.md` (H, S1, Q, QX + influence). A preregistered COVER vs **FedAvg-n** campaign on GPT-2, paired seeds, worlds
    X, H, S1, Q, L (FedNova as the second baseline). This is the stretch goal *as written*; today our headline numbers are
    against FedNova only.
 3. **"Quietly dominate" made visible (H6).** (a) Measure each client's effective weight on GPT-2 (e.g. share of the
