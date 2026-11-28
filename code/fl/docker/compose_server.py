@@ -96,9 +96,9 @@ def main() -> int:
     arms = [a.strip() for a in os.environ.get("COMPOSE_ARMS", "FedAvg-n,COVER-clip").split(",") if a.strip()]
     world = os.environ.get("COMPOSE_WORLD", "X")
     seed = int(os.environ.get("COMPOSE_SEED", "100"))
-    T = int(os.environ.get("COMPOSE_T", "5"))
-    eval_every = int(os.environ.get("COMPOSE_EVAL_EVERY", "1"))
-    profile = os.environ.get("COMPOSE_PROFILE", "tiny")
+    T = int(os.environ.get("COMPOSE_T", "12"))
+    eval_every = int(os.environ.get("COMPOSE_EVAL_EVERY", "3"))
+    profile = os.environ.get("COMPOSE_PROFILE", "demo")
     run_timeout = float(os.environ.get("COMPOSE_RUN_TIMEOUT", "1800"))
 
     _install_flwr_config()

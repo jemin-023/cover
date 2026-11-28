@@ -70,6 +70,16 @@ def test_flower_equals_inprocess(world, arm, seed, T):
     assert_same_run(ev_f, ev_i, T)
 
 
+def test_flower_equals_inprocess_demo_profile():
+    """The Compose demo profile (TAU 8/4/2/1/1, 32-token sequences): Flower == in-process there too."""
+    T = 2
+    cfg = core.RunConfig(world="X", arm="COVER-clip", seed=100, T=T, eval_every=1, **{**TINY, "profile": "demo"})
+    ev_f = flower_apps.run_flower(cfg)
+    ev_i = core.simulate_inprocess(cfg)
+    assert [c["tau"] for c in ev_i[0]["clients"]] == [8, 4, 2, 1, 1]
+    assert_same_run(ev_f, ev_i, T)
+
+
 @pytest.mark.parametrize("engine", ["inprocess", "flower"])
 def test_cli_writes_valid_jsonl(tmp_path, engine):
     out = tmp_path / f"run_{engine}.jsonl"

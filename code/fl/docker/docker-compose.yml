@@ -11,9 +11,9 @@ services:
       COMPOSE_ARMS: "${COMPOSE_ARMS:-FedAvg-n,COVER-clip}"
       COMPOSE_WORLD: "${COMPOSE_WORLD:-X}"
       COMPOSE_SEED: "${COMPOSE_SEED:-100}"
-      COMPOSE_T: "${COMPOSE_T:-5}"
-      COMPOSE_EVAL_EVERY: "${COMPOSE_EVAL_EVERY:-1}"
-      COMPOSE_PROFILE: "${COMPOSE_PROFILE:-tiny}"
+      COMPOSE_T: "${COMPOSE_T:-12}"
+      COMPOSE_EVAL_EVERY: "${COMPOSE_EVAL_EVERY:-3}"
+      COMPOSE_PROFILE: "${COMPOSE_PROFILE:-demo}"
     volumes:
       - events:/events
       - .:/workspace/code/fl/docker:ro

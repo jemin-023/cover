@@ -8,6 +8,11 @@ in-process simulator, the reference runner in the tests) must call apply_profile
   full  the real GPT-2 setup of the LM campaigns (no overrides). Use on a GPU.
   tiny  CI / laptop-CPU size: same 5 clients, 12 layers, worlds and RNG streams, but fewer local steps, 2-sequence
         minibatches, 32-token sequences and 4 test sequences per client. A few rounds take ~1-3 min on 2 CPU cores.
+  demo  stage size for the Docker Compose demo: between tiny and full. Same 5 clients, 12 layers, worlds and RNG
+        streams; local steps 8/4/2/1/1 (the full profile's 40/20/10/4/2 divided by 5; the two weak clients are floored
+        at 1 step instead of 0.8 and 0.4), 32-token sequences, 2-sequence minibatches,
+        8 test sequences per client. The lowest-layer split (0/0/0/10/10) is the real one, so the compute
+        heterogeneity (steps x depth x CPU cap) stays visible.
 """
 import os
 import sys
@@ -26,6 +31,7 @@ import fedlora_dc as FDC      # noqa: E402
 PROFILES = {
     "full": {},
     "tiny": dict(TAU=[4, 2, 2, 2, 2], BATCH=2, N_TEST=4, N_SKETCH=2, EVAL_BS=4, SEQ_CUT=32),
+    "demo": dict(TAU=[8, 4, 2, 1, 1], BATCH=2, N_TEST=8, N_SKETCH=2, EVAL_BS=4, SEQ_CUT=32),
 }
 
 _ORIG = dict(TAU=FL.TAU.copy(), BATCH=FL.BATCH, N_TEST=FL.N_TEST, N_SKETCH=FL.N_SKETCH, EVAL_BS=FL.EVAL_BS)
