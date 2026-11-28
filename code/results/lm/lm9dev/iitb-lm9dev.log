@@ -1,0 +1,125 @@
+[{"stream_name":"stdout","time":2.215692197,"data":"fedlora.py md5 e5e4be071253ae2d732dcbc2b375e8f0\n"}
+,{"stream_name":"stdout","time":2.215807174,"data":"fedlora_dc.py md5 58f75c3274d1f036b9f8a2ad42fd00bc\n"}
+,{"stream_name":"stdout","time":2.215949783,"data":"dc_arms.py md5 047ac69c5048b6fe4c697c5f7d18bc07\n"}
+,{"stream_name":"stdout","time":2.216040293,"data":"dc_arms_lm8.py md5 f4c54ddb154c86032bdf8fa5c32829fd\n"}
+,{"stream_name":"stdout","time":2.247553642,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":2.247639153,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":2.247653356,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":7.481206462,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'H', '--arms', 'COVER-rtr2-clip', '--seeds', '159']\n"}
+,{"stream_name":"stdout","time":7.481510775,"data":"RUN ['/usr/bin/python3', 'code/lm/check_lm8.py', 'code/lm/dc_arms_lm8.py', '5']\n"}
+,{"stream_name":"stderr","time":41.797251949,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":41.84132973,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":46.493741303,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 3033.26it/s]\n"}
+,{"stream_name":"stderr","time":46.494478399,"data":"\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2871.31it/s]\n"}
+,{"stream_name":"stdout","time":52.907227102,"data":"{\"check\": \"rtr-unit\", \"ok\": true, \"ref_after_50_outliers\": 1.0}\n"}
+,{"stream_name":"stdout","time":251.964091554,"data":"{\"check\": \"bitwise\", \"arm\": \"COVER-clip\", \"world\": \"X\", \"seed\": 100, \"T\": 5, \"theta_new_vs_old\": 0.0, \"theta_ctrl\": 0.0, \"xent\": [3.027973434808686, 3.027973434808686, 3.027973434808686], \"ok\": true}\n"}
+,{"stream_name":"stdout","time":432.494338672,"data":"[w0] H COVER-rtr2-clip seed 159 hp (1.0, 0.5): plain 2.7699 PP2 2.7754  385s\n"}
+,{"stream_name":"stdout","time":436.370440889,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'H', '--arms', 'COVER-clip', '--seeds', '159']\n"}
+,{"stream_name":"stderr","time":444.796166368,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2732.60it/s]\n"}
+,{"stream_name":"stdout","time":456.571754929,"data":"{\"check\": \"bitwise\", \"arm\": \"FedNova-clip\", \"world\": \"X\", \"seed\": 100, \"T\": 5, \"theta_new_vs_old\": 0.0, \"theta_ctrl\": 0.0, \"xent\": [3.072516995647761, 3.072516995647761, 3.072516995647761], \"ok\": true}\n"}
+,{"stream_name":"stdout","time":664.203167489,"data":"{\"check\": \"bitwise\", \"arm\": \"EBDFC-k0.4-dq-tz-cap2-shat-clip\", \"world\": \"X\", \"seed\": 100, \"T\": 5, \"theta_new_vs_old\": 0.0, \"theta_ctrl\": 0.0, \"xent\": [7.500178568682332, 7.500178568682332, 7.500178568682332], \"ok\": true}\n"}
+,{"stream_name":"stdout","time":832.215493829,"data":"[w0] H COVER-clip seed 159 hp (1.0, 0.5): plain 6.5093 PP2 6.5959  387s\n"}
+,{"stream_name":"stdout","time":833.558763368,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'tune', '--hps', '1.0,0.0', '--worlds', 'H', '--arms', 'FedAvg-n', '--seeds', '159']\n"}
+,{"stream_name":"stderr","time":842.945775934,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2404.99it/s]\n"}
+,{"stream_name":"stdout","time":870.401997555,"data":"{\"check\": \"bitwise\", \"arm\": \"COVER-tr2-clip\", \"world\": \"X\", \"seed\": 100, \"T\": 5, \"theta_new_vs_old\": 0.0, \"theta_ctrl\": 0.0, \"xent\": [3.027973434808686, 3.027973434808686, 3.027973434808686], \"ok\": true}\n"}
+,{"stream_name":"stdout","time":1077.920682165,"data":"{\"check\": \"bitwise\", \"arm\": \"COVER-wu5-clip\", \"world\": \"X\", \"seed\": 100, \"T\": 5, \"theta_new_vs_old\": 0.0, \"theta_ctrl\": 0.0, \"xent\": [3.1873237420029525, 3.1873237420029525, 3.1873237420029525], \"ok\": true}\n"}
+,{"stream_name":"stdout","time":1214.634721222,"data":"{\"check\": \"sg-path\", \"arm\": \"COVER-tr1000-clip vs COVER-clip\", \"T\": 5, \"theta_rel\": 0.0, \"sg\": [[0, 1.0, 0.69154, null, 1.0], [1, 1.0, 0.58005, 691.53739, 1.0], [2, 1.0, 0.62494, 635.79387, 1.0], [3, 1.0, 0.69786, 624.94047, 1.0], [4, 1.0, 0.66073, 658.23893, 1.0]], \"ok\": true}\n"}
+,{"stream_name":"stdout","time":1226.53761011,"data":"[w0] H FedAvg-n seed 159 hp (1.0, 0.0): plain 2.7526 PP2 2.7533  383s\n"}
+,{"stream_name":"stdout","time":1227.910648368,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-rtr2-clip', '--seeds', '168']\n"}
+,{"stream_name":"stderr","time":1237.252321192,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2317.36it/s]\n"}
+,{"stream_name":"stdout","time":1285.059861397,"data":"{\"check\": \"sg-path\", \"arm\": \"COVER-rtr1000-clip vs COVER-clip\", \"T\": 5, \"theta_rel\": 0.0, \"sg\": [[0, 1.0, 0.69154, null, 1.0, 0.40852], [1, 1.0, 0.58005, 691.53739, 1.0, null], [2, 1.0, 0.62494, 635.79387, 1.0, null], [3, 1.0, 0.69786, 624.94047, 1.0, null], [4, 1.0, 0.66073, 658.23893, 1.0, null]], \"ok\": true}\n"}
+,{"stream_name":"stdout","time":1354.105974714,"data":"{\"check\": \"sg-path\", \"arm\": \"COVER-rtr1000-r0-clip vs COVER-clip\", \"T\": 5, \"theta_rel\": 0.0, \"sg\": [[0, 1.0, 0.69154, 408.51999, 1.0, 0.40852], [1, 1.0, 0.58005, 691.53739, 1.0, null], [2, 1.0, 0.62494, 635.79387, 1.0, null], [3, 1.0, 0.69786, 624.94047, 1.0, null], [4, 1.0, 0.66073, 658.23893, 1.0, null]], \"ok\": true}\n"}
+,{"stream_name":"stdout","time":1422.986447135,"data":"{\"check\": \"smoke\", \"arm\": \"COVER-rtr2-clip\", \"T\": 5, \"xent\": 3.027973434808686, \"sg\": [[0, 1.0, 0.69154, null, 1.0, 0.40852], [1, 1.0, 0.58005, 1.38307, 1.0, null], [2, 1.0, 0.62494, 1.27159, 1.0, null], [3, 1.0, 0.69786, 1.24988, 1.0, null], [4, 1.0, 0.66073, 1.31648, 1.0, null]], \"ok\": true}\n"}
+,{"stream_name":"stdout","time":1491.164210952,"data":"{\"check\": \"smoke\", \"arm\": \"COVER-rtr2-r0-clip\", \"T\": 5, \"xent\": 3.027973434808686, \"sg\": [[0, 1.0, 0.69154, 0.81704, 1.0, 0.40852], [1, 1.0, 0.58005, 1.38307, 1.0, null], [2, 1.0, 0.62494, 1.27159, 1.0, null], [3, 1.0, 0.69786, 1.24988, 1.0, null], [4, 1.0, 0.66073, 1.31648, 1.0, null]], \"ok\": true}\n"}
+,{"stream_name":"stdout","time":1491.164281714,"data":"{\"check\": \"all\", \"ok\": true}\n"}
+,{"stream_name":"stdout","time":1492.670980193,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'H', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '159']\n"}
+,{"stream_name":"stderr","time":1501.888745043,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2702.96it/s]\n"}
+,{"stream_name":"stdout","time":1621.249222053,"data":"[w0] X COVER-rtr2-clip seed 168 hp (1.0, 0.5): plain 2.8082 PP2 2.8037  383s\n"}
+,{"stream_name":"stdout","time":1622.583432128,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-clip', '--seeds', '168']\n"}
+,{"stream_name":"stderr","time":1631.843913916,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2297.76it/s]\n"}
+,{"stream_name":"stdout","time":1904.615865868,"data":"[w0] H COVER-rtr2-r0-clip seed 159 hp (1.0, 0.5): plain 2.7665 PP2 2.7520  402s\n"}
+,{"stream_name":"stdout","time":1905.933091622,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'H', '--arms', 'COVER-tr2-clip', '--seeds', '159']\n"}
+,{"stream_name":"stderr","time":1915.307015869,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2374.34it/s]\n"}
+,{"stream_name":"stdout","time":2015.899707896,"data":"[w0] X COVER-clip seed 168 hp (1.0, 0.5): plain 3.0337 PP2 3.2175  383s\n"}
+,{"stream_name":"stdout","time":2017.253228763,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'tune', '--hps', '1.0,0.0', '--worlds', 'X', '--arms', 'FedAvg-n', '--seeds', '168']\n"}
+,{"stream_name":"stderr","time":2026.661371081,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2635.75it/s]\n"}
+,{"stream_name":"stdout","time":2317.774731348,"data":"[w0] H COVER-tr2-clip seed 159 hp (1.0, 0.5): plain 2.9606 PP2 3.0710  402s\n"}
+,{"stream_name":"stdout","time":2319.07988083,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--worlds', 'H', '--arms', 'FedNova-clip', '--seeds', '159']\n"}
+,{"stream_name":"stderr","time":2328.074784381,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2867.60it/s]\n"}
+,{"stream_name":"stdout","time":2406.69711938,"data":"[w0] X FedAvg-n seed 168 hp (1.0, 0.0): plain 3.2404 PP2 3.1862  379s\n"}
+,{"stream_name":"stdout","time":2408.088526491,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-rtr2-clip', '--seeds', '148']\n"}
+,{"stream_name":"stderr","time":2417.836712015,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2591.09it/s]\n"}
+,{"stream_name":"stdout","time":2730.833771842,"data":"[w0] H FedNova-clip seed 159 hp (1.0, 0.5): plain 2.7444 PP2 2.7465  402s\n"}
+,{"stream_name":"stdout","time":2732.274235211,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '168']\n"}
+,{"stream_name":"stderr","time":2742.041356464,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2435.27it/s]\n"}
+,{"stream_name":"stdout","time":2809.39635306,"data":"[w0] X COVER-rtr2-clip seed 148 hp (1.0, 0.5): plain 2.8236 PP2 2.8154  391s\n"}
+,{"stream_name":"stdout","time":2810.776390345,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-clip', '--seeds', '148']\n"}
+,{"stream_name":"stderr","time":2820.560415184,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2369.83it/s]\n"}
+,{"stream_name":"stdout","time":3138.228733153,"data":"[w0] X COVER-rtr2-r0-clip seed 168 hp (1.0, 0.5): plain 2.8082 PP2 2.8037  396s\n"}
+,{"stream_name":"stdout","time":3139.621650918,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-tr2-clip', '--seeds', '168']\n"}
+,{"stream_name":"stderr","time":3149.293976159,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2547.98it/s]\n"}
+,{"stream_name":"stdout","time":3210.371819835,"data":"[w0] X COVER-clip seed 148 hp (1.0, 0.5): plain 5.9431 PP2 6.1417  389s\n"}
+,{"stream_name":"stdout","time":3211.864648244,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'tune', '--hps', '1.0,0.0', '--worlds', 'X', '--arms', 'FedAvg-n', '--seeds', '148']\n"}
+,{"stream_name":"stderr","time":3221.803328482,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2344.25it/s]\n"}
+,{"stream_name":"stdout","time":3546.212569095,"data":"[w0] X COVER-tr2-clip seed 168 hp (1.0, 0.5): plain 2.8097 PP2 2.8093  396s\n"}
+,{"stream_name":"stdout","time":3547.665160918,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--worlds', 'X', '--arms', 'FedNova-clip', '--seeds', '168']\n"}
+,{"stream_name":"stderr","time":3557.513134567,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2394.65it/s]\n"}
+,{"stream_name":"stdout","time":3609.693990992,"data":"[w0] X FedAvg-n seed 148 hp (1.0, 0.0): plain 3.2551 PP2 3.1814  387s\n"}
+,{"stream_name":"stdout","time":3611.074416921,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-rtr2-clip', '--seeds', '130']\n"}
+,{"stream_name":"stderr","time":3620.944957165,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2426.03it/s]\n"}
+,{"stream_name":"stdout","time":3954.584776027,"data":"[w0] X FedNova-clip seed 168 hp (0.3, 0.5): plain 2.9442 PP2 2.9434  396s\n"}
+,{"stream_name":"stdout","time":3955.963258152,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '148']\n"}
+,{"stream_name":"stderr","time":3965.713916452,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2271.59it/s]\n"}
+,{"stream_name":"stdout","time":4017.124887393,"data":"[w0] X COVER-rtr2-clip seed 130 hp (1.0, 0.5): plain 2.8280 PP2 2.8033  396s\n"}
+,{"stream_name":"stdout","time":4018.548494516,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-clip', '--seeds', '130']\n"}
+,{"stream_name":"stderr","time":4028.382290101,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2373.54it/s]\n"}
+,{"stream_name":"stdout","time":4369.478780246,"data":"[w0] X COVER-rtr2-r0-clip seed 148 hp (1.0, 0.5): plain 2.8236 PP2 2.8154  403s\n"}
+,{"stream_name":"stdout","time":4370.936735807,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-tr2-clip', '--seeds', '148']\n"}
+,{"stream_name":"stderr","time":4381.140502509,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2183.64it/s]\n"}
+,{"stream_name":"stdout","time":4424.098512438,"data":"[w0] X COVER-clip seed 130 hp (1.0, 0.5): plain 2.8511 PP2 2.8038  395s\n"}
+,{"stream_name":"stdout","time":4425.525593013,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'tune', '--hps', '1.0,0.0', '--worlds', 'X', '--arms', 'FedAvg-n', '--seeds', '130']\n"}
+,{"stream_name":"stderr","time":4435.606623759,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2250.52it/s]\n"}
+,{"stream_name":"stdout","time":4785.268029764,"data":"[w0] X COVER-tr2-clip seed 148 hp (1.0, 0.5): plain 2.9741 PP2 3.0008  404s\n"}
+,{"stream_name":"stdout","time":4786.721266541,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--worlds', 'X', '--arms', 'FedNova-clip', '--seeds', '148']\n"}
+,{"stream_name":"stderr","time":4797.577247091,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2150.20it/s]\n"}
+,{"stream_name":"stdout","time":4825.109915728,"data":"[w0] X FedAvg-n seed 130 hp (1.0, 0.0): plain 3.2515 PP2 3.1755  389s\n"}
+,{"stream_name":"stdout","time":4826.605975723,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-rtr2-clip', '--seeds', '140']\n"}
+,{"stream_name":"stderr","time":4836.320242193,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2294.41it/s]\n"}
+,{"stream_name":"stdout","time":5200.862708811,"data":"[w0] X FedNova-clip seed 148 hp (0.3, 0.5): plain 2.9768 PP2 2.9702  403s\n"}
+,{"stream_name":"stdout","time":5202.264727142,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '130']\n"}
+,{"stream_name":"stderr","time":5211.894026405,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2542.15it/s]\n"}
+,{"stream_name":"stdout","time":5224.387519188,"data":"[w0] X COVER-rtr2-clip seed 140 hp (1.0, 0.5): plain 2.7883 PP2 2.7775  387s\n"}
+,{"stream_name":"stdout","time":5225.797751984,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-clip', '--seeds', '140']\n"}
+,{"stream_name":"stderr","time":5235.790090667,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2420.09it/s]\n"}
+,{"stream_name":"stdout","time":5619.761968399,"data":"[w0] X COVER-rtr2-r0-clip seed 130 hp (1.0, 0.5): plain 2.8280 PP2 2.8033  407s\n"}
+,{"stream_name":"stdout","time":5621.152591148,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-tr2-clip', '--seeds', '130']\n"}
+,{"stream_name":"stdout","time":5623.93242332,"data":"[w0] X COVER-clip seed 140 hp (1.0, 0.5): plain 2.8277 PP2 2.7939  388s\n"}
+,{"stream_name":"stdout","time":5625.351714212,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k1', '--stage', 'tune', '--hps', '1.0,0.0', '--worlds', 'X', '--arms', 'FedAvg-n', '--seeds', '140']\n"}
+,{"stream_name":"stderr","time":5631.073760338,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2880.77it/s]\n"}
+,{"stream_name":"stderr","time":5635.188386949,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2513.44it/s]\n"}
+,{"stream_name":"stdout","time":6018.402277974,"data":"[w0] X FedAvg-n seed 140 hp (1.0, 0.0): plain 3.2528 PP2 3.1511  383s\n"}
+,{"stream_name":"stdout","time":6038.820439716,"data":"[w0] X COVER-tr2-clip seed 130 hp (1.0, 0.5): plain 2.8403 PP2 2.8018  407s\n"}
+,{"stream_name":"stdout","time":6040.271650755,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--worlds', 'X', '--arms', 'FedNova-clip', '--seeds', '130']\n"}
+,{"stream_name":"stderr","time":6049.8164338,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2404.75it/s]\n"}
+,{"stream_name":"stdout","time":6468.677702787,"data":"[w0] X FedNova-clip seed 130 hp (0.3, 0.5): plain 2.9738 PP2 2.9733  418s\n"}
+,{"stream_name":"stdout","time":6470.060537539,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '140']\n"}
+,{"stream_name":"stderr","time":6479.599996538,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2254.25it/s]\n"}
+,{"stream_name":"stdout","time":6890.478654458,"data":"[w0] X COVER-rtr2-r0-clip seed 140 hp (1.0, 0.5): plain 2.7883 PP2 2.7775  410s\n"}
+,{"stream_name":"stdout","time":6891.911214756,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--hp_arm', 'COVER-clip', '--worlds', 'X', '--arms', 'COVER-tr2-clip', '--seeds', '140']\n"}
+,{"stream_name":"stderr","time":6901.329075128,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2445.91it/s]\n"}
+,{"stream_name":"stdout","time":7311.754293987,"data":"[w0] X COVER-tr2-clip seed 140 hp (1.0, 0.5): plain 2.8119 PP2 2.7851  410s\n"}
+,{"stream_name":"stdout","time":7313.178286935,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--tag', 'lm9dev', '--node', 'k0', '--stage', 'eval', '--tune_tag', 'lm2t', '--worlds', 'X', '--arms', 'FedNova-clip', '--seeds', '140']\n"}
+,{"stream_name":"stderr","time":7322.537606585,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2567.86it/s]\n"}
+,{"stream_name":"stdout","time":7732.966379849,"data":"[w0] X FedNova-clip seed 140 hp (0.3, 0.5): plain 2.9506 PP2 2.9489  410s\n"}
+,{"stream_name":"stdout","time":7734.359275224,"data":"exit codes [0, 0]\n"}
+,{"stream_name":"stdout","time":7734.368905897,"data":"    12 /kaggle/working/check_lm8.jsonl\n"}
+,{"stream_name":"stdout","time":7734.368930538,"data":"    30 /kaggle/working/lm9dev_wk00.jsonl\n"}
+,{"stream_name":"stdout","time":7734.368936181,"data":"    30 /kaggle/working/lm9dev_wk10.jsonl\n"}
+,{"stream_name":"stdout","time":7734.369090472,"data":"    72 total\n"}
+,{"stream_name":"stderr","time":7736.888215614,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7736.888253621,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7737.169698832,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7737.169726575,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7738.081668577,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7739.227215695,"data":"[NbConvertApp] Writing 289085 bytes to __results__.html\n"}
+]
