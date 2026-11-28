@@ -98,6 +98,17 @@ jobs:
           docker run --rm -e HF_HUB_OFFLINE=1 cover-fl:cpu python -m cover_fl.run --engine inprocess --world X \
             --arm COVER-clip --seed 100 --T 2 --eval-every 1 --profile tiny --device cpu --out /tmp/run.jsonl
       - if: steps.has.outputs.docker == '1'
+        name: Compose kill test (client3 killed mid-run and restarted; tiny profile, 20 s round timeout)
+        timeout-minutes: 25
+        run: python3 code/fl/docker/dropout_check.py --backend compose --timeout 20 --reference --out dropout_timeline.json
+      - if: always() && steps.has.outputs.docker == '1'
+        name: Upload kill-test timeline
+        uses: actions/upload-artifact@v4
+        with:
+          name: dropout-timeline
+          path: dropout_timeline.json
+          if-no-files-found: ignore
+      - if: steps.has.outputs.docker == '1'
         name: Build CUDA image (no GPU on the runner; build and import check only)
         run: |
           docker image rm cover-fl:cpu
