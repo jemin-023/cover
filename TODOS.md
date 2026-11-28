@@ -9,9 +9,14 @@
    fetch and rerun `analyze_lm8.py` (secondary only). M4 waits for this fix.
    **2026-11-28:** candidate `-rtr2[-r0]` implemented + Lean (`Audit/RobustTR.lean`); dev kernel `jeminm/iitb-lm9dev`
    running (HANDOFF top); draft `prereg_lm9.md`. Next: fetch lm9dev, fill the draft, decide arm, write analyze_lm9.py, freeze.
-2. **M4 for Surabhi:** write `code/fl/tests/test_m4_final.py` plus a SPEC section: COVER-tr2-clip (state on the Arm object; see
-   `03_design/algorithm_spec.md` §3a), PP2 as a deployment option, capped DQ (`-dq-tz-cap2-shat`) as an opt-in flag; DC
-   dropped. Also update core.py's TUNED_HP table if LM8 changes the server step. Unblock issue #4.
+   **2026-11-28 ~20:00:** lm9dev done; rule picked COVER-rtr2-r0-clip; P4 worlds X + L (Q secondary); prereg FROZEN ea85741;
+   `analyze_lm9.py` written. **Kaggle `jeminm/iitb-lm9` (X, H; 160 runs) pushed 19:49 IST, ETA ~05:00-05:30 IST 29 Nov.**
+   Fetch: `mkdir -p <new empty dir> && kaggle kernels output jeminm/iitb-lm9 -p <dir>`, copy `lm9_wk*.jsonl` to
+   `code/results/lm/`. To launch (needs a go): `kaggle-surabhi kernels push -p code/lm/kaggle_lm9ql` (L, Q; ~9 h) and S1 on d1
+   (~12 h). Then `.venv-lm/bin/python code/lm/analyze_lm9.py`.
+2. **M4 for Surabhi:** issue #4 UNBLOCKED 2026-11-28 (body rewritten: target COVER-rtr2-r0-clip, fallback COVER-clip, PP2 as
+   `RunConfig.pp2`, DC dropped, capped DQ out of scope since it needs z/s2). Next: Jemin writes `code/fl/tests/test_m4_final.py`
+   (checklist in the issue body) plus the SPEC M4 section; TUNED_HP gets (X/H/S1, COVER-rtr2-r0-clip) = (1.0, 0.5).
 3. **Scale check:** COVER-tr2 on TinyLlama 1.1B or Qwen 0.5B (PEFT), few seeds, exploratory. Use the teammate's Kaggle
    (~60 h; their kaggle.json goes in `~/.kaggle/teammate.json`, never the repo; use KAGGLE_CONFIG_DIR).
    **2026-11-28: built and RUNNING** (TinyLlama-1.1B-Chat, X, COVER-clip / FedNova-clip / COVER-rtr2-r0-clip / FedAvg-n, seeds 100-102,

@@ -4,6 +4,23 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 00000000. UPDATE 2026-11-28 ~20:00 IST (read first): LM9 FROZEN (ea85741) and RUNNING (TODOS item 1)
+- **Dev done** (`jeminm/iitb-lm9dev`, WORKLOG 2026-11-28 ~20:00): GPU check_lm8 all ok. Arm rule picks **SAFE2 =
+  COVER-rtr2-r0-clip** (no D1 on H 159 / X 168 / 148 / 130 / 140; -0.012 and -0.024 vs tr2 on X 130/140). P4 worlds: X and
+  **L** (Q moved to secondary). Prereg `code/results/lm/prereg_lm9.md` frozen + pushed in **ea85741**; analysis
+  `code/lm/analyze_lm9.py`.
+- **Running: Kaggle `jeminm/iitb-lm9`** (X then H, seeds 170-189, 4 arms, 160 runs) pushed 19:49 IST 28 Nov (was QUEUED for a
+  GPU at first). ~9 h of running (~400 s/run/T4, 2 GPUs) -> **ETA ~05:00-05:30 IST 29 Nov** (later if the queue was long).
+  Fetch: `D=<new empty dir outside the repo> && mkdir -p $D && kaggle kernels output jeminm/iitb-lm9 -p $D`, copy
+  `$D/lm9_wk*.jsonl` to `code/results/lm/`, keep the log in `code/results/lm/lm9/`. If it hit the 12 h limit, rerun the
+  missing (world, seed, arm) on the same machine type (prereg: no new seeds).
+- **NOT yet launched (needs a go):** L then Q on Surabhi's account: `kaggle-surabhi kernels push -p code/lm/kaggle_lm9ql`
+  (~9 h; files `lm9_ws*.jsonl`); S1 on d1 (bf16, seeds 170-189, 4 arms, ~12 h; write a `run_lm9_s1_d1.sh` like
+  `run_lm8_s1_d1.sh`, with the hp flags of `kaggle_lm9/kernel.py`). P4-L is primary, so the L kernel is needed for the verdict.
+- Then `.venv-lm/bin/python code/lm/analyze_lm9.py` -> `lm9_analysis.txt`; WORKLOG; README "Settled".
+- **Issue #4 (Flower M4) unblocked:** target COVER-rtr2-r0-clip (fallback COVER-clip), PP2 as `RunConfig.pp2`, DC dropped;
+  Jemin writes `code/fl/tests/test_m4_final.py` (checklist in the issue body) + SPEC section. Unassigned.
+
 ## 0000000. UPDATE 2026-11-28 ~02:00 IST (read first): TinyLlama scale check running on Surabhi's Kaggle (TODOS item 3, EXPLORATORY)
 - **Kaggle `pandeyysurabhi/iitb-lm-scale`** pushed 01:52 IST 28 Nov (dataset `pandeyysurabhi/iitb-lm-code`, new; code md5
   `fedlora_scale.py` fb73d2d2). In-kernel order: smoke (T=2) -> **local-lr pilot** (the GPT-2 lr0 = 0.2 DIVERGES on TinyLlama:
@@ -240,7 +257,7 @@ Everything is presented as improvements to **COVER** (the Round-1 method).
   - 7500: reserved for the swarm/robust rerun with the final memory rule
 - **Small net (2026-11-27):** 300–329 used (async), 330–359 used (strategic). Next free: 360+.
 - **GPT-2:** 60–79 used (LM1/LM2), 100–102 tuning, **80–99 USED (LM3, LM4, LM5)**, 110–121 used (LM6), 130–149 used (LM7,
-  LM7 Q/L extension 140–149), **150–169 USED (LM8, launched 2026-11-27 14:41)**. 170–189 reserved for LM9 (draft prereg, not used). Next free: 170+ (190+ after LM9).
+  LM7 Q/L extension 140–149), **150–169 USED (LM8, launched 2026-11-27 14:41)**, **170–189 USED (LM9, frozen ea85741, launched 2026-11-28 19:49)**. Next free: 190+.
 
 ## 4. Next steps, in priority order
 1. **Build the model-agnostic PyTorch LLM engine** (phase 2; decided: worth it).

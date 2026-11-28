@@ -1,6 +1,40 @@
 # WORKLOG — what worked, what didn't
 
 
+## 2026-11-28 ~20:00 — LM9 dev fetched, arm chosen by the rule, LM9 FROZEN (ea85741) and launched (X,H); issue #4 unblocked
+
+- **Tried:** fetched Kaggle `jeminm/iitb-lm9dev` (COMPLETE; 30 runs x plain+PP2 rows + GPU `check_lm8`) into a scratch dir;
+  copied `lm9dev_wk00/10.jsonl` to `code/results/lm/`, `check_lm8.jsonl` + kernel log to `code/results/lm/lm9dev/`.
+- **check_lm8 (GPU T4 fp16, T_equiv 5):** all 11 checks ok, last row `{"check": "all", "ok": true}`: COVER-clip, FedNova-clip,
+  EBDFC-k0.4-dq-tz-cap2-shat-clip, COVER-tr2-clip, COVER-wu5-clip bitwise equal to the LM8 dc_arms (f4c54ddb);
+  `-tr1000`, `-rtr1000`, `-rtr1000-r0` == COVER-clip (theta_rel 0.0); rtr unit check (no ratchet after 50 outliers) ok.
+- **Numbers (F = xent, plain rows, T = 40; D1 = an eval mark above the untrained loss):**
+
+  | seed | rtr2-r0 | rtr2 | tr2 | COVER-clip | FedNova-clip | FedAvg-n | rho_0 / u_0 |
+  |---|---|---|---|---|---|---|---|
+  | H 159 | 2.7665 | 2.7699 | 2.9606 D1 | 6.5093 D1 | 2.7444 | 2.7526 | 0.513 / 2.247 |
+  | X 168 | 2.8082 | 2.8082 | 2.8097 D1 | 3.0337 D1 | 2.9442 | 3.2404 | 0.398 / 0.513 |
+  | X 148 | 2.8236 | 2.8236 | 2.9741 D1 | 5.9431 D1 | 2.9768 | 3.2551 | 0.405 / 0.705 |
+  | X 130 | 2.8280 | 2.8280 | 2.8403 | 2.8511 | 2.9738 | 3.2515 | 0.397 / 0.732 |
+  | X 140 | 2.7883 | 2.7883 | 2.8119 | 2.8277 | 2.9506 | 3.2528 D1 | 0.414 / 0.721 |
+
+  LM8 values on H 159 reproduce exactly. rtr2 and rtr2-r0 are identical on all X seeds (round-0 cap not binding there);
+  they differ only on H 159 (round-0 cap takes u_0 2.25 -> 0.51). Neither robust arm has a D1 (largest eval loss >= 0.32
+  nats below the untrained loss on every seed). FedAvg-n ~0.44 worse than rtr2-r0 in X (4/4); on H 159 FedAvg-n is 0.014
+  and FedNova 0.022 better than rtr2-r0 (the known small COVER cost in H).
+- **Verdict (dev, used seeds, exploratory):** the draft's arm rule, applied as written, picks **SAFE2 = COVER-rtr2-r0-clip**
+  (no D1 on the 5 seeds; rtr2-r0 - tr2 = -0.0123 on X 130 and -0.0236 on X 140, both <= +0.01). The robust TR removes the
+  LM8 warm-up blow-ups on the seeds where tr2 failed.
+- **P4 world decision (before any LM9 run):** L primary for P4 (with X), Q secondary (still 20 seeds, reported). Reason and
+  the disclosed bias are in the prereg. L raised from 10 to 20 seeds.
+- **Consequence:** `code/lm/analyze_lm9.py` written (flag code of analyze_lm8; smoke-tested on the dev rows with patched seeds),
+  kernels `code/lm/kaggle_lm9/` (jeminm, X then H, 160 runs) and `code/lm/kaggle_lm9ql/` (pandeyysurabhi, L then Q, 160 runs,
+  NOT pushed yet). Prereg **frozen and pushed in ea85741** before any of seeds 170-189 ran. Kaggle `jeminm/iitb-lm9` pushed
+  19:49 IST 28 Nov (no new dataset version: `jeminm/iitb-lm-code` already holds the frozen md5s; the kernel asserts them).
+  Still to launch: L/Q (`kaggle-surabhi kernels push -p code/lm/kaggle_lm9ql`; Surabhi's dataset has the same file sizes,
+  md5 asserted in-kernel) and S1 on d1 (bf16). GitHub issue #4 (Flower M4) rewritten for COVER-rtr2-r0-clip (fallback
+  COVER-clip), PP2 as `RunConfig.pp2`, DC dropped, test_m4_final.py checklist; `blocked` label removed, unassigned.
+
 ## 2026-11-28 ~02:10 — TinyLlama-1.1B scale check of COVER (EXPLORATORY, TODOS 3): runner built, acceptance A passed, kernel running
 
 - **Tried:** `code/lm/fedlora_scale.py` = Fed-compatible class `ScaleFed` (GPT-2 or Llama-family, PEFT LoRA r=8, FFA-LoRA) + the
