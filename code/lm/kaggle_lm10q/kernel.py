@@ -5,7 +5,7 @@
 import glob, hashlib, json, os, shutil, subprocess, sys
 EXPECT = {"fedlora.py": "e5e4be071253ae2d732dcbc2b375e8f0", "fedlora_dc.py": "58f75c3274d1f036b9f8a2ad42fd00bc",
           "dc_arms.py": "047ac69c5048b6fe4c697c5f7d18bc07",
-          "fedlora_inf.py": "FILL_FEDLORA_INF", "check_inf.py": "FILL_CHECK_INF"}
+          "fedlora_inf.py": "7399a13355c8d203fc4800660b636eda", "check_inf.py": "f311995201fb64e13fb138d278532367"}
 src = os.path.dirname(glob.glob("/kaggle/input/**/fedlora.py", recursive=True)[0])
 W = "/kaggle/working/iitb"
 os.makedirs(W + "/code/lm/data", exist_ok=True); os.makedirs(W + "/code/results/lm", exist_ok=True)

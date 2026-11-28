@@ -173,4 +173,4 @@ New files only:
    fedlora_dc.py 58f75c32…, dc_arms.py 047ac69c…) and of the new files (recorded here at launch). It runs `check_inf.py`
    first on GPU0 and stops if any check fails. Then each kernel runs its world (QX: main then LOO) across both GPUs.
 
-Code md5s at launch (filled in once, at launch): fedlora_inf.py `…`, check_inf.py `…`, analyze_lm10.py `…`.
+Code md5s at launch (filled in once, at launch, 2026-11-28 22:27 IST): fedlora_inf.py `7399a13355c8d203fc4800660b636eda`, check_inf.py `f311995201fb64e13fb138d278532367`, analyze_lm10.py `299943f238dcc12a7f8311d4fc008e42`.

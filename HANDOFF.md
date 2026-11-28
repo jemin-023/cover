@@ -4,6 +4,25 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 0000000000. UPDATE 2026-11-28 22:30 IST, END OF SESSION (read first): everything is QUEUED; fetch and analyze next session
+Nothing below needs a live session: all outputs are stored on Kaggle / d1 until fetched. Always fetch into a NEW empty dir.
+| Run | Where | Status at 22:30 | Fetch |
+|---|---|---|---|
+| LM9 X then H (160 runs) | `jeminm/iitb-lm9` | QUEUED | `D=$(mktemp -d -p ~/scratch_lm) ; kaggle kernels output jeminm/iitb-lm9 -p $D`; copy `lm9_wk*.jsonl` to `code/results/lm/`, log to `code/results/lm/lm9/` |
+| LM9 L then Q (160 runs) | `pandeyysurabhi/iitb-lm9ql` (pushed 21:38; jeminm copy deleted) | QUEUED | `kaggle-surabhi kernels output pandeyysurabhi/iitb-lm9ql -p $D`; copy `lm9_ws*.jsonl` |
+| LM9 S1 (80 runs) | d1 tmux `lm9s1`, `code/lm/run_lm9_s1_d1.sh`, log `code/results/lm/lm9_s1_d1.log` | RUNNING. Stopped 22:24 for disk work with 24 rows done, restarted 22:26 (resumable: done keys are skipped; the killed FedNova 172/173 job reruns) | `ssh d1 'cd ~/iitb && tar czf - code/results/lm/lm9_wd0.jsonl code/results/lm/lm9_s1_d1.log' \| tar xzf -` |
+| LM10 QX main 60 + LOO 30 | `pandeyysurabhi/iitb-lm10qx` | RUNNING (pushed 22:27) | `kaggle-surabhi kernels output pandeyysurabhi/iitb-lm10qx -p $D`; copy rows + `check_inf.jsonl` to `code/results/lm/lm10/` |
+| LM10 Q main 60 | `jeminm/iitb-lm10q` | RUNNING (pushed 22:27) | `kaggle kernels output jeminm/iitb-lm10q -p $D`; same |
+- **LM10 gate is inside each kernel:** GPU0 runs `check_inf.py` (scope full) first and asserts the md5s; if it fails, no seed 190+
+  runs. The separate acceptance kernel `iitb-lm10chk` was DELETED (redundant; Surabhi's account hit the 2-GPU-session limit), so
+  `launch_lm10.sh` is NOT needed. First thing next session: check each LM10 log's `check_inf exit 0 ... "ok": true` line before
+  analysing anything. Md5s were filled in both kernels and in the prereg ("Code md5s at launch") at 22:27.
+- **Then:** `.venv-lm/bin/python code/lm/analyze_lm9.py` (all three LM9 legs) and `code/lm/analyze_lm10.py`; WORKLOG verdicts as
+  preregistered; fill the midway report's [LM9] slot (`updates/2026-12-01_midway_report.md`, due 1 Dec, render, 1 page).
+- **Open PRs/agents at session end:** demo profile (branch `flower/demo-profile`) and dropout + rejoin (`flower/dropout-rejoin`)
+  were in progress; check `gh pr list` and review/merge when CI is green. Issue #4 (M4) unblocked, unassigned. Panel verdict and
+  two-week plan: this session's notes in WORKLOG 2026-11-28; dashboard plan for Tarun: https://claude.ai/artifact/QQ5zGuEDhB4Fm6DLLZvCK2
+
 ## 000000000. UPDATE 2026-11-28 ~22:00 IST (read first): LM10 harness BUILT, acceptance check QUEUED, no LM10 seed run yet
 - **Prereg** `code/results/lm/prereg_lm10.md` (frozen 2eb0f13): QX COVER vs FedAvg-n (primary), influence audit Q/QX, QX leave-one-out;
   seeds 190-209 (150 runs, ~15 T4-h). **Built (new files only):** `code/lm/fedlora_inf.py`, `check_inf.py`, `analyze_lm10.py`,
