@@ -101,7 +101,7 @@ jobs:
           docker run --rm -e HF_HUB_OFFLINE=1 cover-fl:cpu python -m cover_fl.run --engine inprocess --world X \
             --arm COVER-clip --seed 100 --T 2 --eval-every 1 --profile tiny --device cpu --out /tmp/run.jsonl
       - if: steps.has.outputs.docker == '1'
-        name: Compose kill test (client3 killed mid-run and restarted; tiny profile, 30 s round timeout: the 4-vCPU runner is slower than a laptop)
+        name: Compose kill test (client3 killed mid-run and restarted; tiny profile, 30 s round timeout, the 4-vCPU runner is slower than a laptop)
         timeout-minutes: 25
         run: python3 code/fl/docker/dropout_check.py --backend compose --timeout 30 --reference --out dropout_timeline.json
       - if: always() && steps.has.outputs.docker == '1'
