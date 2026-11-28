@@ -1,0 +1,106 @@
+services:
+  server:
+    image: cover-fl:cpu
+    user: "0:0"
+    shm_size: 2gb
+    environment:
+      PYTHONPATH: /workspace/code/fl
+      COVER_FL_EVENTS: /events/events.jsonl
+      COVER_FL_ROUND_TIMEOUT: "${COVER_FL_ROUND_TIMEOUT:-120}"
+      COVER_FL_THREADS: "2"
+      COMPOSE_ARMS: "${COMPOSE_ARMS:-FedAvg-n,COVER-clip}"
+      COMPOSE_WORLD: "${COMPOSE_WORLD:-X}"
+      COMPOSE_SEED: "${COMPOSE_SEED:-100}"
+      COMPOSE_T: "${COMPOSE_T:-5}"
+      COMPOSE_EVAL_EVERY: "${COMPOSE_EVAL_EVERY:-1}"
+      COMPOSE_PROFILE: "${COMPOSE_PROFILE:-tiny}"
+    volumes:
+      - events:/events
+      - .:/workspace/code/fl/docker:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1', 8000), 2); s.close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+    command: ["python", "/workspace/code/fl/docker/compose_server.py"]
+
+  client0:
+    image: cover-fl:cpu
+    shm_size: 2gb
+    cpus: 2.0
+    mem_limit: 3g
+    depends_on:
+      server:
+        condition: service_healthy
+    environment:
+      PYTHONPATH: /workspace/code/fl
+      COVER_FL_THREADS: "2"
+    command: ["flower-supernode", "--insecure", "--superlink", "server:8000", "--node-config", "partition-id=0 num-partitions=5"]
+
+  client1:
+    image: cover-fl:cpu
+    shm_size: 2gb
+    cpus: 1.5
+    mem_limit: 2560m
+    depends_on:
+      server:
+        condition: service_healthy
+    environment:
+      PYTHONPATH: /workspace/code/fl
+      COVER_FL_THREADS: "2"
+    command: ["flower-supernode", "--insecure", "--superlink", "server:8000", "--node-config", "partition-id=1 num-partitions=5"]
+
+  client2:
+    image: cover-fl:cpu
+    shm_size: 2gb
+    cpus: 1.0
+    mem_limit: 2560m
+    depends_on:
+      server:
+        condition: service_healthy
+    environment:
+      PYTHONPATH: /workspace/code/fl
+      COVER_FL_THREADS: "2"
+    command: ["flower-supernode", "--insecure", "--superlink", "server:8000", "--node-config", "partition-id=2 num-partitions=5"]
+
+  client3:
+    image: cover-fl:cpu
+    shm_size: 2gb
+    cpus: 0.75
+    mem_limit: 2g
+    depends_on:
+      server:
+        condition: service_healthy
+    environment:
+      PYTHONPATH: /workspace/code/fl
+      COVER_FL_THREADS: "2"
+    command: ["flower-supernode", "--insecure", "--superlink", "server:8000", "--node-config", "partition-id=3 num-partitions=5"]
+
+  client4:
+    image: cover-fl:cpu
+    shm_size: 2gb
+    cpus: 0.5
+    mem_limit: 2g
+    depends_on:
+      server:
+        condition: service_healthy
+    environment:
+      PYTHONPATH: /workspace/code/fl
+      COVER_FL_THREADS: "2"
+    command: ["flower-supernode", "--insecure", "--superlink", "server:8000", "--node-config", "partition-id=4 num-partitions=5"]
+
+  dashboard:
+    image: cover-fl:cpu
+    depends_on:
+      server:
+        condition: service_healthy
+    environment:
+      COVER_FL_EVENTS: /events/events.jsonl
+    volumes:
+      - events:/events:ro
+      - .:/workspace/code/fl/docker:ro
+    command: ["python", "/workspace/code/fl/docker/dashboard.py"]
+
+volumes:
+  events:
