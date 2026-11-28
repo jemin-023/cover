@@ -80,7 +80,7 @@ The old documents matter only for the midway report (F4), which checks that we "
 1. **Stability (H4, "training stays stable").** Fix the trust-region warm-up (TODOS 1), Lean the cap lemmas, preregister LM9
    (seeds 170–189), run X/H/S1/L. Target: 0 blow-ups in 20 seeds per world. If it cannot be fixed by ~5 Dec, ship
    COVER with a fallback that is stable (e.g. smaller server step) and report the trade-off honestly.
-2. **Naive averaging comparison (SG2).** Covered by LM9 P4 (X, L) and `code/results/lm/prereg_lm10.md` (H, S1, Q, QX + influence). A preregistered COVER vs **FedAvg-n** campaign on GPT-2, paired seeds, worlds
+2. **Naive averaging comparison (SG2).** Covered by LM9 P4 (X, L; H/S1/Q secondary) and `code/results/lm/prereg_lm10.md` (QX primary, plus the Q/QX influence audit). A preregistered COVER vs **FedAvg-n** campaign on GPT-2, paired seeds, worlds
    X, H, S1, Q, L (FedNova as the second baseline). This is the stretch goal *as written*; today our headline numbers are
    against FedNova only.
 3. **"Quietly dominate" made visible (H6).** (a) Measure each client's effective weight on GPT-2 (e.g. share of the

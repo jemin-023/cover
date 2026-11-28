@@ -257,7 +257,7 @@ Everything is presented as improvements to **COVER** (the Round-1 method).
   - 7500: reserved for the swarm/robust rerun with the final memory rule
 - **Small net (2026-11-27):** 300–329 used (async), 330–359 used (strategic). Next free: 360+.
 - **GPT-2:** 60–79 used (LM1/LM2), 100–102 tuning, **80–99 USED (LM3, LM4, LM5)**, 110–121 used (LM6), 130–149 used (LM7,
-  LM7 Q/L extension 140–149), **150–169 USED (LM8, launched 2026-11-27 14:41)**, **170–189 USED (LM9, frozen ea85741, launched 2026-11-28 19:49)**. Next free: 190+.
+  LM7 Q/L extension 140–149), **150–169 USED (LM8, launched 2026-11-27 14:41)**, **170–189 USED (LM9, frozen ea85741, launched 2026-11-28 19:49)**, **190–209 RESERVED (LM10, `prereg_lm10.md`, frozen 2026-11-28; not yet run)**. Next free: 210+.
 
 ## 4. Next steps, in priority order
 1. **Build the model-agnostic PyTorch LLM engine** (phase 2; decided: worth it).

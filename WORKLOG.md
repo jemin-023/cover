@@ -1,6 +1,27 @@
 # WORKLOG — what worked, what didn't
 
 
+## 2026-11-28 ~23:30 — LM10 preregistration FROZEN (design only; harness not yet written): COVER vs naive FedAvg in QX + data-rich influence audit (Q, QX)
+- **Why:** the PS stretch goal says "naive averaging", and clause (c) says "one data-rich device can't quietly dominate".
+  LM9 tests FedAvg-n as primary only in X and L, and nothing measures per-client influence on GPT-2 (PS audit SG2, H6).
+- **Dev numbers from existing logs (used seeds):** outcome gain share G_0 = client 0's share of the total CE gain.
+  - X (lm9dev, n=4): FedAvg-n 0.268, with weak clients *worse than untrained* (g = −.26, −.24); FedNova-clip 0.022;
+    COVER-rtr2-r0 0.006.
+  - Q (dcp, n=3): about 0.11 for every arm, no separation (half-mixed data). So QX is the main dominance world.
+- **Design:**
+  - Worlds and arms: Q and QX × {COVER-rtr2-r0-clip, FedNova-clip, FedAvg-n}; seeds 190–209 (n=20).
+  - QX LOO (client 0 excluded): seeds 190–199.
+  - Runs: 150, about 15 T4-h. QX main + LOO on `kaggle-surabhi` after LM9 L/Q; Q main on `kaggle` after LM9 X/H.
+- **Primary rules** (Holm over 4 Wilcoxon tests):
+  - I1-Q/QX: ρ_0(COVER) < ρ_0(FedAvg-n). ρ_0 = client 0's mean update share (SPEC §6.1) / mean equal share 1/n_t.
+  - I2-Q/QX: COVER ρ_0 mean and median ≤ 1.25.
+  - O1-QX: G_0(COVER) < G_0(FedAvg-n).
+  - A-QX: F(COVER) < F(FedAvg-n).
+- **Implementation spec:** new `fedlora_inf.py` (a wrapper hook on `dc_arms.server_round`, plus `--exclude` via
+  `FL.AVAIL[0]=0`), `check_inf.py` (bitwise neutrality, shares sum to 1, Δ equals the real update, exclusion draws,
+  hand case), `analyze_lm10.py`, and kernels `kaggle_lm10qx` / `kaggle_lm10q`. Frozen files are untouched; md5s are
+  filled in at launch.
+
 ## 2026-11-28 ~23:00 — Claims pass (judging-panel review): docs now match `lean/STATUS.md`; midway report corrected
 - **Tried:** a mock 3-judge panel against the PS rubric (scores: understanding 8, soundness 5, novelty 6, clarity 5, rigour 6,
   team 5 /10; weighted ~6.0). It flagged overclaims, so each claim was compared with `lean/STATUS.md` and the result files.
