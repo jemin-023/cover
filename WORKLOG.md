@@ -1,5 +1,32 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-11-28 ~22:00 - LM10 harness built (fedlora_inf.py, check_inf.py, analyze_lm10.py, kernels); acceptance check QUEUED on Kaggle, no LM10 seed run yet
+
+- **Tried:** implemented the prereg's implementation spec as NEW files only (frozen fedlora.py / fedlora_dc.py / dc_arms.py untouched, md5 checked).
+  - `code/lm/fedlora_inf.py`: `Ledger` replaces `dc_arms.server_round` by a wrapper (restored in `finally`); `influence()` computes
+    w, c, C_k, Delta, s_k in float64 on CPU copies per SPEC 6.1; rows get `inf` (per round t, n_rep, s[5], w[5], c[5], dnorm) and `exclude`.
+    `--exclude 0` sets `FL.AVAIL[0] = 0` (a copy; the original array object is restored). It has its own resumable job loop, keyed by
+    (world, arm, seed, hp, exclude), so main and LOO rows share tag `lm10` and the files `lm10_w<node><id>.jsonl`.
+  - `code/lm/check_inf.py` (a) bitwise neutrality, (b) shares sum to 1, (c) Delta == real theta update at hp (1,0) for FedNova-clip,
+    COVER-clip, FedAvg-n, (d) exclusion (RNG draws of clients 1-4 + step counts of the full run + AVAIL restored), (e) synthetic hand
+    case (2 layers, 3 reporters, one clipped report with c = 0.2, one top-only reporter; hand values for COVER-clip and FedAvg-n).
+    Writes `check_inf.jsonl`; `--cpu` runs only the model-free checks (d RNG part, e); `--device cpu --small` is the CPU fallback.
+  - `code/lm/analyze_lm10.py`: rho_0, G_0, leave-one-out dF, Holm over I1-Q / I1-QX / O1-QX / A-QX, I2 threshold rule, secondaries.
+    Smoke-tested on synthetic rows only (not evidence).
+  - Kernels `code/lm/kaggle_lm10qx` (pandeyysurabhi: QX main then LOO, GPU0 main 190-199 + LOO 190-194, GPU1 main 200-209 + LOO 195-199)
+    and `code/lm/kaggle_lm10q` (jeminm: Q main). Each asserts the md5s (new-file md5s are `FILL_*` until `code/lm/launch_lm10.sh`
+    fills them) and runs `check_inf.py` first on GPU0, stopping if it fails. `code/lm/launch_lm10.sh` = fetch check, verify, fill md5s, push.
+- **Numbers so far:** model-free checks (hand case: s = (0.28796, 0.45555, 0.25648) and (0.21064, 0.09004, 0.69932), both match; RNG
+  exclusion draws for seeds 100-102) pass on CPU. The GPU checks (a)-(d) have NOT run yet.
+  - d1 GPU: OOM (LM9 S1 holds 2.4 of 4 GB). d1 CPU fallback: killed after ~1 h without a result (box at load average >100 from other jobs).
+  - Kaggle `pandeyysurabhi/iitb-lm10chk` (check only, seed 100, T4 fp16) pushed ~21:45 IST, still QUEUED (LM9's jeminm kernel has also
+    been queued for hours).
+- **Found on the way:** Surabhi's dataset `pandeyysurabhi/iitb-lm-code` had NO GPT-2 data (`news_train.npy` ...; only the TinyLlama `dl_*`).
+  A kernel there would have failed in `load_pools`. I added the 10 GPT-2 npy files (same bytes as the repo's `code/lm/data`) plus the two
+  new code files as a new dataset version. LM9's L/Q kernel on that account needs this version too. jeminm's dataset got the two new
+  code files as a new version.
+- **Verdict / consequence:** no result. Gate: LM10 seeds 190+ run only after the check passes on GPU. Then `bash code/lm/launch_lm10.sh`,
+  fill the prereg md5 line, WORKLOG with the hash.
 
 ## 2026-11-28 ~23:30 — LM10 preregistration FROZEN (design only; harness not yet written): COVER vs naive FedAvg in QX + data-rich influence audit (Q, QX)
 - **Why:** the PS stretch goal says "naive averaging", and clause (c) says "one data-rich device can't quietly dominate".

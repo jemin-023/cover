@@ -4,6 +4,28 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 000000000. UPDATE 2026-11-28 ~22:00 IST (read first): LM10 harness BUILT, acceptance check QUEUED, no LM10 seed run yet
+- **Prereg** `code/results/lm/prereg_lm10.md` (frozen 2eb0f13): QX COVER vs FedAvg-n (primary), influence audit Q/QX, QX leave-one-out;
+  seeds 190-209 (150 runs, ~15 T4-h). **Built (new files only):** `code/lm/fedlora_inf.py`, `check_inf.py`, `analyze_lm10.py`,
+  kernels `code/lm/kaggle_lm10qx/` (pandeyysurabhi: QX main 60 + LOO 30, ~5.3 h) and `code/lm/kaggle_lm10q/` (jeminm: Q main 60, ~3.5 h),
+  acceptance kernel `code/lm/kaggle_lm10chk/`, and `code/lm/launch_lm10.sh`.
+- **Gate:** `pandeyysurabhi/iitb-lm10chk` (check_inf.py on a T4, seed 100) pushed ~21:45 IST, QUEUED (Kaggle GPU queue is slow today; LM9's
+  `jeminm/iitb-lm9` was still queued too). d1 GPU is full (LM9 S1 until ~08:30 IST 29 Nov): a d1 GPU check fits after that
+  (`FEDLORA_COMPILE=0 .venv-lm/bin/python code/lm/check_inf.py`, ~25 min).
+- **When `kaggle-surabhi kernels status pandeyysurabhi/iitb-lm10chk` is COMPLETE:** `bash code/lm/launch_lm10.sh` (fetches the check output,
+  requires `{"check": "all", "ok": true, "scope": "full"}` and equal md5s, fills the md5s into both kernels, pushes
+  `kaggle-surabhi kernels push -p code/lm/kaggle_lm10qx` and `kaggle kernels push -p code/lm/kaggle_lm10q`). Then fill the prereg line
+  "Code md5s at launch" (the script prints it), commit, and record the hash in WORKLOG. If the check FAILS: ESCALATE, fix the new files
+  only, re-version both datasets (`kaggle datasets version`, staging dirs need ALL files), re-run the check.
+  Quota: QX kernel after LM9's L/Q if that runs on the same account (it needs the GPT-2 data now in Surabhi's dataset version);
+  Q kernel after `jeminm/iitb-lm9` and `jeminm/iitb-lm9ql` (jeminm has both LM9 legs queued: ~18 h of quota; LM10 Q adds ~7 T4-h).
+- **Fetch after the kernels finish:** QX `D=<new empty dir outside the repo> && mkdir -p $D && kaggle-surabhi kernels output
+  pandeyysurabhi/iitb-lm10qx -p $D`, copy `$D/lm10_ws*.jsonl` and `$D/check_inf.jsonl` (to `code/results/lm/lm10/`); Q the same with
+  `kaggle kernels output jeminm/iitb-lm10q`, files `lm10_wk*.jsonl`. Then `.venv-lm/bin/python code/lm/analyze_lm10.py` ->
+  `code/results/lm/lm10_analysis.txt`; WORKLOG; README "Settled". A kernel that stops early: rerun the missing runs on the same account
+  (the runner skips finished (world, arm, seed, hp, exclude) keys; no new seeds).
+- **Dataset fix:** Surabhi's `iitb-lm-code` lacked the GPT-2 npy data before this; fixed (LM9 L/Q on that account would have failed).
+
 ## 00000000. UPDATE 2026-11-28 ~20:00 IST (read first): LM9 FROZEN (ea85741) and RUNNING (TODOS item 1)
 - **Dev done** (`jeminm/iitb-lm9dev`, WORKLOG 2026-11-28 ~20:00): GPU check_lm8 all ok. Arm rule picks **SAFE2 =
   COVER-rtr2-r0-clip** (no D1 on H 159 / X 168 / 148 / 130 / 140; -0.012 and -0.024 vs tr2 on X 130/140). P4 worlds: X and
