@@ -1,5 +1,21 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-11-30 ~21:30 - Fetch of LM9 / LM10 / TinyLlama scale; next queue (Kaggle only from now: user said no d1 compute)
+- **LM10 (prereg_lm10, seeds 190-209): ALL PRIMARY RULES PASS.** check_inf gate ok on both kernels (14 checks, cuda). QX: COVER-rtr2-r0-clip
+  vs FedAvg-n F -0.524 (20/20, CI [-0.541, -0.506]); rho_0 -2.62 (20/20); G_0 -0.96 (20/20). Q, QX: COVER rho_0 0.35 / 0.29 <= 1.25 (FedAvg-n
+  2.93 / 2.91). Secondary: in Q COVER is +0.005 F worse than FedAvg-n and +0.009 worse than FedNova-clip (the data-rich client is right in Q);
+  in QX COVER beats FedNova-clip by -0.160 F (20/20). QX LOO: FedAvg-n gets better without client 0 (dF -0.198), COVER does not (+0.049).
+  `code/results/lm/lm10_analysis.txt`. Verdict: COVER caps a data-rich client's pull; beats naive FedAvg when that client is off-domain.
+- **LM9: INCOMPLETE, not a verdict.** `jeminm/iitb-lm9` cancelled after 2 h (X 8 seeds x 4 arms); `pandeyysurabhi/iitb-lm9ql` died at start
+  (news_train.npy missing; 0 rows). The analysis prints FAIL for every primary rule only because H/L are empty and X has 8/20 seeds.
+  X (8 seeds, descriptive): no blow-ups; SAFE2+PP2 vs FedAvg-n+PP2 -0.405 (8/8). S1 (d1, complete, secondary): P1-S1, P3-S1 PASS;
+  SAFE2 +0.016 vs FedNova-clip and +0.028 vs FedAvg-n (cost when devices are alike, as before).
+- **TinyLlama-1.1B scale check (exploratory, seeds 100/101) fetched at last:** pilot: no lr0 in the grid beat the base at T=20 (COVER-clip
+  diverges everywhere); main at lr0 0.002, T=30, fp32: rtr2-r0 2.099 / 2.112, FedNova-clip 2.156 / 2.170, FedAvg-n 2.175 / 2.234,
+  COVER-clip 2.433 / 3.964 (base 2.354 / 2.352). The robust trust region fixes COVER-clip's instability on a second model too.
+- **Queued (all Kaggle):** `jeminm/iitb-lm9r` (X rest + H, 128 runs, ~7 h), `jeminm/iitb-lm9lq` (L then Q, 160 runs, ~9 h), and
+  `pandeyysurabhi/iitb-lm-scale2` (prereg_scale2.md, TinyLlama, rtr2-r0 vs FedNova-clip vs FedAvg-n, fresh seeds 210-215, ~9.5 h). Commit bc3b9ab.
+
 ## 2026-11-28 22:30 - Judging-panel review (read-only, 3 agents) + session wrap-up
 - Tried: a read-only panel (chair + research + system reviewers) scored the entry against the PS PDF rubric (sponsor: Optiver).
 - Numbers: weighted ~6.0/10 (Understanding 8, Soundness 5, Innovation 6, Clarity 5, Rigor 6, Team fit 5); ~7.5-8 judged reachable by 15 Dec.

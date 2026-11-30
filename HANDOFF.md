@@ -4,6 +4,18 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 00000000000. UPDATE 2026-11-30 ~21:45 IST (read first): LM10 PASSED; LM9 + TinyLlama SCALE2 queued (KAGGLE ONLY: user said no d1 compute)
+Fetched 30 Nov: LM10 both legs (ALL PRIMARY PASS, `code/results/lm/lm10_analysis.txt`), LM9 S1 (d1, complete), LM9 X 8/20 seeds (kernel
+cancelled), LM9 L/Q 0 rows (died: missing data), TinyLlama scale check (2 dev seeds). WORKLOG 2026-11-30. Fetch into a NEW empty dir.
+| Run | Where | Fetch |
+|---|---|---|
+| LM9 X rest + H (128 runs, ~7 h) | `jeminm/iitb-lm9r` | `kaggle kernels output jeminm/iitb-lm9r -p $D`; copy `lm9_wr*.jsonl` to `code/results/lm/` |
+| LM9 L then Q (160 runs, ~9 h) | `jeminm/iitb-lm9lq` | `kaggle kernels output jeminm/iitb-lm9lq -p $D`; copy `lm9_wm*.jsonl` |
+| SCALE2 TinyLlama (18 runs, ~9.5 h; prereg_scale2.md) | `pandeyysurabhi/iitb-lm-scale2` | `kaggle-surabhi kernels output pandeyysurabhi/iitb-lm-scale2 -p $D`; copy `scale2X_*.jsonl` |
+- All three were QUEUED at 21:40 IST 30 Nov. Then `.venv-lm/bin/python code/lm/analyze_lm9.py` (globs lm9_w*: old wk + new wr/wm + wd0).
+  SCALE2 has no analysis script yet: paired per seed, rules S-A/S-B/S-C in the prereg (write `analyze_scale2.py` before reading rows).
+- Midway report (due 1 Dec): use LM10 (passed) + TinyLlama exploratory + LM9 partial (X 8 seeds, S1) as "running".
+
 ## 0000000000. UPDATE 2026-11-28 22:30 IST, END OF SESSION (read first): everything is QUEUED; fetch and analyze next session
 Nothing below needs a live session: all outputs are stored on Kaggle / d1 until fetched. Always fetch into a NEW empty dir.
 | Run | Where | Status at 22:30 | Fetch |

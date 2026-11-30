@@ -1,0 +1,75 @@
+LM10 analysis (prereg_lm10.md); 120 main plain rows, 30 leave-one-out rows; seeds 190-209 (LOO 190-199).
+COVER = COVER-rtr2-r0-clip; FedNova-clip; naive = FedAvg-n. rho_k = (mean_t s_k) / (mean_t 1/n_t); G_0 = client 0's share of the total test-CE gain; D1 = blow-up, D2 = F > arm/world median + 0.08.
+
+== world Q: rows per arm {'COVER-rtr2-r0-clip': 20, 'FedNova-clip': 20, 'FedAvg-n': 20}; complete (20 seeds x 3 arms): True
+  COVER-rtr2-r0-clip   median F 2.7745  D1 0 []  D2 0 []  rho_0 mean 0.348 median 0.345 (min 0.302, max 0.397)  G_0 mean 0.102 (flagged runs 0)
+  FedNova-clip         median F 2.7656  D1 0 []  D2 0 []  rho_0 mean 0.591 median 0.588 (min 0.518, max 0.663)  G_0 mean 0.102 (flagged runs 0)
+  FedAvg-n             median F 2.7707  D1 0 []  D2 0 []  rho_0 mean 2.931 median 2.961 (min 2.616, max 3.319)  G_0 mean 0.108 (flagged runs 0)
+
+== world QX: rows per arm {'COVER-rtr2-r0-clip': 20, 'FedNova-clip': 20, 'FedAvg-n': 20}; complete (20 seeds x 3 arms): True
+  COVER-rtr2-r0-clip   median F 2.8347  D1 0 []  D2 0 []  rho_0 mean 0.294 median 0.291 (min 0.251, max 0.359)  G_0 mean 0.001 (flagged runs 0)
+  FedNova-clip         median F 2.9939  D1 0 []  D2 0 []  rho_0 mean 0.413 median 0.414 (min 0.386, max 0.447)  G_0 mean 0.019 (flagged runs 0)
+  FedAvg-n             median F 3.3593  D1 20 [190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209]  D2 0 []  rho_0 mean 2.911 median 2.940 (min 2.613, max 3.300)  G_0 mean 0.588 (flagged runs 18)
+
+== primary rules (Holm over I1-Q, I1-QX, O1-QX, A-QX at family-wise alpha .05)
+  I1-Q [Q] d = rho_0(COVER) - rho_0(FedAvg-n): n=20 mean -2.5830 median -2.6115 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 Holm-adjusted p 3.81e-06 95%CI [-2.6818, -2.4842] -> PASS
+  I1-QX [QX] d = rho_0(COVER) - rho_0(FedAvg-n): n=20 mean -2.6176 median -2.6380 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 Holm-adjusted p 3.81e-06 95%CI [-2.7155, -2.5196] -> PASS
+  O1-QX [QX] d = G_0(COVER) - G_0(FedAvg-n), flagged: COVER +1 / only naive -1: n=20 mean -0.9585 median -1.0000 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 Holm-adjusted p 3.81e-06 95%CI [-1.0341, -0.8829] -> PASS
+  A-QX [QX] d = F(COVER) - F(FedAvg-n): n=20 mean -0.5235 median -0.5296 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 Holm-adjusted p 3.81e-06 95%CI [-0.5412, -0.5057] -> PASS
+  I2-Q (COVER rho_0 mean and median <= 1.25): mean 0.348 median 0.345 over n=20 -> PASS
+  I2-QX (COVER rho_0 mean and median <= 1.25): mean 0.294 median 0.291 over n=20 -> PASS
+
+Primary rules:
+  I1-Q: PASS
+  I1-QX: PASS
+  I2-Q: PASS
+  I2-QX: PASS
+  O1-QX: PASS
+  A-QX: PASS
+VERDICT: ALL PRIMARY RULES PASS: On GPT-2 with a data-rich client (2400 of 4000 sequences), COVER keeps that client's pull on the shared model within 25 % of an equal reporter's share, below naive FedAvg's, does not serve that client at the others' expense, and beats naive FedAvg in the cross-domain data-rich world (preregistered, 20 fresh seeds per world, T4 fp16).
+
+== secondary (reported, no claim on failure)
+-- world Q
+  COVER-rtr2-r0-clip   rho_0 vs 1.25: mean 0.348 median 0.345 -> <= 1.25
+  FedNova-clip         rho_0 vs 1.25: mean 0.591 median 0.588 -> <= 1.25
+  FedAvg-n             rho_0 vs 1.25: mean 2.931 median 2.961 -> > 1.25
+  COVER - FedNova-clip, rho_0 (I1-style): n=20 mean -0.2434 median -0.2330 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.2634, -0.2233]
+  COVER - FedNova-clip, G_0 (O1-style):   n=20 mean +0.0002 median -0.0001 wins 10/20 p(one-sided exact Wilcoxon, <0) 6.89e-01 95%CI [-0.0003, +0.0006]
+  COVER - FedNova-clip, F:                n=20 mean +0.0092 median +0.0078 wins 1/20 p(one-sided exact Wilcoxon, <0) 1.00e+00 95%CI [+0.0057, +0.0127]
+  A-Q  COVER - FedAvg-n, F:               n=20 mean +0.0054 median +0.0044 wins 5/20 p(one-sided exact Wilcoxon, <0) 9.97e-01 95%CI [+0.0014, +0.0094]
+  O1-Q COVER - FedAvg-n, G_0:             n=20 mean -0.0054 median -0.0056 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.0061, -0.0048]
+  COVER-rtr2-r0-clip: per client k=0..4 (mean over seeds)  rho_k [0.348 0.653 0.817 0.904 0.629]  max_k rho_k per run mean 0.963
+      mean s_k,t [0.105 0.220 0.305 0.518 0.503]  cumulative share [0.074 0.137 0.193 0.327 0.269]  mean w_k [0.300 0.286 0.277 0.255 0.245]  mean c_k [1.000 0.998 0.995 0.658 0.508]  min c_k [1.000 0.939 0.859 0.202 0.202]
+      per-client gain g_k [+0.276 +0.481 +0.504 +0.741 +0.703]  clients with g_k < 0 (mean per run) 0.00
+  FedNova-clip: per client k=0..4 (mean over seeds)  rho_k [0.591 1.146 1.466 0.117 0.097]  max_k rho_k per run mean 1.474
+      mean s_k,t [0.174 0.377 0.534 0.063 0.069]  cumulative share [0.170 0.322 0.440 0.037 0.031]  mean w_k [0.376 0.352 0.338 0.253 0.245]  mean c_k [1.000 0.997 0.987 0.807 0.641]  min c_k [0.993 0.903 0.725 0.394 0.347]
+      per-client gain g_k [+0.281 +0.498 +0.513 +0.751 +0.706]  clients with g_k < 0 (mean per run) 0.00
+  FedAvg-n: per client k=0..4 (mean over seeds)  rho_k [2.931 0.103 0.048 0.001 0.000]  max_k rho_k per run mean 2.931
+      mean s_k,t [0.951 0.039 0.021 0.001 0.000]  cumulative share [0.939 0.040 0.020 0.001 0.000]  mean w_k [0.785 0.128 0.126 0.113 0.112]  mean c_k [1.000 1.000 1.000 1.000 1.000]  min c_k [1.000 1.000 1.000 1.000 1.000]
+      per-client gain g_k [+0.294 +0.468 +0.498 +0.758 +0.713]  clients with g_k < 0 (mean per run) 0.00
+-- world QX
+  COVER-rtr2-r0-clip   rho_0 vs 1.25: mean 0.294 median 0.291 -> <= 1.25
+  FedNova-clip         rho_0 vs 1.25: mean 0.413 median 0.414 -> <= 1.25
+  FedAvg-n             rho_0 vs 1.25: mean 2.911 median 2.940 -> > 1.25
+  COVER - FedNova-clip, rho_0 (I1-style): n=20 mean -0.1196 median -0.1203 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.1303, -0.1088]
+  COVER - FedNova-clip, G_0 (O1-style):   n=20 mean -0.0172 median -0.0164 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.0191, -0.0152]
+  COVER - FedNova-clip, F:                n=20 mean -0.1601 median -0.1642 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.1701, -0.1501]
+  COVER-rtr2-r0-clip: per client k=0..4 (mean over seeds)  rho_k [0.294 0.675 0.706 0.986 0.689]  max_k rho_k per run mean 1.020
+      mean s_k,t [0.088 0.228 0.264 0.565 0.551]  cumulative share [0.047 0.102 0.125 0.369 0.357]  mean w_k [0.300 0.286 0.277 0.255 0.245]  mean c_k [1.000 0.997 0.997 0.536 0.382]  min c_k [1.000 0.890 0.903 0.096 0.114]
+      per-client gain g_k [+0.004 +0.407 +0.455 +0.845 +0.682]  clients with g_k < 0 (mean per run) 0.20
+  FedNova-clip: per client k=0..4 (mean over seeds)  rho_k [0.413 1.241 1.358 0.216 0.190]  max_k rho_k per run mean 1.371
+      mean s_k,t [0.121 0.409 0.497 0.116 0.135]  cumulative share [0.122 0.339 0.372 0.082 0.085]  mean w_k [0.376 0.352 0.338 0.253 0.245]  mean c_k [1.000 0.994 0.990 0.543 0.393]  min c_k [1.000 0.827 0.756 0.309 0.199]
+      per-client gain g_k [+0.030 +0.399 +0.466 +0.346 +0.352]  clients with g_k < 0 (mean per run) 0.00
+  FedAvg-n: per client k=0..4 (mean over seeds)  rho_k [2.911 0.106 0.048 0.012 0.006]  max_k rho_k per run mean 2.911
+      mean s_k,t [0.944 0.041 0.021 0.009 0.005]  cumulative share [0.945 0.035 0.015 0.003 0.001]  mean w_k [0.785 0.128 0.126 0.113 0.112]  mean c_k [1.000 1.000 1.000 1.000 1.000]  min c_k [1.000 1.000 1.000 1.000 1.000]
+      per-client gain g_k [+0.056 +0.191 +0.254 -0.353 -0.373]  clients with g_k < 0 (mean per run) 2.00
+-- X, from LM9 rows (seeds 170-189; outcome metrics only, no update shares)
+  COVER-rtr2-r0-clip   n=8 G_0 mean 0.003 (flagged 0)  clients with g_k < 0: mean 0.00 per run, runs with any 0
+  FedNova-clip         n=8 G_0 mean 0.017 (flagged 0)  clients with g_k < 0: mean 0.00 per run, runs with any 0
+  FedAvg-n             n=8 G_0 mean 0.663 (flagged 4)  clients with g_k < 0: mean 2.00 per run, runs with any 8
+
+-- QX leave-one-out (client 0 excluded), seeds 190-199: dF_LOO = F(excluded) - F(full)
+  COVER-rtr2-r0-clip   n=10 dF_LOO mean +0.0491 median +0.0453  per-client CE change (excluded - full) [+0.115 -0.012 +0.012 +0.058 +0.073]
+  FedNova-clip         n=10 dF_LOO mean +0.0352 median +0.0324  per-client CE change (excluded - full) [+0.108 -0.040 +0.001 +0.040 +0.066]
+  FedAvg-n             n=10 dF_LOO mean -0.1980 median -0.1848  per-client CE change (excluded - full) [+0.207 -0.294 -0.159 -0.363 -0.380]
+  paired COVER - FedAvg-n in dF_LOO: n=10 mean +0.2470 median +0.2587 wins 0/10 p(one-sided exact Wilcoxon, <0) 1.00e+00 95%CI [+0.2197, +0.2744]

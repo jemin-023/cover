@@ -1,0 +1,2 @@
+{"world": "X", "arm": "COVER-clip", "seed": 100, "hp": [1.0, 0.5], "ok": false, "xent": Infinity, "deploy": "plain", "model": "tinyllama", "n_layers": 22, "top_k": 4, "c_ratio": 0.6136463335572007, "targets": "attn", "exploratory": true, "amp": "torch.float16"}
+{"world": "X", "arm": "COVER-clip+PP2", "seed": 100, "hp": [1.0, 0.5], "ok": false, "xent": Infinity, "deploy": "PP2", "model": "tinyllama", "n_layers": 22, "top_k": 4, "c_ratio": 0.6136463335572007, "targets": "attn", "exploratory": true, "amp": "torch.float16"}

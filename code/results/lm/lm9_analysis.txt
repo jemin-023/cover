@@ -1,0 +1,56 @@
+LM9 analysis (prereg_lm9.md); 224 rows (plain + PP2), seeds 170-189.
+SAFE2 = COVER-rtr2-r0-clip; D1 = blow-up (an eval mark above the untrained loss, or non-finite); D2 = F_pi > arm/world median + 0.08.
+
+== world X (primary)
+  COVER-rtr2-r0-clip n= 8 median F 2.8188  D1 0 []  D2 0 []
+  COVER-tr2-clip     n= 8 median F 2.8472  D1 1 [170]  D2 1 [170]
+  FedNova-clip       n= 8 median F 2.9969  D1 0 []  D2 0 []
+  FedAvg-n           n= 8 median F 3.3183  D1 8 [170, 171, 172, 173, 180, 181, 182, 183]  D2 0 []
+  complete (20 seeds x 4 arms): False
+  P1-X (SAFE2: 0 blow-ups and 0 degraded runs of 20): FAIL
+  P3-X (SAFE2 - COVER-tr2-clip on its 7 non-flagged seeds, mean <= +0.01): n= 7 mean -0.0094 median -0.0039 wins 7/7 p(one-sided Wilcoxon, <0) 7.81e-03 95%CI [-0.0206, +0.0018] -> FAIL
+  P2-X (SAFE2 - FedNova-clip, mean <= -0.1, p < .05): n= 8 mean -0.1676 median -0.1706 wins 8/8 p(one-sided Wilcoxon, <0) 3.91e-03 95%CI [-0.1842, -0.1510] -> FAIL
+  P4-X (SAFE2 - FedAvg-n, mean < 0, p < .05): n= 8 mean -0.4838 median -0.4934 wins 8/8 p(one-sided Wilcoxon, <0) 3.91e-03 95%CI [-0.5098, -0.4578] -> FAIL
+  [secondary] SAFE2 - COVER-tr2-clip, all seeds: n= 8 mean -0.2817 median -0.0040 wins 8/8 p(one-sided Wilcoxon, <0) 3.91e-03 95%CI [-0.9257, +0.3623]
+  [secondary] COVER-tr2-clip - FedNova-clip, all seeds: n= 8 mean +0.1141 median -0.1544 wins 7/8 p(one-sided Wilcoxon, <0) 9.77e-02 95%CI [-0.5307, +0.7588]
+  [secondary] PP2 rows, SAFE2+PP2 - COVER-tr2-clip+PP2: n= 8 mean -0.2862 median -0.0016 wins 6/8 p(one-sided Wilcoxon, <0) 5.47e-02 95%CI [-0.9525, +0.3801]
+  [secondary] PP2 rows, SAFE2+PP2 - FedAvg-n+PP2: n= 8 mean -0.4048 median -0.4050 wins 8/8 p(one-sided Wilcoxon, <0) 3.91e-03 95%CI [-0.4183, -0.3914]
+  [secondary] PP2 gain, SAFE2+PP2 - SAFE2: n= 8 mean -0.0179 median -0.0129 wins 8/8 p(one-sided Wilcoxon, <0) 3.91e-03 95%CI [-0.0310, -0.0049]
+  [secondary] COVER-rtr2-r0-clip: trust region binds in 2.1 of 40 rounds per run (min 1, max 4)
+  [secondary] COVER-tr2-clip: trust region binds in 1.8 of 40 rounds per run (min 1, max 4)
+  [secondary] round 0: rho_0/u_0 median 0.523 (min 0.077, max 0.684); round-0 cap 2*rho_0 binds in 3/8 runs
+
+== world H: no rows
+
+== world L: no rows
+
+== world Q: no rows
+
+== world S1 (secondary)
+  COVER-rtr2-r0-clip n=20 median F 2.7508  D1 0 []  D2 0 []
+  COVER-tr2-clip     n=20 median F 2.7527  D1 0 []  D2 0 []
+  FedNova-clip       n=20 median F 2.7291  D1 0 []  D2 0 []
+  FedAvg-n           n=20 median F 2.7213  D1 0 []  D2 0 []
+  complete (20 seeds x 4 arms): True
+  [secondary] P1-S1 (SAFE2: 0 blow-ups and 0 degraded runs of 20): PASS
+  [secondary] P3-S1 (SAFE2 - COVER-tr2-clip on its 20 non-flagged seeds, mean <= +0.01): n=20 mean -0.0070 median -0.0007 wins 10/20 p(one-sided Wilcoxon, <0) 9.77e-04 95%CI [-0.0135, -0.0004] -> PASS
+  [secondary] SAFE2 - FedNova-clip: n=20 mean +0.0158 median +0.0170 wins 1/20 p(one-sided Wilcoxon, <0) 1.00e+00 95%CI [+0.0098, +0.0218]
+  [secondary] SAFE2 - FedAvg-n: n=20 mean +0.0276 median +0.0247 wins 0/20 p(one-sided Wilcoxon, <0) 1.00e+00 95%CI [+0.0238, +0.0314]
+  [secondary] SAFE2 - COVER-tr2-clip, all seeds: n=20 mean -0.0070 median -0.0007 wins 10/20 p(one-sided Wilcoxon, <0) 9.77e-04 95%CI [-0.0135, -0.0004]
+  [secondary] COVER-tr2-clip - FedNova-clip, all seeds: n=20 mean +0.0228 median +0.0205 wins 1/20 p(one-sided Wilcoxon, <0) 1.00e+00 95%CI [+0.0152, +0.0303]
+  [secondary] PP2 rows, SAFE2+PP2 - COVER-tr2-clip+PP2: n=20 mean -0.0098 median -0.0000 wins 10/20 p(one-sided Wilcoxon, <0) 9.77e-04 95%CI [-0.0200, +0.0004]
+  [secondary] PP2 rows, SAFE2+PP2 - FedAvg-n+PP2: n=20 mean +0.0158 median +0.0161 wins 0/20 p(one-sided Wilcoxon, <0) 1.00e+00 95%CI [+0.0137, +0.0180]
+  [secondary] PP2 gain, SAFE2+PP2 - SAFE2: n=20 mean -0.0105 median -0.0116 wins 18/20 p(one-sided Wilcoxon, <0) 1.81e-05 95%CI [-0.0145, -0.0064]
+  [secondary] COVER-rtr2-r0-clip: trust region binds in 0.9 of 40 rounds per run (min 0, max 4)
+  [secondary] COVER-tr2-clip: trust region binds in 0.4 of 40 rounds per run (min 0, max 2)
+  [secondary] round 0: rho_0/u_0 median 0.677 (min 0.270, max 0.890); round-0 cap 2*rho_0 binds in 6/20 runs
+
+Primary rules: P1-X, P1-H (stability), P2-X (gain over FedNova-clip), P3-X, P3-H (no cost vs COVER-tr2-clip), P4-X, P4-L (beats naive FedAvg-n).
+  P1-X: FAIL
+  P1-H: FAIL
+  P2-X: FAIL
+  P3-X: FAIL
+  P3-H: FAIL
+  P4-X: FAIL
+  P4-L: FAIL
+VERDICT: NOT ALL PRIMARY RULES PASS (reported as written)
