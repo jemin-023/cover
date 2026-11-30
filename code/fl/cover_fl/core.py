@@ -514,7 +514,7 @@ class ServerLogic:
                 clients_ev.append({"cid": k, "status": "skipped", "steps": 0, "lowest": None, "report_norm": None,
                                    "influence": None, "up_bytes": None, "train_s": None})
             elif k in reps:
-                clients_ev.append({
+                _c_ev = {
                     "cid": k,
                     "status": "crashed" if meta[k][2] else "ok",
                     "steps": int(results[k]["steps"]),
@@ -522,8 +522,10 @@ class ServerLogic:
                     "report_norm": report_norms[k],
                     "influence": _ledger.get(k),
                     "up_bytes": _up_bytes.get(k),
-                    "train_s": float(results[k]["train_s"]) if "train_s" in results[k] else None,
-                })
+                }
+                if results[k].get("train_s") is not None:
+                    _c_ev["train_s"] = float(results[k]["train_s"])
+                clients_ev.append(_c_ev)
             else:
                 clients_ev.append({"cid": k, "status": "failed", "steps": 0, "lowest": None, "report_norm": None,
                                    "influence": None, "up_bytes": None, "train_s": None})
