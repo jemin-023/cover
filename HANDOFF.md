@@ -4,13 +4,12 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
-## 00000000000. UPDATE 2026-11-30 ~21:45 IST (read first): LM10 PASSED; LM9 + TinyLlama SCALE2 queued (KAGGLE ONLY: user said no d1 compute)
+## 00000000000. UPDATE 2026-11-30 ~21:45 IST (read first): LM10 PASSED; LM9 + TinyLlama SCALE2 queued (d1 allowed again 22:10: jeminm quota ~4 h left)
 Fetched 30 Nov: LM10 both legs (ALL PRIMARY PASS, `code/results/lm/lm10_analysis.txt`), LM9 S1 (d1, complete), LM9 X 8/20 seeds (kernel
 cancelled), LM9 L/Q 0 rows (died: missing data), TinyLlama scale check (2 dev seeds). WORKLOG 2026-11-30. Fetch into a NEW empty dir.
 | Run | Where | Fetch |
 |---|---|---|
-| LM9 X rest + H (128 runs, ~7 h) | `jeminm/iitb-lm9r` | `kaggle kernels output jeminm/iitb-lm9r -p $D`; copy `lm9_wr*.jsonl` to `code/results/lm/` |
-| LM9 L then Q (160 runs, ~9 h) | `jeminm/iitb-lm9lq` | `kaggle kernels output jeminm/iitb-lm9lq -p $D`; copy `lm9_wm*.jsonl` |
+| LM9 X rest, H, L, Q (288 runs, ~520 s/run => X ~7 h, +H ~12 h, +L ~12 h, +Q ~12 h) | d1 tmux `lm9rest`, `code/lm/run_lm9_rest_d1.sh`, log `code/results/lm/lm9_rest_d1.log` (jeminm kernels DELETED: quota ~4 h left) | `ssh d1 'cd ~/iitb && tar czf - code/results/lm/lm9_wd0.jsonl code/results/lm/lm9_rest_d1.log' \| tar xzf -` |
 | SCALE2 TinyLlama (18 runs, ~9.5 h; prereg_scale2.md) | `pandeyysurabhi/iitb-lm-scale2` | `kaggle-surabhi kernels output pandeyysurabhi/iitb-lm-scale2 -p $D`; copy `scale2X_*.jsonl` |
 - All three were QUEUED at 21:40 IST 30 Nov. Then `.venv-lm/bin/python code/lm/analyze_lm9.py` (globs lm9_w*: old wk + new wr/wm + wd0).
   SCALE2 has no analysis script yet: paired per seed, rules S-A/S-B/S-C in the prereg (write `analyze_scale2.py` before reading rows).

@@ -135,3 +135,7 @@ default (spec §3b). Any failed rule is reported as a failure, with no re-analys
 at start (news_train.npy missing in that dataset version; 0 rows). Per the rule "rerun missing runs on the same machine type,
 no new seeds": `jeminm/iitb-lm9r` (X 174-179, 184-189, then H 170-189; files lm9_wr*) and `jeminm/iitb-lm9lq` (L then Q, seeds
 170-189; files lm9_wm*), both T4 fp16, same md5s. S1 finished on d1 (80 runs, complete).
+Update 2026-11-30 ~22:10: jeminm had only ~4 GPU-h of weekly quota left, so `iitb-lm9r` / `iitb-lm9lq` were deleted while still
+queued (never ran). The completion runs instead on d1 (RTX A400, bf16, as the S1 leg): `code/lm/run_lm9_rest_d1.sh`, tmux `lm9rest`,
+order X 174-179/184-189, H, L, Q; rows in lm9_wd0.jsonl. All four arms of a seed run on the same GPU; X therefore mixes T4-fp16
+seeds (170-173, 180-183) and A400-bf16 seeds (the rest), which the paired-by-seed tests allow. Reported as a deviation.
