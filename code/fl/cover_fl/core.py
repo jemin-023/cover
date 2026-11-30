@@ -210,7 +210,9 @@ def client_fit(fed, train_k, payload):
     theta = [theta_dict[l] for l in range(FL.L)]
 
     rng = np.random.default_rng([seed, t, k, 7])
+    _t0_local = time.time()
     rep, raw = fed.local(theta, train_k, steps, lowest, lr, rng)
+    _train_s = float(time.time() - _t0_local)
     return {
         "k": k,
         "t": t,
@@ -218,6 +220,7 @@ def client_fit(fed, train_k, payload):
         "lowest": lowest,
         "rep": pack_blocks(rep),
         "raw": pack_blocks(raw),
+        "train_s": _train_s,
     }
 
 
@@ -424,12 +427,92 @@ class ServerLogic:
                     "weak": float(ce_arr[3:].mean()),
                 }
 
+        # ---- M6: influence ledger (SPEC §6.1) ----------------------------------------
+        # Reconstruct per-block contributions for the reporters.
+        _reporters = sorted(reps.keys())
+        _ledger = {}   # k -> {weight, clip, share}
+        if _reporters:
+            # Per-block: gather weights and clip factors
+            # blocks covered: union of [lowest_k .. L-1] for each reporter k
+            _all_blocks = sorted({l for k in _reporters for l in range(int(results[k]["lowest"]), FL.L)})
+            # For each reporter k: w_kl and c_kl lists (one entry per block l where k participates)
+            _w_kl = {k: [] for k in _reporters}
+            _c_kl = {k: [] for k in _reporters}
+            # C[k][l] = w_{k,l} * contribution_vector (numpy float64 flat)
+            _C = {k: {} for k in _reporters}
+
+            for l in _all_blocks:
+                # clients that report block l
+                _ks_l = [k for k in _reporters if l in reps[k]]
+                if not _ks_l:
+                    continue
+                if self.arm.naive:
+                    # FedAvg-n: n-weighted raw deltas
+                    _w = FL.N_FRAC[_ks_l] / FL.N_FRAC[_ks_l].sum()
+                    # Clip factors are 1.0 for FedAvg-n
+                    _cf = [1.0] * len(_ks_l)
+                    # contribution uses raw tensors
+                    _ys_l = [raws[k][l] for k in _ks_l]
+                else:
+                    # COVER-clip / FedNova-clip: PI-weighted, possibly clipped
+                    _w = FL.PI[_ks_l] / FL.PI[_ks_l].sum()
+                    _orig_l = [reps[k][l] for k in _ks_l]
+                    if self.arm.clip:
+                        _clipped_l = FL.clip_reports(_orig_l)
+                    else:
+                        _clipped_l = _orig_l
+                    # clip factor = clipped_norm / orig_norm, capped at 1
+                    _cf = []
+                    for _a, _b in zip(_orig_l, _clipped_l):
+                        _n_a = float(sum((v.double() ** 2).sum() for v in _a)) ** 0.5
+                        _n_b = float(sum((v.double() ** 2).sum() for v in _b)) ** 0.5
+                        _cf.append((_n_b / _n_a) if _n_a > 0 else 1.0)
+                    _ys_l = _clipped_l
+
+                for _i, _k in enumerate(_ks_l):
+                    _w_kl[_k].append(float(_w[_i]))
+                    _c_kl[_k].append(min(1.0, float(_cf[_i])))
+                    # contribution vector: w_{k,l} * y_{k,l} flattened to float64
+                    _C[_k][l] = float(_w[_i]) * np.concatenate(
+                        [v.detach().double().cpu().numpy().ravel() for v in _ys_l[_i]]
+                    )
+
+            # aggregate delta per block
+            _delta = {}
+            for l in _all_blocks:
+                _parts = [_C[k][l] for k in _reporters if l in _C[k]]
+                if _parts:
+                    _delta[l] = sum(_parts)
+
+            # ||Delta||^2
+            _nrm2 = sum(float(d @ d) for d in _delta.values())
+
+            for _k in _reporters:
+                _weight = float(np.mean(_w_kl[_k])) if _w_kl[_k] else 0.0
+                _clip = float(np.min(_c_kl[_k])) if _c_kl[_k] else 1.0
+                if _nrm2 > 0:
+                    _share = sum(float(_C[_k][l] @ _delta[l]) for l in _C[_k]) / _nrm2
+                else:
+                    _share = None
+                _ledger[_k] = {"weight": _weight, "clip": _clip, "share": _share}
+
+        # ---- M6: cost fields ---------------------------------------------------------
+        # down_bytes: whole model (all L layers, 3 tensors each), float32 = 4 bytes
+        _down_bytes = 4 * sum(v.numel() for th in self.theta for v in th)
+        # up_bytes per reporter: float32 tensors from lowest..L-1
+        _up_bytes = {}
+        for _k in _reporters:
+            _low_k = int(results[_k]["lowest"])
+            _up_bytes[_k] = 4 * sum(v.numel() for l in range(_low_k, FL.L) for v in self.theta[l])
+
         clients_ev = []
         for k in range(FL.K):
             if not self.present[t, k]:
-                clients_ev.append({"cid": k, "status": "absent", "steps": 0, "lowest": None, "report_norm": None})
+                clients_ev.append({"cid": k, "status": "absent", "steps": 0, "lowest": None, "report_norm": None,
+                                   "influence": None, "up_bytes": None, "train_s": None})
             elif k not in meta:
-                clients_ev.append({"cid": k, "status": "skipped", "steps": 0, "lowest": None, "report_norm": None})
+                clients_ev.append({"cid": k, "status": "skipped", "steps": 0, "lowest": None, "report_norm": None,
+                                   "influence": None, "up_bytes": None, "train_s": None})
             elif k in reps:
                 clients_ev.append({
                     "cid": k,
@@ -437,9 +520,13 @@ class ServerLogic:
                     "steps": int(results[k]["steps"]),
                     "lowest": int(results[k]["lowest"]),
                     "report_norm": report_norms[k],
+                    "influence": _ledger.get(k),
+                    "up_bytes": _up_bytes.get(k),
+                    "train_s": float(results[k]["train_s"]) if "train_s" in results[k] else None,
                 })
             else:
-                clients_ev.append({"cid": k, "status": "failed", "steps": 0, "lowest": None, "report_norm": None})
+                clients_ev.append({"cid": k, "status": "failed", "steps": 0, "lowest": None, "report_norm": None,
+                                   "influence": None, "up_bytes": None, "train_s": None})
 
         ev = {
             "schema": EV.SCHEMA,
@@ -452,6 +539,7 @@ class ServerLogic:
             "theta_norm": theta_norm,
             "eval": eval_obj,
             "wall_s": float(time.time() - wall0),
+            "down_bytes": _down_bytes,
         }
         self.events.append(ev)
         return ev
