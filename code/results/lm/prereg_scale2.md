@@ -18,3 +18,5 @@ With n = 6 the smallest exact p is 1/64 = 0.016, so a PASS needs 6/6 wins for S-
 - S-C (stability): every rtr2-r0 run finishes finite with F below its base F.
 **Secondary:** worst-client CE, the number of clients below base, the PP2 deploy rows. Incomplete seeds (time limit) are
 dropped pairwise and reported; no reruns on new seeds. One model, one world, untuned server step: no claim beyond that.
+
+**Execution note 2026-11-30 ~22:40:** the first push was deleted while still QUEUED (never ran; account quota ~4 h). Re-push unchanged after the quota reset.
