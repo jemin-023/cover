@@ -129,3 +129,9 @@ All primary rules pass → "The robust trust region removes COVER's early blow-u
 and beats naive FedAvg in the cross-domain and dropout worlds (preregistered, 20 fresh seeds per world, X/H/L, T4 fp16)".
 Q (and S1) results are reported alongside, whatever they show. SAFE2 then becomes the COVER server
 default (spec §3b). Any failed rule is reported as a failure, with no re-analysis using other margins.
+
+## Execution note 2026-11-30 (no change to rules, arms, seeds or code)
+`jeminm/iitb-lm9` was cancelled after 2 h (X seeds 170-173 and 180-183 complete, 4 arms each). `pandeyysurabhi/iitb-lm9ql` died
+at start (news_train.npy missing in that dataset version; 0 rows). Per the rule "rerun missing runs on the same machine type,
+no new seeds": `jeminm/iitb-lm9r` (X 174-179, 184-189, then H 170-189; files lm9_wr*) and `jeminm/iitb-lm9lq` (L then Q, seeds
+170-189; files lm9_wm*), both T4 fp16, same md5s. S1 finished on d1 (80 runs, complete).
