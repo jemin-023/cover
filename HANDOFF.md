@@ -10,7 +10,7 @@ cancelled), LM9 L/Q 0 rows (died: missing data), TinyLlama scale check (2 dev se
 | Run | Where | Fetch |
 |---|---|---|
 | LM9 X rest, H, L, Q (288 runs, ~520 s/run => X ~7 h, +H ~12 h, +L ~12 h, +Q ~12 h) | d1 tmux `lm9rest`, `code/lm/run_lm9_rest_d1.sh`, log `code/results/lm/lm9_rest_d1.log` (jeminm kernels DELETED: quota ~4 h left) | `ssh d1 'cd ~/iitb && tar czf - code/results/lm/lm9_wd0.jsonl code/results/lm/lm9_rest_d1.log' \| tar xzf -` |
-| SCALE2 TinyLlama (18 runs, ~9.5 h; prereg_scale2.md) | NOT RUNNING: kernel deleted while queued 30 Nov (Surabhi quota ~4 h left; would finish 2/6 seeds). Re-push `kaggle-surabhi kernels push -p code/lm/kaggle_scale2` after the weekly quota reset; prereg unchanged, seeds 210-215 still unused | `kaggle-surabhi kernels output pandeyysurabhi/iitb-lm-scale2 -p $D`; copy `scale2X_*.jsonl` |
+| SCALE2 TinyLlama (18 runs, ~9.5 h; prereg_scale2.md) | **`alibabawan/iitb-lm-scale2`** (3rd account, CLI `kaggle-acct3`; dataset `alibabawan/iitb-lm-code`), pushed ~22:55 IST 30 Nov, QUEUED. If it never gets a GPU (account not phone-verified?), check `kaggle-acct3 kernels output` log for `nvidia-smi` | `kaggle-acct3 kernels output alibabawan/iitb-lm-scale2 -p $D`; copy `scale2X_*.jsonl` |
 - All three were QUEUED at 21:40 IST 30 Nov. Then `.venv-lm/bin/python code/lm/analyze_lm9.py` (globs lm9_w*: old wk + new wr/wm + wd0).
   SCALE2 has no analysis script yet: paired per seed, rules S-A/S-B/S-C in the prereg (write `analyze_scale2.py` before reading rows).
 - Midway report (due 1 Dec): use LM10 (passed) + TinyLlama exploratory + LM9 partial (X 8 seeds, S1) as "running".

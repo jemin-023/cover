@@ -20,3 +20,4 @@ With n = 6 the smallest exact p is 1/64 = 0.016, so a PASS needs 6/6 wins for S-
 dropped pairwise and reported; no reruns on new seeds. One model, one world, untuned server step: no claim beyond that.
 
 **Execution note 2026-11-30 ~22:40:** the first push was deleted while still QUEUED (never ran; account quota ~4 h). Re-push unchanged after the quota reset.
+Re-pushed unchanged ~22:55 IST 30 Nov on a third account (`alibabawan/iitb-lm-scale2`, kernel dir `code/lm/kaggle_scale2_a3`, same kernel.py; dataset with the same four .py md5s + TinyLlama data).
