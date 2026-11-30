@@ -1,5 +1,15 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-01 - Dashboard v1 (`code/fl/dashboard/`, branch `dashboard/v1`)
+- Tried: a read-only dashboard for the `cover-fl/v1` stream (standard-library server, plain JS), plus 12 replay streams rebuilt from
+  `lm9dev_wk*.jsonl` (X 140, X 148, H 159; 4 arms).
+- Numbers: 17 unit tests pass; every replay passes `validate_stream` and its schedule equals the row's recorded `steps`.
+- Finding: demo profile, X seed 100, T = 12: weak clients 3/4 train in 3/2 rounds under COVER-clip and 6/6 under FedAvg-n, because
+  `int(C_RATIO * 1 + u)` (C_RATIO 0.7035) is often 0. The full profile never rounds to 0.
+- Not verified: a real Compose/Flower stream, Python 3.12. Replays are not evidence (the arm was selected on these seeds).
+- Consequence: the dashboard leads with layer coverage; the demo weak-step counts or seed need a decision (Jemin). Still open:
+  Compose wiring, influence/cost panels (need M6), evidence tab.
+
 ## 2026-11-28 22:30 - Judging-panel review (read-only, 3 agents) + session wrap-up
 - Tried: a read-only panel (chair + research + system reviewers) scored the entry against the PS PDF rubric (sponsor: Optiver).
 - Numbers: weighted ~6.0/10 (Understanding 8, Soundness 5, Innovation 6, Clarity 5, Rigor 6, Team fit 5); ~7.5-8 judged reachable by 15 Dec.
