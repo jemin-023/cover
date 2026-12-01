@@ -30,8 +30,15 @@ Influence and cost panels (M6, SPEC 6.1):
 - Pull of a device = mean share / mean equal share (1 / number of reporters that round), over the rounds where it has a
   share. This is the ratio of `prereg_lm10.md`; the marked 1.25 is its I2 bound, preregistered for client 0 over 20 seeds. On
   the page it is a live indicator, and a device is only flagged after 3 rounds.
-- Downloads are counted for the rounds where the device was sent a job (`ok`, `crashed`, `failed`). The sketch is not counted.
+- Downloads are counted for the rounds the device answered (`ok`, `crashed`); a killed device counts as nothing. The sketch is not counted.
 - Under Flower, reporters have no `train_s` until `flower_apps.py` forwards it, so training time stays empty.
+
+`recordings/` holds one real Compose run per method (world X, seed 100, demo profile, M6 core 8dab065) as a stage fallback.
+It opens as FINISHED and can be played back:
+
+```bash
+python code/fl/dashboard/server.py --events code/fl/dashboard/recordings/events.jsonl
+```
 
 In Docker Compose the `dashboard` service runs this server and publishes http://127.0.0.1:8501 (`DASHBOARD_PORT`):
 

@@ -44,6 +44,7 @@ function pick(key) {
 function current() {
   const list = S.sessions([...st.runs.values()]);
   let s = list.find((x) => x.key === st.session);
+  if (s?.replay && !st.picked && !list[0].replay) s = null;       // real runs come before replays, whichever loaded first
   if (!s && list.length) { s = list[0]; st.session = s.key; st.cursor = null; }
   if (s) {
     const arms = [...s.arms.keys()];
@@ -85,7 +86,7 @@ function render() {
     id, arm, run: s.arms.get(arm), label: S.armLabel(arm, s), color: COLOR[id], rounds: S.upto(s.arms.get(arm), st.cursor),
   };
   const A = side(st.a, "a"), B = side(st.b, "b"), sides = [B, A].filter(Boolean);
-  const name = (x) => (x.replay ? `Replay: ${x.title}` : `Live: world ${x.config.world}, seed ${x.config.seed}, ${x.config.profile} profile`)
+  const name = (x) => (x.replay ? `Replay: ${x.title}` : `${[...x.arms.values()].some((r) => r.run_id === st.status.live_run_id) ? "Live" : "Finished"}: world ${x.config.world}, seed ${x.config.seed}, ${x.config.profile} profile`)
     + (x.replay ? ` (world ${x.config.world}, seed ${x.config.seed})` : "");
   options($("session"), list.map((x) => [x.key, name(x)]), s.key);
   const armItems = [...s.arms.keys()].map((x) => [x, S.armLabel(x, s)]);
@@ -275,8 +276,10 @@ function influence(sides, s) {
   $("influence").append(legend(on));
   $("influencecall").replaceChildren(...on.map((x, i) => {
     const over = data[i].filter((o) => o.over).map((o) => `${clients[o.cid].domain} (${fmt(o.pull, 3)}x)`);
-    const enough = data[i].some((o) => o.n >= 3);
-    return el("p", { class: "callout" }, `${x.label}: ` + (!enough ? "too few rounds to judge yet." : over.length ? `⚠ above the limit: ${over.join(", ")}.` : "✓ no device above the limit."));
+    const early = data[i].filter((o) => o.n && !o.over && o.pull > S.PULL_BOUND).map((o) => `${clients[o.cid].domain} (${fmt(o.pull, 3)}x, ${o.n} ${o.n === 1 ? "round" : "rounds"})`);
+    const main = !data[i].some((o) => o.n >= 3) ? "too few rounds to judge yet." : over.length ? `⚠ above the limit: ${over.join(", ")}.`
+      : early.length ? "no device above the limit for 3 rounds or more." : "✓ no device above the limit.";
+    return el("p", { class: "callout" }, `${x.label}: ${main}${early.length ? ` Above it so far, too few rounds to judge: ${early.join(", ")}.` : ""}`);
   }));
   const head = ["Device", ...on.flatMap((x) => ["share, last round", "mean share", "mean weight", "strongest clip", "rounds clipped"].map((t) => `${x.label}: ${t}`))];
   const body = clients.map((c) => [devText(c), ...data.flatMap((d) => {

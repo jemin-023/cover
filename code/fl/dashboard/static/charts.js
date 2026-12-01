@@ -104,7 +104,7 @@ export function bytes(v) {
 const gainTip = (r, v) => `${r.label}, ${v.name}\nLoss ${v.v >= 0 ? "down" : "up"} ${fmt(Math.abs(v.v), 3)} since the untrained model`;
 /** rows: [{label, sub, values: [{name, color, v}]}]; horizontal bars around zero. refs: [{v, text, anchor}] marker lines. */
 export function gainChart(box, rows, label, { zero = "untrained", refs = [], value = signed, tip = gainTip, empty = "No evaluation yet." } = {}) {
-  const W = width(box), left = W < 480 ? 64 : 112, barH = 14, gap = 2, rowH = rows[0].values.length * (barH + gap) + 18;
+  const W = width(box), left = W < 480 ? 64 : 112, barH = 14, gap = 2, rowH = Math.max(W < 480 ? 0 : 42, rows[0].values.length * (barH + gap) + 18);
   const H = rows.length * rowH + 30, vals = rows.flatMap((r) => r.values.map((v) => v.v)).filter(Number.isFinite);
   if (!vals.length) { box.replaceChildren(el("p", { class: "empty" }, empty)); return; }
   let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals, ...refs.map((r) => r.v));

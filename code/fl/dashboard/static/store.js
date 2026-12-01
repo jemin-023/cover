@@ -92,14 +92,14 @@ export function influence(rounds) {
   return out;
 }
 
-/** Per device totals; null = never reported. down counts the rounds where the device was sent a job. */
+/** Per device totals; null = never reported. down counts only rounds the device answered (a dead device received nothing). */
 export function cost(rounds) {
   const add = (o, k, v) => { if (num(v)) o[k] = (o[k] ?? 0) + v; };
   const out = Array.from({ length: K }, (_, cid) => ({ cid, reports: 0, up: null, ups: 0, down: null, secs: null, timed: 0 }));
   for (const r of rounds) for (const c of r.clients) {
     const o = out[c.cid];
     if (c.steps > 0) o.reports++;
-    if (["ok", "crashed", "failed"].includes(c.status)) add(o, "down", r.down_bytes);
+    if (c.status === "ok" || c.status === "crashed") add(o, "down", r.down_bytes);
     add(o, "up", c.up_bytes); add(o, "secs", c.train_s);
     if (num(c.up_bytes)) o.ups++;
     if (num(c.train_s)) o.timed++;

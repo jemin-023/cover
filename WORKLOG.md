@@ -1,11 +1,31 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-01 - First real Compose runs with the dashboard, M6 branch checked
+- Tried: cover-fl:cpu (Python 3.12.16, torch 2.14.1+cpu) built on Tarun's laptop. (1) plain `main` core, FedAvg-n and COVER-clip,
+  X seed 100, demo, T = 12; (2) the same with `core.py` of `flower/m6-ledger` 8dab065 mounted; (3) client3 killed after round 2.
+- Numbers: (1) both arms valid, 10.5 min. (2) identical to (1): CE, theta norm and schedule differ by exactly 0.0; every stream
+  valid. M6 and M1 tests on 8dab065 in the container: 43 passed, 0 skipped. Dashboard: 0 warnings on (1) and (3), no console errors.
+  (3) rounds 3, 5, 6 show client3 `failed`, training went on; rounds 3-6 took 158 s at a 40 s timeout.
+- Influence (one seed, demo size, not evidence): pull (prereg_lm10 ratio) clients 0..4, FedAvg-n 3.01 0.34 0.10 0.003 0.002;
+  COVER-clip 0.55 0.88 1.19 2.26 2.39. The weak clients reported 3 and 2 rounds and were clipped in all of them. COVER curbs
+  client 0, but its weak clients exceed 1.25 when they report. Not tuned or hidden; for Jemin (I2 only binds client 0).
+- Final summary xent: FedAvg-n 3.983, COVER-clip 3.911. COVER was behind until round 6 (4.07 vs 3.98). Reporters carry no `train_s`.
+- What was wrong: the cost table counted a download for the killed device (now only answered rounds); the influence callout left out
+  a device above the limit with fewer than 3 rounds (now named); labels crowded with one method; a page opened after a run could
+  land on a replay; finished runs were labelled Live.
+- Not verified: rejoin, PR #15, the second arm after a kill, a diverged arm in Compose. memguard does not run on Windows: the test
+  container was capped at 5 GB, the Compose clients by their own limits (the server has none; 2.9 GB seen once).
+- Recordings of (2): `code/fl/dashboard/recordings/` (real runs, seed 100; stage fallback).
+
 ## 2026-12-01 - Dashboard wired into Compose (branch `dashboard/v1`)
 - Tried: the `dashboard` service now runs `code/fl/dashboard/server.py` (folder mounted read-only, 127.0.0.1:8501, 0.5 CPU, 256 MB, no
   wait for the server). READMEs use `up -d`, because `--abort-on-container-exit` also stops the page.
 - Numbers: `docker compose config` accepts it; the container command run on Linux (WSL) with a synthetic stream followed two arms
   (12 + 12 rounds, live file deleted and recreated, archives) with 0 warnings, peak RSS 25 MB. 18 unit tests pass on Windows and Linux.
-- Not verified: inside Docker (Docker Desktop off, C: 2 GB free), on Python 3.12 (syntax check only), on a real Flower stream.
+- Later the same day, in Docker: the Compose `dashboard` service with a Python 3.11 stand-in image (cover-fl:cpu does not fit on C:),
+  synthetic stream from a second container on the `events` volume: 12 + 12 rounds, 0 warnings, 17 MB, both mounts read-only, port on
+  127.0.0.1 only. Docker's disk file is 44 GB for 13 GB of data.
+- Not verified: the real cover-fl:cpu image (Python 3.12) and a real Flower stream.
 - Consequence: a teammate with the image, or a Docker data folder on D:, is needed for the real run.
 
 ## 2026-12-01 - Dashboard: influence and cost panels for M6 (branch `dashboard/v1`)

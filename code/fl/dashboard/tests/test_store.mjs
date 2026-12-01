@@ -24,9 +24,9 @@ d = influence([dom, dom, dom]);
 assert.ok(d[0].over && d[0].pull > PULL_BOUND && !d[1].over);
 assert.equal(d[1].capped, 3); near(d[1].clip, 0.5);
 
-// cost: download only where a job was sent; missing train_s stays null, not 0
+// cost: download only where the device answered; missing train_s stays null, not 0
 let c = cost([round([inf(1), null, null, null, null], { down_bytes: 1000 }, ["ok", "failed", "absent", "skipped"])]);
-assert.deepEqual(c.map((o) => o.down), [1000, 1000, null, null, null]);
+assert.deepEqual(c.map((o) => o.down), [1000, null, null, null, null]);
 assert.equal(c[0].up, 100); assert.equal(c[0].secs, null); assert.equal(c[1].up, null);
 assert.equal(hasInfluence([{ clients: [{ cid: 0 }] }]), false);
 assert.equal(hasCost([{ clients: [{ cid: 0 }] }]), false);
