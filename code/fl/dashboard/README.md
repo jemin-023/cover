@@ -33,7 +33,14 @@ Influence and cost panels (M6, SPEC 6.1):
 - Downloads are counted for the rounds where the device was sent a job (`ok`, `crashed`, `failed`). The sketch is not counted.
 - Under Flower, reporters have no `train_s` until `flower_apps.py` forwards it, so training time stays empty.
 
+In Docker Compose the `dashboard` service runs this server and publishes http://127.0.0.1:8501 (`DASHBOARD_PORT`):
+
+```bash
+docker compose -f code/fl/docker/docker-compose.yml up -d
+```
+
 Stage notes:
+- Use `up -d`. With `--abort-on-container-exit` the dashboard stops when the run ends and the result disappears.
 - Run `docker compose ... down -v` between demos. The `events` volume otherwise keeps the previous COVER run, and the
   page would show it as finished while the new FedAvg run is still going.
-- Mount this folder into the container, do not bake it in: `.dockerignore` drops `*.jsonl`, so the replays would vanish.
+- Compose mounts this folder into the container; do not bake it in: `.dockerignore` drops `*.jsonl`, so the replays would vanish.

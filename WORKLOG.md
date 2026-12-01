@@ -1,5 +1,13 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-01 - Dashboard wired into Compose (branch `dashboard/v1`)
+- Tried: the `dashboard` service now runs `code/fl/dashboard/server.py` (folder mounted read-only, 127.0.0.1:8501, 0.5 CPU, 256 MB, no
+  wait for the server). READMEs use `up -d`, because `--abort-on-container-exit` also stops the page.
+- Numbers: `docker compose config` accepts it; the container command run on Linux (WSL) with a synthetic stream followed two arms
+  (12 + 12 rounds, live file deleted and recreated, archives) with 0 warnings, peak RSS 25 MB. 18 unit tests pass on Windows and Linux.
+- Not verified: inside Docker (Docker Desktop off, C: 2 GB free), on Python 3.12 (syntax check only), on a real Flower stream.
+- Consequence: a teammate with the image, or a Docker data folder on D:, is needed for the real run.
+
 ## 2026-12-01 - Dashboard: influence and cost panels for M6 (branch `dashboard/v1`)
 - Tried: two new panels that read the SPEC 6.1 fields. Pull = mean share / mean equal share (prereg_lm10 ratio), 1.25 marked.
 - Numbers: 18 Python tests and the `store.js` checks pass. Checked in a browser on SYNTHETIC streams only (with and without

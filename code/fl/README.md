@@ -236,7 +236,7 @@ CUDA image `torch.cuda.is_available() == True`, and the tiny profile on `--devic
 
 ### G. Compose Demo (M5b)
 
-Multi-container federated deployment lives in [`docker/docker-compose.yml`](docker/docker-compose.yml) with [`docker/compose_server.py`](docker/compose_server.py) and [`docker/dashboard.py`](docker/dashboard.py) using the `cover-fl:cpu` image (`Flower 1.45.0`).
+Multi-container federated deployment lives in [`docker/docker-compose.yml`](docker/docker-compose.yml) with [`docker/compose_server.py`](docker/compose_server.py) and the dashboard in [`dashboard/`](dashboard/README.md), using the `cover-fl:cpu` image (`Flower 1.45.0`).
 
 #### Architecture & Resource Limits
 - **`server`:** Starts `flower-superlink --insecure --disable-runtime-dependency-installation --host 0.0.0.0`, initializes `/events` ownership for `appuser` (`uid=1000`), copies `flwr_app/flwr-config.toml` to `$FLWR_HOME/config.toml` (`local-deployment` -> `server:8000`), runs both `FedAvg-n` and `COVER-clip` (`world="X"`, `seed=100`, `T=12`, `eval_every=3`, `profile="demo"`; override with `COMPOSE_T`, `COMPOSE_EVAL_EVERY`, `COMPOSE_PROFILE`, `COMPOSE_WORLD`, `COMPOSE_SEED`, `COMPOSE_ARMS`) via `flwr run`, validates each stream with `validate_stream(events, T)`, and archives each arm's JSONL.
@@ -246,17 +246,21 @@ Multi-container federated deployment lives in [`docker/docker-compose.yml`](dock
   - `client2`: `cpus: 1.0`, `mem_limit: 2560m`
   - `client3`: `cpus: 0.75`, `mem_limit: 2g`
   - `client4`: `cpus: 0.5`, `mem_limit: 2g`
-- **`dashboard`:** Placeholder service mounting `events:/events:ro` and tailing `/events/events.jsonl` live. To replace it with Tarun's dashboard, swap the `dashboard` image/command in [`docker/docker-compose.yml`](docker/docker-compose.yml) and read `/events/events.jsonl` (read-only).
+- **`dashboard`:** Read-only web page at http://127.0.0.1:8501 (this machine only; `DASHBOARD_PORT` changes the port). Mounts `events:/events:ro` and the [`dashboard/`](dashboard/README.md) folder, so page edits need no image rebuild. Starts without waiting for the server and stays up after it exits. `docker/dashboard.py` is the old terminal view, kept as a fallback: `docker compose -f code/fl/docker/docker-compose.yml run --rm --no-deps -v ./code/fl/docker:/workspace/code/fl/docker:ro dashboard python /workspace/code/fl/docker/dashboard.py`.
 
 #### Running the Demo (Linux & Windows PowerShell)
 ```bash
 # Build/refresh cover-fl:cpu from repo root
 docker build -f code/fl/docker/Dockerfile.cpu -t cover-fl:cpu .
 
-# Run FedAvg-n vs COVER-clip end-to-end
+# Stage demo: run in the background, open http://127.0.0.1:8501, follow the server log
+docker compose -f code/fl/docker/docker-compose.yml up -d
+docker compose -f code/fl/docker/docker-compose.yml logs -f server
+
+# Same run as an unattended check (stops everything, the dashboard too, when the server exits)
 docker compose -f code/fl/docker/docker-compose.yml up --abort-on-container-exit --exit-code-from server
 
-# Clean up containers/network (add -v to also remove the events volume)
+# Clean up containers/network (add -v to also remove the events volume; do that between demos)
 docker compose -f code/fl/docker/docker-compose.yml down
 ```
 

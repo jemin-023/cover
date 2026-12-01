@@ -92,15 +92,19 @@ services:
 
   dashboard:
     image: cover-fl:cpu
-    depends_on:
-      server:
-        condition: service_healthy
+    init: true
+    restart: on-failure
+    cpus: 0.5
+    mem_limit: 256m
     environment:
       COVER_FL_EVENTS: /events/events.jsonl
+      PYTHONDONTWRITEBYTECODE: "1"
     volumes:
       - events:/events:ro
-      - .:/workspace/code/fl/docker:ro
-    command: ["python", "/workspace/code/fl/docker/dashboard.py"]
+      - ../dashboard:/workspace/code/fl/dashboard:ro
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"
+    command: ["python", "/workspace/code/fl/dashboard/server.py", "--host", "0.0.0.0", "--port", "8501"]
 
 volumes:
   events:
