@@ -6,6 +6,7 @@ build step, no internet.
 ```bash
 python code/fl/dashboard/server.py --events path/to/events.jsonl   # then open http://127.0.0.1:8501
 python -m unittest discover -s code/fl/dashboard/tests             # tests
+node code/fl/dashboard/tests/test_store.mjs                        # influence and cost numbers (needs Node 22.7+)
 ```
 
 On Windows use `py` instead of `python`. Without `--events` it reads `$COVER_FL_EVENTS` (default `/events/events.jsonl`);
@@ -22,6 +23,15 @@ Replays hold real per-device losses and the real device schedule of development 
 step totals). Accuracy, norms and timings were not recorded; the schema needs those keys, so they are 0.0 in the
 files, listed in `run_start.replay.not_recorded`, and never drawn. Replays are for rehearsal and as a fallback, not evidence:
 the COVER variant was selected on these seeds (`prereg_lm9.md` dev runs).
+
+Influence and cost panels (M6, SPEC 6.1):
+- They use `influence`, `up_bytes`, `train_s`, `down_bytes` when the stream has them. Replays and a core without M6 do not;
+  the panels then say so. A missing value is shown as a dash, never as 0.
+- Pull of a device = mean share / mean equal share (1 / number of reporters that round), over the rounds where it has a
+  share. This is the ratio of `prereg_lm10.md`; the marked 1.25 is its I2 bound, preregistered for client 0 over 20 seeds. On
+  the page it is a live indicator, and a device is only flagged after 3 rounds.
+- Downloads are counted for the rounds where the device was sent a job (`ok`, `crashed`, `failed`). The sketch is not counted.
+- Under Flower, reporters have no `train_s` until `flower_apps.py` forwards it, so training time stays empty.
 
 Stage notes:
 - Run `docker compose ... down -v` between demos. The `events` volume otherwise keeps the previous COVER run, and the

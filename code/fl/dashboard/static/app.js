@@ -1,4 +1,4 @@
-import { el, fmt, signed, lineChart, gainChart, tipsFor } from "./charts.js";
+import { el, fmt, signed, bytes, lineChart, gainChart, tipsFor } from "./charts.js";
 import * as S from "./store.js";
 
 const $ = (id) => document.getElementById(id);
@@ -109,6 +109,8 @@ function render() {
   lossTable(sides);
   gain(sides);
   timeline(sides, T);
+  influence(sides, s);
+  cost(sides, s);
   devices(sides);
   stability(sides, s);
   $("killhint").hidden = s.replay;
@@ -243,6 +245,61 @@ function timeline(sides, T) {
   }));
 }
 
+const pct = (v) => (v == null || !Number.isFinite(v) ? "–" : `${fmt(v * 100, Math.abs(v) < 0.0995 ? 1 : 0)}%`);
+const devText = (c) => `${c.domain} (client${c.cid})${S.WEAK.includes(c.cid) ? ", weak" : ""}`;
+const tableOf = (head, rows) => el("table", {}, el("thead", {}, el("tr", {}, ...head.map((h) => el("th", {}, h)))),
+  el("tbody", {}, ...rows.map((r) => el("tr", {}, ...r.map((v) => el("td", {}, v))))));
+/** Why a panel has no numbers for this method, or null when it has them. */
+function missing(x, s, has, what) {
+  if (has(x.rounds)) return null;
+  if (s.replay) return `${what} was not recorded in these replays. A live run shows it.`;
+  return x.rounds.length ? `this run does not report ${what.toLowerCase()} (its server runs a core without M6).` : "no rounds yet.";
+}
+function influence(sides, s) {
+  const gap = sides.map((x) => [x, missing(x, s, S.hasInfluence, "Influence")]), on = gap.filter(([, m]) => !m).map(([x]) => x);
+  const notes = new Set(gap.filter(([, m]) => m).map(([x, m]) => (s.replay ? m : `${x.label}: ${m}`)));
+  $("influencenote").replaceChildren(...[...notes].map((t) => el("span", {}, t)));
+  $("influencenote").hidden = !notes.size;
+  $("influencebody").hidden = !on.length;
+  if (!on.length) return;
+  const data = on.map((x) => S.influence(x.rounds)), clients = on[0].run.start.clients;
+  const rows = clients.map((c) => ({
+    label: c.domain, sub: S.WEAK.includes(c.cid) ? "weak device" : `client${c.cid}`,
+    values: on.map((x, i) => ({ name: x.label, color: x.color, v: data[i][c.cid].pull ?? NaN, o: data[i][c.cid] })),
+  }));
+  gainChart($("influence"), rows, "Pull on the shared model per device, 1 = an equal share", {
+    zero: "", value: (v) => `${fmt(v)}x`, empty: "No device has reported yet.",
+    refs: [{ v: 1, text: "equal share", anchor: "end" }, { v: S.PULL_BOUND, text: `${S.PULL_BOUND}x limit`, anchor: "start" }],
+    tip: (r, v) => `${r.label}, ${v.name}\n${fmt(v.v)}x the pull of an equal reporter\nMean share ${pct(v.o.share)} over ${v.o.n} rounds`,
+  });
+  $("influence").append(legend(on));
+  $("influencecall").replaceChildren(...on.map((x, i) => {
+    const over = data[i].filter((o) => o.over).map((o) => `${clients[o.cid].domain} (${fmt(o.pull, 3)}x)`);
+    const enough = data[i].some((o) => o.n >= 3);
+    return el("p", { class: "callout" }, `${x.label}: ` + (!enough ? "too few rounds to judge yet." : over.length ? `⚠ above the limit: ${over.join(", ")}.` : "✓ no device above the limit."));
+  }));
+  const head = ["Device", ...on.flatMap((x) => ["share, last round", "mean share", "mean weight", "strongest clip", "rounds clipped"].map((t) => `${x.label}: ${t}`))];
+  const body = clients.map((c) => [devText(c), ...data.flatMap((d) => {
+    const o = d[c.cid];
+    return [pct(o.last), pct(o.share), fmt(o.weight), o.clip == null ? "–" : o.capped ? `cut to ${pct(o.clip)}` : "none", o.reported ? `${o.capped} of ${o.reported}` : "–"];
+  })]);
+  $("influencetable").replaceChildren(tableOf(head, body));
+}
+function cost(sides, s) {
+  $("cost").replaceChildren(...sides.map((x) => {
+    const m = missing(x, s, S.hasCost, "Cost");
+    if (m) return el("div", {}, armHead(x), el("p", { class: "sub" }, m[0].toUpperCase() + m.slice(1)));
+    const c = S.cost(x.rounds), sum = (k) => (c.some((o) => o[k] != null) ? c.reduce((a, o) => a + (o[k] ?? 0), 0) : null);
+    const rows = x.run.start.clients.map((d) => {
+      const o = c[d.cid];
+      return [devText(d), o.ups ? bytes(Math.round(o.up / o.ups)) : "–", bytes(o.up), bytes(o.down), o.timed ? `${fmt(o.secs / o.timed, 1)} s` : "–"];
+    });
+    rows.push(["All devices", "", bytes(sum("up")), bytes(sum("down")), ""]);
+    return el("div", {}, armHead(x), el("div", { class: "scroll" }, tableOf(["Device", "Upload per report", "Uploaded so far", "Downloaded so far", "Training time per report"], rows)),
+      !c.some((o) => o.timed) && sum("reports") ? el("p", { class: "sub" }, "This run does not send training time.") : null);
+  }));
+}
+
 function devices(sides) {
   const ref = sides[0], now = ref.rounds.at(-1);
   const head = ["Device", "Data", "Step budget", "Available", "Crash chance", `Now (${ref.label})`, ...sides.map((x) => `Rounds trained, ${x.label}`)];
@@ -278,12 +335,11 @@ $("speed").onchange = () => { if (st.playing) { const s = current().s; stop(); p
 $("scrub").oninput = (e) => { stop(); st.cursor = +e.target.value; render(); };
 $("follow").onclick = () => { stop(); st.cursor = null; render(); };
 $("theme").onclick = () => {
-  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const dark = document.documentElement.dataset.theme === "dark";
   document.documentElement.dataset.theme = dark ? "light" : "dark";
   $("theme").textContent = dark ? "Dark" : "Light";
 };
-if (matchMedia("(prefers-color-scheme: dark)").matches) $("theme").textContent = "Light";
-["coverage", "gain", "timeline"].forEach((id) => tipsFor($(id)));
+["coverage", "gain", "timeline", "influence"].forEach((id) => tipsFor($(id)));
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 120); });
 setInterval(() => renderBadge(), 1000);
 loadReplays();

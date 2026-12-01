@@ -60,3 +60,49 @@ export function health(run, rounds, cursor) {
 export const tally = (rounds, cid) => rounds.reduce((m, r) => {
   const s = r.clients[cid].status; m[s] = (m[s] || 0) + 1; return m;
 }, {});
+
+// ------------------------------------------------------------------ M6 (SPEC 6.1). A missing key means "not reported", never 0.
+export const PULL_BOUND = 1.25;                     // prereg_lm10.md I2, fixed before any share was measured
+const FLAG_AFTER = 3;                               // rounds with a share before a device can be flagged
+const num = (v) => typeof v === "number" && Number.isFinite(v);
+
+export const hasInfluence = (rounds) => rounds.some((r) => r.clients.some((c) => "influence" in c));
+export const hasCost = (rounds) => rounds.some((r) => "down_bytes" in r || r.clients.some((c) => "up_bytes" in c || "train_s" in c));
+
+/** Per device: pull = mean share / mean equal share (1 / reporters of that round), over the rounds where it has a share
+ *  (the ratio of prereg_lm10.md). pull 1 = moves the model exactly as much as an equal reporter. */
+export function influence(rounds) {
+  const out = Array.from({ length: K }, (_, cid) => ({ cid, reported: 0, n: 0, share: null, last: null, weight: null, clip: null, capped: 0, pull: null, over: false }));
+  const acc = out.map(() => ({ s: 0, f: 0, w: 0 }));
+  for (const r of rounds) {
+    const rep = r.clients.filter((c) => c.influence), fair = 1 / rep.length;
+    for (const c of r.clients) out[c.cid].last = null;
+    for (const c of rep) {
+      const o = out[c.cid], a = acc[c.cid], i = c.influence;
+      o.reported++; a.w += i.weight; o.weight = a.w / o.reported;
+      o.clip = o.clip == null ? i.clip : Math.min(o.clip, i.clip);
+      if (i.clip < 1 - 1e-6) o.capped++;
+      o.last = i.share;
+      if (!num(i.share)) continue;
+      o.n++; a.s += i.share; a.f += fair;
+      o.share = a.s / o.n; o.pull = a.s / a.f;
+    }
+  }
+  for (const o of out) o.over = o.n >= FLAG_AFTER && o.pull > PULL_BOUND;
+  return out;
+}
+
+/** Per device totals; null = never reported. down counts the rounds where the device was sent a job. */
+export function cost(rounds) {
+  const add = (o, k, v) => { if (num(v)) o[k] = (o[k] ?? 0) + v; };
+  const out = Array.from({ length: K }, (_, cid) => ({ cid, reports: 0, up: null, ups: 0, down: null, secs: null, timed: 0 }));
+  for (const r of rounds) for (const c of r.clients) {
+    const o = out[c.cid];
+    if (c.steps > 0) o.reports++;
+    if (["ok", "crashed", "failed"].includes(c.status)) add(o, "down", r.down_bytes);
+    add(o, "up", c.up_bytes); add(o, "secs", c.train_s);
+    if (num(c.up_bytes)) o.ups++;
+    if (num(c.train_s)) o.timed++;
+  }
+  return out;
+}

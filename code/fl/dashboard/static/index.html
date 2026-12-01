@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,7 +35,7 @@
 
   <section class="card">
     <div class="cardhead"><h2>Which layers did each device train?</h2>
-      <p>Darker = trained in more rounds so far. A crossed cell = never trained.</p></div>
+      <p>Stronger colour = trained in more rounds so far. A crossed cell = never trained.</p></div>
     <div id="coverage" class="two"></div>
   </section>
 
@@ -57,6 +57,24 @@
     <div class="cardhead"><h2>Who took part, round by round</h2><div id="statuslegend" class="legend"></div></div>
     <div id="timeline"></div>
     <p id="killhint" class="hint" hidden></p>
+  </section>
+
+  <section class="card">
+    <div class="cardhead"><h2>Does any device dominate the shared model?</h2>
+      <p>Each device's pull on the combined update, compared with an equal share among the devices that reported that round. A device that sends fewer layers pulls less for that reason alone.</p></div>
+    <p id="influencenote" class="sub"></p>
+    <div id="influencebody">
+      <div id="influence"></div>
+      <div id="influencecall"></div>
+      <p class="hint">The 1.25x limit was fixed before measuring, for the data-rich device over 20 seeds (LM10). Here it is a live indicator for one run, not a test.</p>
+      <details><summary>Table</summary><div id="influencetable" class="scroll"></div></details>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="cardhead"><h2>What it costs each device</h2>
+      <p>Model updates only. The one-time setup before round 1 is not counted.</p></div>
+    <div id="cost" class="two"></div>
   </section>
 
   <div class="two wide">

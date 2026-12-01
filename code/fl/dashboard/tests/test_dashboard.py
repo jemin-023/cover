@@ -140,6 +140,21 @@ class TestStore(Base):
         got = [c["influence"]["share"] for c in self.only().rounds[0]["clients"] if c["influence"]]
         self.assertEqual(got, shares)
 
+    def test_m6_cost_fields_as_the_flower_engine_sends_them(self):
+        ev = copy.deepcopy(events()[:2])                          # reporters have no train_s, the others have null
+        ev[1]["down_bytes"] = 4000
+        for c in ev[1]["clients"]:
+            c["up_bytes"] = 1000 if c["steps"] else None
+            if not c["steps"]:
+                c["train_s"] = None
+        self.write(lines(ev))
+        self.store.poll()
+        self.assertEqual(self.only().warnings, [])
+        got = self.only().to_json()["rounds"][0]
+        self.assertEqual(got["down_bytes"], 4000)
+        for c in got["clients"]:
+            self.assertEqual("train_s" in c, not c["steps"])
+
     def test_changes_only_returns_new_runs(self):
         self.write(lines(events(0, "a")))
         self.store.poll()

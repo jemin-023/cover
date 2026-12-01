@@ -96,16 +96,23 @@ export function lineChart(box, series, T, label) {
   box.replaceChildren(g);
 }
 
-/** rows: [{label, sub, values: [{name, color, v}]}]; horizontal bars around zero. */
-export function gainChart(box, rows, label) {
+export function bytes(v) {
+  if (v == null || !Number.isFinite(v)) return "–";
+  return v >= 1e6 ? `${(v / 1e6).toFixed(2)} MB` : v >= 1e3 ? `${(v / 1e3).toFixed(0)} kB` : `${v} B`;
+}
+
+const gainTip = (r, v) => `${r.label}, ${v.name}\nLoss ${v.v >= 0 ? "down" : "up"} ${fmt(Math.abs(v.v), 3)} since the untrained model`;
+/** rows: [{label, sub, values: [{name, color, v}]}]; horizontal bars around zero. refs: [{v, text, anchor}] marker lines. */
+export function gainChart(box, rows, label, { zero = "untrained", refs = [], value = signed, tip = gainTip, empty = "No evaluation yet." } = {}) {
   const W = width(box), left = W < 480 ? 64 : 112, barH = 14, gap = 2, rowH = rows[0].values.length * (barH + gap) + 18;
   const H = rows.length * rowH + 30, vals = rows.flatMap((r) => r.values.map((v) => v.v)).filter(Number.isFinite);
-  if (!vals.length) { box.replaceChildren(el("p", { class: "empty" }, "No evaluation yet.")); return; }
-  let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  if (!vals.length) { box.replaceChildren(el("p", { class: "empty" }, empty)); return; }
+  let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals, ...refs.map((r) => r.v));
   if (hi - lo < 0.1) hi = lo + 0.1;
   const padR = 56, padL = lo < 0 ? 56 : 4, X = (v) => left + padL + ((v - lo) / (hi - lo)) * (W - left - padL - padR);
   const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": label });
   const txt = (x, y, s, a = {}) => { const t = svg("text", { x, y, ...a }); t.textContent = s; return t; };
+  const bars = [];
   rows.forEach((r, i) => {
     const y0 = i * rowH + 6;
     g.append(txt(0, y0 + 13, r.label, { class: "strong" }));
@@ -114,10 +121,14 @@ export function gainChart(box, rows, label) {
       if (!Number.isFinite(v.v)) return;
       const y = y0 + j * (barH + gap), x0 = X(0), x1 = X(v.v), w = Math.abs(x1 - x0), rr = Math.min(4, w), d = Math.sign(x1 - x0) || 1;
       const bar = svg("path", { fill: v.color, d: `M${x0},${y} H${x1 - d * rr} Q${x1},${y} ${x1},${y + rr} V${y + barH - rr} Q${x1},${y + barH} ${x1 - d * rr},${y + barH} H${x0} Z` });
-      bar.dataset.tip = `${r.label}, ${v.name}\nLoss ${v.v >= 0 ? "down" : "up"} ${fmt(Math.abs(v.v), 3)} since the untrained model`;
-      g.append(bar, txt(x1 + d * 6, y + 12, signed(v.v), { "text-anchor": d < 0 ? "end" : "start" }));
+      bar.dataset.tip = tip(r, v);
+      bars.push([bar, txt(x1 + d * 6, y + 12, value(v.v), { class: "val", "text-anchor": d < 0 ? "end" : "start" })]);
     });
   });
-  g.append(svg("line", { x1: X(0), x2: X(0), y1: 0, y2: H - 22, class: "axis" }), txt(X(0), H - 6, "untrained", { "text-anchor": "middle" }));
+  g.append(svg("line", { x1: X(0), x2: X(0), y1: 0, y2: H - 22, class: "axis" }));
+  if (zero) g.append(txt(X(0), H - 6, zero, { "text-anchor": "middle" }));
+  g.append(...bars.map(([b]) => b));
+  for (const r of refs) g.append(svg("line", { x1: X(r.v), x2: X(r.v), y1: 0, y2: H - 22, class: "refl" }), txt(X(r.v), H - 6, r.text, { "text-anchor": r.anchor }));
+  g.append(...bars.map(([, t]) => t));
   box.replaceChildren(g);
 }

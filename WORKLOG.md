@@ -1,5 +1,14 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-01 - Dashboard: influence and cost panels for M6 (branch `dashboard/v1`)
+- Tried: two new panels that read the SPEC 6.1 fields. Pull = mean share / mean equal share (prereg_lm10 ratio), 1.25 marked.
+- Numbers: 18 Python tests and the `store.js` checks pass. Checked in a browser on SYNTHETIC streams only (with and without
+  `train_s`, a negative share, a Delta = 0 round, an early stop), light and dark, 375 and 1600 px, no console errors.
+- Finding (read of `origin/flower/m6-ledger` 8dab065): not on main. `flower_apps.py` packs only k, t, steps, lowest into `meta`, so
+  Compose runs carry no `train_s`. 8dab065 only makes the key optional, which the spec allows.
+- Not verified: `test_m6_audit.py` and M1 on that branch (no torch on this laptop), and any real M6 stream.
+- Consequence: the panels stay empty on stage until M6 is merged and the image rebuilt; seconds also need the Flower change (Jemin).
+
 ## 2026-12-01 - Dashboard v1 (`code/fl/dashboard/`, branch `dashboard/v1`)
 - Tried: a read-only dashboard for the `cover-fl/v1` stream (standard-library server, plain JS), plus 12 replay streams rebuilt from
   `lm9dev_wk*.jsonl` (X 140, X 148, H 159; 4 arms).
