@@ -16,3 +16,6 @@ import Audit.Strategic
 import Audit.Privacy
 import Audit.TrustRegion
 import Audit.RobustTR
+import Audit.D1Trc
+import Audit.D4
+import Audit.D4B

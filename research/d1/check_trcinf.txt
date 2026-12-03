@@ -1,0 +1,4 @@
+X seed 175 COVER-rtr2-r0-clip: plain 3.0264 PP2 2.9981 worst 3.916 trc_binds None 57s
+X seed 175 COVER-rtr2-r0-clip~trcinf: plain 3.0264 PP2 2.9981 worst 3.916 trc_binds 0 40s
+X seed 175 COVER-rtr2-r0-clip~trc: plain 3.0262 PP2 2.9982 worst 3.911 trc_binds 8 40s
+bitwise xent equal: True pc equal: True sg equal: True

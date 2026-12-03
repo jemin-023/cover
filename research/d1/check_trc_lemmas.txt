@@ -1,0 +1,1 @@
+random cases: 200000 violations: {'L1a': np.int64(0), 'L1b': np.int64(0), 'L1c': np.int64(0), 'L2': np.int64(0), 'L3': 0, 'L4a': np.int64(0), 'L4b': np.int64(0), 'L4c': np.int64(0), 'L5': np.int64(0)}

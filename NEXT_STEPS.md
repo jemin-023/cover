@@ -91,3 +91,13 @@ steering every correction (world L).
 - M0 robustness: `swarm/robust/README.md`. Small net: `code/kill/dfc_smallnet.py`, `code/kill/analyze_sn80.py`.
 - Optimizer track (averaging, Prop-W): `swarm/optim/REPORT.md`. Method doc: `02_math/08_consistency_and_DFC.md`.
 - Run every job under `tools/memguard.sh` (5 GB cap, laptop has no swap).
+
+## D4 seed block (2026-12-04)
+Seeds **400-499 are reserved for D4** (weak-device compute allocation; the D1 agent draws from 216+). Used so far:
+400 (CPU gradient diagnostic + toy, dev), 401 (CPU mock test), 400-409 (toy MC). Planned: 400-402 GPT-2 smoke (dev),
+410-429 confirmatory (untouched until `research/d4/prereg_d4_draft.md` is frozen).
+
+## D1 seed note (2026-12-04)
+D1 used **no new GPT-2 seeds**. Its smoke runs reused LM7/LM8/LM9 seeds X 148, 168, 170, 175, 179 (dev, laptop bf16).
+Toy-model seeds 0-199 (dev) and 1000-1999 (toy prereg) are numpy-only and not part of the GPT-2 registry. A D1
+confirmatory GPT-2 run, if approved, takes 216-235 (still unused).

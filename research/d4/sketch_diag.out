@@ -1,0 +1,11 @@
+[X] NS=8: held-out captured energy share per client (0..4; 3,4 = weak) | of the mean gradient
+   mean   lower: 0.676 0.730 0.750 0.903 0.890 | mean 0.905
+   mean   top  : 0.597 0.784 0.814 0.922 0.918 | mean 0.944
+   mean   all  : 0.674 0.733 0.754 0.903 0.892 | mean 0.907
+   second lower: 0.671 0.729 0.747 0.906 0.892 | mean 0.900
+   second top  : 0.593 0.788 0.833 0.931 0.927 | mean 0.941
+   second all  : 0.669 0.733 0.752 0.907 0.893 | mean 0.902
+   random lower: 0.008 0.009 0.009 0.009 0.009 | mean 0.009
+   random top  : 0.007 0.006 0.006 0.007 0.008 | mean 0.007
+   random all  : 0.008 0.009 0.009 0.009 0.009 | mean 0.009
+   identity check: 6.043772e+00 vs 6.043772e+00 (rel 1.6e-08)   (154 s)

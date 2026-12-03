@@ -1,0 +1,5 @@
+top        peak +  912.6 MiB   step   163.6 ms   grad diff vs full: None
+full       peak + 1634.9 MiB   step   251.9 ms   grad diff vs full: 0.0
+ckpt_all   peak +  860.7 MiB   step   330.6 ms   grad diff vs full: 0.0
+chunk8     peak + 1058.0 MiB   step   273.0 ms   grad diff vs full: 0.07692307978868484
+chunk8_j4  peak +  803.9 MiB   step   299.9 ms   grad diff vs full: 0.07692307978868484

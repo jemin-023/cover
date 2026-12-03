@@ -1,0 +1,15 @@
+steps per unit of top-only compute (c(d) = macs(2,8)/macs(d,8)), r=8:
+  depth  2: c = 1.0000   steps at s=4: 4.00   s=2: 2.00   up 0.246 MB
+  depth  4: c = 0.9223   steps at s=4: 3.69   s=2: 1.84   up 0.492 MB
+  depth  6: c = 0.8558   steps at s=4: 3.42   s=2: 1.71   up 0.737 MB
+  depth  8: c = 0.7982   steps at s=4: 3.19   s=2: 1.60   up 0.983 MB
+  depth 10: c = 0.7479   steps at s=4: 2.99   s=2: 1.50   up 1.229 MB
+  depth 12: c = 0.7035   steps at s=4: 2.81   s=2: 1.41   up 1.475 MB
+rank effect at full depth (macs relative to r=8):
+  r= 1: macs/macs(12,8) = 0.99170   up 0.184 MB
+  r= 2: macs/macs(12,8) = 0.99289   up 0.369 MB
+  r= 4: macs/macs(12,8) = 0.99526   up 0.737 MB
+  r= 8: macs/macs(12,8) = 1.00000   up 1.475 MB
+  r=16: macs/macs(12,8) = 1.00948   up 2.949 MB
+share of full-depth step (r -> 0): {'fwd_layers': 0.343, 'head_fwd_bwd': 0.304, 'bwd_full': 0.353}
+C_RATIO (top/full) = 0.7035  (fedlora.C_RATIO_MACS = 0.7035 per WORKLOG)

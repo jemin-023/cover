@@ -1,0 +1,28 @@
+(1) allocation lemma: 2000 random instances, brute force on a fine grid vs closed form
+   max relative error (min value, gain) = 5.92e-06
+
+(2a) token positions: eta = head/(rest); r = kappa/(N a) measured (ls_diag.json, 16 sequences/client)
+   X client 0: r =   4.722   G(full-depth step) = 1.000   G(top-only step) = 1.000
+   X client 1: r =   4.350   G(full-depth step) = 1.000   G(top-only step) = 1.000
+   X client 2: r =  11.250   G(full-depth step) = 1.000   G(top-only step) = 1.000
+   X client 3: r =     inf   G(full-depth step) = 1.000   G(top-only step) = 1.000
+   X client 4: r =     inf   G(full-depth step) = 1.000   G(top-only step) = 1.000
+   S1 client 0: r =   1.779   G(full-depth step) = 1.000   G(top-only step) = 1.000
+   S1 client 1: r =   0.526   G(full-depth step) = 1.000   G(top-only step) = 1.008
+   S1 client 2: r =   0.960   G(full-depth step) = 1.000   G(top-only step) = 1.000
+   S1 client 3: r =   1.419   G(full-depth step) = 1.000   G(top-only step) = 1.000
+   S1 client 4: r =   2.266   G(full-depth step) = 1.000   G(top-only step) = 1.000
+
+(2b) lower-layer backprop on a fraction q of the sequences: eta = c_low / c_top, r = noise_low / noise_top
+   X: eta = 0.417, r = 78.7  ->  q* = 1 (interior only if r < eta), G = 1.000  => backprop every sequence to full depth (COVER)
+   H: eta = 0.417, r = 79.2  ->  q* = 1 (interior only if r < eta), G = 1.000  => backprop every sequence to full depth (COVER)
+   S1: eta = 0.417, r = 52.5  ->  q* = 1 (interior only if r < eta), G = 1.000  => backprop every sequence to full depth (COVER)
+
+(3) memory-bound weak device (batch 8 x 128, T4 measurements)
+   model: layer 72.1 MiB, logits 652.8 MiB; checkpoint-all predicted 743 MiB (measured 742), cost x1.343 -> c = 0.524 (measured 0.521)
+   budget  950 MiB: best =  0 recomputed layers, 8 loss chunk(s), 947 MiB, c = 0.704   vs COVER-ckpt c = 0.521: x1.35 steps
+   budget  800 MiB: best =  4 recomputed layers, 8 loss chunk(s), 736 MiB, c = 0.631   vs COVER-ckpt c = 0.521: x1.21 steps
+   budget  742 MiB: best =  4 recomputed layers, 8 loss chunk(s), 736 MiB, c = 0.631   vs COVER-ckpt c = 0.521: x1.21 steps
+   budget  600 MiB: best =  6 recomputed layers, 8 loss chunk(s), 595 MiB, c = 0.601
+   budget  450 MiB: best =  9 recomputed layers, 8 loss chunk(s), 384 MiB, c = 0.560
+   budget  300 MiB: best = 11 recomputed layers, 8 loss chunk(s), 242 MiB, c = 0.535

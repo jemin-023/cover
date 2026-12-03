@@ -1,0 +1,3 @@
+eta 0.08: n=1000 dF median -0.234 mean -0.716 wins 562  dOsc median -0.518 wins 759  q95 F rtr 23.46 rtr+trc 21.61  blow rtr 0 rtr+trc 0
+eta 0.12: n=1000 dF median -0.710 mean -1.881 wins 639  dOsc median -0.888 wins 765  q95 F rtr 32.38 rtr+trc 26.01  blow rtr 7 rtr+trc 1
+eta 0.16: n=1000 dF median -1.099 mean -2.601 wins 652  dOsc median -1.250 wins 758  q95 F rtr 39.08 rtr+trc 30.38  blow rtr 10 rtr+trc 5

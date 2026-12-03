@@ -1,0 +1,12 @@
+  [X] client 0: sigma_b^2 8.8414e+00  kappa(m=32) 9.2661e+02  kappa(m=8) 8.9613e+02  (ratio 0.97, law predicts 1)  a 1.5452e+00  r 4.7218
+  [X] client 1: sigma_b^2 9.6024e+00  kappa(m=32) 9.9155e+02  kappa(m=8) 9.6807e+02  (ratio 0.98, law predicts 1)  a 1.7950e+00  r 4.3496
+  [X] client 2: sigma_b^2 5.3779e+00  kappa(m=32) 6.2723e+02  kappa(m=8) 6.4187e+02  (ratio 1.02, law predicts 1)  a 4.3903e-01  r 11.2495
+  [X] client 3: sigma_b^2 2.8937e+01  kappa(m=32) 3.8818e+03  kappa(m=8) 4.5048e+03  (ratio 1.16, law predicts 1)  a -1.6286e+00  r inf
+  [X] client 4: sigma_b^2 8.2734e+01  kappa(m=32) 1.0788e+04  kappa(m=8) 3.0122e+03  (ratio 0.28, law predicts 1)  a -2.2093e+00  r inf
+  (X done 141 s)
+  [S1] client 0: sigma_b^2 3.5390e+01  kappa(m=32) 2.8773e+03  kappa(m=8) 8.4278e+02  (ratio 0.29, law predicts 1)  a 1.2734e+01  r 1.7792
+  [S1] client 1: sigma_b^2 2.7693e+01  kappa(m=32) 1.2129e+03  kappa(m=8) 1.8563e+03  (ratio 1.53, law predicts 1)  a 1.8142e+01  r 0.5264
+  [S1] client 2: sigma_b^2 1.8681e+01  kappa(m=32) 1.1619e+03  kappa(m=8) 1.2485e+03  (ratio 1.07, law predicts 1)  a 9.5323e+00  r 0.9598
+  [S1] client 3: sigma_b^2 1.6245e+01  kappa(m=32) 1.2102e+03  kappa(m=8) 1.6649e+03  (ratio 1.38, law predicts 1)  a 6.7157e+00  r 1.4189
+  [S1] client 4: sigma_b^2 1.3471e+01  kappa(m=32) 1.1870e+03  kappa(m=8) 9.4037e+02  (ratio 0.79, law predicts 1)  a 4.1240e+00  r 2.2664
+  (S1 done 326 s)

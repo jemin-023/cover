@@ -1,5 +1,111 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-04 - D1 (stability): LM9 fetched + read; temporal reference clip (TRC) explored (toy prereg FAIL on T3; GPT-2 smoke: tiny plain gain, none after PP2)
+- **LM9 fetched from d1** into `research/d1/lm9_res/` (not yet copied to `code/results/lm/`). The analysis was rerun as
+  preregistered on a copy of `analyze_lm9.py` (`research/d1/lm9_res/lm9_analysis.txt`). Rows: X 20 (8 Kaggle + 12 d1),
+  H 20, L 20 (FedAvg-n and FedAvg-n+PP2 at 19), S1 20. Q never ran.
+  - **SAFE2 (COVER-rtr2-r0-clip): 0 D1 in all 80 runs** (COVER-tr2-clip 3; FedAvg-n flagged on X 17/20, L 15/19).
+  - P1-H, P2-X (−0.165, 20/20), P3-X, P3-H, P4-X (−0.470, 20/20) PASS.
+  - **P1-X FAIL:** one D2 at X 175 (F 2.907 vs median 2.8195, +0.087 > 0.08; still −0.085 vs FedNova on that seed).
+    Late transients: the TR binds at rounds 27 and 30; weak client 3's test CE goes 1.86 → 2.67 at the round-29 mark.
+  - **P4-L FAIL** only because the data are incomplete (SAFE2 wins 19/19). The missing seed is 1 FedAvg-n L run.
+  - Verdict as written: NOT ALL PRIMARY PASS.
+- **Post-hoc, descriptive** (`research/d1/lm9_stability.txt`): SAFE2+PP2 has 0 D2 in X/H/L/S1. The tail (max − median F)
+  falls on X (0.087 → 0.027), H and S1, and is flat on L (0.023 → 0.027). The residual instability is last-iterate
+  oscillation, not divergence.
+- **Tried: TRC**, a report-level clip with a cross-round reference (doc `research/d1/D1_TRC.md`), aimed at the
+  few-reporter rounds where the in-round 2×median clip is vacuous.
+  - Lemmas L1-L4 are **Lean-verified** (`lean/Audit/D1Trc.lean`, 8 theorems, standard axioms, full `lake build Audit` OK,
+    5774 jobs; STATUS rows added). L5 is numeric only. All five numerically checked (`research/d1/check_trc_lemmas.txt`,
+    200k cases, 0 violations).
+  - **Toy** (`research/d1/toy_trc.py`): it reproduces the GPT-2 pattern (COVER-clip blows up on 30/200 dev seeds at
+    η .12; rtr gives 0). Mechanism-off checks pass: κ = ∞ ≡ clip bitwise; full availability gives TRC ≈ clip.
+  - **Toy prereg** (`research/d1/prereg_toy_trc.md`, seeds 1000-1999), η .12, rtr+trc vs rtr:
+    - oscillation: paired median −0.89, wins 765/1000 (PASS);
+    - q95 final excess: 26.0 vs 32.4 (PASS);
+    - median dF: −0.71 (PASS);
+    - blow-ups: 1 vs 7, so **T3 (0 blow-ups) FAILS. Verdict: FAIL.**
+  - **GPT-2 smoke** (laptop RTX 4050 bf16, used seeds X 175/170/179/148/168, T=40, `research/d1/run_trc.py`, rows
+    `research/d1/smoke_trc_X.jsonl`, summary `smoke_trc_X_pairs.txt`):
+    - Mechanism-off `~trcinf` is bitwise equal to SAFE2 (`check_trcinf.txt`).
+    - Plain iterate: d = −0.0073 mean (median −0.0029), 5/5 wins, range [−0.0215, −0.0016]. Last-4-mark oscillation is
+      lower on 5/5.
+    - **PP2 deployment: d = +0.0049 mean (median +0.0002), 2/5 wins, seed 148 +0.027.**
+    - TRC binds mostly in rounds with ≥ 3 reporters (about 85 % of binds), not mainly in the few-reporter rounds it was
+      designed for. It acts as a general extra clip.
+    - Laptop bf16 does not reproduce the Kaggle fp16 D2 at X 175 (SAFE2 2.872 here vs 2.907 there).
+- **Verdict:** TRC gives a smoke-test signal on the plain iterate only (n = 5 used seeds, tiny effect). There is no gain
+  on the deployed PP2 model, and the mechanism is not the intended one. **Not justified for a GPU campaign.** The stable
+  configuration supported by the evidence is SAFE2 deployed with PP2.
+- **Consequence:**
+  - Suggested (not launched): finish LM9 (1 FedAvg-n L seed, ~10 min GPU).
+  - If a stability claim for the deck is wanted, preregister "SAFE2+PP2: 0 D1/D2 in X, H, L" on fresh seeds 216-235. It
+    needs SAFE2 runs only, since PP2 is evaluated from the same trajectory: 60 runs, ~7-9 T4-h.
+  - Both need the user's go-ahead.
+
+## 2026-12-04 ~02:10 (d1 time) - D4 COVER-B memory schedule measured on d1 (RTX A400, bf16); nested-rank smoke launched
+- d1: user asked to pause everything and stop the miner. `xmrig.service` (systemd user unit) stopped, still enabled.
+  Nothing else was running; tmux `lm9rest` was gone (reboot 14 h earlier; lm9_wd0.jsonl has 574 rows).
+- **Memory profile** (`research/d4/mem_profile.out`, batch 8 × 128, one full-depth step): top-only +913 MiB, full +1635,
+  checkpoint-all +861, chunked loss (8 chunks) +1058, **chunked + 4 recomputed layers +804** (< checkpoint-all), step time
+  300 ms vs checkpoint-all 331 ms (1.10× faster in wall clock; the FLOP model said 1.21×; chunking costs +8 % time).
+  The A400 sits about +115 MiB above the T4 figures for every configuration. Against T4-model + 115: chunk8 predicted
+  1062 (measured 1058); chunk8_j4 predicted 851 (measured 804, better than predicted).
+- **Exactness** (`mem_exact.out`): checkpointing is bit-identical (diff 0.0). Chunked loss vs plain: 0.06-0.17 % in fp32
+  and 3.7-7 % in bf16 (per-tensor relative L2). That is rounding: plain bf16 itself is 22 % off a strict-fp32 reference.
+  Verdict: exact up to floating-point rounding, well inside bf16 training noise.
+- **Consequence:** COVER-B's memory schedule works on a real GPU: full-depth coverage in less memory than checkpoint-all and
+  ~10 % faster. Launched on d1: nested-rank smoke (tmux d4smoke, GPU, 18 runs, dev seeds 400-402) and a column diagnostic
+  on seed 401 (tmux d4cpu, CPU cores 8-31).
+
+## 2026-12-04 (later) - D4 part 2: search for a more efficient method; COVER-B (budget-exact weak devices); three ideas dropped
+- **Tried (CPU only, seed 400 dev, no training; `research/d4/`):**
+  1. Loss on a random subset of token positions (would save 30-43 % of a step). Measured within- vs between-sequence
+     gradient noise (`ls_diag.out`, 16 sequences/client): r = 4.3-11 in X (∞ for both weak clients), 0.53-2.3 in S1, while
+     subsampling pays only if r < η = 0.44 (full depth) / 0.76 (top-only). **Dropped** (G = 1.000; 1.008 in 1/20 cases).
+     Side result: weak clients' per-sequence gradient noise is 3-9× the strong ones' in X.
+  2. Second-moment FFA sketch (A from Σπ G_kG_kᵀ, keeps directions that cancel in the summed gradient). Held-out captured
+     gradient energy (`sketch_diag.out`): weak 0.906/0.893 vs current 0.903/0.892; mean gradient 0.902 vs 0.907; random A
+     0.009. **Dropped**: the current sketch already holds ~90 % of each weak client's gradient.
+  3. Same-round shrinkage of weak reports: not run, it repeats CHORUS/pooling (persistent bias against noisy clients).
+  4. Capping the strong clients' local steps: dropped on paper (T1 + heavy-ball stability: strong saturation stabilises the
+     sharp directions; a cap of 10 pushes κ past 2(1+β) at x = 1.4). Belongs to D1.
+- **Kept, COVER-B (`theory_budget.md`):** allocation lemma (cost (F+hm), variance (a+κ/m): optimum m* = √(Fκ/(ha)),
+  gain G = (1+η)(1+r)/(1+√(ηr))² ≥ 1, = 1 iff r = η, interior iff r < η). Brute force on 2000 instances: max rel. error 6e-6
+  (`alloc_check.out`). Applied to GPT-2: tokens G = 1; lower-layer backprop r = 79/79/52 (X/H/S1) ≫ η = 0.42, so full depth
+  on every sequence is the optimum (COVER's choice, now derived).
+  Memory schedule for memory-bound devices (exact chunked loss + fewest recomputed layers): the model fitted to the T4
+  measurements predicts checkpoint-all at 743 MiB (measured 742) and c = 0.524 (measured 0.521). At 742 MiB: 4 recomputed
+  layers, c = 0.631 = **1.21× COVER-ckpt's steps**; full depth also fits 600 / 300 MiB (c = 0.601 / 0.535), where
+  checkpoint-all cannot.
+  Lean `Audit.D4B` (9 theorems, standard axioms only): A1, A2 and the memory arithmetic.
+- **Verdict:** no new accuracy mechanism found. Three ambitious ideas are refuted by measurement. What survives is
+  efficiency: exact memory schedule (+21 % steps or 3× less memory for full-depth coverage) and nested-rank upload
+  (−50 %), plus a derivation that COVER's compute allocation is optimal on GPT-2.
+- **Consequence:** GPU checks needed (not launched): peak-memory profile of the schedule (≈0.1 T4-h) and the nested-rank smoke
+  test (`prereg_d4_draft.md`, 1.8 T4-h).
+
+## 2026-12-04 - D4 (weak-device compute allocation): cost model, nested-rank inclusion rule, GPT-2 column diagnostic (CPU only)
+- **Tried:** where a weak device's budget can go (depth, steps, rank), before any GPU run. Files in `research/d4/`.
+- **Cost model** (`cost_model.out`, fedlora.macs_per_token formula): forward + LM head are 65 % of a full-depth step, so
+  depth 12 vs 2 costs only 30 % of the steps (c = 0.7035; depth 6: 0.856). Rank 8 → 2 changes compute by −0.7 %. Upload is
+  the real cost of COVER for a weak device: 1.475 MB per report vs 0.246 MB top-only (6×). Depth rotation (FedRolex-style)
+  can buy at most 42 % more steps and saves no activation memory (layers above the window still need theirs) → not pursued.
+  Rank heterogeneity (HetLoRA-style) is an upload knob only.
+- **Theory** (`theory.md` §2): per-direction bias-vs-noise rule: weak clients should report a direction iff
+  σ_W² < (K/S)τ²/c_γ + (1 + K/S)σ_S². Lean `Audit.D4` (8 theorems: cost arithmetic, stationary variance, weight gap
+  m/(KS), the iff and its threshold form), standard axioms only; R3 random-effects expectation numeric only.
+  Toy MC (`toy_rank.out`, seeds 400-409): formula within 3 % of 4000-world simulation, rule matches at 6/6 τ² values.
+- **GPT-2 diagnostic** (`gpt2_column_diag.out`, CPU, B = 0, seed 400, 16 batches/client): columns 1-4 of 8 hold 93 % of
+  the weak clients' lower-layer heterogeneity and 89 % of their noise in X (H 93/92 %); r_w = 2: 78/75 %. S1 het ≈ 0
+  (estimator sanity ok). het/noise per column 0.65-1.0 (cols 1-4) vs 0.42-0.65 (cols 5-8) in X.
+- **Verdict:** nested rank for weak devices (COVER-clip-r4) is predicted to halve their upload while keeping ~93 % of their
+  coverage signal; it is not predicted to improve accuracy (removes only ~11 % of weak noise). Energy share is a proxy,
+  not a loss share: needs a GPT-2 test. Arm implemented (`fedlora_d4.py`, frozen fedlora.py untouched); CPU mock test
+  (`test_fedlora_d4.out`): r_w = 8 reproduces COVER-clip bit-exactly, r_w = 2 differs.
+- **Consequence:** prereg draft `research/d4/prereg_d4_draft.md` (smoke 1.8 T4-h on dev seeds 400-402, then 12 T4-h
+  confirmatory on 410-429). Not launched: waiting for the user's GPU go-ahead.
+
 ## 2026-11-30 ~21:30 - Fetch of LM9 / LM10 / TinyLlama scale; next queue (Kaggle only from now: user said no d1 compute)
 - **LM10 (prereg_lm10, seeds 190-209): ALL PRIMARY RULES PASS.** check_inf gate ok on both kernels (14 checks, cuda). QX: COVER-rtr2-r0-clip
   vs FedAvg-n F -0.524 (20/20, CI [-0.541, -0.506]); rho_0 -2.62 (20/20); G_0 -0.96 (20/20). Q, QX: COVER rho_0 0.35 / 0.29 <= 1.25 (FedAvg-n

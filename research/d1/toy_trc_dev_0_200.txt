@@ -1,0 +1,20 @@
+== eta 0.08 (strong-client saturation eta*h*40 ~ 3.2; 1-step overshoot if tau*eta*h > 2)
+  clip     n=200 blow=  1 medF=10.0646 tail=26.9789 osc=7.3367  paired dF vs clip: median +0.0000 wins 0/200
+  rtr      n=200 blow=  0 medF=7.5906 tail=15.9722 osc=5.0985  paired dF vs clip: median -0.7279 wins 136/200
+  trc      n=200 blow=  1 medF=9.9234 tail=18.64 osc=6.4152  paired dF vs clip: median -0.3927 wins 133/200
+  rtr+trc  n=200 blow=  0 medF=7.5891 tail=12.7239 osc=4.3364  paired dF vs clip: median -1.8180 wins 144/200
+== eta 0.12 (strong-client saturation eta*h*40 ~ 4.8; 1-step overshoot if tau*eta*h > 2)
+  clip     n=200 blow= 30 medF=13.6339 tail=31.7935 osc=10.3845  paired dF vs clip: median +0.0000 wins 0/200
+  rtr      n=200 blow=  0 medF=10.0753 tail=20.0209 osc=6.5605  paired dF vs clip: median -1.4908 wins 146/200
+  trc      n=200 blow=  3 medF=12.1327 tail=23.7659 osc=8.2352  paired dF vs clip: median -1.3428 wins 146/200
+  rtr+trc  n=200 blow=  0 medF=8.8809 tail=16.9385 osc=5.6197  paired dF vs clip: median -3.1450 wins 157/200
+== eta 0.16 (strong-client saturation eta*h*40 ~ 6.4; 1-step overshoot if tau*eta*h > 2)
+  clip     n=200 blow= 65 medF=16.9167 tail=38.4449 osc=13.1914  paired dF vs clip: median +0.0000 wins 0/200
+  rtr      n=200 blow=  0 medF=11.8278 tail=22.8289 osc=7.9894  paired dF vs clip: median -2.9713 wins 151/200
+  trc      n=200 blow=  8 medF=13.9763 tail=26.1789 osc=9.469  paired dF vs clip: median -2.2826 wins 156/200
+  rtr+trc  n=200 blow=  0 medF=10.4969 tail=19.0028 osc=6.8361  paired dF vs clip: median -4.8668 wins 163/200
+== sanity 1: kappa=inf, trc vs clip bitwise (eta .12, 20 seeds)
+  equal: True
+== sanity 2: full availability (no few-reporter rounds), eta .12
+  clip     blow=0 medF=3.676 tail=2.468 osc=0.2982
+  trc      blow=0 medF=3.6534 tail=2.3989 osc=0.283

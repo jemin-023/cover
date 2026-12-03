@@ -1,0 +1,7 @@
+(1) local_masked(rw=R) == Fed.local bit-exact: True
+(2) masked columns zero in the report, leading columns move: True
+(3) full-column aggregation == fedlora block aggregation (<1e-12): True
+(4) masked columns averaged over full reporters only, leading over all: True
+(5) X: run(COVER-clip-r8) == fedlora.run(COVER-clip): True; steps [480, 209, 70, 16, 4] vs [480, 209, 70, 16, 4]; r2 differs (mechanism on): True
+(5) S1: run(COVER-clip-r8) == fedlora.run(COVER-clip): True; steps [480, 209, 70, 16, 4] vs [480, 209, 70, 16, 4]; r2 differs (mechanism on): True
+ALL PASS

@@ -1,0 +1,4 @@
+torch.float32   chunk8 vs plain: per-tensor rel L2 diff max 5.71e-04 median 3.23e-04 | chunk8_j4 vs plain max 5.71e-04
+torch.bfloat16  chunk8 vs plain: per-tensor rel L2 diff max 3.72e-02 median 2.74e-02 | chunk8_j4 vs plain max 3.72e-02
+strict fp32: chunk8 vs plain 1.68e-03
+vs strict-fp32 reference: plain bf16 2.19e-01   chunk8 bf16 2.48e-01

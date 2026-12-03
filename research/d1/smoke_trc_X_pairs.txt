@@ -1,0 +1,17 @@
+seed 148 plain: SAFE2 2.8255 +TRC 2.8226 d -0.0029  worst 3.755->3.747  osc(last4 marks) 0.0145->0.0139  trc binds 188
+seed 168 plain: SAFE2 2.8040 +TRC 2.7956 d -0.0084  worst 3.735->3.725  osc(last4 marks) 0.0181->0.0148  trc binds 170
+seed 170 plain: SAFE2 2.8031 +TRC 2.8015 d -0.0016  worst 3.721->3.715  osc(last4 marks) 0.0182->0.0162  trc binds 148
+seed 175 plain: SAFE2 2.8722 +TRC 2.8507 d -0.0215  worst 3.833->3.823  osc(last4 marks) 0.0285->0.0256  trc binds 198
+seed 179 plain: SAFE2 2.8160 +TRC 2.8137 d -0.0023  worst 3.726->3.732  osc(last4 marks) 0.0220->0.0147  trc binds 190
+  plain: n=5 mean d -0.0073 median -0.0029 wins 5/5 range [-0.0215,-0.0016]
+seed 148 +PP2: SAFE2 2.8129 +TRC 2.8403 d +0.0274  worst 3.802->3.801  osc(last4 marks) 0.0088->0.0157
+seed 168 +PP2: SAFE2 2.7984 +TRC 2.7932 d -0.0052  worst 3.746->3.737  osc(last4 marks) 0.0145->0.0116
+seed 170 +PP2: SAFE2 2.7921 +TRC 2.7923 d +0.0002  worst 3.722->3.720  osc(last4 marks) 0.0086->0.0084
+seed 175 +PP2: SAFE2 2.8178 +TRC 2.8148 d -0.0030  worst 3.795->3.786  osc(last4 marks) 0.0120->0.0107
+seed 179 +PP2: SAFE2 2.8102 +TRC 2.8152 d +0.0050  worst 3.700->3.712  osc(last4 marks) 0.0142->0.0142
+  +PP2: n=5 mean d +0.0049 median +0.0002 wins 2/5 range [-0.0052,+0.0274]
+175 rounds<=2rep 9 binds 26 | rounds>=3rep 31 binds 172
+170 rounds<=2rep 4 binds 0 | rounds>=3rep 36 binds 148
+179 rounds<=2rep 6 binds 0 | rounds>=3rep 34 binds 190
+148 rounds<=2rep 5 binds 24 | rounds>=3rep 35 binds 164
+168 rounds<=2rep 6 binds 11 | rounds>=3rep 34 binds 159

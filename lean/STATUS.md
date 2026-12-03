@@ -176,6 +176,27 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | spec §3b: no ratchet (stored entries ≤ bound of uncapped proposals) | `Audit.RobustTR.stored_le_bound` | the reference is abstracted: ρ_t≤B whenever every earlier stored entry is ≤B (holds for the window median, an element or midpoint `mid_le`; not proved for numpy's median itself) |
 | spec §3b: no ratchet for the reference | `Audit.RobustTR.ref_le_bound` | same as stored_le_bound |
 | spec §3b: round-0 reference ≤ any full reporter's norm | `Audit.RobustTR.r0_le_reporter` | report norms a≥0; h reports every layer; nonempty reporter sets |
+| D1 TRC (`research/d1/D1_TRC.md` L1): TRC cap ≤ in-round cap and ≤ κ·ref; equals the in-round cap when med ≤ ref | `Audit.D1Trc.cap_le_inround`, `cap_le_ref`, `cap_eq_inround` | κ ≥ 0 (eq) |
+| D1 TRC L2: a clipped report has norm ≤ cap | `Audit.D1Trc.clipped_le_cap` | n > 0, cap ≥ 0 |
+| D1 TRC L3: two reporters: in-round 2×median never binds, TRC binds when b > κ·ref | `Audit.D1Trc.two_reporters_nonvacuous` | 0 ≤ a ≤ b, κ ≥ 0, ref ≥ 0 (norms) |
+| D1 TRC L4: stored entry ≤ raw median, ≤ κ·ref; ref ≤ B ⇒ stored ≤ κB | `Audit.D1Trc.stored_le_med`, `stored_le_ref`, `stored_growth` | κ ≥ 0 (growth). The reference itself (numpy median of history ∪ {med}) is abstracted as `ref` |
+| D4 theory §1: top-only / full-depth step cost in (0.703, 0.704) | `Audit.D4.cost_top_full_ratio` | the cost formula itself is `fedlora.macs_per_token` (an analytic model; measured FLOPs 0.700 in `bench_cost.jsonl`) |
+| D4 theory §1: rank 2 vs 8 changes a full-depth step by < 1 % | `Audit.D4.cost_rank_small` | same cost model |
+| D4 theory §1: any depth 2 ≤ d buys < 1/0.703 × the full-depth steps | `Audit.D4.cost_depth_gain_bound` | 0 ≤ r ≤ 8 |
+| D4 theory §1: upload full depth = 6 × top-only, rank 8 = 4 × rank 2 | `Audit.D4.up_ratios` | none |
+| D4 theory §2 (R2): stationary variance γs/(h(2−γh)) | `Audit.D4.stationary_variance` | the fixed-point equation V = (1−γh)²V + γ²s is assumed (stationarity of the chain is not formalised); γ>0, h>0, γh<2 |
+| D4 theory §2 (R4): weight gap m/(KS) | `Audit.D4.weight_gap` | K = S + m, S>0, m≥0 |
+| D4 theory §2 (R4): inclusion rule (iff) | `Audit.D4.inclusion_rule` | S>0, m>0, c>0; the excess expressions E_in, E_ex are taken from (R2)+(R3) (the random-effects expectation in R3 is numeric only, `research/d4/toy_rank.out`) |
+| D4 theory §2 (R4): threshold form τ > τ* | `Audit.D4.inclusion_threshold` | as inclusion_rule |
+| D4 COVER-B A1: (F+hm)(a+κ/m) ≥ Fa+hκ+2√(Fhaκ) | `Audit.D4B.alloc_lower_bound` | √ written as s ≥ 0, s² = Fhaκ; F,h,a,κ,m > 0 |
+| D4 COVER-B A1: equality at m* | `Audit.D4B.alloc_attained` | stated as h a m² = Fκ ⇒ equality with s = h a m |
+| D4 COVER-B A2: gain identity G = (1+η)(1+r)/(1+√(ηr))² | `Audit.D4B.gain_identity` | √ written as q = s/(Fa); F,a,N > 0 |
+| D4 COVER-B A2: G ≥ 1 | `Audit.D4B.gain_ge_one` | η,r,q ≥ 0, q² = ηr |
+| D4 COVER-B A2: G = 1 iff η = r | `Audit.D4B.gain_eq_one_iff` | same |
+| D4 COVER-B A2: m* ≤ N iff r ≤ η | `Audit.D4B.interior_iff` | F,h,a,N > 0 |
+| D4 COVER-B §2: memory model reproduces checkpoint-all (742.9 MiB, c ∈ (0.523, 0.525)) | `Audit.D4B.mem_model_ckpt` | arithmetic on measured inputs (797/1518 MiB, FLOP shares); the model itself is not formalised |
+| D4 COVER-B §2: 4 recomputed layers + 8 loss chunks fit 742 MiB, 3 do not | `Audit.D4B.mem_budget_742` | same |
+| D4 COVER-B §2: c > 0.63 > 1.2 × 0.521 | `Audit.D4B.steps_gain` | same |
 
 Not formalisable (citations/notation only): A10, A15, A19, A20, C02.
 
