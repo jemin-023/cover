@@ -1,0 +1,27 @@
+C_RATIO 0.7035458360522266
+schedule replica: 1577/1577 rows match logged per-client step totals
+
+COVER-clip (1.0,0.5) T=40 rows: 313
+  X: weak>=half early (t<10): bad|flag 21/69   bad|no flag 2/66   Fisher one-sided p 1.2e-05
+  X: clip vacuous early (|R|<=2 with weak): bad|flag 13/20   bad|no flag 10/115   Fisher one-sided p 1.1e-07
+     bad runs (seed, file, F, first weak-majority round): [(75, 'lm2e_wk1.jsonl', 3.186, 1), (75, 'lm2s_wk1.jsonl', 2.889, 1), (84, 'lmf_check_wf0.jsonl', 2.949, None), (89, 'lm3_wd0.jsonl', 2.897, 2), (89, 'lmf_check_wf0.jsonl', 2.957, 2), (91, 'lm3_wd0.jsonl', 3.055, 0), (91, 'lmf_check_wf0.jsonl', 2.968, 0), (94, 'lmf_check_wf0.jsonl', 2.987, 2), (139, 'lm7_wka00.jsonl', 2.945, 3), (143, 'lm7_wka00.jsonl', 3.022, 5), (144, 'lm7_wka00.jsonl', 3.073, 1), (144, 'lm7diag_wL0.jsonl', 3.045, 1), (147, 'lm7_wka00.jsonl', 3.148, None), (148, 'lm7_wka00.jsonl', 5.943, 2), (148, 'lm7diag_wL0.jsonl', 3.156, 2), (148, 'lm7diagfl_wL0.jsonl', 3.156, 2), (148, 'lm9dev_wk10.jsonl', 5.943, 2), (149, 'lm7_wka00.jsonl', 3.023, 3), (149, 'lm8dev_wd0.jsonl', 3.236, 3), (150, 'lm8_wk00.jsonl', 3.058, 4), (159, 'lm8_wk00.jsonl', 6.514, 1), (168, 'lm8_wk10.jsonl', 3.034, 4), (168, 'lm9dev_wk10.jsonl', 3.034, 4)]
+  H: weak>=half early (t<10): bad|flag 4/39   bad|no flag 0/38   Fisher one-sided p 0.061
+  H: clip vacuous early (|R|<=2 with weak): bad|flag 2/11   bad|no flag 2/66   Fisher one-sided p 0.095
+     bad runs (seed, file, F, first weak-majority round): [(148, 'lm7_wka00.jsonl', 6.899, 2), (148, 'lm8dev_wd0.jsonl', 6.878, 2), (159, 'lm8_wk00.jsonl', 6.509, 1), (159, 'lm9dev_wk10.jsonl', 6.509, 1)]
+  S1: weak>=half early (t<10): bad|flag 1/26   bad|no flag 0/29   Fisher one-sided p 0.47
+  S1: clip vacuous early (|R|<=2 with weak): bad|flag 1/8   bad|no flag 0/47   Fisher one-sided p 0.15
+     bad runs (seed, file, F, first weak-majority round): [(148, 'lm7_wkb00.jsonl', 2.905, 2)]
+  Q: weak>=half early (t<10): bad|flag 1/12   bad|no flag 0/11   Fisher one-sided p 0.52
+  Q: clip vacuous early (|R|<=2 with weak): bad|flag 1/4   bad|no flag 0/19   Fisher one-sided p 0.17
+     bad runs (seed, file, F, first weak-majority round): [(148, 'lm7x_wL0.jsonl', 6.794, 2)]
+  L: weak>=half early (t<10): bad|flag 5/12   bad|no flag 0/11   Fisher one-sided p 0.024
+  L: clip vacuous early (|R|<=2 with weak): bad|flag 2/4   bad|no flag 3/19   Fisher one-sided p 0.19
+     bad runs (seed, file, F, first weak-majority round): [(131, 'lm7_wL0.jsonl', 3.05, 3), (139, 'lm7_wL0.jsonl', 3.079, 3), (144, 'lm7x_wL0.jsonl', 3.067, 1), (148, 'lm7x_wL0.jsonl', 3.216, 2), (149, 'lm7x_wL0.jsonl', 3.067, 3)]
+
+Prediction for fresh seeds (pending fetch): weak>=half in an early round (t<10), and round-0 weak-majority
+  X 170-189: flagged [170, 172, 173, 174, 178, 179, 182, 183, 184, 186, 188]  round0-weak-majority [170, 174, 179]
+  L 170-189: flagged [170, 172, 173, 174, 178, 179, 182, 183, 184, 186, 188]  round0-weak-majority [170, 174, 179]
+  QX 190-209: flagged [190, 191, 195, 196, 197, 201, 205, 206]  round0-weak-majority []
+
+Base rate over 4000 MC seeds (X schedule): P(weak>=half in t<10) 0.518, P(clip vacuous in t<10) 0.105, P(round 0 weak-majority) 0.068
+per-round P(weak >= half of reporters) 0.070 ; P(clip vacuous) 0.011

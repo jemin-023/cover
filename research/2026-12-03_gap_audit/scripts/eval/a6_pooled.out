@@ -1,0 +1,19 @@
+X, COVER-clip(1.0,0.5) - FedNova-clip(0.3,0.5), every fresh confirmatory seed at T=40 (LM3 bf16 d1, LM7/LM8 fp16 T4):
+  LM3: n=20 mean -0.1449 median -0.1719 HL -0.1596 wins 19/20 p<1.91e-06 p>1.00e+00 boot[-0.1665,-0.1167]  D1 2
+  LM7: n=20 mean +0.0525 median -0.1435 HL -0.1171 wins 15/20 p<5.34e-03 p>9.95e-01 boot[-0.1319,+0.3808]  D1 6
+  LM8: n=20 mean +0.0463 median -0.1614 HL -0.1574 wins 17/20 p<6.05e-04 p>9.99e-01 boot[-0.1609,+0.4283]  D1 3
+  pooled 60: n=60 mean -0.0154 median -0.1588 HL -0.1487 wins 51/60 p<2.25e-08 p>1.00e+00 boot[-0.1373,+0.1617]  D1 11/60  20%-trimmed mean -0.1530
+  pooled, n-weighted metric: n=60 mean +0.0810 median -0.0560 HL -0.0484 wins 50/60 p<4.87e-04 p>1.00e+00 boot[-0.0403,+0.2614]
+  P(seed is a COVER loss) = 0.150; P(loss by > 0.05 nats) = 0.117
+
+World L (departure), COVER-clip - FedNova-clip, both (1.0,0.5), laptop bf16:
+  reported LM7 130-139:  n=10 mean -0.1239 median -0.1564 HL -0.1552 wins 8/10 p<4.88e-03 p>9.97e-01 boot[-0.1742,-0.0610]
+  unreported 140-149:    n=10 mean -0.0903 median -0.1586 HL -0.1494 wins 7/10 p<8.01e-02 p>9.35e-01 boot[-0.1639,-0.0031]
+  pooled 130-149:        n=20 mean -0.1071 median -0.1568 HL -0.1509 wins 15/20 p<1.83e-03 p>9.98e-01 boot[-0.1531,-0.0538]  D1 COVER 5/20
+
+World Q (data-rich), COVER-clip - FedNova-clip:
+  reported LM7 130-139:  n=10 mean +0.0104 median +0.0029 HL +0.0049 wins 1/10 p<9.99e-01 p>1.95e-03 boot[+0.0024,+0.0241]
+  unreported 140-149:    n=10 mean +0.4134 median +0.0102 HL +0.0139 wins 1/10 p<9.98e-01 p>2.93e-03 boot[+0.0071,+1.2177]
+  pooled 130-149:        n=20 mean +0.2119 median +0.0076 HL +0.0081 wins 2/20 p<1.00e+00 p>3.15e-05 boot[+0.0064,+0.6165]  D1 COVER 1/20
+  Q unreported 140-149, PP2 - plain (S-Q rule): n=10 mean +0.0073 median +0.0001 HL +0.0014 wins 5/10 p<6.15e-01 p>4.23e-01 boot[-0.0065,+0.0274]
+  L unreported 140-149, PP2 - plain (S-L rule): n=10 mean +0.0124 median -0.0136 HL -0.0026 wins 7/10 p<5.00e-01 p>5.39e-01 boot[-0.0154,+0.0477]

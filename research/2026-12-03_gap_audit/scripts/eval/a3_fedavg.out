@@ -1,0 +1,122 @@
+=== LM1e X seeds 60-69 (older harness, COVER unclipped (0.3,0.5)): FedAvg-n seeds [60, 61, 62, 63, 64, 65, 66, 67, 68, 69]
+   FedAvg-n seed 60: xent 3.2640 mixt 3.3678 per-client gain g [0.057, 0.334, 0.301, -0.264, -0.36] D1 True
+   FedAvg-n seed 61: xent 3.3200 mixt 3.3971 per-client gain g [0.055, 0.306, 0.328, -0.391, -0.378] D1 True
+   FedAvg-n seed 62: xent 3.2428 mixt 3.3689 per-client gain g [0.051, 0.325, 0.285, -0.168, -0.174] D1 False
+   FedAvg-n seed 63: xent 3.2838 mixt 3.3792 per-client gain g [0.059, 0.333, 0.333, -0.269, -0.272] D1 False
+   FedAvg-n seed 64: xent 3.2979 mixt 3.3787 per-client gain g [0.059, 0.35, 0.3, -0.301, -0.332] D1 True
+   FedAvg-n seed 65: xent 3.3115 mixt 3.3883 per-client gain g [0.053, 0.332, 0.317, -0.401, -0.303] D1 True
+   FedAvg-n seed 66: xent 3.3140 mixt 3.3917 per-client gain g [0.053, 0.328, 0.334, -0.336, -0.296] D1 True
+   FedAvg-n seed 67: xent 3.2575 mixt 3.3749 per-client gain g [0.06, 0.305, 0.344, -0.189, -0.188] D1 False
+   FedAvg-n seed 68: xent 3.2795 mixt 3.3606 per-client gain g [0.055, 0.363, 0.323, -0.261, -0.264] D1 True
+   FedAvg-n seed 69: xent 3.3431 mixt 3.3976 per-client gain g [0.061, 0.305, 0.293, -0.386, -0.373] D1 True
+   COVER                - FedAvg-n  xent  n=10 mean -0.3524 median -0.3885 HL -0.3926 wins 9/10 p<1.95e-03 p>9.99e-01 boot[-0.4175,-0.2436]
+   COVER                - FedAvg-n  mixt  n=10 mean -0.0943 median -0.1321 HL -0.1330 wins 9/10 p<4.20e-02 p>9.68e-01 boot[-0.1460,-0.0053]
+   COVER                - FedAvg-n  worst n=10 mean +0.0759 median +0.0342 HL +0.0370 wins 0/10 p<1.00e+00 p>9.77e-04 boot[+0.0221,+0.1675]
+      client 0: mean +0.0849  (0/10 better)
+      client 1: mean +0.0759  (0/10 better)
+      client 2: mean -0.0697  (9/10 better)
+      client 3: mean -0.9761  (10/10 better)
+      client 4: mean -0.8773  (10/10 better)
+   FedNova              - FedAvg-n  xent  n=10 mean -0.3154 median -0.3160 HL -0.3195 wins 10/10 p<9.77e-04 p>1.00e+00 boot[-0.3316,-0.2980]
+   FedNova              - FedAvg-n  mixt  n=10 mean -0.1239 median -0.1234 HL -0.1234 wins 10/10 p<9.77e-04 p>1.00e+00 boot[-0.1309,-0.1166]
+   FedNova              - FedAvg-n  worst n=10 mean -0.0634 median -0.0538 HL -0.0629 wins 10/10 p<9.77e-04 p>1.00e+00 boot[-0.0752,-0.0528]
+      client 0: mean +0.0284  (0/10 better)
+      client 1: mean -0.0634  (10/10 better)
+      client 2: mean -0.1472  (10/10 better)
+      client 3: mean -0.6725  (10/10 better)
+      client 4: mean -0.7220  (10/10 better)
+=== lm9dev X (used seeds): FedAvg-n seeds [130, 140, 148, 168]
+   FedAvg-n seed 130: xent 3.2515 mixt 3.3612 per-client gain g [0.057, 0.352, 0.3, -0.186, -0.292] D1 False
+   FedAvg-n seed 140: xent 3.2528 mixt 3.3494 per-client gain g [0.064, 0.353, 0.308, -0.261, -0.273] D1 True
+   FedAvg-n seed 148: xent 3.2551 mixt 3.3569 per-client gain g [0.056, 0.346, 0.332, -0.254, -0.17] D1 False
+   FedAvg-n seed 168: xent 3.2404 mixt 3.3631 per-client gain g [0.056, 0.36, 0.312, -0.324, -0.221] D1 False
+   COVER-rtr2-r0-clip   - FedAvg-n  xent  n= 4 mean -0.4379 median -0.4318 HL -0.4320 wins 4/4 p<6.25e-02 p>1.00e+00 boot[-0.4563,-0.4256]
+   COVER-rtr2-r0-clip   - FedAvg-n  mixt  n= 4 mean -0.1719 median -0.1720 HL -0.1719 wins 4/4 p<6.25e-02 p>1.00e+00 boot[-0.1795,-0.1643]
+   COVER-rtr2-r0-clip   - FedAvg-n  worst n= 4 mean -0.0749 median -0.0778 HL -0.0770 wins 4/4 p<6.25e-02 p>1.00e+00 boot[-0.0828,-0.0641]
+      client 0: mean +0.0432  (0/4 better)
+      client 1: mean -0.0749  (4/4 better)
+      client 2: mean -0.1520  (4/4 better)
+      client 3: mean -1.1094  (4/4 better)
+      client 4: mean -0.8964  (4/4 better)
+   COVER-clip           - FedAvg-n  xent  n= 4 mean +0.4140 median -0.3035 HL -0.2551 wins 3/4 p<4.38e-01 p>6.88e-01 boot[-0.4127,+1.9159]
+   COVER-clip           - FedAvg-n  mixt  n= 4 mean +0.6551 median -0.0876 HL -0.0550 wins 3/4 p<4.38e-01 p>6.88e-01 boot[-0.1569,+2.1792]
+   COVER-clip           - FedAvg-n  worst n= 4 mean +0.7687 median +0.0083 HL +0.0432 wins 2/4 p<8.12e-01 p>3.12e-01 boot[-0.0662,+2.3315]
+      client 0: mean +0.8956  (0/4 better)
+      client 1: mean +0.7687  (2/4 better)
+      client 2: mean +0.4660  (3/4 better)
+      client 3: mean -0.2675  (3/4 better)
+      client 4: mean +0.2070  (3/4 better)
+   FedNova-clip         - FedAvg-n  xent  n= 4 mean -0.2886 median -0.2873 HL -0.2886 wins 4/4 p<6.25e-02 p>1.00e+00 boot[-0.2992,-0.2780]
+   FedNova-clip         - FedAvg-n  mixt  n= 4 mean -0.1177 median -0.1180 HL -0.1177 wins 4/4 p<6.25e-02 p>1.00e+00 boot[-0.1235,-0.1119]
+   FedNova-clip         - FedAvg-n  worst n= 4 mean -0.0518 median -0.0516 HL -0.0518 wins 4/4 p<6.25e-02 p>1.00e+00 boot[-0.0587,-0.0452]
+      client 0: mean +0.0219  (0/4 better)
+      client 1: mean -0.0518  (4/4 better)
+      client 2: mean -0.1564  (4/4 better)
+      client 3: mean -0.6405  (4/4 better)
+      client 4: mean -0.6162  (4/4 better)
+=== lm9dev H 159: FedAvg-n seeds [159]
+   FedAvg-n seed 159: xent 2.7526 mixt 2.9422 per-client gain g [0.319, 0.489, 0.503, 0.751, 0.671] D1 False
+   COVER-rtr2-r0-clip   - FedAvg-n  xent  n= 1 mean +0.0140 median +0.0140 HL +0.0140 wins 0/1 p<1.00e+00 p>5.00e-01 boot[+nan,+nan]
+   COVER-rtr2-r0-clip   - FedAvg-n  mixt  n= 1 mean +0.0111 median +0.0111 HL +0.0111 wins 0/1 p<1.00e+00 p>5.00e-01 boot[+nan,+nan]
+   COVER-rtr2-r0-clip   - FedAvg-n  worst n= 1 mean -0.0034 median -0.0034 HL -0.0034 wins 1/1 p<5.00e-01 p>1.00e+00 boot[+nan,+nan]
+      client 0: mean +0.0144  (0/1 better)
+      client 1: mean -0.0034  (1/1 better)
+      client 2: mean -0.0002  (1/1 better)
+      client 3: mean +0.0321  (0/1 better)
+      client 4: mean +0.0269  (0/1 better)
+   COVER-clip           - FedAvg-n  xent  n= 1 mean +3.7568 median +3.7568 HL +3.7568 wins 0/1 p<1.00e+00 p>5.00e-01 boot[+nan,+nan]
+   COVER-clip           - FedAvg-n  mixt  n= 1 mean +3.8602 median +3.8602 HL +3.8602 wins 0/1 p<1.00e+00 p>5.00e-01 boot[+nan,+nan]
+   COVER-clip           - FedAvg-n  worst n= 1 mean +3.9641 median +3.9641 HL +3.9641 wins 0/1 p<1.00e+00 p>5.00e-01 boot[+nan,+nan]
+      client 0: mean +3.9996  (0/1 better)
+      client 1: mean +3.9641  (0/1 better)
+      client 2: mean +3.5293  (0/1 better)
+      client 3: mean +3.4730  (0/1 better)
+      client 4: mean +3.8180  (0/1 better)
+   FedNova-clip         - FedAvg-n  xent  n= 1 mean -0.0081 median -0.0081 HL -0.0081 wins 1/1 p<5.00e-01 p>1.00e+00 boot[+nan,+nan]
+   FedNova-clip         - FedAvg-n  mixt  n= 1 mean -0.0057 median -0.0057 HL -0.0057 wins 1/1 p<5.00e-01 p>1.00e+00 boot[+nan,+nan]
+   FedNova-clip         - FedAvg-n  worst n= 1 mean -0.0302 median -0.0302 HL -0.0302 wins 1/1 p<5.00e-01 p>1.00e+00 boot[+nan,+nan]
+      client 0: mean +0.0053  (0/1 better)
+      client 1: mean -0.0302  (1/1 better)
+      client 2: mean -0.0163  (1/1 better)
+      client 3: mean +0.0027  (0/1 better)
+      client 4: mean -0.0021  (1/1 better)
+=== DC pilot Q 100-102: FedAvg-n seeds [100, 101, 102]
+   FedAvg-n seed 100: xent 2.7457 mixt 2.9803 per-client gain g [0.282, 0.439, 0.488, 0.737, 0.661] D1 False
+   FedAvg-n seed 101: xent 2.7737 mixt 2.9800 per-client gain g [0.299, 0.456, 0.528, 0.743, 0.678] D1 False
+   FedAvg-n seed 102: xent 2.7742 mixt 2.9786 per-client gain g [0.321, 0.495, 0.489, 0.745, 0.736] D1 False
+   COVER-clip           - FedAvg-n  xent  n= 3 mean +0.0003 median +0.0018 HL +0.0007 wins 1/3 p<6.25e-01 p>6.25e-01 boot[-0.0059,+0.0048]
+   COVER-clip           - FedAvg-n  mixt  n= 3 mean +0.0074 median +0.0088 HL +0.0078 wins 0/3 p<1.00e+00 p>1.25e-01 boot[+0.0015,+0.0120]
+   COVER-clip           - FedAvg-n  worst n= 3 mean -0.0157 median -0.0171 HL -0.0160 wins 3/3 p<1.25e-01 p>1.00e+00 boot[-0.0175,-0.0126]
+      client 0: mean +0.0146  (0/3 better)
+      client 1: mean -0.0157  (3/3 better)
+      client 2: mean -0.0088  (3/3 better)
+      client 3: mean +0.0046  (1/3 better)
+      client 4: mean +0.0066  (1/3 better)
+   FedNova-clip         - FedAvg-n  xent  n= 3 mean -0.0048 median -0.0034 HL -0.0044 wins 3/3 p<1.25e-01 p>1.00e+00 boot[-0.0092,-0.0018]
+   FedNova-clip         - FedAvg-n  mixt  n= 3 mean +0.0042 median +0.0072 HL +0.0049 wins 1/3 p<8.75e-01 p>2.50e-01 boot[-0.0018,+0.0072]
+   FedNova-clip         - FedAvg-n  worst n= 3 mean -0.0331 median -0.0336 HL -0.0332 wins 3/3 p<1.25e-01 p>1.00e+00 boot[-0.0355,-0.0302]
+      client 0: mean +0.0132  (0/3 better)
+      client 1: mean -0.0331  (3/3 better)
+      client 2: mean -0.0152  (3/3 better)
+      client 3: mean +0.0025  (1/3 better)
+      client 4: mean +0.0086  (1/3 better)
+=== DC pilot L 100-102: FedAvg-n seeds [100, 101, 102]
+   FedAvg-n seed 100: xent 3.3088 mixt 3.3845 per-client gain g [0.052, 0.309, 0.343, -0.371, -0.393] D1 True
+   FedAvg-n seed 101: xent 3.3963 mixt 3.4260 per-client gain g [0.054, 0.325, 0.314, -0.533, -0.526] D1 True
+   FedAvg-n seed 102: xent 3.2978 mixt 3.3812 per-client gain g [0.057, 0.354, 0.334, -0.285, -0.357] D1 True
+   COVER-clip           - FedAvg-n  xent  n= 3 mean -0.4870 median -0.4694 HL -0.4826 wins 3/3 p<1.25e-01 p>1.00e+00 boot[-0.5436,-0.4481]
+   COVER-clip           - FedAvg-n  mixt  n= 3 mean -0.1964 median -0.1913 HL -0.1951 wins 3/3 p<1.25e-01 p>1.00e+00 boot[-0.2195,-0.1784]
+   COVER-clip           - FedAvg-n  worst n= 3 mean -0.1153 median -0.1122 HL -0.1145 wins 3/3 p<1.25e-01 p>1.00e+00 boot[-0.1468,-0.0868]
+      client 0: mean +0.0435  (0/3 better)
+      client 1: mean -0.1017  (3/3 better)
+      client 2: mean -0.1422  (3/3 better)
+      client 3: mean -1.2946  (3/3 better)
+      client 4: mean -0.9401  (3/3 better)
+   FedNova-clip         - FedAvg-n  xent  n= 3 mean -0.3195 median -0.2974 HL -0.3140 wins 3/3 p<1.25e-01 p>1.00e+00 boot[-0.3721,-0.2891]
+   FedNova-clip         - FedAvg-n  mixt  n= 3 mean -0.1305 median -0.1263 HL -0.1294 wins 3/3 p<1.25e-01 p>1.00e+00 boot[-0.1496,-0.1154]
+   FedNova-clip         - FedAvg-n  worst n= 3 mean -0.1437 median -0.1429 HL -0.1435 wins 3/3 p<1.25e-01 p>1.00e+00 boot[-0.1650,-0.1231]
+      client 0: mean +0.0409  (0/3 better)
+      client 1: mean -0.1301  (3/3 better)
+      client 2: mean -0.1509  (3/3 better)
+      client 3: mean -0.6877  (3/3 better)
+      client 4: mean -0.6699  (3/3 better)

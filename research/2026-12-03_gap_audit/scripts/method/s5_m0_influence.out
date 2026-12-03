@@ -1,0 +1,40 @@
+== A. X-like world, GPT-2 law (target omega = 0.2 each)
+FedAvg-n k=2.0                         rho [2.048 0.713 0.29  0.008 0.001]  pull [2.048 0.913 0.467 0.023 0.004]
+                                       omega(all) [0.799 0.149 0.05  0.002 0.   ] (sum 1.00)  omega(stiff) [0.671 0.212 0.11  0.006 0.001]  omega(flat) [0.802 0.147 0.048 0.002 0.   ]
+                                       gain share G_k [ 1.063  0.137 -0.029 -0.086 -0.086]  excess F_pi 21.5172   [33s]
+FedNova-clip k=2.0                     rho [0.36  0.839 1.419 0.416 0.39 ]  pull [0.36  0.986 1.973 0.864 1.106]
+                                       omega(all) [0.333 0.323 0.289 0.033 0.023] (sum 1.00)  omega(stiff) [0.178 0.304 0.421 0.055 0.042]  omega(flat) [0.337 0.323 0.285 0.032 0.023]
+                                       gain share G_k [0.279 0.287 0.264 0.087 0.083]  excess F_pi 5.9126   [34s]
+COVER k=2.0                            rho [0.3   0.536 0.788 0.973 0.761]  pull [0.3   0.626 1.091 2.104 2.45 ]
+                                       omega(all) [0.257 0.254 0.231 0.152 0.106] (sum 1.00)  omega(stiff) [0.103 0.179 0.249 0.263 0.207]  omega(flat) [0.262 0.255 0.229 0.15  0.104]
+                                       gain share G_k [0.226 0.23  0.215 0.18  0.148]  excess F_pi 2.7859   [34s]
+COVER-clip k=2.0                       rho [0.306 0.561 0.817 0.961 0.713]  pull [0.306 0.656 1.133 2.079 2.299]
+                                       omega(all) [0.262 0.259 0.234 0.148 0.098] (sum 1.00)  omega(stiff) [0.108 0.188 0.261 0.256 0.187]  omega(flat) [0.266 0.26  0.233 0.146 0.096]
+                                       gain share G_k [0.229 0.232 0.218 0.178 0.144]  excess F_pi 1.7347   [35s]
+COVER-clip k=1.15                      rho [0.334 0.661 0.916 0.853 0.594]  pull [0.334 0.775 1.274 1.845 1.917]
+                                       omega(all) [0.29  0.283 0.24  0.117 0.07 ] (sum 1.00)  omega(stiff) [0.129 0.222 0.289 0.216 0.145]  omega(flat) [0.295 0.283 0.238 0.115 0.069]
+                                       gain share G_k [0.245 0.248 0.223 0.158 0.126]  excess F_pi 2.4105   [34s]
+COVER-rtr2-r0-clip k=2.0               rho [0.305 0.558 0.815 0.963 0.715]  pull [0.305 0.654 1.131 2.085 2.306]
+                                       omega(all) [0.261 0.259 0.235 0.148 0.097] (sum 1.00)  omega(stiff) [0.108 0.188 0.262 0.256 0.186]  omega(flat) [0.266 0.26  0.234 0.145 0.095]
+                                       gain share G_k [0.228 0.232 0.218 0.178 0.144]  excess F_pi 1.7286   [39s]
+
+== B. same, NO gradient noise (how much of the weak pull is minibatch noise?)
+COVER noise=0                          rho [0.28  0.537 0.804 0.98  0.757]  pull [0.28  0.629 1.119 2.124 2.444]
+                                       omega(all) [0.257 0.254 0.231 0.152 0.106] (sum 1.00)  omega(stiff) [0.103 0.179 0.249 0.263 0.207]  omega(flat) [0.262 0.255 0.229 0.15  0.104]
+                                       gain share G_k [0.225 0.23  0.215 0.18  0.15 ]  excess F_pi 1.5079   [32s]
+COVER-clip noise=0                     rho [0.274 0.545 0.82  0.981 0.737]  pull [0.274 0.64  1.143 2.129 2.385]
+                                       omega(all) [0.259 0.255 0.232 0.15  0.104] (sum 1.00)  omega(stiff) [0.105 0.184 0.255 0.258 0.198]  omega(flat) [0.264 0.256 0.23  0.148 0.102]
+                                       gain share G_k [0.226 0.231 0.216 0.179 0.149]  excess F_pi 1.2903   [33s]
+
+== C. perfectly fair process (equal 10 steps, full participation), client 0's domain 3x farther (outlier)
+COVER equal steps, full part., outlier 0 rho [0.959 1.007 1.014 1.01  1.01 ]  pull [0.959 1.007 1.014 1.01  1.01 ]
+                                       omega(all) [0.2 0.2 0.2 0.2 0.2] (sum 1.00)  omega(stiff) [0.2 0.2 0.2 0.2 0.2]  omega(flat) [0.2 0.2 0.2 0.2 0.2]
+                                       gain share G_k [0.71  0.072 0.077 0.072 0.07 ]  excess F_pi 0.0994   [9s]
+COVER-clip same                        rho [0.802 1.045 1.054 1.049 1.05 ]  pull [0.802 1.045 1.054 1.049 1.05 ]
+                                       omega(all) [0.173 0.206 0.207 0.207 0.207] (sum 1.00)  omega(stiff) [0.177 0.206 0.206 0.206 0.206]  omega(flat) [0.172 0.206 0.208 0.207 0.207]
+                                       gain share G_k [0.634 0.092 0.095 0.091 0.088]  excess F_pi 0.6873   [10s]
+
+== D. same fair process, client 0 NOT an outlier (control)
+COVER equal steps, full part.          rho [1.003 1.    1.002 1.001 0.994]  pull [1.003 1.    1.002 1.001 0.994]
+                                       omega(all) [0.2 0.2 0.2 0.2 0.2] (sum 1.00)  omega(stiff) [0.2 0.2 0.2 0.2 0.2]  omega(flat) [0.2 0.2 0.2 0.2 0.2]
+                                       gain share G_k [0.205 0.202 0.195 0.201 0.198]  excess F_pi 0.1007   [9s]

@@ -1,0 +1,74 @@
+LM8 (seeds 150-169, Kaggle T4 fp16): COVER-tr2-clip vs FedNova-clip
+  X: COVER-tr2-clip - FedNova-clip, n=19 seeds (D1 excluded)
+     median g_k COVER-tr2-clip: [0.016 0.423 0.463 0.861 0.695]   FedNova-clip: [0.034 0.402 0.468 0.355 0.37 ]
+     paired d_k median [-0.019  0.007 -0.004  0.505  0.334]  #seeds d_k<0 [18  4 15  0  0]
+     Wilcoxon two-sided p per client: [np.float64(0.0), np.float64(0.0033), np.float64(0.0024), np.float64(0.0), np.float64(0.0)]
+     client-0 gain ratio COVER-tr2-clip/FedNova-clip (medians) 0.49; mixt (n-weighted CE) median COVER-tr2-clip 3.1966 vs FedNova-clip 3.2541; xent 2.8236 vs 2.9870
+  X: COVER-clip - FedNova-clip, n=17 seeds (D1 excluded)
+     median g_k COVER-clip: [0.015 0.407 0.462 0.848 0.692]   FedNova-clip: [0.034 0.402 0.468 0.35  0.369]
+     paired d_k median [-0.019  0.007 -0.003  0.5    0.339]  #seeds d_k<0 [17  6 14  0  0]
+     Wilcoxon two-sided p per client: [np.float64(0.0), np.float64(0.2069), np.float64(0.0046), np.float64(0.0), np.float64(0.0)]
+     client-0 gain ratio COVER-clip/FedNova-clip (medians) 0.44; mixt (n-weighted CE) median COVER-clip 3.1976 vs FedNova-clip 3.2520; xent 2.8270 vs 2.9870
+  H: COVER-tr2-clip - FedNova-clip, n=19 seeds (D1 excluded)
+     median g_k COVER-tr2-clip: [0.278 0.481 0.502 0.747 0.684]   FedNova-clip: [0.287 0.506 0.512 0.759 0.695]
+     paired d_k median [-0.011 -0.024 -0.013 -0.017 -0.01 ]  #seeds d_k<0 [19 19 19 18 17]
+     Wilcoxon two-sided p per client: [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+     client-0 gain ratio COVER-tr2-clip/FedNova-clip (medians) 0.97; mixt (n-weighted CE) median COVER-tr2-clip 2.9659 vs FedNova-clip 2.9508; xent 2.7661 vs 2.7501
+  H: COVER-clip - FedNova-clip, n=19 seeds (D1 excluded)
+     median g_k COVER-clip: [0.276 0.48  0.498 0.743 0.683]   FedNova-clip: [0.287 0.506 0.512 0.759 0.695]
+     paired d_k median [-0.013 -0.025 -0.015 -0.019 -0.013]  #seeds d_k<0 [19 19 19 18 17]
+     Wilcoxon two-sided p per client: [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+     client-0 gain ratio COVER-clip/FedNova-clip (medians) 0.96; mixt (n-weighted CE) median COVER-clip 2.9676 vs FedNova-clip 2.9508; xent 2.7661 vs 2.7501
+
+lm9dev (used seeds, X 130/140/148/168, H 159): robust TR vs FedNova-clip and FedAvg-n
+  X: COVER-rtr2-r0-clip - FedNova-clip, n=4 seeds (D1 excluded)
+     median g_k COVER-rtr2-r0-clip: [0.013 0.427 0.465 0.863 0.647]   FedNova-clip: [0.035 0.401 0.47  0.384 0.38 ]
+     paired d_k median [-0.022  0.023 -0.005  0.474  0.264]  #seeds d_k<0 [4 0 3 0 0]
+     client-0 gain ratio COVER-rtr2-r0-clip/FedNova-clip (medians) 0.36; mixt (n-weighted CE) median COVER-rtr2-r0-clip 3.1880 vs FedNova-clip 3.2411; xent 2.8159 vs 2.9622
+  X: COVER-rtr2-r0-clip - FedAvg-n, n=3 seeds (D1 excluded)
+     median g_k COVER-rtr2-r0-clip: [0.013 0.426 0.466 0.866 0.615]   FedAvg-n: [ 0.056  0.352  0.312 -0.254 -0.221]
+     paired d_k median [-0.044  0.08   0.153  1.13   0.849]  #seeds d_k<0 [3 0 0 0 0]
+     client-0 gain ratio COVER-rtr2-r0-clip/FedAvg-n (medians) 0.22; mixt (n-weighted CE) median COVER-rtr2-r0-clip 3.1898 vs FedAvg-n 3.3612; xent 2.8236 vs 3.2515
+  X: FedNova-clip - FedAvg-n, n=3 seeds (D1 excluded)
+     median g_k FedNova-clip: [0.033 0.396 0.472 0.373 0.37 ]   FedAvg-n: [ 0.056  0.352  0.312 -0.254 -0.221]
+     paired d_k median [-0.023  0.05   0.152  0.651  0.59 ]  #seeds d_k<0 [3 0 0 0 0]
+     client-0 gain ratio FedNova-clip/FedAvg-n (medians) 0.59; mixt (n-weighted CE) median FedNova-clip 3.2435 vs FedAvg-n 3.3612; xent 2.9738 vs 3.2515
+  H: COVER-rtr2-r0-clip - FedNova-clip, n=1 seeds (D1 excluded)
+     median g_k COVER-rtr2-r0-clip: [0.305 0.492 0.503 0.719 0.644]   FedNova-clip: [0.314 0.519 0.52  0.748 0.673]
+     paired d_k median [-0.009 -0.027 -0.016 -0.029 -0.029]  #seeds d_k<0 [1 1 1 1 1]
+     client-0 gain ratio COVER-rtr2-r0-clip/FedNova-clip (medians) 0.97; mixt (n-weighted CE) median COVER-rtr2-r0-clip 2.9533 vs FedNova-clip 2.9365; xent 2.7665 vs 2.7444
+  H: COVER-rtr2-r0-clip - FedAvg-n, n=1 seeds (D1 excluded)
+     median g_k COVER-rtr2-r0-clip: [0.305 0.492 0.503 0.719 0.644]   FedAvg-n: [0.319 0.489 0.503 0.751 0.671]
+     paired d_k median [-0.014  0.003  0.    -0.032 -0.027]  #seeds d_k<0 [1 0 0 1 1]
+     client-0 gain ratio COVER-rtr2-r0-clip/FedAvg-n (medians) 0.95; mixt (n-weighted CE) median COVER-rtr2-r0-clip 2.9533 vs FedAvg-n 2.9422; xent 2.7665 vs 2.7526
+  H: FedNova-clip - FedAvg-n, n=1 seeds (D1 excluded)
+     median g_k FedNova-clip: [0.314 0.519 0.52  0.748 0.673]   FedAvg-n: [0.319 0.489 0.503 0.751 0.671]
+     paired d_k median [-0.005  0.03   0.016 -0.003  0.002]  #seeds d_k<0 [1 0 0 1 0]
+     client-0 gain ratio FedNova-clip/FedAvg-n (medians) 0.98; mixt (n-weighted CE) median FedNova-clip 2.9365 vs FedAvg-n 2.9422; xent 2.7444 vs 2.7526
+
+dcp pilot (seeds 100-102): Q (client 0 holds 60%), X, H, L
+  Q: COVER-clip - FedAvg-n, n=3 seeds (D1 excluded)
+     median g_k COVER-clip: [0.283 0.473 0.501 0.737 0.669]   FedAvg-n: [0.299 0.456 0.489 0.743 0.678]
+     paired d_k median [-0.016  0.017  0.01  -0.004 -0.009]  #seeds d_k<0 [3 0 0 2 2]
+     client-0 gain ratio COVER-clip/FedAvg-n (medians) 0.95; mixt (n-weighted CE) median COVER-clip 2.9888 vs FedAvg-n 2.9800; xent 2.7755 vs 2.7737
+  Q: COVER-clip - FedNova-clip, n=3 seeds (D1 excluded)
+     median g_k COVER-clip: [0.283 0.473 0.501 0.737 0.669]   FedNova-clip: [0.282 0.489 0.509 0.74  0.667]
+     paired d_k median [-0.001 -0.017 -0.007 -0.001  0.001]  #seeds d_k<0 [2 3 3 2 0]
+     client-0 gain ratio COVER-clip/FedNova-clip (medians) 1.00; mixt (n-weighted CE) median COVER-clip 2.9888 vs FedNova-clip 2.9857; xent 2.7755 vs 2.7708
+  X: COVER-clip - FedNova-clip, n=3 seeds (D1 excluded)
+     median g_k COVER-clip: [0.027 0.371 0.461 0.848 0.704]   FedNova-clip: [0.01  0.449 0.48  0.312 0.327]
+     paired d_k median [ 0.016 -0.082 -0.016  0.517  0.361]  #seeds d_k<0 [0 3 3 0 0]
+     client-0 gain ratio COVER-clip/FedNova-clip (medians) 2.62; mixt (n-weighted CE) median COVER-clip 3.2054 vs FedNova-clip 3.2629; xent 2.8420 vs 2.9993
+  H: COVER-clip - FedNova-clip, n=3 seeds (D1 excluded)
+     median g_k COVER-clip: [0.288 0.46  0.496 0.709 0.649]   FedNova-clip: [0.298 0.501 0.517 0.751 0.679]
+     paired d_k median [-0.011 -0.041 -0.028 -0.03  -0.032]  #seeds d_k<0 [3 3 3 3 3]
+     client-0 gain ratio COVER-clip/FedNova-clip (medians) 0.97; mixt (n-weighted CE) median COVER-clip 2.9916 vs FedNova-clip 2.9707; xent 2.7864 vs 2.7592
+  L: COVER-clip - FedNova-clip, n=3 seeds (D1 excluded)
+     median g_k COVER-clip: [0.012 0.431 0.474 0.884 0.507]   FedNova-clip: [0.014 0.452 0.481 0.286 0.268]
+     paired d_k median [-0.005 -0.031 -0.009  0.598  0.288]  #seeds d_k<0 [2 3 3 0 0]
+     client-0 gain ratio COVER-clip/FedNova-clip (medians) 0.84; mixt (n-weighted CE) median COVER-clip 3.2027 vs FedNova-clip 3.2657; xent 2.8497 vs 3.0114
+
+G_0 conditioning: runs with 0 < sum_k g_k < 0.2 (G_0 ill-conditioned) per (world, arm), all plain rows:
+  ('L', 'FedAvg-n'): 1/3 runs, their G_0 = [0.55]
+  ('X', 'EBDFC-k0.4-clip'): 1/8 runs, their G_0 = [-0.47]
+  ('X', 'FedAvg-n'): 6/14 runs, their G_0 = [0.84, 0.32, 0.78, 0.64, 0.3, 0.34]

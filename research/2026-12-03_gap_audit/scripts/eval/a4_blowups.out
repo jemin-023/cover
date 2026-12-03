@@ -1,0 +1,26 @@
+LM2e X           fp16(T4)  n=10 D1  1 [75]  nonfinite 0  F of D1 seeds [3.186]
+LM3 X            bf16      n=20 D1  2 [89, 91]  nonfinite 0  F of D1 seeds [2.897, 3.055]
+LM5 X            bf16      n=20 D1  0 []  nonfinite 0  F of D1 seeds []
+LM6 X (T=120)    bf16      n=12 D1  1 [114]  nonfinite 0  F of D1 seeds [2.85]
+LM7 X            fp16(T4)  n=20 D1  6 [139, 143, 144, 147, 148, 149]  nonfinite 0  F of D1 seeds [2.945, 3.022, 3.073, 3.148, 5.943, 3.023]
+LM8 X            fp16(T4)  n=20 D1  3 [150, 159, 168]  nonfinite 0  F of D1 seeds [3.058, 6.514, 3.034]
+LM4 H            bf16      n=20 D1  0 []  nonfinite 0  F of D1 seeds []
+LM6 H            bf16      n= 8 D1  0 []  nonfinite 0  F of D1 seeds []
+LM7 H            fp16(T4)  n=20 D1  1 [148]  nonfinite 0  F of D1 seeds [6.899]
+LM8 H            fp16(T4)  n=20 D1  1 [159]  nonfinite 0  F of D1 seeds [6.509]
+LM4 S1           bf16      n=20 D1  0 []  nonfinite 0  F of D1 seeds []
+LM7 S1           fp16(T4)  n=20 D1  1 [148]  nonfinite 0  F of D1 seeds [2.905]
+LM7 Q 130-139    bf16      n=10 D1  0 []  nonfinite 0  F of D1 seeds []
+LM7 L 130-139    bf16      n=10 D1  2 [131, 139]  nonfinite 0  F of D1 seeds [3.05, 3.079]
+LM7x Q 140-149   bf16      n=10 D1  1 [148]  nonfinite 0  F of D1 seeds [6.794]
+LM7x L 140-149   bf16      n=10 D1  3 [144, 148, 149]  nonfinite 0  F of D1 seeds [3.067, 3.216, 3.067]
+
+Pooled D1 counts (COVER-clip): {('X', 'fp16(T4)'): (10, 50), ('X', 'bf16'): (3, 52), ('nonX', 'bf16'): (6, 88), ('nonX', 'fp16(T4)'): (3, 60)}
+  X: fp16 10/50 = 0.20, bf16 3/52 = 0.06; Fisher two-sided p = 0.039
+  nonX: fp16 3/60 = 0.05, bf16 6/88 = 0.07; Fisher two-sided p = 0.739
+
+How blow-ups move the X summaries (COVER-clip - FedNova-clip, F_pi):
+  LM7 X: mean +0.0525 t95 [-0.2718,+0.3768] boot95 [-0.1319,+0.3808] median -0.1435 HL -0.1171 20%-trimmed -0.1217 wins 15/20 Wilcoxon p 5.34e-03 sign-test p 2.07e-02
+     largest deltas: [np.float64(-0.027), np.float64(0.008), np.float64(0.024), np.float64(0.096), np.float64(0.156), np.float64(2.966)]  skew 3.99 kurtosis 14.33
+  LM8 X: mean +0.0463 t95 [-0.3393,+0.4319] boot95 [-0.1609,+0.4283] median -0.1614 HL -0.1574 20%-trimmed -0.1601 wins 17/20 Wilcoxon p 6.05e-04 sign-test p 1.29e-03
+     largest deltas: [np.float64(-0.137), np.float64(-0.135), np.float64(-0.098), np.float64(0.059), np.float64(0.09), np.float64(3.532)]  skew 4.07 kurtosis 14.75

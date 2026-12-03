@@ -1,0 +1,10 @@
+diag_X130 (arm COVER-clip, F 2.988788484348087):
+  predicted rho_k (LM10 def., absent=0): [0.213 0.58  0.72  1.434 0.706]
+  predicted pull_k (dashboard, reported rounds): [0.213 0.643 0.915 2.232 2.189]  rounds reported [40 37 33 27 15]
+  lower layers: median |y_k| [0.042, 0.072, 0.082, 0.264, 0.515]  median clip c_k [1.0, 1.0, 1.0, 0.697, 0.31]
+  lower layers: median raw displacement lr*steps*|y_k| [0.179, 0.15, 0.079, 0.057, 0.073]  (steps 40/20/10/2-3/1-2: |Delta| ~ independent of steps => FedNova weight ~ 1/steps)
+diag_X148 (arm COVER-clip, F 3.0959851367379736):
+  predicted rho_k (LM10 def., absent=0): [0.317 0.575 0.675 0.915 0.937]
+  predicted pull_k (dashboard, reported rounds): [0.317 0.712 0.944 1.906 2.252]  rounds reported [40 35 31 22 19]
+  lower layers: median |y_k| [0.051, 0.077, 0.086, 0.181, 0.392]  median clip c_k [1.0, 1.0, 1.0, 1.0, 0.428]
+  lower layers: median raw displacement lr*steps*|y_k| [0.215, 0.152, 0.074, 0.042, 0.054]  (steps 40/20/10/2-3/1-2: |Delta| ~ independent of steps => FedNova weight ~ 1/steps)
