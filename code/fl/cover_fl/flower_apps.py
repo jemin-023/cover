@@ -60,7 +60,8 @@ def train(msg: Message, context: Context) -> Message:
                    theta=c["theta"].to_numpy_ndarrays(), A=c["A"].to_numpy_ndarrays())
     out = core.client_fit(fed, train_d[k], payload)
     return Message(RecordDict({"rep": ArrayRecord(numpy_ndarrays=out["rep"]), "raw": ArrayRecord(numpy_ndarrays=out["raw"]),
-                               "meta": ConfigRecord({"k": k, "t": t, "steps": out["steps"], "lowest": out["lowest"]})}),
+                               "meta": ConfigRecord({"k": k, "t": t, "steps": out["steps"], "lowest": out["lowest"],
+                                                    "train_s": float(out["train_s"])})}),
                    reply_to=msg)
 
 
@@ -123,7 +124,8 @@ def make_server_app(cfg, sink):
                     continue
                 m = r.content["meta"]
                 res[k] = dict(k=k, t=int(m["t"]), steps=int(m["steps"]), lowest=int(m["lowest"]),
-                              rep=r.content["rep"].to_numpy_ndarrays(), raw=r.content["raw"].to_numpy_ndarrays())
+                              rep=r.content["rep"].to_numpy_ndarrays(), raw=r.content["raw"].to_numpy_ndarrays(),
+                              train_s=float(m["train_s"]) if "train_s" in m else None)
             failed |= set(plan) - set(res) - failed
             srv.aggregate_round(t, res, failed)
             if progress:
