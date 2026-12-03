@@ -9,8 +9,9 @@ as the simulation, run by a SuperLink and 5 SuperNodes in separate processes or 
 Events: the server writes the stream (SPEC section 6) as JSONL to the path in $COVER_FL_EVENTS (default
 /events/events.jsonl), one event per line, flushed after run_start and after every round, so a dashboard can tail it.
 The file is truncated when a run starts. Clients write no events. Only the server process needs the events volume.
-Other variables: COVER_FL_ROUND_TIMEOUT (seconds a round waits for replies; a silent client is `failed`; unset =
-wait forever), COVER_FL_THREADS (torch threads per process).
+Other variables: COVER_FL_ROUND_TIMEOUT (seconds a round waits for a planned client's reply; a silent client is `failed`
+and is not waited for again while it stays silent; restarted clients rejoin; see SPEC section 10; unset = wait forever),
+COVER_FL_THREADS (torch threads per process).
 """
 import json
 import os

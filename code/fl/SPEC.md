@@ -319,6 +319,7 @@ Server main:
    1. `plan_round`;
    2. send to the planned clients (send nothing when the plan is empty);
    3. collect the replies, putting `reply.has_error()` and missing replies into `failed`;
+      (deployment mode with a round timeout: liveness check, per-client wait and rejoin, see section 10);
    4. `aggregate_round`.
 6. `end()`.
 7. Extend `sink` with `server.events`.
@@ -392,7 +393,7 @@ instead of `run_simulation`. Protected; the compose files in `code/fl/docker/` a
 | run configuration | `flwr run flwr_app local-deployment --run-config 'world="X" arm="FedAvg-n" seed=100 T=12 eval_every=3 profile="demo"'`; strings need the quotes; keys = the `RunConfig` fields (defaults in the pyproject; `eta_s=-1`/`beta=-1` = `resolve_hp`) |
 | partition | `flower-supernode --node-config "partition-id=<k> num-partitions=5"`, one SuperNode per client k |
 | events | the server process writes the section 6 stream as JSONL to `$COVER_FL_EVENTS` (default `/events/events.jsonl`), truncated at run start, appended and flushed after `run_start` and after every round. Clients write nothing; only the server needs the events volume |
-| dropout | `$COVER_FL_ROUND_TIMEOUT` seconds (also used as message TTL): a client with no reply by then is `failed` for the round (invariant 6). Unset (simulation, tests) = wait for all |
+| dropout | `$COVER_FL_ROUND_TIMEOUT` seconds (compose default 20): a planned client with no reply by then is `failed` for the round (invariant 6). Unset (simulation, tests) = wait for all, static `node_of`, as in section 7. When set, `flower_apps._Roster` adds (messages only, no math): (1) each round starts with the SuperLink's online nodes (`grid.get_nodes()`), new node ids are asked hello and partition k is served by its newest online node, so a restarted SuperNode (new node id in Flower 1.45) is used again from the next round it is planned; (2) a planned client whose node is not online is `failed` at once; (3) a client with no reply within `max(timeout, 4 x steps x its last seconds-per-step)` (late replies count; before the first fit round `max(timeout, 2 x its sketch-round time)`), or whose node goes offline while the round waits, is `failed` and marked silent: later rounds mark it `failed` without sending or waiting until it answers again (late reply or hello probe) or rejoins on a new node. The event status and the numbers are those of `cfg.fail` with the same (t, k) pairs (tests/test_m5_dropout.py, docker/dropout_check.py) |
 
 Flower 1.45 notes: one HTTP port (8000) for all SuperLink APIs; start the SuperLink with
 `--insecure --disable-runtime-dependency-installation --host 0.0.0.0` and each SuperNode with

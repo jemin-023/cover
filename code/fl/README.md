@@ -266,17 +266,38 @@ docker compose -f code/fl/docker/docker-compose.yml down
 - **Archived per-arm streams:** `/events/X_FedAvg-n_s100.jsonl` and `/events/X_COVER-clip_s100.jsonl`.
 
 #### Live Dropout Demo (`client3`)
-`COVER_FL_ROUND_TIMEOUT` defaults to `120` seconds. During an active round where `client3` is planned (e.g., round 3 in `world="X"`, `seed=100` after round 2 completes):
+`COVER_FL_ROUND_TIMEOUT` defaults to `20` seconds in compose (set it in the environment to change it). A client that
+does not reply is `failed` for that round, exactly as an injected failure `cfg.fail` would be (same event status, same
+numbers as `fedlora_dc.run_ref` with that failure pattern):
 ```bash
-# 1. Stop client3 mid-run -> server marks client3 as status="failed" after timeout and continues to run_end
-docker compose -f code/fl/docker/docker-compose.yml stop client3
-
-# 2. Restart client3 -> container reconnects to SuperLink for subsequent runs
-#    (Note: in Flower 1.45, a restarted SuperNode registers a new ephemeral node_id, so it
-#    cannot rejoin the existing run under the protected configuration and the already-running
-#    ServerApp's cached node_of[3] keeps marking round 5 as failed; subsequent flwr run
-#    invocations discover the new node_id. Dropout handling and continued training still succeed.)
+# Stop (or kill) client3 mid-run
+docker compose -f code/fl/docker/docker-compose.yml kill client3
+# ... later: bring it back
 docker compose -f code/fl/docker/docker-compose.yml start client3
+```
+What the server does (`cover_fl/flower_apps.py`, class `_Roster`, SPEC section 10):
+- **No repeated waiting.** The first round in which a planned client does not answer costs at most one timeout (less if the
+  SuperLink already reports its node offline: the wait stops as soon as the node leaves the online list). The client is then
+  marked silent and later rounds mark it `failed` at once, without sending it anything and without waiting.
+- **Slow is not dead.** The wait for a client is `max(timeout, 4 x steps x its last seconds-per-step)` (late replies count;
+  before the first fit round: `max(timeout, 2 x its sketch-round time)`), so a 0.5-CPU client that is slow but alive is
+  not marked failed (on a slow host raise `COVER_FL_ROUND_TIMEOUT`); a hello probe is sent to a silent client every round, and any reply
+  (probe or late answer) makes it live again.
+- **Rejoin.** Flower 1.45 gives a restarted SuperNode a new node id. Every round starts by reading the SuperLink's online
+  nodes, asking each new node id for its `partition-id` (hello), and mapping partition k to its newest online node. A
+  restarted client3 is therefore used again from the next round in which it is planned (it needs about 10-20 s to start,
+  load GPT-2 and register, so the round right after `start` may still count it as `failed`).
+- Sketch round (before round 1) is not fault tolerant: a client that does not answer it within `max(300 s, 15 x timeout)`
+  makes the run stop with an error (it no longer waits forever). From round 1 on, no wait is unbounded.
+
+Automated kill test (`code/fl/docker/dropout_check.py`; CI runs it in the `docker` job): brings the stack up, kills client3
+right after round 4 (it is planned in round 5, so the kill hits a planned round), restarts it after round 5, and asserts (a) `run_end` ok, (b) client3 `failed`
+only while it was down, (c) no round waits more than about one timeout for it, (d) client3 reports `ok` again after the
+restart, (e) the numbers equal `simulate_inprocess` with `fail` = the (t, 3) pairs that failed. The round timeline is
+printed (and written with `--out timeline.json`).
+```bash
+python3 code/fl/docker/dropout_check.py --timeout 20 --reference                 # docker compose; needs cover-fl:cpu
+python3 code/fl/docker/dropout_check.py --backend local --timeout 20 --reference # no Docker: local SuperLink + 5 SuperNodes
 ```
 
 #### Numerical Reproducibility Note

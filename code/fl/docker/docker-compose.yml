@@ -6,7 +6,7 @@ services:
     environment:
       PYTHONPATH: /workspace/code/fl
       COVER_FL_EVENTS: /events/events.jsonl
-      COVER_FL_ROUND_TIMEOUT: "${COVER_FL_ROUND_TIMEOUT:-120}"
+      COVER_FL_ROUND_TIMEOUT: "${COVER_FL_ROUND_TIMEOUT:-20}"
       COVER_FL_THREADS: "2"
       COMPOSE_ARMS: "${COMPOSE_ARMS:-FedAvg-n,COVER-clip}"
       COMPOSE_WORLD: "${COMPOSE_WORLD:-X}"
