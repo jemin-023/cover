@@ -1,0 +1,32 @@
+T4 fp16, batch 8x128: GFLOP/step {'top': 366.3, 'full': 523.3, 'ckpt': 703.6}  ms/step {'top': 58.7, 'full': 89.8, 'ckpt': 119.5}  peak MiB above resident {'top': 797, 'full': 1518, 'ckpt': 742}  resident MiB 479
+
+== world Q (per client k = 0..4; mean over 20 seeds; whole run T = 40)
+  FedAvg-n             steps [1600  680  292   67   28]  reports [40.  34.  29.2 16.8 13.8]
+                       local compute TFLOP [837.3 355.8 153.1  24.6  10.1] (total 1381); local GPU-s [143.7  61.1  26.3   3.9   1.6]; peak act. MiB [1518 1518 1518  797  797]
+                       upload MB [59.  50.1 43.1  4.1  3.4] (total 159.8); per report [1.475, 1.475, 1.475, 0.246, 0.246]
+                       measured run wall time on T4 400 s (setup 4.0, mean round 6.37, eval 12.8 per eval?)
+  FedNova-clip         steps [1600  696  308   77   30]  reports [40.  35.7 32.  22.  16.4]
+                       local compute TFLOP [837.3 364.  161.   28.2  11.1] (total 1401); local GPU-s [143.7  62.5  27.6   4.5   1.8]; peak act. MiB [1518 1518 1518  797  797]
+                       upload MB [59.  52.7 47.3  5.4  4. ] (total 168.4); per report [1.475, 1.475, 1.475, 0.246, 0.246]
+                       measured run wall time on T4 404 s (setup 4.0, mean round 6.48, eval 12.8 per eval?)
+  COVER-rtr2-r0-clip   steps [1600  696  308   52   21]  reports [40.  35.7 32.  20.8 15. ]
+                       local compute TFLOP [837.3 364.  161.   27.4  11.1] (total 1401); local GPU-s [143.7  62.5  27.6   4.7   1.9]; peak act. MiB [1518 1518 1518 1518 1518]
+                       upload MB [59.  52.7 47.3 30.8 22.1] (total 211.7); per report [1.475, 1.475, 1.475, 1.475, 1.475]
+                       measured run wall time on T4 403 s (setup 3.9, mean round 6.47, eval 12.8 per eval?)
+
+== world QX (per client k = 0..4; mean over 20 seeds; whole run T = 40)
+  FedAvg-n             steps [1600  680  292   67   28]  reports [40.  34.  29.2 16.8 13.8]
+                       local compute TFLOP [837.3 355.8 153.1  24.6  10.1] (total 1381); local GPU-s [143.7  61.1  26.3   3.9   1.6]; peak act. MiB [1518 1518 1518  797  797]
+                       upload MB [59.  50.1 43.1  4.1  3.4] (total 159.8); per report [1.475, 1.475, 1.475, 0.246, 0.246]
+                       measured run wall time on T4 403 s (setup 4.0, mean round 6.42, eval 12.9 per eval?)
+  FedNova-clip         steps [1600  696  308   77   30]  reports [40.  35.7 32.  22.  16.4]
+                       local compute TFLOP [837.3 364.  161.   28.2  11.1] (total 1401); local GPU-s [143.7  62.5  27.6   4.5   1.8]; peak act. MiB [1518 1518 1518  797  797]
+                       upload MB [59.  52.7 47.3  5.4  4. ] (total 168.4); per report [1.475, 1.475, 1.475, 0.246, 0.246]
+                       measured run wall time on T4 407 s (setup 4.0, mean round 6.53, eval 12.9 per eval?)
+  COVER-rtr2-r0-clip   steps [1600  696  308   52   21]  reports [40.  35.7 32.  20.8 15. ]
+                       local compute TFLOP [837.3 364.  161.   27.4  11.1] (total 1401); local GPU-s [143.7  62.5  27.6   4.7   1.9]; peak act. MiB [1518 1518 1518 1518 1518]
+                       upload MB [59.  52.7 47.3 30.8 22.1] (total 211.7); per report [1.475, 1.475, 1.475, 1.475, 1.475]
+                       measured run wall time on T4 408 s (setup 4.0, mean round 6.54, eval 12.9 per eval?)
+
+Weak-device view (client 4, budget 2 top-only steps/round): COVER spends floor(0.7035*2+u) full-depth steps = same expected FLOPs;
+  per-round compute: top-only 2 x 366 = 733 GFLOP vs full 1.41 x 523 = 736 GFLOP; upload 6x larger (1.475 vs 0.246 MB)

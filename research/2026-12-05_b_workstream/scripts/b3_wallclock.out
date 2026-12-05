@@ -1,0 +1,46 @@
+implied speed (full-depth steps per D): [40.   20.   10.    2.81  1.41]  fastest/slowest = 28.4x  D = 3.59 s
+
+uplink 100 MB/s (= 800 Mbit/s)
+  WAIT-40    round  102.13 s (28.32x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [40 40 40 40 40]
+  WAIT-10    round   25.54 s ( 7.08x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [10 10 10 10 10]
+  WAIT-2     round    5.12 s ( 1.42x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [2 2 2 2 2]
+  WAIT-1     round    2.57 s ( 0.71x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [1 1 1 1 1]
+  DROP-40    round    3.61 s ( 1.00x COVER)  reporters 1  full-depth domains ['news']  top-only domains []  steps [40  0  0  0  0]
+  DROP-10    round    3.61 s ( 1.00x COVER)  reporters 3  full-depth domains ['news', 'wiki', 'dialog']  top-only domains []  steps [10 10 10  0  0]
+  DROP-2     round    3.61 s ( 1.00x COVER)  reporters 4  full-depth domains ['news', 'wiki', 'dialog', 'legal']  top-only domains []  steps [2 2 2 2 0]
+  DROP-1     round    3.61 s ( 1.00x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [1 1 1 1 1]
+  TOP        round    3.61 s ( 1.00x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog']  top-only domains ['legal', 'code']  steps [40 20 10  4  2]
+  COVER      round    3.61 s ( 1.00x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [40.   20.   10.    2.81  1.41]
+
+uplink 10 MB/s (= 80 Mbit/s)
+  WAIT-40    round  102.27 s (27.35x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [40 40 40 40 40]
+  WAIT-10    round   25.68 s ( 6.87x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [10 10 10 10 10]
+  WAIT-2     round    5.25 s ( 1.40x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [2 2 2 2 2]
+  WAIT-1     round    2.70 s ( 0.72x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [1 1 1 1 1]
+  DROP-40    round    3.74 s ( 1.00x COVER)  reporters 1  full-depth domains ['news']  top-only domains []  steps [40  0  0  0  0]
+  DROP-10    round    3.74 s ( 1.00x COVER)  reporters 3  full-depth domains ['news', 'wiki', 'dialog']  top-only domains []  steps [10 10 10  0  0]
+  DROP-2     round    3.74 s ( 1.00x COVER)  reporters 4  full-depth domains ['news', 'wiki', 'dialog', 'legal']  top-only domains []  steps [2 2 2 2 0]
+  DROP-1     round    3.74 s ( 1.00x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [1 1 1 1 1]
+  TOP        round    3.74 s ( 1.00x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog']  top-only domains ['legal', 'code']  steps [40 20 10  4  2]
+  COVER      round    3.74 s ( 1.00x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [40.   20.   10.    2.81  1.41]
+
+uplink 1 MB/s (= 8 Mbit/s)
+  WAIT-40    round  103.59 s (20.44x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [40 40 40 40 40]
+  WAIT-10    round   27.00 s ( 5.33x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [10 10 10 10 10]
+  WAIT-2     round    6.58 s ( 1.30x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [2 2 2 2 2]
+  WAIT-1     round    4.03 s ( 0.79x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [1 1 1 1 1]
+  DROP-40    round    5.07 s ( 1.00x COVER)  reporters 1  full-depth domains ['news']  top-only domains []  steps [40  0  0  0  0]
+  DROP-10    round    5.07 s ( 1.00x COVER)  reporters 3  full-depth domains ['news', 'wiki', 'dialog']  top-only domains []  steps [10 10 10  0  0]
+  DROP-2     round    5.07 s ( 1.00x COVER)  reporters 4  full-depth domains ['news', 'wiki', 'dialog', 'legal']  top-only domains []  steps [2 2 2 2 0]
+  DROP-1     round    5.07 s ( 1.00x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [1 1 1 1 1]
+  TOP        round    5.07 s ( 1.00x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog']  top-only domains ['legal', 'code']  steps [40 20 10  4  2]
+  COVER      round    5.07 s ( 1.00x COVER)  reporters 5  full-depth domains ['news', 'wiki', 'dialog', 'legal', 'code']  top-only domains []  steps [40.   20.   10.    2.81  1.41]
+
+Notes: DROP-E with E > 1.41 loses the code domain at full depth; with E > 2.81 it also loses legal. WAIT-E pays
+  E / 1.41 deadlines per round. COVER's extra cost vs TOP is the weak uplink: (1.475 - 0.246) MB per weak report.
+
+Part 2: uplinks LogUniform[1,100] Mbit/s per client; ratio of round time COVER / TOP (variable work at deadline D)
+  D =  3.59 s: median ratio 1.000, 90th pct 1.896, max 2.768; P(ratio > 1.10) = 0.340; mean upload share of COVER round 0.600
+  D = 60.00 s: median ratio 1.000, 90th pct 1.084, max 1.159; P(ratio > 1.10) = 0.069; mean upload share of COVER round 0.095
+  correlated worst case (weak on 1 Mbit/s), D =  3.59 s: TOP 5.56 s, COVER 15.39 s, ratio 2.77
+  correlated worst case (weak on 1 Mbit/s), D = 60.00 s: TOP 61.97 s, COVER 71.80 s, ratio 1.16
