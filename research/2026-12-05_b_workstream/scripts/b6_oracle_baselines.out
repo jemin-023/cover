@@ -1,18 +1,18 @@
 == X
-  FedAvg-n      n=20  COVER final - FedAvg-n final: HL -0.471 wins 20/20 | COVER final - FedAvg-n ORACLE best mark: HL -0.345 wins 20/20 p(one-sided) 9.5e-07; FedAvg-n best round median 10 (range 10-20)
-  FedNova-clip  n=20  COVER final - FedNova-clip final: HL -0.169 wins 20/20 | COVER final - FedNova-clip ORACLE best mark: HL -0.161 wins 20/20 p(one-sided) 9.5e-07; FedNova-clip best round median 37 (range 20-40)
+  FedAvg-n      n=20  COVER final - FedAvg-n final: HL -0.471 wins 20/20 | COVER final - FedAvg-n ORACLE best mark: HL -0.345 wins 20/20 p(one-sided) 9.5e-07; FedAvg-n best round median 10 (range 10-20); best at the first mark in 18/20 seeds
+  FedNova-clip  n=20  COVER final - FedNova-clip final: HL -0.169 wins 20/20 | COVER final - FedNova-clip ORACLE best mark: HL -0.161 wins 20/20 p(one-sided) 9.5e-07; FedNova-clip best round median 37 (range 20-40); best at the first mark in 0/20 seeds
 == L
-  FedAvg-n      n=19  COVER final - FedAvg-n final: HL -0.461 wins 19/19 | COVER final - FedAvg-n ORACLE best mark: HL -0.316 wins 19/19 p(one-sided) 1.9e-06; FedAvg-n best round median 10 (range 10-20)
-  FedNova-clip  n=20  COVER final - FedNova-clip final: HL -0.177 wins 20/20 | COVER final - FedNova-clip ORACLE best mark: HL -0.150 wins 20/20 p(one-sided) 9.5e-07; FedNova-clip best round median 22 (range 10-35)
+  FedAvg-n      n=19  COVER final - FedAvg-n final: HL -0.461 wins 19/19 | COVER final - FedAvg-n ORACLE best mark: HL -0.316 wins 19/19 p(one-sided) 1.9e-06; FedAvg-n best round median 10 (range 10-20); best at the first mark in 17/19 seeds
+  FedNova-clip  n=20  COVER final - FedNova-clip final: HL -0.177 wins 20/20 | COVER final - FedNova-clip ORACLE best mark: HL -0.150 wins 20/20 p(one-sided) 9.5e-07; FedNova-clip best round median 22 (range 10-35); best at the first mark in 3/20 seeds
 == QX
-  FedAvg-n      n=20  COVER final - FedAvg-n final: HL -0.522 wins 20/20 | COVER final - FedAvg-n ORACLE best mark: HL -0.374 wins 20/20 p(one-sided) 9.5e-07; FedAvg-n best round median 10 (range 10-20)
-  FedNova-clip  n=20  COVER final - FedNova-clip final: HL -0.162 wins 20/20 | COVER final - FedNova-clip ORACLE best mark: HL -0.156 wins 20/20 p(one-sided) 9.5e-07; FedNova-clip best round median 30 (range 20-40)
+  FedAvg-n      n=20  COVER final - FedAvg-n final: HL -0.522 wins 20/20 | COVER final - FedAvg-n ORACLE best mark: HL -0.374 wins 20/20 p(one-sided) 9.5e-07; FedAvg-n best round median 10 (range 10-20); best at the first mark in 18/20 seeds
+  FedNova-clip  n=20  COVER final - FedNova-clip final: HL -0.162 wins 20/20 | COVER final - FedNova-clip ORACLE best mark: HL -0.156 wins 20/20 p(one-sided) 9.5e-07; FedNova-clip best round median 30 (range 20-40); best at the first mark in 0/20 seeds
 == H
-  FedAvg-n      n=20  COVER final - FedAvg-n final: HL +0.006 wins 5/20 | COVER final - FedAvg-n ORACLE best mark: HL +0.012 wins 1/20 p(one-sided) 1.0e+00; FedAvg-n best round median 40 (range 35-40)
-  FedNova-clip  n=20  COVER final - FedNova-clip final: HL +0.013 wins 1/20 | COVER final - FedNova-clip ORACLE best mark: HL +0.021 wins 0/20 p(one-sided) 1.0e+00; FedNova-clip best round median 40 (range 30-40)
+  FedAvg-n      n=20  COVER final - FedAvg-n final: HL +0.006 wins 5/20 | COVER final - FedAvg-n ORACLE best mark: HL +0.012 wins 1/20 p(one-sided) 1.0e+00; FedAvg-n best round median 40 (range 35-40); best at the first mark in 0/20 seeds
+  FedNova-clip  n=20  COVER final - FedNova-clip final: HL +0.013 wins 1/20 | COVER final - FedNova-clip ORACLE best mark: HL +0.021 wins 0/20 p(one-sided) 1.0e+00; FedNova-clip best round median 40 (range 30-40); best at the first mark in 0/20 seeds
 == Q
-  FedAvg-n      n=20  COVER final - FedAvg-n final: HL +0.005 wins 5/20 | COVER final - FedAvg-n ORACLE best mark: HL +0.011 wins 1/20 p(one-sided) 1.0e+00; FedAvg-n best round median 40 (range 35-40)
-  FedNova-clip  n=20  COVER final - FedNova-clip final: HL +0.009 wins 1/20 | COVER final - FedNova-clip ORACLE best mark: HL +0.016 wins 0/20 p(one-sided) 1.0e+00; FedNova-clip best round median 40 (range 30-40)
+  FedAvg-n      n=20  COVER final - FedAvg-n final: HL +0.005 wins 5/20 | COVER final - FedAvg-n ORACLE best mark: HL +0.011 wins 1/20 p(one-sided) 1.0e+00; FedAvg-n best round median 40 (range 35-40); best at the first mark in 0/20 seeds
+  FedNova-clip  n=20  COVER final - FedNova-clip final: HL +0.009 wins 1/20 | COVER final - FedNova-clip ORACLE best mark: HL +0.016 wins 0/20 p(one-sided) 1.0e+00; FedNova-clip best round median 40 (range 30-40); best at the first mark in 0/20 seeds
 == S1
-  FedAvg-n      n=20  COVER final - FedAvg-n final: HL +0.027 wins 0/20 | COVER final - FedAvg-n ORACLE best mark: HL +0.033 wins 0/20 p(one-sided) 1.0e+00; FedAvg-n best round median 40 (range 35-40)
-  FedNova-clip  n=20  COVER final - FedNova-clip final: HL +0.017 wins 1/20 | COVER final - FedNova-clip ORACLE best mark: HL +0.025 wins 0/20 p(one-sided) 1.0e+00; FedNova-clip best round median 40 (range 30-40)
+  FedAvg-n      n=20  COVER final - FedAvg-n final: HL +0.027 wins 0/20 | COVER final - FedAvg-n ORACLE best mark: HL +0.033 wins 0/20 p(one-sided) 1.0e+00; FedAvg-n best round median 40 (range 35-40); best at the first mark in 0/20 seeds
+  FedNova-clip  n=20  COVER final - FedNova-clip final: HL +0.017 wins 1/20 | COVER final - FedNova-clip ORACLE best mark: HL +0.025 wins 0/20 p(one-sided) 1.0e+00; FedNova-clip best round median 40 (range 30-40); best at the first mark in 0/20 seeds

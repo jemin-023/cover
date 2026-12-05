@@ -89,7 +89,8 @@ are from `research/d4/cost_model.out`. Totals are whole-run means over 20 seeds 
 | measured run wall time, T4 | 400 s | 404 s | 403 s |
 
 Reading:
-- **COVER is FLOP-neutral and time-neutral for the weak devices by construction.** Per round, 2 top-only steps cost 733
+- **COVER is FLOP-neutral for the weak devices by construction.** Measured T4 time is about 4 % higher (4.7 vs 4.5 GPU-s
+  for client 3). Per round, 2 top-only steps cost 733
   GFLOP and 1.41 full steps cost 736 GFLOP.
 - COVER costs the weak devices in two other currencies:
   - **activation memory ×1.9** (797 → 1518 MiB above resident). COVER-B's chunked schedule reduces this; see
@@ -145,8 +146,8 @@ was tuned (0.3 or 1.0, 0.5).
 FedAvg-n's test CE **rises after round 10** in X, L and QX (X median 3.164 at round 10, then 3.311 at round 40; untrained
 3.308), so it ends no better than untrained.
 
-**Oracle early stopping.** Give each baseline its best eval mark, picked with the test set. That is unfair in the baseline's
-favour. Even so, COVER's *final* CE still wins:
+**Best-stored-mark stopping.** Give each baseline its best eval mark, picked with the test set. Even so, COVER's *final* CE
+still wins:
 
 | world | COVER − FedAvg-n, final (HL) | COVER − FedAvg-n, **oracle-stopped** (HL, wins) | COVER − FedNova-clip, oracle (HL, wins) |
 |---|---|---|---|
@@ -155,7 +156,9 @@ favour. Even so, COVER's *final* CE still wins:
 | QX | −0.522 | **−0.374, 20/20** | −0.156, 20/20 |
 | H / Q / S1 | +0.006 / +0.005 / +0.027 | +0.012 / +0.011 / +0.033 | +0.021 / +0.016 / +0.025 |
 
-- About **70 % of the naive-FedAvg gap survives stopping FedAvg at its best round**. "Ran too long" is not the explanation.
+- About **70 % of the naive-FedAvg gap survives stopping FedAvg at its best stored mark**. That mark is the first one
+  (round 10) in 18/20 (X), 17/19 (L) and 18/20 (QX) seeds, so the true early-stopped FedAvg-n may be lower. **This is not
+  an upper bound.** A tuned FedAvg-n with `dense_eval` over rounds 1–15 settles it.
 - Oracle stopping does **not** stand in for tuning the local lr, the server step or the local steps. A tuned-FedAvg-n run is
   still needed for a fair claim; the gap audit's P1 item 1 is about 2 T4-h.
 - In the alike worlds (H, Q, S1), COVER's small cost grows when baselines are stopped at their best. Keep the existing

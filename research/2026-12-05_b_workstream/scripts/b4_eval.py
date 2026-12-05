@@ -21,7 +21,7 @@ def load(pats):
     return rows
 R = load(["research/d1/lm9_res/lm9_w*.jsonl", "code/results/lm/lm10_w*.jsonl"])
 ARMS = ["FedAvg-n", "FedNova-clip", "COVER-rtr2-r0-clip"]
-LAB = {"FedAvg-n": "naive FedAvg", "FedNova-clip": "FedNova (tuned)", "COVER-rtr2-r0-clip": "COVER"}
+LAB = {"FedAvg-n": "naive FedAvg (untuned)", "FedNova-clip": "FedNova (tuned)", "COVER-rtr2-r0-clip": "COVER"}
 WORLDS = ["X", "H", "L", "S1", "Q", "QX"]
 DOM = ["news", "wiki", "dialog", "legal", "code"]
 def curve(r):

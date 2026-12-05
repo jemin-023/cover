@@ -17,7 +17,7 @@ How to read the numbers:
 ## Executive summary
 
 - **B's job before finals is to make the existing COVER result defensible, not to add method work.** Most of that is CPU work this week. The GPU part is a must-do subset of about **13.6 T4-h**, inside a full P1 plan of **36.1 T4-h** (19.6 T4-h in the lean version). All of it is proposed, not approved.
-- **D7 is the biggest exposure: FedAvg-n was never tuned.** It ran at (η_s, β) = (1.0, 0.0) in every campaign. Stopping FedAvg-n at its best round, chosen with the test set, still leaves COVER ahead: X −0.345 nats with 20/20 wins, QX −0.374 with 20/20. About **70 % of the gap survives** this oracle stopping. The FL literature says untuned baselines are the first thing reviewers attack. A tuned-FedAvg-n run with equal budget is the top GPU item.
+- **D7 is the biggest exposure: FedAvg-n was never tuned.** It ran at (η_s, β) = (1.0, 0.0) in every campaign. Taking FedAvg-n's best *stored* eval mark (chosen with the test set) still leaves COVER ahead: X −0.345 nats with 20/20 wins, QX −0.374 with 20/20. But that best mark is the first one (round 10) in 18/20 seeds, so real early stopping may recover more: this is **not an upper bound**, and only a tuned, densely evaluated FedAvg-n settles it. The FL literature says untuned baselines are the first thing reviewers attack. A tuned-FedAvg-n run with equal budget is the top GPU item.
 - **D6: COVER costs no extra compute, but it is not always time-neutral.** At our round length (D = 3.59 s), the COVER/TOP round-time ratio has a 90th percentile of **1.90**, and P(ratio > 1.10) = **0.34**. At phone-scale rounds (60 s) the 90th percentile is 1.08. This is a model, not a measurement, and the harness's **28× compute spread is a stress case**: the literature reports about one order of magnitude. The deadline-and-drop baseline the problem statement hints at has **never been run on GPT-2**, although its arms exist in code.
 - **D3: the dashboard's "pull" flag points at the wrong clients.** Under COVER it flags the two weakest devices in **100 % of runs**, because the median-clip envelope allows pull up to 2.29–2.5. The update share measures where the update goes, not who benefits. Its correlation with per-client gain flips sign across arms and worlds. The literature agrees that geometry scores carry a self-inclusion and norm bias. Only loss-based measures can support "no client quietly dominates".
 - **D5: COVER uses the same compute as top-only training on weak devices (733 vs 736 GFLOP per round).** It still costs them in two other ways: **×1.9 activation memory** and **×6 upload per report**, which is **+26 % total upload per run**. No cost has yet been measured on the real Flower/Compose nodes.
@@ -168,7 +168,7 @@ Per step, the bench gives:
 - ms: 58.7, 89.8 and 119.5.
 
 What this shows:
-- Per round, 2 top-only steps cost 733 GFLOP and 1.41 full steps cost 736 GFLOP. So **COVER uses the same FLOPs and time on the weak devices by construction.**
+- Per round, 2 top-only steps cost 733 GFLOP and 1.41 full steps cost 736 GFLOP. So **COVER uses the same FLOPs on the weak devices by construction.** Measured T4 time is about 4 % higher (4.7 vs 4.5 GPU-s per run for client 3), because top-only steps run faster than their FLOPs predict.
 - The wall-clock ratio of top to full steps is 0.654, against a FLOP ratio of 0.700. Report both.
 - COVER-B's chunked schedule reaches 804 MiB at full depth on d1 (`research/d4`).
 
@@ -300,7 +300,7 @@ FedAvg-n ran at (η_s, β) = (1.0, 0.0) with COVER's local lr0 0.2 in every camp
 
 FedAvg-n's test CE **rises after round 10** in X, L and QX. In X the median is 3.164 at round 10 and 3.311 at round 40, against 3.308 untrained.
 
-Oracle early stopping is unfair in the baseline's favour, and COVER's final CE still wins (`b6_oracle_baselines.out`):
+Best-stored-mark stopping for the baselines; COVER's final CE still wins (`b6_oracle_baselines.out`). These are the best of the **stored marks** (rounds 10, 20, 25, 30, 35, 40), chosen with the test set. FedAvg-n's minimum falls on the **first** mark in 18/20 (X), 17/19 (L) and 18/20 (QX) seeds, so its true early-stopped value may be lower. **This is not an upper bound** on what early stopping or tuning recovers.
 
 | world | COVER − FedAvg-n, final (HL) | COVER − FedAvg-n, oracle-stopped (HL, wins) | COVER − FedNova-clip, oracle (HL, wins) |
 |---|---|---|---|
@@ -309,7 +309,7 @@ Oracle early stopping is unfair in the baseline's favour, and COVER's final CE s
 | QX | −0.522 | **−0.374, 20/20** | −0.156, 20/20 |
 | H / Q / S1 | +0.006 / +0.005 / +0.027 | +0.012 / +0.011 / +0.033 | +0.021 / +0.016 / +0.025 |
 
-About 70 % of the naive-FedAvg gap survives stopping at the best round, so "ran too long" is not the explanation. But oracle stopping is not a substitute for tuning the local lr, server step or local steps. In the alike worlds COVER's small cost grows when baselines are stopped at their best.
+About 70 % of the naive-FedAvg gap survives stopping at the best *stored* mark, but because that mark is at the edge of the eval grid this does not show that "ran too long" is ruled out. Best-mark stopping is not a substitute for tuning the local lr, server step or local steps. In the alike worlds COVER's small cost grows when baselines are stopped at their best.
 
 ### Gap
 
@@ -539,19 +539,19 @@ Binomial checks (`b7_rigour_checks.out`):
 
 1. **Dashboard influence fix (D3).** Per-client gain vs untrained becomes the primary view. Share uses the absent-as-0 definition and is labelled "update, not benefit". The 1.25 line is marked as a preregistered threshold. Add the leave-self-out alignment column.
 2. **Provenance wrapper, canonical LM9 file, `lm7x` analysis, bound relabels, LM1 cross-device flag (D13).**
-3. **One preregistration covering C0–C6.**
+3. **One preregistration covering C0–C6** (B specifies; C owns, per `PS_TEAM_PLAN.md`).
    - Seeds 216 upward: 216–217 tuning, 218–237 confirmatory, 238–247 N = 20, 248 TinyLlama timing, 249–254 reserved for a TinyLlama extension.
    - The estimand hierarchy.
    - The FedAvg-n tuning protocol.
    - Disclosure of COVER's own tuning budget.
-4. **Instrument the runner (D3/D5/D6/D11):** dense_eval, keep_theta, per-round φ (5×5) with residual, per-round LOO on reconstructed models, peak memory, download bytes, per-client time.
+4. **Instrument the runner (D3/D5/D6/D11; B specifies, C owns the harness):** FedAvg-n arms need `dense_eval` over rounds 1–15; dense_eval, keep_theta, per-round φ (5×5) with residual, per-round LOO on reconstructed models, peak memory, download bytes, per-client time.
 5. **Judge exhibits from existing rows (D11):** per-domain table with ppl change, convergence figure with a worst-client panel, paired estimation plots, per-client before/after plot.
 6. **Wall-clock model v2 (D6):** sourced 10× compute spread next to the 28× stress case, half-normal jitter sweep, FedBuff K = 2–3, nested-rank upload row.
 7. **Cost table (D5):** TTA from existing marks, download bytes, energy method. Hand A the field list for PR #17.
 8. **Power simulation** that resamples observed paired differences (D13).
 9. **SCALE2 fetch and analysis (D9).** Needs the credential holder; it is not a GPU run.
 10. **N = 20 partition and sequential simulation code (D9).**
-11. **Lean cores under `lean/Audit/`**, with `Axioms.lean` entries and `lean/STATUS.md` rows:
+11. **Lean cores under `lean/Audit/`** (B lists them; C owns Lean), with `Axioms.lean` entries and `lean/STATUS.md` rows:
     - Σ s_k = 1 and its decomposition;
     - quadratic-game Shapley vs LOO;
     - renormalised LOO;

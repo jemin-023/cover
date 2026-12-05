@@ -13,15 +13,16 @@
       flags someone in every arm in 20/20 runs.
     - The analysis definition (absent rounds = 0) flags COVER in 1/20 (Q) and 3/20 (QX) runs.
     - Spearman(update share, per-client gain) changes sign across arms and worlds.
-  - D5: COVER is FLOP- and time-neutral for weak devices (733 vs 736 GFLOP per round), but costs activation memory ×1.9 and
+  - D5: COVER is FLOP-neutral for weak devices (733 vs 736 GFLOP per round; T4 time about 4 % higher), but costs activation memory ×1.9 and
     uplink ×6 per weak report (+26 % upload per run: 212 vs 168 MB).
   - D6, bandwidth Monte Carlo (LogUniform 1-100 Mbit/s):
     - With T4-length rounds (3.6 s), COVER rounds are > 10 % slower than top-only in 34 % of draws; the worst case
       (weak devices on 1 Mbit/s) is 2.77×.
     - With 60 s rounds the slowdown is ≤ 16 %.
     - Deadline-and-drop stragglers (`NoWeak`) has never been run on GPT-2.
-  - D7: FedAvg-n was never tuned (hp (1, 0), lr0 0.2) and its CE rises after round 10 in X, L and QX. With oracle early
-    stopping (best eval mark, chosen on the test set) COVER still wins: X −0.345 (20/20), L −0.316 (19/19), QX −0.374 (20/20).
+  - D7: FedAvg-n was never tuned (hp (1, 0), lr0 0.2) and its CE rises after round 10 in X, L and QX. With best-stored-mark
+    stopping (chosen on the test set) COVER still wins: X −0.345 (20/20), L −0.316 (19/19), QX −0.374 (20/20). That mark is
+    the first one (round 10) in 17-18 of 19-20 seeds, so this is not an upper bound on what tuning recovers.
   - D11: as perplexity, COVER vs FedAvg-n is −37.9 % (X), −37.0 % (L), −41.1 % (QX); vs FedNova-clip −15.5 / −16.4 / −15.1 %.
     The worst client (wiki) barely moves vs FedNova: −1.3 % in X; +2.5 % in L, 0/20 wins. Naive FedAvg ends no better than
     untrained in X/L/QX. Convergence figure: `figures/b4_convergence.svg` (6 eval marks plus round 0; no denser data and no

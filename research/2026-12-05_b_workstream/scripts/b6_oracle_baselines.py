@@ -1,8 +1,9 @@
 """D7: how much of COVER's gap to naive FedAvg could tuning plausibly close? CPU bound from existing rows.
 FedAvg-n in LM9/LM10 ran at hp (eta_s, beta) = (1.0, 0.0) and lr0 0.2 (COVER's local lr): never tuned.
 Oracle early stopping: for each seed take the arm's BEST mean-CE over its eval marks (rounds 10, 20, 25, 30, 35, 40),
-chosen with test data. That is optimistic for the baseline (it uses the test set to pick the round), so if COVER's FINAL
-value still beats it, the gap is not just 'FedAvg-n was run too long'. Paired by seed. Same for FedNova-clip.
+chosen with test data. The marks are coarse (first mark = round 10): where the minimum sits at the first mark, the true
+early-stopped baseline may be lower still, so this is NOT an upper bound on what early stopping recovers. Paired by seed.
+Same for FedNova-clip.
 Run: py -3 -I b6_oracle_baselines.py <repo root>"""
 import json, glob, os, sys
 import numpy as np
@@ -32,4 +33,4 @@ for w in ["X", "L", "QX", "H", "Q", "S1"]:
         p = wilcoxon(d2, alternative="less").pvalue if np.any(d2 != 0) else 1
         print(f"  {ref:13s} n={len(seeds)}  COVER final - {ref} final: HL {hl(d1):+.3f} wins {(d1 < 0).sum()}/{len(d1)} | "
               f"COVER final - {ref} ORACLE best mark: HL {hl(d2):+.3f} wins {(d2 < 0).sum()}/{len(d2)} p(one-sided) {p:.1e}; "
-              f"{ref} best round median {int(np.median(br))} (range {min(br)}-{max(br)})")
+              f"{ref} best round median {int(np.median(br))} (range {min(br)}-{max(br)}); best at the first mark in {sum(b == 10 for b in br)}/{len(br)} seeds")
