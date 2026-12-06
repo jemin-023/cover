@@ -1,5 +1,38 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-06 - Failure-regime research, Phase 1: verification, merged weakness list, predictions (`research/2026-12-06_failure_regimes/`)
+- **Tried:** followed `research/OPUS_GAP_RESEARCH_PROMPT.md` Phase 1. Checked which 3 Dec audit and 5 Dec B P0 items
+  landed. Recomputed every LM9 snapshot number from the 638 rows (`scripts/p1_verify_lm9.py`). Broke world X down per
+  domain (`p1_domain_base.py`). Counted the share of each domain's train data held only by weak devices, per world,
+  from `make_world`'s rules (`p1_weak_share.py`). A 3-point fit against ρ (`p1_rho_fit.py`) was made, then withdrawn:
+  ρ changes the training split and the test split together.
+  Setup: CPU only, Windows, no memguard (it needs systemd), no Lean toolchain, no GPU, no fresh seed.
+- **Numbers:**
+  - All LM9 numbers match `research/d1/lm9_res/lm9_analysis.txt`. P1-L (secondary) also fails, because L is incomplete.
+  - The X gain sits only in the weak clients. SAFE2 − FedNova-clip, per client: news +0.020 (wins 1/20), wiki −0.014,
+    dialog +0.003, legal −0.514, code −0.342.
+  - The gain does not track untrained CE. Legal has the lowest base CE (2.667) and the largest COVER gain (+0.844 vs
+    +0.332 for FedNova). News gains ≤ 0.055 under every arm. That the gain sits on weak domains is true by construction
+    in X, so the headroom link is a hypothesis.
+  - Weak-only share of legal+code train data vs SAFE2 − FedNova-clip: X 1.00 → −0.165; QX 1.00 → −0.162;
+    Q 0.47 → +0.009; H 0.38 → +0.012; S1 0.15 → +0.016. No world sits between 0.47 and 1.0. H and Q also dilute the
+    test sets (50 % mixture).
+  - Post hoc, exploratory: PP2 roughly halves the alike-world cost (H +0.012 → +0.002, S1 +0.016 → +0.007 vs FedNova).
+    In H, SAFE2+PP2 beats FedAvg-n+PP2 17/20 (−0.005).
+  - Most 3 Dec P0 doc fixes are still open: README headline, midway "~0 at 120" for IID, [proved] tags, dashboard pull
+    definition, M4 not in Flower, shards baked into images, lm7x unanalysed.
+- **Verdict:** two new method weaknesses, from existing rows only.
+  - COVER's win needs a domain whose data lives mostly on weak devices. At a weak-only share of 0.38–0.47 there is
+    no win. This matches the floor theory's sign (a block loses only data that uncovered clients alone hold), so it
+    is also evidence for the theory.
+  - The strong client is slightly worse under COVER.
+  Merged weakness list: 20 items (`PHASE1.md` §4).
+- **Consequence:** top-5 regime predictions written before any test: weak-domain data partly on strong clients
+  (keeping X's test sets), permuted domains, strong-client dropout, malicious weak client, local AdamW. Phase 2 waits for the user's go-ahead.
+  - CPU probes on M0, the small net and the toy are proposed first.
+  - GPU probes on used seeds, about 2.1 T4-h, need approval.
+  - Proposed seed blocks: GPT-2 500–549 and toy 2000–2999 (216+ is double-booked by D1 and B).
+
 ## 2026-12-05 - Workstream B research (D3, D5, D6, D7, D9, D11, D13): literature + CPU re-analysis (`research/2026-12-05_b_workstream/`)
 - **Tried:**
   - Five literature tracks (influence measures, baselines, cost and wall-clock, scale and evaluation, rigour). Notes are in

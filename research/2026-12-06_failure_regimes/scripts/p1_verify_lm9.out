@@ -1,0 +1,71 @@
+rows 638; files ['lm9_wd0.jsonl', 'lm9_wk00.jsonl', 'lm9_wk10.jsonl']
+duplicate (world, arm, seed) keys: 0
+arms: ['COVER-rtr2-r0-clip', 'COVER-rtr2-r0-clip+PP2', 'COVER-tr2-clip', 'COVER-tr2-clip+PP2', 'FedAvg-n', 'FedAvg-n+PP2', 'FedNova-clip', 'FedNova-clip+PP2']
+== X
+  COVER-rtr2-r0-clip         n=20 median F 2.8195
+  COVER-rtr2-r0-clip+PP2     n=20 median F 2.8109
+  FedNova-clip               n=20 median F 2.9934
+  FedNova-clip+PP2           n=20 median F 2.9931
+  FedAvg-n                   n=20 median F 3.2993
+  FedAvg-n+PP2               n=20 median F 3.2070
+  COVER-tr2-clip+PP2         n=20 median F 2.8181
+  COVER-rtr2-r0-clip - FedNova-clip: n=20 mean -0.1654 median -0.1687 wins 20/20
+  COVER-rtr2-r0-clip - FedAvg-n: n=20 mean -0.4695 median -0.4761 wins 20/20
+  COVER-rtr2-r0-clip+PP2 - FedAvg-n+PP2: n=20 mean -0.3963 median -0.3895 wins 20/20
+  COVER-rtr2-r0-clip+PP2 - COVER-tr2-clip+PP2: n=20 mean -0.2565 median -0.0041 wins 16/20
+  COVER-rtr2-r0-clip+PP2 - FedNova-clip+PP2: n=20 mean -0.1810 median -0.1785 wins 20/20
+  COVER-rtr2-r0-clip+PP2 - COVER-rtr2-r0-clip: n=20 mean -0.0165 median -0.0121 wins 19/20
+  [worst] SAFE2 - FedNova-clip: n=20 mean -0.0129 median -0.0136 wins 15/20 | SAFE2+PP2 - FedNova-clip+PP2: n=20 mean -0.0315 median -0.0339 wins 20/20
+  [weak] SAFE2 - FedNova-clip: n=20 mean -0.4182 median -0.4235 wins 20/20 | SAFE2+PP2 - FedNova-clip+PP2: n=20 mean -0.4319 median -0.4340 wins 20/20
+  per-client SAFE2 - FedNova-clip, median: +0.020 -0.014 +0.003 -0.514 -0.342 | wins: 1/20 15/20 5/20 20/20 20/20
+== H
+  COVER-rtr2-r0-clip         n=20 median F 2.7598
+  COVER-rtr2-r0-clip+PP2     n=20 median F 2.7535
+  FedNova-clip               n=20 median F 2.7490
+  FedNova-clip+PP2           n=20 median F 2.7485
+  FedAvg-n                   n=20 median F 2.7575
+  FedAvg-n+PP2               n=20 median F 2.7577
+  COVER-tr2-clip+PP2         n=20 median F 2.7535
+  COVER-rtr2-r0-clip - FedNova-clip: n=20 mean +0.0123 median +0.0123 wins 1/20
+  COVER-rtr2-r0-clip - FedAvg-n: n=20 mean +0.0067 median +0.0050 wins 5/20
+  COVER-rtr2-r0-clip+PP2 - FedAvg-n+PP2: n=20 mean -0.0049 median -0.0052 wins 17/20
+  COVER-rtr2-r0-clip+PP2 - COVER-tr2-clip+PP2: n=20 mean -0.0149 median -0.0026 wins 13/20
+  COVER-rtr2-r0-clip+PP2 - FedNova-clip+PP2: n=20 mean +0.0024 median +0.0031 wins 3/20
+  COVER-rtr2-r0-clip+PP2 - COVER-rtr2-r0-clip: n=20 mean -0.0110 median -0.0081 wins 18/20
+  [worst] SAFE2 - FedNova-clip: n=20 mean +0.0193 median +0.0209 wins 1/20 | SAFE2+PP2 - FedNova-clip+PP2: n=20 mean +0.0126 median +0.0127 wins 1/20
+  [weak] SAFE2 - FedNova-clip: n=20 mean +0.0115 median +0.0093 wins 4/20 | SAFE2+PP2 - FedNova-clip+PP2: n=20 mean -0.0032 median -0.0024 wins 13/20
+  per-client SAFE2 - FedNova-clip, median: +0.010 +0.021 +0.012 +0.012 +0.008 | wins: 1/20 1/20 1/20 3/20 5/20
+== L
+  COVER-rtr2-r0-clip         n=20 median F 2.8530
+  COVER-rtr2-r0-clip+PP2     n=20 median F 2.8323
+  FedNova-clip               n=20 median F 3.0247
+  FedNova-clip+PP2           n=20 median F 2.9928
+  FedAvg-n                   n=19 median F 3.3188
+  FedAvg-n+PP2               n=19 median F 3.2127
+  COVER-tr2-clip+PP2         n=20 median F 2.8359
+  COVER-rtr2-r0-clip - FedNova-clip: n=20 mean -0.1750 median -0.1788 wins 20/20
+  COVER-rtr2-r0-clip - FedAvg-n: n=19 mean -0.4594 median -0.4613 wins 19/19
+  COVER-rtr2-r0-clip+PP2 - FedAvg-n+PP2: n=19 mean -0.3818 median -0.3783 wins 19/19
+  COVER-rtr2-r0-clip+PP2 - COVER-tr2-clip+PP2: n=20 mean -0.1515 median -0.0019 wins 13/20
+  COVER-rtr2-r0-clip+PP2 - FedNova-clip+PP2: n=20 mean -0.1609 median -0.1619 wins 20/20
+  COVER-rtr2-r0-clip+PP2 - COVER-rtr2-r0-clip: n=20 mean -0.0203 median -0.0187 wins 19/20
+  [worst] SAFE2 - FedNova-clip: n=20 mean +0.0244 median +0.0251 wins 0/20 | SAFE2+PP2 - FedNova-clip+PP2: n=20 mean +0.0347 median +0.0363 wins 1/20
+  [weak] SAFE2 - FedNova-clip: n=20 mean -0.4501 median -0.4576 wins 20/20 | SAFE2+PP2 - FedNova-clip+PP2: n=20 mean -0.4192 median -0.4240 wins 20/20
+  per-client SAFE2 - FedNova-clip, median: -0.003 +0.025 +0.004 -0.619 -0.295 | wins: 13/20 0/20 3/20 20/20 20/20
+== S1
+  COVER-rtr2-r0-clip         n=20 median F 2.7508
+  COVER-rtr2-r0-clip+PP2     n=20 median F 2.7399
+  FedNova-clip               n=20 median F 2.7291
+  FedNova-clip+PP2           n=20 median F 2.7306
+  FedAvg-n                   n=20 median F 2.7213
+  FedAvg-n+PP2               n=20 median F 2.7230
+  COVER-tr2-clip+PP2         n=20 median F 2.7430
+  COVER-rtr2-r0-clip - FedNova-clip: n=20 mean +0.0158 median +0.0170 wins 1/20
+  COVER-rtr2-r0-clip - FedAvg-n: n=20 mean +0.0276 median +0.0247 wins 0/20
+  COVER-rtr2-r0-clip+PP2 - FedAvg-n+PP2: n=20 mean +0.0158 median +0.0161 wins 0/20
+  COVER-rtr2-r0-clip+PP2 - COVER-tr2-clip+PP2: n=20 mean -0.0098 median -0.0000 wins 10/20
+  COVER-rtr2-r0-clip+PP2 - FedNova-clip+PP2: n=20 mean +0.0068 median +0.0074 wins 1/20
+  COVER-rtr2-r0-clip+PP2 - COVER-rtr2-r0-clip: n=20 mean -0.0105 median -0.0116 wins 18/20
+  [worst] SAFE2 - FedNova-clip: n=20 mean +0.0154 median +0.0163 wins 3/20 | SAFE2+PP2 - FedNova-clip+PP2: n=20 mean +0.0064 median +0.0077 wins 1/20
+  [weak] SAFE2 - FedNova-clip: n=20 mean +0.0157 median +0.0166 wins 1/20 | SAFE2+PP2 - FedNova-clip+PP2: n=20 mean +0.0067 median +0.0077 wins 1/20
+  per-client SAFE2 - FedNova-clip, median: +0.016 +0.017 +0.016 +0.016 +0.017 | wins: 3/20 1/20 1/20 2/20 1/20
