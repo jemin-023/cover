@@ -1,5 +1,31 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-07 - G1 + G2 GPT-2 dev probes: results (`research/2026-12-06_failure_regimes/regimes/R7_G1_G2_gpt2_dev.md`)
+- **Tried:**
+  - 21 runs as frozen in the entry below: laptop RTX 4050, bf16, about 5–6.5 min per run, 2 h in total.
+  - Log `code/results/lm/g12dev_laptop.log`, exit 0. 42 rows (plain + PP2), none failed.
+- **Numbers** [GPT-2 dev rows, seeds 170–172]; d = F_pi(SAFE2) − F_pi(baseline):
+  - G1 vs FedNova-clip:
+    - share 0.75 (Xf25): −0.062 / −0.070 / −0.097, mean −0.076;
+    - share 0.5 (Xf50): −0.035 / −0.047 / −0.060, mean −0.047;
+    - with PP2: −0.087 and −0.059 (3/3 each).
+  - G2 (Xp):
+    - vs FedNova-clip −0.060 / −0.081 / −0.086, mean −0.076;
+    - vs FedAvg-n −0.124.
+    - The gain is wiki (−0.19 to −0.26). News barely trains under any arm.
+  - Baseline-step check (lm2t, CPU): in H, FedNova-clip at (0.3, 0.5) is 0.033–0.036 worse than at (1.0, 0.5); in X
+    the steps are within 0.008.
+- **Verdict:**
+  - P1 partly wrong. Pure worlds still gain at share 0.75 (clear) and 0.5 (3/3 negative; the rule's d < −0.05 holds on
+    1/3, and up to ~0.035 may be the baseline step).
+  - The weak-only share alone does not set the sign: Q (0.47, mixed) costs +0.009 while Xf50 (0.5, pure) gains.
+  - P2: −0.076 is outside the predicted band [−0.06, 0] but not past the refutation line (−0.10). The win depends on
+    the weak devices' domains (−0.165 in X) but less than predicted.
+- **Consequence:**
+  - Scope sentence rewritten (REPORT fix plan 1, judge_QA Q2/Q3, register W1/W2, PHASE1 F1 pointer).
+  - Proposed follow-up, not run: FedNova-clip (1.0, 0.5) on Xf25/Xf50, and Xf75 (share 0.25, pure), 12 dev runs.
+  - Confirmatory runs need fresh seeds and the seed decision.
+
 ## 2026-12-06 (night) - G1 + G2 GPT-2 dev probes: config frozen before launch (approved by the user, 2.1 T4-h budget)
 - **Tried (pre-launch record):**
   - New runner `code/lm/fedlora_regimes.py`. It imports the frozen `fedlora.py` (md5 checked), `fedlora_dc.run_ref`

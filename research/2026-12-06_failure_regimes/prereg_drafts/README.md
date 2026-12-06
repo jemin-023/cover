@@ -1,4 +1,7 @@
-# GPU probe drafts (NOT frozen, NOT launched; each needs the user's go-ahead)
+# GPU probe drafts (each needs the user's go-ahead)
+
+Status 2026-12-07: **G1 and G2 ran as dev probes** (config frozen in WORKLOG 2026-12-06 night; results in
+`regimes/R7_G1_G2_gpt2_dev.md`). G3 and G4 are not frozen and not launched.
 
 Common to all four drafts:
 - **Model and harness:** GPT-2 small, T = 40, the LM9 setup.

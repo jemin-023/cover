@@ -105,5 +105,6 @@ confirmatory GPT-2 run, if approved, takes 216-235 (still unused).
 ## Failure-regime seed note (2026-12-06)
 Toy seeds **2000-2359** are used (dev, numpy-only `research/2026-12-06_failure_regimes/scripts/ftoy.py`: tuning 2000-2009 /
 2300-2305, evaluation 2010-2059, 2100-2199, 2200-2299, 2310-2359). Toy block 2000-2999 is proposed for this work.
+G1/G2 dev probes (2026-12-07) used only LM9's X seeds 170-172 (dev, no new seeds).
 GPT-2 seeds **500-549** are PROPOSED (not used, not claimed) for G1-G4 confirmatory follow-ups, pending the user's decision.
 The 216+ block is double-booked by D1 (216-235) and workstream B (216-254); the user decides.
