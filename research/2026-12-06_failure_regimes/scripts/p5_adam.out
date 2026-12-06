@@ -1,0 +1,12 @@
+X sgd  TOP   tuned ((0.3, 0.5), None)  median F 12.2492  explosive 0/50
+X sgd  SAFE2 tuned ((0.3, 0.5), None)  median F 4.2141  explosive 0/50
+X adam TOP   tuned ((0.3, 0.5), 0.03)  median F 14.3265  explosive 0/50
+X adam SAFE2 tuned ((0.3, 0.5), 0.1)  median F 8.2431  explosive 0/50
+  X sgd: SAFE2 vs TOP relative median -65.5%, wins 50/50
+  X adam: SAFE2 vs TOP relative median -46.4%, wins 50/50
+S1 sgd  TOP   tuned ((0.3, 0.5), None)  median F 0.0055  explosive 0/50
+S1 sgd  SAFE2 tuned ((0.3, 0.5), None)  median F 0.0092  explosive 0/50
+S1 adam TOP   tuned ((1.0, 0.0), 0.01)  median F 0.0198  explosive 0/50
+S1 adam SAFE2 tuned ((1.0, 0.0), 0.01)  median F 0.0357  explosive 0/50
+  S1 sgd: SAFE2 vs TOP relative median +61.6%, wins 1/50
+  S1 adam: SAFE2 vs TOP relative median +66.4%, wins 2/50

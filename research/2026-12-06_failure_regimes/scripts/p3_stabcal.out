@@ -1,0 +1,12 @@
+shared 0.0 lr0 0.12 noise 0.3: TOP  5/60 medF 14.6 | COVER 16/60 medF 7.34 | SAFE2  4/60 medF 6.84 | FEDAVG 12/60 medF 21.2
+shared 0.0 lr0 0.12 noise 1.0: TOP  7/60 medF 14.9 | COVER 21/60 medF 8.18 | SAFE2  8/60 medF 7.68 | FEDAVG 15/60 medF 21.5
+shared 0.0 lr0 0.2 noise 0.3: TOP 17/60 medF 15.5 | COVER 43/60 medF 10.3 | SAFE2 22/60 medF 8.69 | FEDAVG 14/60 medF 20.2
+shared 0.0 lr0 0.2 noise 1.0: TOP 22/60 medF 16.4 | COVER 47/60 medF 11.6 | SAFE2 33/60 medF 10.5 | FEDAVG 19/60 medF 20.6
+shared 0.0 lr0 0.3 noise 0.3: TOP 28/60 medF 16.8 | COVER 57/60 medF 14.2 | SAFE2 35/60 medF 10.5 | FEDAVG 13/60 medF 19.4
+shared 0.0 lr0 0.3 noise 1.0: TOP 39/60 medF 18 | COVER 58/60 medF 16.1 | SAFE2 48/60 medF 13.8 | FEDAVG 22/60 medF 19.9
+shared 2.0 lr0 0.12 noise 0.3: TOP  0/60 medF 14.6 | COVER  0/60 medF 7.34 | SAFE2  0/60 medF 6.82 | FEDAVG  0/60 medF 21.2
+shared 2.0 lr0 0.12 noise 1.0: TOP  0/60 medF 14.9 | COVER  0/60 medF 8.18 | SAFE2  0/60 medF 7.69 | FEDAVG  0/60 medF 21.5
+shared 2.0 lr0 0.2 noise 0.3: TOP  0/60 medF 15.5 | COVER  2/60 medF 10.3 | SAFE2  0/60 medF 8.69 | FEDAVG  0/60 medF 20.2
+shared 2.0 lr0 0.2 noise 1.0: TOP  0/60 medF 16.4 | COVER  3/60 medF 11.6 | SAFE2  0/60 medF 10.5 | FEDAVG  0/60 medF 20.6
+shared 2.0 lr0 0.3 noise 0.3: TOP  0/60 medF 16.8 | COVER 10/60 medF 14.2 | SAFE2  0/60 medF 10.5 | FEDAVG  0/60 medF 19.4
+shared 2.0 lr0 0.3 noise 1.0: TOP  0/60 medF 18 | COVER 12/60 medF 16.1 | SAFE2  0/60 medF 13.6 | FEDAVG  0/60 medF 19.9

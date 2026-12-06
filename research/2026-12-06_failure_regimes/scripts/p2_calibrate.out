@@ -1,0 +1,41 @@
+== X weak-only share 1.00  hps {'TOP': (0.3, 0.5), 'COVER': (0.3, 0.5), 'SAFE2': (0.3, 0.5), 'FEDAVG': (1.0, 0.0)}
+   TOP     median F   13.2455  blow-ups 17/50
+   COVER   median F    4.4357  blow-ups 4/50
+   SAFE2   median F    4.8992  blow-ups 2/50
+   FEDAVG  median F   22.0263  blow-ups 46/50
+   SAFE2 - TOP: median -7.6297 (rel -63.3%) wins 50/50
+   COVER - TOP: median -8.4058 (rel -65.4%) wins 50/50
+   SAFE2 - FEDAVG: median -16.3340 (rel -77.1%) wins 50/50
+== QX weak-only share 1.00  hps {'TOP': (0.3, 0.5), 'COVER': (0.3, 0.5), 'SAFE2': (0.3, 0.5), 'FEDAVG': (1.0, 0.0)}
+   TOP     median F   13.2455  blow-ups 17/50
+   COVER   median F    4.4357  blow-ups 4/50
+   SAFE2   median F    4.8992  blow-ups 2/50
+   FEDAVG  median F   26.0749  blow-ups 49/50
+   SAFE2 - TOP: median -7.6297 (rel -63.3%) wins 50/50
+   COVER - TOP: median -8.4058 (rel -65.4%) wins 50/50
+   SAFE2 - FEDAVG: median -20.0468 (rel -80.9%) wins 50/50
+== Q weak-only share 0.47  hps {'TOP': (0.3, 0.5), 'COVER': (0.3, 0.5), 'SAFE2': (0.3, 0.5), 'FEDAVG': (1.0, 0.0)}
+   TOP     median F    3.0593  blow-ups 0/50
+   COVER   median F    1.0729  blow-ups 0/50
+   SAFE2   median F    1.1164  blow-ups 0/50
+   FEDAVG  median F    5.8344  blow-ups 0/50
+   SAFE2 - TOP: median -1.8931 (rel -64.8%) wins 50/50
+   COVER - TOP: median -2.0009 (rel -66.2%) wins 50/50
+   SAFE2 - FEDAVG: median -4.5938 (rel -80.6%) wins 50/50
+== H weak-only share 0.38  hps {'TOP': (0.3, 0.5), 'COVER': (0.3, 0.5), 'SAFE2': (0.3, 0.5), 'FEDAVG': (1.0, 0.0)}
+   TOP     median F    3.0593  blow-ups 0/50
+   COVER   median F    1.0729  blow-ups 0/50
+   SAFE2   median F    1.1164  blow-ups 0/50
+   FEDAVG  median F    5.0617  blow-ups 0/50
+   SAFE2 - TOP: median -1.8931 (rel -64.8%) wins 50/50
+   COVER - TOP: median -2.0009 (rel -66.2%) wins 50/50
+   SAFE2 - FEDAVG: median -3.6791 (rel -76.9%) wins 50/50
+== S1 weak-only share 0.15  hps {'TOP': (0.3, 0.5), 'COVER': (0.3, 0.5), 'SAFE2': (0.3, 0.5), 'FEDAVG': (1.0, 0.0)}
+   TOP     median F    0.0106  blow-ups 0/50
+   COVER   median F    0.0171  blow-ups 0/50
+   SAFE2   median F    0.0169  blow-ups 0/50
+   FEDAVG  median F    0.0267  blow-ups 0/50
+   SAFE2 - TOP: median +0.0069 (rel +61.4%) wins 1/50
+   COVER - TOP: median +0.0073 (rel +67.0%) wins 0/50
+   SAFE2 - FEDAVG: median -0.0090 (rel -35.3%) wins 49/50
+[90 s]

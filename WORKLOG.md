@@ -1,5 +1,41 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-06 (later) - Failure-regime research, Phase 2: CPU probes (`research/2026-12-06_failure_regimes/`)
+- **Tried:**
+  - Built `scripts/ftoy.py`, a numpy copy of the harness's server rules (FedNova-uniform per block, constant τ_eff,
+    2×median clip, rtr2-r0, naive FedAvg-n) on a separable quadratic model.
+  - Calibrated it to GPT-2 on a grid of 18 configs (`p2_calgrid.out`). No config fits: the toy overstates coverage
+    (H ratio 1.06 vs GPT-2 0.98) and never collapses FedAvg-n.
+  - Hence toy is used for server-rule questions only. Its stability setting (shared 2, lr0 .3, noise .3, hp (1, .5))
+    matches GPT-2: COVER-clip 10/60 explosive; SAFE2, FedNova-clip and FedAvg-n 0.
+  - Ran P3 dropout bursts (seeds 2100–2199), P4 malicious weak client (2200–2299) and P5 local Adam (2300–2359).
+  - Analysed the never-read `lm7x` rows. Setup: CPU, toy seeds from the proposed block 2000–2999; no memguard
+    (Windows), no Lean, no GPU.
+- **Numbers:**
+  - P3 [toy only]:
+    - clients 0–2 absent for 3 rounds: explosive SAFE2 1/100, FedNova-clip 37, COVER-clip 90, FedAvg-n 0;
+    - only client 4 for 8 rounds: SAFE2 +25 % median loss, 6 explosive.
+  - P4 [toy only]: weak client 4 attacks.
+    - Target push: pull 0.55 under SAFE2 vs 0.06 under FedNova-clip.
+    - Sign flip: 20/100 explosive vs 2/100.
+    - ×5 scaling is caught by the clip (+0.2 % honest loss). FedAvg-n is immune.
+  - P5 [toy only]: local Adam cuts the X gain over top-only from −65.5 % to −46.4 %. SAFE2's Adam lr sits at the grid
+    edge.
+  - lm7x [GPT-2 rows, exploratory]:
+    - Q PP2 − plain is +0.0073, 5/10 on seeds 140–149 (README claims −0.0098, 10/10); pooled HL −0.006, 15/20.
+    - L COVER-clip has 5/20 blow-ups pooled.
+- **Verdict:**
+  - P3 prediction wrong in direction: SAFE2 is the most stable clipped arm under strong dropout.
+  - P4 supported for direction attacks: equal voice gives a lying weak client leverage.
+  - P5 direction right, size smaller than predicted.
+  - P1/P2 cannot be probed on CPU (the toy has no power), so they go to GPT-2 dev probes G1/G2 (2.1 T4-h, drafts only).
+  - README's Q PP2 claim does not replicate.
+- **Consequence:**
+  - `REPORT.md`: register (20 rows), failure-regime map, fix plan, `judge_QA.md`, `lean_wishlist.md` (6 cores).
+  - Before-finals CPU fixes: scope sentence, R4 reword, threat model, README 50–51, no live strong-node kill until M4
+    lands, dashboard pull definition.
+  - Needs the user's decision: G1+G2 GPU go-ahead; the seed blocks.
+
 ## 2026-12-06 - Failure-regime research, Phase 1: verification, merged weakness list, predictions (`research/2026-12-06_failure_regimes/`)
 - **Tried:** followed `research/OPUS_GAP_RESEARCH_PROMPT.md` Phase 1. Checked which 3 Dec audit and 5 Dec B P0 items
   landed. Recomputed every LM9 snapshot number from the 638 rows (`scripts/p1_verify_lm9.py`). Broke world X down per

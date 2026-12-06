@@ -1,0 +1,39 @@
+lm7x rows 80; original LM7 Q/L rows 80 seeds [130, 131, 132, 133, 134, 135, 136, 137, 138, 139]
+== world Q
+  [ext 140-149]
+    COVER-clip - FedNova-clip: n=10 mean +0.4134 median +0.0102 HL +0.0139 wins 1/10
+    COVER-clip+PP2 - FedNova-clip+PP2: n=10 mean +0.4216 median -0.0004 HL +0.0209 wins 6/10
+    COVER-clip+PP2 - COVER-clip: n=10 mean +0.0073 median +0.0001 HL +0.0014 wins 5/10
+    D1 COVER-clip: 1 [148]
+    D1 FedNova-clip: 0 []
+  [orig 130-139]
+    COVER-clip - FedNova-clip: n=10 mean +0.0104 median +0.0029 HL +0.0049 wins 1/10
+    COVER-clip+PP2 - FedNova-clip+PP2: n=10 mean +0.0026 median -0.0013 HL -0.0013 wins 7/10
+    COVER-clip+PP2 - COVER-clip: n=10 mean -0.0098 median -0.0084 HL -0.0088 wins 10/10
+    D1 COVER-clip: 0 []
+    D1 FedNova-clip: 0 []
+  [pooled 130-149]
+    COVER-clip - FedNova-clip: n=20 mean +0.2119 median +0.0076 HL +0.0081 wins 2/20
+    COVER-clip+PP2 - FedNova-clip+PP2: n=20 mean +0.2121 median -0.0010 HL +0.0004 wins 13/20
+    COVER-clip+PP2 - COVER-clip: n=20 mean -0.0013 median -0.0074 HL -0.0058 wins 15/20
+    D1 COVER-clip: 1 [148]
+    D1 FedNova-clip: 0 []
+== world L
+  [ext 140-149]
+    COVER-clip - FedNova-clip: n=10 mean -0.0903 median -0.1586 HL -0.1494 wins 7/10
+    COVER-clip+PP2 - FedNova-clip+PP2: n=10 mean -0.0456 median -0.1464 HL -0.1371 wins 7/10
+    COVER-clip+PP2 - COVER-clip: n=10 mean +0.0124 median -0.0136 HL -0.0026 wins 7/10
+    D1 COVER-clip: 3 [144, 148, 149]
+    D1 FedNova-clip: 1 [140]
+  [orig 130-139]
+    COVER-clip - FedNova-clip: n=10 mean -0.1239 median -0.1564 HL -0.1552 wins 8/10
+    COVER-clip+PP2 - FedNova-clip+PP2: n=10 mean -0.0855 median -0.1482 HL -0.1404 wins 8/10
+    COVER-clip+PP2 - COVER-clip: n=10 mean +0.0077 median -0.0091 HL -0.0029 wins 6/10
+    D1 COVER-clip: 2 [131, 139]
+    D1 FedNova-clip: 0 []
+  [pooled 130-149]
+    COVER-clip - FedNova-clip: n=20 mean -0.1071 median -0.1568 HL -0.1509 wins 15/20
+    COVER-clip+PP2 - FedNova-clip+PP2: n=20 mean -0.0656 median -0.1464 HL -0.1361 wins 15/20
+    COVER-clip+PP2 - COVER-clip: n=20 mean +0.0101 median -0.0107 HL -0.0038 wins 13/20
+    D1 COVER-clip: 5 [131, 139, 144, 148, 149]
+    D1 FedNova-clip: 1 [140]

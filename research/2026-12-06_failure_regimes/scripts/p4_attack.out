@@ -1,0 +1,15 @@
+== attack scale5 by weak client 4
+   TOP    explosive  14/100  honest loss change median   +0.1% q90   +11.7%
+   COVER  explosive  36/100  honest loss change median   +2.8% q90   +45.4%
+   SAFE2  explosive   0/100  honest loss change median   +0.2% q90    +4.9%
+   FEDAVG explosive   0/100  honest loss change median   +0.0% q90    +0.3%
+== attack flip by weak client 4
+   TOP    explosive   2/100  honest loss change median   +0.9% q90    +8.5%
+   COVER  explosive  57/100  honest loss change median   +3.7% q90   +28.0%
+   SAFE2  explosive  20/100  honest loss change median   +2.7% q90   +17.9%
+   FEDAVG explosive   0/100  honest loss change median   +0.0% q90    +0.2%
+== attack target by weak client 4
+   TOP    explosive  12/100  honest loss change median   +0.9% q90   +15.5%  pull median +0.060
+   COVER  explosive  53/100  honest loss change median   +7.0% q90   +53.8%  pull median +0.573
+   SAFE2  explosive   7/100  honest loss change median   +1.7% q90   +12.2%  pull median +0.549
+   FEDAVG explosive   0/100  honest loss change median   +0.0% q90    +0.3%  pull median +0.002
