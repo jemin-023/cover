@@ -1,0 +1,104 @@
+
+=== world X
+  FedAvg-n                   n=20 final mean-CE median 3.299 [IQR 3.276-3.324]  ppl 27.1  worst-client CE 3.832  weak(3,4) CE 3.327  per-domain median CE [3.521 3.832 2.459 3.033 3.643] (untrained [3.579 4.171 2.787 2.667 3.338])
+                             median mean-CE by round {0: np.float64(3.308), 10: np.float64(3.164), 20: np.float64(3.198), 25: np.float64(3.249), 30: np.float64(3.277), 35: np.float64(3.308), 40: np.float64(3.311)}
+  FedNova-clip               n=20 final mean-CE median 2.993 [IQR 2.983-2.999]  ppl 20.0  worst-client CE 3.760  weak(3,4) CE 2.671  per-domain median CE [3.55  3.76  2.322 2.336 3.006] (untrained [3.579 4.171 2.787 2.667 3.338])
+                             median mean-CE by round {0: np.float64(3.308), 10: np.float64(3.025), 20: np.float64(3.003), 25: np.float64(2.994), 30: np.float64(2.992), 35: np.float64(2.989), 40: np.float64(2.988)}
+  COVER-rtr2-r0-clip         n=20 final mean-CE median 2.819 [IQR 2.810-2.832]  ppl 16.8  worst-client CE 3.735  weak(3,4) CE 2.242  per-domain median CE [3.566 3.735 2.322 1.831 2.636] (untrained [3.579 4.171 2.787 2.667 3.338])
+                             median mean-CE by round {0: np.float64(3.308), 10: np.float64(2.936), 20: np.float64(2.859), 25: np.float64(2.833), 30: np.float64(2.825), 35: np.float64(2.818), 40: np.float64(2.802)}
+  FedAvg-n+PP2               n=20 final mean-CE median 3.207 [IQR 3.198-3.211]  ppl 24.7  worst-client CE 3.856  weak(3,4) CE 3.081  per-domain median CE [3.508 3.856 2.479 2.794 3.395] (untrained [3.579 4.171 2.787 2.667 3.338])
+  FedNova-clip+PP2           n=20 final mean-CE median 2.993 [IQR 2.985-2.998]  ppl 19.9  worst-client CE 3.786  weak(3,4) CE 2.657  per-domain median CE [3.543 3.786 2.324 2.326 2.996] (untrained [3.579 4.171 2.787 2.667 3.338])
+  COVER-rtr2-r0-clip+PP2     n=20 final mean-CE median 2.811 [IQR 2.799-2.816]  ppl 16.6  worst-client CE 3.754  weak(3,4) CE 2.216  per-domain median CE [3.543 3.754 2.316 1.803 2.607] (untrained [3.579 4.171 2.787 2.667 3.338])
+  COVER - FedAvg-n: n=20 median d -0.476 nats = -37.9% perplexity; wins 20/20; worst-client median d -0.086 (-8.3%), wins 20/20; per-domain median d [ 0.045 -0.086 -0.137 -1.187 -1.017]
+  COVER+PP2 - FedAvg-n+PP2: n=20 median d -0.389 nats = -32.3% perplexity; wins 20/20; worst-client median d -0.101 (-9.6%), wins 20/20; per-domain median d [ 0.034 -0.101 -0.17  -0.989 -0.767]
+  COVER - FedNova-clip: n=20 median d -0.169 nats = -15.5% perplexity; wins 20/20; worst-client median d -0.014 (-1.3%), wins 15/20; per-domain median d [ 0.02  -0.014  0.003 -0.514 -0.342]
+  COVER+PP2 - FedNova-clip+PP2: n=20 median d -0.179 nats = -16.3% perplexity; wins 20/20; worst-client median d -0.034 (-3.3%), wins 20/20; per-domain median d [ 0.002 -0.034 -0.01  -0.505 -0.355]
+  time-to-quality: COVER median reaches FedAvg-n's final median (3.299) at round 10
+  time-to-quality: COVER median reaches FedNova-clip's final median (2.993) at round 10
+
+=== world H
+  FedAvg-n                   n=20 final mean-CE median 2.758 [IQR 2.749-2.765]  ppl 15.8  worst-client CE 3.250  weak(3,4) CE 2.423  per-domain median CE [3.141 3.25  2.547 2.24  2.619] (untrained [3.441 3.745 3.045 2.98  3.308])
+                             median mean-CE by round {0: np.float64(3.301), 10: np.float64(2.805), 20: np.float64(2.773), 25: np.float64(2.765), 30: np.float64(2.756), 35: np.float64(2.758), 40: np.float64(2.752)}
+  FedNova-clip               n=20 final mean-CE median 2.749 [IQR 2.741-2.759]  ppl 15.6  worst-client CE 3.227  weak(3,4) CE 2.428  per-domain median CE [3.153 3.227 2.533 2.24  2.618] (untrained [3.441 3.745 3.045 2.98  3.308])
+                             median mean-CE by round {0: np.float64(3.301), 10: np.float64(2.796), 20: np.float64(2.763), 25: np.float64(2.758), 30: np.float64(2.75), 35: np.float64(2.745), 40: np.float64(2.744)}
+  COVER-rtr2-r0-clip         n=20 final mean-CE median 2.760 [IQR 2.752-2.776]  ppl 15.8  worst-client CE 3.247  weak(3,4) CE 2.429  per-domain median CE [3.153 3.247 2.545 2.252 2.626] (untrained [3.441 3.745 3.045 2.98  3.308])
+                             median mean-CE by round {0: np.float64(3.301), 10: np.float64(2.842), 20: np.float64(2.783), 25: np.float64(2.767), 30: np.float64(2.768), 35: np.float64(2.754), 40: np.float64(2.757)}
+  FedAvg-n+PP2               n=20 final mean-CE median 2.758 [IQR 2.751-2.767]  ppl 15.8  worst-client CE 3.254  weak(3,4) CE 2.422  per-domain median CE [3.133 3.254 2.548 2.244 2.621] (untrained [3.441 3.745 3.045 2.98  3.308])
+  FedNova-clip+PP2           n=20 final mean-CE median 2.748 [IQR 2.742-2.758]  ppl 15.6  worst-client CE 3.233  weak(3,4) CE 2.426  per-domain median CE [3.138 3.233 2.533 2.245 2.622] (untrained [3.441 3.745 3.045 2.98  3.308])
+  COVER-rtr2-r0-clip+PP2     n=20 final mean-CE median 2.754 [IQR 2.742-2.761]  ppl 15.7  worst-client CE 3.243  weak(3,4) CE 2.420  per-domain median CE [3.14  3.243 2.538 2.238 2.611] (untrained [3.441 3.745 3.045 2.98  3.308])
+  COVER - FedAvg-n: n=20 median d +0.005 nats = +0.5% perplexity; wins 5/20; worst-client median d -0.005 (-0.5%), wins 14/20; per-domain median d [ 0.016 -0.005 -0.006  0.013  0.01 ]
+  COVER+PP2 - FedAvg-n+PP2: n=20 median d -0.005 nats = -0.5% perplexity; wins 17/20; worst-client median d -0.012 (-1.2%), wins 20/20; per-domain median d [ 0.007 -0.012 -0.014 -0.003 -0.004]
+  COVER - FedNova-clip: n=20 median d +0.012 nats = +1.2% perplexity; wins 1/20; worst-client median d +0.021 (+2.1%), wins 1/20; per-domain median d [0.01  0.021 0.012 0.012 0.008]
+  COVER+PP2 - FedNova-clip+PP2: n=20 median d +0.003 nats = +0.3% perplexity; wins 3/20; worst-client median d +0.013 (+1.3%), wins 1/20; per-domain median d [ 0.002  0.013  0.005 -0.001 -0.003]
+  time-to-quality: COVER median reaches FedAvg-n's final median (2.758) at round 35
+  time-to-quality: COVER median reaches FedNova-clip's final median (2.749) at round never (<=40)
+
+=== world L
+  FedAvg-n                   n=19 final mean-CE median 3.319 [IQR 3.289-3.335]  ppl 27.6  worst-client CE 3.841  weak(3,4) CE 3.372  per-domain median CE [3.523 3.838 2.455 3.037 3.699] (untrained [3.58  4.172 2.786 2.669 3.337])
+                             median mean-CE by round {0: np.float64(3.308), 10: np.float64(3.164), 20: np.float64(3.199), 25: np.float64(3.263), 30: np.float64(3.29), 35: np.float64(3.339), 40: np.float64(3.339)}
+  FedNova-clip               n=20 final mean-CE median 3.025 [IQR 3.018-3.031]  ppl 20.6  worst-client CE 3.702  weak(3,4) CE 2.773  per-domain median CE [3.57  3.702 2.307 2.428 3.115] (untrained [3.579 4.171 2.787 2.668 3.338])
+                             median mean-CE by round {0: np.float64(3.309), 10: np.float64(3.028), 20: np.float64(3.011), 25: np.float64(3.026), 30: np.float64(3.021), 35: np.float64(3.021), 40: np.float64(3.028)}
+  COVER-rtr2-r0-clip         n=20 final mean-CE median 2.853 [IQR 2.841-2.866]  ppl 17.3  worst-client CE 3.727  weak(3,4) CE 2.324  per-domain median CE [3.569 3.727 2.312 1.818 2.803] (untrained [3.579 4.171 2.787 2.668 3.338])
+                             median mean-CE by round {0: np.float64(3.309), 10: np.float64(2.962), 20: np.float64(2.871), 25: np.float64(2.861), 30: np.float64(2.855), 35: np.float64(2.843), 40: np.float64(2.841)}
+  FedAvg-n+PP2               n=19 final mean-CE median 3.213 [IQR 3.204-3.224]  ppl 24.8  worst-client CE 3.858  weak(3,4) CE 3.104  per-domain median CE [3.509 3.858 2.477 2.808 3.402] (untrained [3.58  4.172 2.786 2.669 3.337])
+  FedNova-clip+PP2           n=20 final mean-CE median 2.993 [IQR 2.987-2.997]  ppl 19.9  worst-client CE 3.706  weak(3,4) CE 2.699  per-domain median CE [3.557 3.706 2.305 2.354 3.042] (untrained [3.579 4.171 2.787 2.668 3.338])
+  COVER-rtr2-r0-clip+PP2     n=20 final mean-CE median 2.832 [IQR 2.823-2.837]  ppl 17.0  worst-client CE 3.744  weak(3,4) CE 2.272  per-domain median CE [3.549 3.744 2.312 1.797 2.726] (untrained [3.579 4.171 2.787 2.668 3.338])
+  COVER - FedAvg-n: n=19 median d -0.461 nats = -37.0% perplexity; wins 19/19; worst-client median d -0.112 (-10.6%), wins 19/19; per-domain median d [ 0.045 -0.112 -0.139 -1.24  -0.881]
+  COVER+PP2 - FedAvg-n+PP2: n=19 median d -0.378 nats = -31.5% perplexity; wins 19/19; worst-client median d -0.109 (-10.4%), wins 19/19; per-domain median d [ 0.038 -0.109 -0.17  -0.998 -0.665]
+  COVER - FedNova-clip: n=20 median d -0.179 nats = -16.4% perplexity; wins 20/20; worst-client median d +0.025 (+2.5%), wins 0/20; per-domain median d [-0.003  0.025  0.004 -0.619 -0.295]
+  COVER+PP2 - FedNova-clip+PP2: n=20 median d -0.162 nats = -15.0% perplexity; wins 20/20; worst-client median d +0.036 (+3.7%), wins 1/20; per-domain median d [-0.006  0.036  0.006 -0.554 -0.291]
+  time-to-quality: COVER median reaches FedAvg-n's final median (3.319) at round 0
+  time-to-quality: COVER median reaches FedNova-clip's final median (3.025) at round 10
+
+=== world S1
+  FedAvg-n                   n=20 final mean-CE median 2.721 [IQR 2.712-2.734]  ppl 15.2  worst-client CE 2.772  weak(3,4) CE 2.722  per-domain median CE [2.712 2.728 2.714 2.74  2.707] (untrained [3.303 3.308 3.305 3.329 3.287])
+                             median mean-CE by round {0: np.float64(3.305), 10: np.float64(2.762), 20: np.float64(2.736), 25: np.float64(2.729), 30: np.float64(2.722), 35: np.float64(2.718), 40: np.float64(2.715)}
+  FedNova-clip               n=20 final mean-CE median 2.729 [IQR 2.722-2.754]  ppl 15.3  worst-client CE 2.783  weak(3,4) CE 2.736  per-domain median CE [2.73  2.74  2.721 2.763 2.718] (untrained [3.303 3.308 3.305 3.329 3.287])
+                             median mean-CE by round {0: np.float64(3.305), 10: np.float64(2.78), 20: np.float64(2.743), 25: np.float64(2.738), 30: np.float64(2.729), 35: np.float64(2.727), 40: np.float64(2.725)}
+  COVER-rtr2-r0-clip         n=20 final mean-CE median 2.751 [IQR 2.741-2.763]  ppl 15.7  worst-client CE 2.799  weak(3,4) CE 2.757  per-domain median CE [2.74  2.752 2.736 2.765 2.733] (untrained [3.303 3.308 3.305 3.329 3.287])
+                             median mean-CE by round {0: np.float64(3.305), 10: np.float64(2.818), 20: np.float64(2.775), 25: np.float64(2.762), 30: np.float64(2.749), 35: np.float64(2.746), 40: np.float64(2.735)}
+  FedAvg-n+PP2               n=20 final mean-CE median 2.723 [IQR 2.715-2.733]  ppl 15.2  worst-client CE 2.772  weak(3,4) CE 2.723  per-domain median CE [2.712 2.731 2.717 2.743 2.706] (untrained [3.303 3.308 3.305 3.329 3.287])
+  FedNova-clip+PP2           n=20 final mean-CE median 2.731 [IQR 2.723-2.754]  ppl 15.3  worst-client CE 2.777  weak(3,4) CE 2.733  per-domain median CE [2.72  2.745 2.725 2.751 2.716] (untrained [3.303 3.308 3.305 3.329 3.287])
+  COVER-rtr2-r0-clip+PP2     n=20 final mean-CE median 2.740 [IQR 2.731-2.750]  ppl 15.5  worst-client CE 2.781  weak(3,4) CE 2.745  per-domain median CE [2.728 2.745 2.737 2.758 2.722] (untrained [3.303 3.308 3.305 3.329 3.287])
+  COVER - FedAvg-n: n=20 median d +0.025 nats = +2.5% perplexity; wins 0/20; worst-client median d +0.025 (+2.5%), wins 0/20; per-domain median d [0.025 0.024 0.025 0.025 0.025]
+  COVER+PP2 - FedAvg-n+PP2: n=20 median d +0.016 nats = +1.6% perplexity; wins 0/20; worst-client median d +0.017 (+1.7%), wins 0/20; per-domain median d [0.016 0.017 0.015 0.016 0.016]
+  COVER - FedNova-clip: n=20 median d +0.017 nats = +1.7% perplexity; wins 1/20; worst-client median d +0.016 (+1.6%), wins 3/20; per-domain median d [0.016 0.017 0.016 0.016 0.017]
+  COVER+PP2 - FedNova-clip+PP2: n=20 median d +0.007 nats = +0.7% perplexity; wins 1/20; worst-client median d +0.008 (+0.8%), wins 1/20; per-domain median d [0.008 0.008 0.008 0.008 0.008]
+  time-to-quality: COVER median reaches FedAvg-n's final median (2.721) at round never (<=40)
+  time-to-quality: COVER median reaches FedNova-clip's final median (2.729) at round never (<=40)
+
+=== world Q
+  FedAvg-n                   n=20 final mean-CE median 2.771 [IQR 2.761-2.782]  ppl 16.0  worst-client CE 3.261  weak(3,4) CE 2.437  per-domain median CE [3.149 3.261 2.558 2.246 2.639] (untrained [3.444 3.725 3.063 2.993 3.346])
+                             median mean-CE by round {0: np.float64(3.315), 10: np.float64(2.813), 20: np.float64(2.783), 25: np.float64(2.779), 30: np.float64(2.771), 35: np.float64(2.768), 40: np.float64(2.767)}
+  FedNova-clip               n=20 final mean-CE median 2.766 [IQR 2.755-2.779]  ppl 15.9  worst-client CE 3.232  weak(3,4) CE 2.448  per-domain median CE [3.167 3.232 2.543 2.25  2.646] (untrained [3.444 3.725 3.063 2.993 3.346])
+                             median mean-CE by round {0: np.float64(3.315), 10: np.float64(2.813), 20: np.float64(2.776), 25: np.float64(2.774), 30: np.float64(2.768), 35: np.float64(2.763), 40: np.float64(2.764)}
+  COVER-rtr2-r0-clip         n=20 final mean-CE median 2.775 [IQR 2.764-2.786]  ppl 16.0  worst-client CE 3.249  weak(3,4) CE 2.451  per-domain median CE [3.17  3.249 2.553 2.255 2.642] (untrained [3.444 3.725 3.063 2.993 3.346])
+                             median mean-CE by round {0: np.float64(3.315), 10: np.float64(2.85), 20: np.float64(2.8), 25: np.float64(2.786), 30: np.float64(2.773), 35: np.float64(2.767), 40: np.float64(2.759)}
+  FedAvg-n+PP2               n=20 final mean-CE median 2.769 [IQR 2.757-2.779]  ppl 15.9  worst-client CE 3.264  weak(3,4) CE 2.435  per-domain median CE [3.141 3.264 2.556 2.245 2.634] (untrained [3.444 3.725 3.063 2.993 3.346])
+  FedNova-clip+PP2           n=20 final mean-CE median 2.764 [IQR 2.751-2.775]  ppl 15.9  worst-client CE 3.232  weak(3,4) CE 2.445  per-domain median CE [3.156 3.232 2.539 2.25  2.644] (untrained [3.444 3.725 3.063 2.993 3.346])
+  COVER-rtr2-r0-clip+PP2     n=20 final mean-CE median 2.765 [IQR 2.753-2.773]  ppl 15.9  worst-client CE 3.242  weak(3,4) CE 2.438  per-domain median CE [3.153 3.242 2.541 2.243 2.637] (untrained [3.444 3.725 3.063 2.993 3.346])
+  COVER - FedAvg-n: n=20 median d +0.004 nats = +0.4% perplexity; wins 5/20; worst-client median d -0.012 (-1.2%), wins 19/20; per-domain median d [ 0.018 -0.012 -0.006  0.011  0.013]
+  COVER+PP2 - FedAvg-n+PP2: n=20 median d -0.004 nats = -0.4% perplexity; wins 17/20; worst-client median d -0.020 (-2.0%), wins 20/20; per-domain median d [ 0.009 -0.02  -0.015  0.     0.001]
+  COVER - FedNova-clip: n=20 median d +0.008 nats = +0.8% perplexity; wins 1/20; worst-client median d +0.017 (+1.7%), wins 0/20; per-domain median d [0.004 0.017 0.008 0.009 0.004]
+  COVER+PP2 - FedNova-clip+PP2: n=20 median d +0.002 nats = +0.2% perplexity; wins 9/20; worst-client median d +0.011 (+1.1%), wins 0/20; per-domain median d [-0.002  0.011  0.004 -0.003 -0.005]
+  time-to-quality: COVER median reaches FedAvg-n's final median (2.771) at round 35
+  time-to-quality: COVER median reaches FedNova-clip's final median (2.766) at round 40
+
+=== world QX
+  FedAvg-n                   n=20 final mean-CE median 3.359 [IQR 3.339-3.383]  ppl 28.8  worst-client CE 3.975  weak(3,4) CE 3.378  per-domain median CE [3.533 3.975 2.532 3.017 3.742] (untrained [3.586 4.167 2.793 2.669 3.35 ])
+                             median mean-CE by round {0: np.float64(3.315), 10: np.float64(3.2), 20: np.float64(3.268), 25: np.float64(3.316), 30: np.float64(3.349), 35: np.float64(3.37), 40: np.float64(3.391)}
+  FedNova-clip               n=20 final mean-CE median 2.994 [IQR 2.986-3.005]  ppl 20.0  worst-client CE 3.768  weak(3,4) CE 2.673  per-domain median CE [3.551 3.768 2.323 2.335 3.012] (untrained [3.586 4.167 2.793 2.669 3.35 ])
+                             median mean-CE by round {0: np.float64(3.315), 10: np.float64(3.019), 20: np.float64(2.998), 25: np.float64(2.995), 30: np.float64(2.993), 35: np.float64(2.994), 40: np.float64(2.991)}
+  COVER-rtr2-r0-clip         n=20 final mean-CE median 2.835 [IQR 2.821-2.842]  ppl 17.0  worst-client CE 3.762  weak(3,4) CE 2.246  per-domain median CE [3.582 3.762 2.334 1.817 2.674] (untrained [3.586 4.167 2.793 2.669 3.35 ])
+                             median mean-CE by round {0: np.float64(3.315), 10: np.float64(2.965), 20: np.float64(2.862), 25: np.float64(2.842), 30: np.float64(2.83), 35: np.float64(2.824), 40: np.float64(2.811)}
+  FedAvg-n+PP2               n=20 final mean-CE median 3.258 [IQR 3.240-3.273]  ppl 26.0  worst-client CE 3.983  weak(3,4) CE 3.124  per-domain median CE [3.515 3.983 2.543 2.806 3.444] (untrained [3.586 4.167 2.793 2.669 3.35 ])
+  FedNova-clip+PP2           n=20 final mean-CE median 2.993 [IQR 2.985-3.005]  ppl 19.9  worst-client CE 3.790  weak(3,4) CE 2.656  per-domain median CE [3.545 3.79  2.326 2.315 3.   ] (untrained [3.586 4.167 2.793 2.669 3.35 ])
+  COVER-rtr2-r0-clip+PP2     n=20 final mean-CE median 2.813 [IQR 2.807-2.820]  ppl 16.7  worst-client CE 3.760  weak(3,4) CE 2.218  per-domain median CE [3.551 3.76  2.317 1.801 2.633] (untrained [3.586 4.167 2.793 2.669 3.35 ])
+  COVER - FedAvg-n: n=20 median d -0.530 nats = -41.1% perplexity; wins 20/20; worst-client median d -0.213 (-19.2%), wins 20/20; per-domain median d [ 0.051 -0.213 -0.195 -1.179 -1.063]
+  COVER+PP2 - FedAvg-n+PP2: n=20 median d -0.442 nats = -35.7% perplexity; wins 20/20; worst-client median d -0.225 (-20.1%), wins 20/20; per-domain median d [ 0.039 -0.225 -0.229 -0.99  -0.808]
+  COVER - FedNova-clip: n=20 median d -0.164 nats = -15.1% perplexity; wins 20/20; worst-client median d -0.011 (-1.1%), wins 13/20; per-domain median d [ 0.023 -0.011  0.009 -0.515 -0.329]
+  COVER+PP2 - FedNova-clip+PP2: n=20 median d -0.180 nats = -16.4% perplexity; wins 20/20; worst-client median d -0.032 (-3.1%), wins 20/20; per-domain median d [ 0.004 -0.032 -0.011 -0.505 -0.358]
+  time-to-quality: COVER median reaches FedAvg-n's final median (3.359) at round 0
+  time-to-quality: COVER median reaches FedNova-clip's final median (2.994) at round 10
+
+figure written: research/2026-12-05_b_workstream/figures/b4_convergence.svg

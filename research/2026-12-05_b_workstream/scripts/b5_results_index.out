@@ -1,0 +1,80 @@
+75 result files indexed -> research/2026-12-05_b_workstream/results_index.csv
+| file | tag | device (inferred) | prec | prereg | analysis | added | rows | worlds | seeds |
+|---|---|---|---|---|---|---|---|---|---|
+| dcktime_wk0.jsonl | dcktime | Kaggle T4 | fp16 | - | - | 5e2bce5 2026-11-27 | 2 | X | 100-100 (1) |
+| dcpL_wL0.jsonl | dcpL | laptop RTX 4050 | bf16 | - | - | 88db9cc 2026-11-27 | 48 | L Q S1 X | 100-102 (3) |
+| dcp_wk00.jsonl | dcp | Kaggle T4 | fp16 | - | - | 026e932 2026-11-27 | 66 | X | 100-102 (3) |
+| dcp_wk10.jsonl | dcp | Kaggle T4 | fp16 | - | - | 026e932 2026-11-27 | 66 | S1 | 100-102 (3) |
+| dcp_wk200.jsonl | dcp | Kaggle T4 | fp16 | - | - | 718fb1a 2026-11-27 | 66 | H | 100-102 (3) |
+| dcp_wk210.jsonl | dcp | Kaggle T4 | fp16 | - | - | 718fb1a 2026-11-27 | 72 | L Q | 100-102 (3) |
+| dcsmoke_wd0.jsonl | dcsmoke | d1 RTX A400 | bf16 | - | - | f7c3852 2026-11-26 | 4 | X | 100-100 (1) |
+| check_dqcap.jsonl | check_dqcap | unknown | unknown | - | - | 13450b5 2026-11-27 | 5 | Q | 100-100 (1) |
+| dq2att_nlie3_wL0.jsonl | dq2att_nlie3 | laptop RTX 4050 | bf16 | - | - | 88db9cc 2026-11-27 | 8 | Q | 100-101 (2) |
+| dq2att_nlie4_wL0.jsonl | dq2att_nlie4 | laptop RTX 4050 | bf16 | - | - | 88db9cc 2026-11-27 | 8 | Q | 100-101 (2) |
+| dq2att_nslie0_wL0.jsonl | dq2att_nslie0 | laptop RTX 4050 | bf16 | - | - | 88db9cc 2026-11-27 | 8 | Q | 100-101 (2) |
+| dq2att_nslie3_wL0.jsonl | dq2att_nslie3 | laptop RTX 4050 | bf16 | - | - | 88db9cc 2026-11-27 | 12 | Q | 100-102 (3) |
+| dq2att_nslie4_wL0.jsonl | dq2att_nslie4 | laptop RTX 4050 | bf16 | - | - | 88db9cc 2026-11-27 | 12 | Q | 100-102 (3) |
+| dq2hon_wL0.jsonl | dq2hon | laptop RTX 4050 | bf16 | - | - | 88db9cc 2026-11-27 | 6 | Q | 100-102 (3) |
+| equivfast_k.jsonl | equivfast_k | unknown | unknown | - | - | 5e2bce5 2026-11-27 | 18 | X | 100-102 (3) |
+| lm10_wk00.jsonl | lm10 | Kaggle T4 | fp16 | prereg_lm10.md | lm10_analysis.txt | 88ff6f1 2026-11-30 | 60 | Q | 190-199 (10) |
+| lm10_wk10.jsonl | lm10 | Kaggle T4 | fp16 | prereg_lm10.md | lm10_analysis.txt | 88ff6f1 2026-11-30 | 60 | Q | 200-209 (10) |
+| lm10_ws00.jsonl | lm10 | Kaggle T4 | fp16 | prereg_lm10.md | lm10_analysis.txt | 88ff6f1 2026-11-30 | 90 | QX | 190-199 (10) |
+| lm10_ws10.jsonl | lm10 | Kaggle T4 | fp16 | prereg_lm10.md | lm10_analysis.txt | 88ff6f1 2026-11-30 | 90 | QX | 195-209 (15) |
+| lm1e_w0.jsonl | lm1e | unknown | unknown | - | - | 5586c14 2026-10-25 | 51 | H X | 60-69 (10) |
+| lm1e_wk00.jsonl | lm1e | Kaggle T4 | fp16 | - | - | d9504fc 2026-10-25 | 15 | S1 X | 60-69 (10) |
+| lm1e_wk10.jsonl | lm1e | Kaggle T4 | fp16 | - | - | d9504fc 2026-10-25 | 14 | S1 X | 60-69 (10) |
+| lm1t_w0.jsonl | lm1t | unknown | unknown | - | - | f964e10 2026-10-24 | 40 | H X | 100-101 (2) |
+| lm1t_wk00.jsonl | lm1t | Kaggle T4 | fp16 | - | - | 0c00a09 2026-10-25 | 8 | S1 | 100-101 (2) |
+| lm1t_wk10.jsonl | lm1t | Kaggle T4 | fp16 | - | - | 0c00a09 2026-10-25 | 8 | S1 | 100-101 (2) |
+| lm2e_wL0.jsonl | lm2e | laptop RTX 4050 | bf16 | - | - | f60f910 2026-10-25 | 30 | H | 70-79 (10) |
+| lm2e_wk0.jsonl | lm2e | Kaggle T4 | fp16 | - | - | 31a0c3e 2026-10-25 | 35 | S1 X | 70-78 (5) |
+| lm2e_wk1.jsonl | lm2e | Kaggle T4 | fp16 | - | - | 31a0c3e 2026-10-25 | 35 | S1 X | 71-79 (5) |
+| lm2s_wL0.jsonl | lm2s | laptop RTX 4050 | bf16 | - | - | 25199b5 2026-10-25 | 10 | X | 70-74 (5) |
+| lm2s_wk0.jsonl | lm2s | Kaggle T4 | fp16 | - | - | 172a38d 2026-10-25 | 5 | X | 75-79 (5) |
+| lm2s_wk1.jsonl | lm2s | Kaggle T4 | fp16 | - | - | 172a38d 2026-10-25 | 5 | X | 75-79 (5) |
+| lm2t_wL0.jsonl | lm2t | laptop RTX 4050 | bf16 | - | - | f9a7107 2026-10-25 | 16 | H | 100-101 (2) |
+| lm2t_wk0.jsonl | lm2t | Kaggle T4 | fp16 | - | - | 492f120 2026-10-25 | 16 | S1 X | 100-101 (2) |
+| lm2t_wk1.jsonl | lm2t | Kaggle T4 | fp16 | - | - | 492f120 2026-10-25 | 16 | S1 X | 100-101 (2) |
+| lm3_wd0.jsonl | lm3 | d1 RTX A400 | bf16 | prereg_lm3.md | lm345_analysis.txt | 7bba734 2026-11-23 | 40 | X | 80-99 (20) |
+| lm4_wL0.jsonl | lm4 | laptop RTX 4050 | bf16 | prereg_lm4_lm5.md | lm345_analysis.txt | b151461 2026-11-23 | 70 | H S1 | 80-99 (20) |
+| lm4_wd0.jsonl | lm4 | d1 RTX A400 | bf16 | prereg_lm4_lm5.md | lm345_analysis.txt | b151461 2026-11-23 | 10 | H | 80-84 (5) |
+| lm5_wd0.jsonl | lm5 | d1 RTX A400 | bf16 | prereg_lm4_lm5.md | lm345_analysis.txt | b151461 2026-11-23 | 40 | X | 80-99 (20) |
+| lm6_wd0.jsonl | lm6 | d1 RTX A400 | bf16 | prereg_lm6.md | lm6_analysis.txt | f3b8792 2026-11-26 | 40 | H X | 110-121 (12) |
+| lm7_wL0.jsonl | lm7 | laptop RTX 4050 | bf16 | prereg_lm7.md | lm7_analysis.txt | b2fbac3 2026-11-27 | 80 | L Q | 130-139 (10) |
+| lm7_wka00.jsonl | lm7 | Kaggle T4 | fp16 | prereg_lm7.md | lm7_analysis.txt | 05aeabd 2026-11-27 | 80 | H X | 130-149 (20) |
+| lm7_wka10.jsonl | lm7 | Kaggle T4 | fp16 | prereg_lm7.md | lm7_analysis.txt | 05aeabd 2026-11-27 | 80 | H X | 130-149 (20) |
+| lm7_wkb00.jsonl | lm7 | Kaggle T4 | fp16 | prereg_lm7.md | lm7_analysis.txt | f44002a 2026-11-27 | 40 | S1 | 130-149 (20) |
+| lm7_wkb10.jsonl | lm7 | Kaggle T4 | fp16 | prereg_lm7.md | lm7_analysis.txt | f44002a 2026-11-27 | 40 | S1 | 130-149 (20) |
+| lm7diag_wL0.jsonl | lm7diag | laptop RTX 4050 | bf16 | - | - | ce75ce1 2026-11-27 | 4 | X | 144-148 (2) |
+| lm7diagfl_wL0.jsonl | lm7diagfl | laptop RTX 4050 | bf16 | - | - | ce75ce1 2026-11-27 | 1 | X | 148-148 (1) |
+| lm7x_wL0.jsonl | lm7x | laptop RTX 4050 | bf16 | - | - | ce75ce1 2026-11-27 | 80 | L Q | 140-149 (10) |
+| lm8_wk00.jsonl | lm8 | Kaggle T4 | fp16 | prereg_lm8.md | lm8_analysis.txt | b6cb5d6 2026-11-27 | 120 | H X | 150-159 (10) |
+| lm8_wk10.jsonl | lm8 | Kaggle T4 | fp16 | prereg_lm8.md | lm8_analysis.txt | b6cb5d6 2026-11-27 | 120 | H X | 160-169 (10) |
+| lm8dev16_wd0.jsonl | lm8dev16 | d1 RTX A400 | bf16 | - | - | 7a4855f 2026-11-27 | 2 | X | 148-148 (1) |
+| check_lm8.jsonl | check_lm8 | unknown | unknown | - | - | ed50211 2026-11-27 | 3 | X | 100-100 (1) |
+| lm8dev_wL0.jsonl | lm8dev | laptop RTX 4050 | bf16 | - | - | ed50211 2026-11-27 | 4 | X | 144-148 (2) |
+| lm8dev_wd0.jsonl | lm8dev | d1 RTX A400 | bf16 | - | - | 7a4855f 2026-11-27 | 16 | H X | 130-149 (4) |
+| lm9_wd0.jsonl | lm9 | d1 RTX A400 | bf16 | prereg_lm9.md | lm9_analysis.txt | 88ff6f1 2026-11-30 | 160 | S1 | 170-189 (20) |
+| lm9_wk00.jsonl | lm9 | Kaggle T4 | fp16 | prereg_lm9.md | lm9_analysis.txt | 88ff6f1 2026-11-30 | 32 | X | 170-173 (4) |
+| lm9_wk10.jsonl | lm9 | Kaggle T4 | fp16 | prereg_lm9.md | lm9_analysis.txt | 88ff6f1 2026-11-30 | 32 | X | 180-183 (4) |
+| check_lm8.jsonl | check_lm8 | unknown | unknown | - | - | ea85741 2026-11-28 | 5 | X | 100-100 (1) |
+| lm9dev_wk00.jsonl | lm9dev | Kaggle T4 | fp16 | - | - | ea85741 2026-11-28 | 30 | H X | 130-168 (5) |
+| lm9dev_wk10.jsonl | lm9dev | Kaggle T4 | fp16 | - | - | ea85741 2026-11-28 | 30 | H X | 130-168 (5) |
+| lmf_check_wf0.jsonl | lmf_check | unknown | unknown | - | - | f3b8792 2026-11-26 | 40 | X | 80-99 (20) |
+| pilot_p1.jsonl | pilot_p1 | unknown | unknown | - | - | f964e10 2026-10-24 | 3 | X | 100-100 (1) |
+| scaleX_wk00.jsonl | scaleX | Kaggle T4 | fp32 | - | - | 88ff6f1 2026-11-30 | 8 | X | 100-101 (2) |
+| scaleX_wk11.jsonl | scaleX | Kaggle T4 | fp32 | - | - | 88ff6f1 2026-11-30 | 8 | X | 100-101 (2) |
+| scalepilot0.002_w0.jsonl | scalepilot0.002 | unknown | fp32 | - | - | 88ff6f1 2026-11-30 | 4 | X | 100-100 (1) |
+| scalepilot0.005_w0.jsonl | scalepilot0.005 | unknown | fp32 | - | - | 88ff6f1 2026-11-30 | 4 | X | 100-100 (1) |
+| scalepilot0.01_w0.jsonl | scalepilot0.01 | unknown | fp32 | - | - | 88ff6f1 2026-11-30 | 4 | X | 100-100 (1) |
+| scalepilot0.02_w0.jsonl | scalepilot0.02 | unknown | fp32 | - | - | 88ff6f1 2026-11-30 | 4 | X | 100-100 (1) |
+| scalepilot0.05_w0.jsonl | scalepilot0.05 | unknown | fp32 | - | - | 88ff6f1 2026-11-30 | 4 | X | 100-100 (1) |
+| scalesmoke16_w0.jsonl | scalesmoke16 | unknown | torch.float16 | - | - | 88ff6f1 2026-11-30 | 2 | X | 100-100 (1) |
+| scalesmoke32_w0.jsonl | scalesmoke32 | unknown | fp32 | - | - | 88ff6f1 2026-11-30 | 2 | X | 100-100 (1) |
+| scalesmoke_lr0.2_k.jsonl | scalesmoke_lr0.2_k | unknown | torch.float16 | - | - | d7a0f02 2026-11-28 | 2 | X | 100-100 (1) |
+| xhw_wk10.jsonl | xhw | Kaggle T4 | fp16 | - | - | d9504fc 2026-10-25 | 2 | X | 60-60 (1) |
+| lm9_wd0.jsonl | lm9 | d1 RTX A400 | bf16 | prereg_lm9.md | lm9_analysis.txt | aa63a48 2026-12-04 | 574 | H L S1 X | 170-189 (20) |
+| lm9_wk00.jsonl | lm9 | Kaggle T4 | fp16 | prereg_lm9.md | lm9_analysis.txt | aa63a48 2026-12-04 | 32 | X | 170-173 (4) |
+| lm9_wk10.jsonl | lm9 | Kaggle T4 | fp16 | prereg_lm9.md | lm9_analysis.txt | aa63a48 2026-12-04 | 32 | X | 180-183 (4) |
+
+files with a prereg: 22/75; with a device inferred: 59/75

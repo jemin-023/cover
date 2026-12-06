@@ -1,0 +1,80 @@
+code\results\lm\dcktime_wk0.jsonl: n=2 tags={None: 2} worlds=['X'] arms=2 seeds=100-100(1) hist_marks={2: 2} dev={'?': 2} prec={'?': 2}
+code\results\lm\dcpL_wL0.jsonl: n=48 tags={None: 48} worlds=['L', 'Q', 'S1', 'X'] arms=8 seeds=100-102(3) hist_marks={6: 24, 4: 24} dev={'?': 48} prec={'?': 48}
+code\results\lm\dcp_wk00.jsonl: n=66 tags={None: 66} worlds=['X'] arms=14 seeds=100-102(3) hist_marks={6: 33, 4: 33} dev={'?': 66} prec={'?': 66}
+code\results\lm\dcp_wk10.jsonl: n=66 tags={None: 66} worlds=['S1'] arms=14 seeds=100-102(3) hist_marks={6: 33, 4: 33} dev={'?': 66} prec={'?': 66}
+code\results\lm\dcp_wk200.jsonl: n=66 tags={None: 66} worlds=['H'] arms=14 seeds=100-102(3) hist_marks={6: 33, 4: 33} dev={'?': 66} prec={'?': 66}
+code\results\lm\dcp_wk210.jsonl: n=72 tags={None: 72} worlds=['L', 'Q'] arms=12 seeds=100-102(3) hist_marks={6: 36, 4: 36} dev={'?': 72} prec={'?': 72}
+code\results\lm\dcsmoke_wd0.jsonl: n=4 tags={None: 4} worlds=['X'] arms=4 seeds=100-100(1) hist_marks={2: 4} dev={'?': 4} prec={'?': 4}
+code\results\lm\dq2\check_dqcap.jsonl: n=5 tags={None: 5} worlds=['Q'] arms=2 seeds=100-100(1) hist_marks={0: 5} dev={'?': 5} prec={'?': 5}
+code\results\lm\dq2att_nlie3_wL0.jsonl: n=8 tags={None: 8} worlds=['Q'] arms=4 seeds=100-101(2) hist_marks={6: 4, 4: 4} dev={'?': 8} prec={'?': 8}
+code\results\lm\dq2att_nlie4_wL0.jsonl: n=8 tags={None: 8} worlds=['Q'] arms=4 seeds=100-101(2) hist_marks={6: 4, 4: 4} dev={'?': 8} prec={'?': 8}
+code\results\lm\dq2att_nslie0_wL0.jsonl: n=8 tags={None: 8} worlds=['Q'] arms=4 seeds=100-101(2) hist_marks={6: 4, 4: 4} dev={'?': 8} prec={'?': 8}
+code\results\lm\dq2att_nslie3_wL0.jsonl: n=12 tags={None: 12} worlds=['Q'] arms=4 seeds=100-102(3) hist_marks={6: 6, 4: 6} dev={'?': 12} prec={'?': 12}
+code\results\lm\dq2att_nslie4_wL0.jsonl: n=12 tags={None: 12} worlds=['Q'] arms=4 seeds=100-102(3) hist_marks={6: 6, 4: 6} dev={'?': 12} prec={'?': 12}
+code\results\lm\dq2hon_wL0.jsonl: n=6 tags={None: 6} worlds=['Q'] arms=2 seeds=100-102(3) hist_marks={6: 3, 4: 3} dev={'?': 6} prec={'?': 6}
+code\results\lm\equivfast_k.jsonl: n=18 tags={None: 18} worlds=['X'] arms=6 seeds=100-102(3) hist_marks={0: 18} dev={'?': 18} prec={'?': 18}
+code\results\lm\lm10_wk00.jsonl: n=60 tags={None: 60} worlds=['Q'] arms=6 seeds=190-199(10) hist_marks={6: 30, 4: 30} dev={'?': 60} prec={'?': 60}
+code\results\lm\lm10_wk10.jsonl: n=60 tags={None: 60} worlds=['Q'] arms=6 seeds=200-209(10) hist_marks={6: 30, 4: 30} dev={'?': 60} prec={'?': 60}
+code\results\lm\lm10_ws00.jsonl: n=90 tags={None: 90} worlds=['QX'] arms=6 seeds=190-199(10) hist_marks={6: 45, 4: 45} dev={'?': 90} prec={'?': 90}
+code\results\lm\lm10_ws10.jsonl: n=90 tags={None: 90} worlds=['QX'] arms=6 seeds=195-209(15) hist_marks={6: 45, 4: 45} dev={'?': 90} prec={'?': 90}
+code\results\lm\lm1e_w0.jsonl: n=51 tags={None: 51} worlds=['H', 'X'] arms=4 seeds=60-69(10) hist_marks={6: 51} dev={'?': 51} prec={'?': 51}
+code\results\lm\lm1e_wk00.jsonl: n=15 tags={None: 15} worlds=['S1', 'X'] arms=2 seeds=60-69(10) hist_marks={6: 15} dev={'?': 15} prec={'?': 15}
+code\results\lm\lm1e_wk10.jsonl: n=14 tags={None: 14} worlds=['S1', 'X'] arms=2 seeds=60-69(10) hist_marks={6: 14} dev={'?': 14} prec={'?': 14}
+code\results\lm\lm1t_w0.jsonl: n=40 tags={None: 40} worlds=['H', 'X'] arms=3 seeds=100-101(2) hist_marks={6: 40} dev={'?': 40} prec={'?': 40}
+code\results\lm\lm1t_wk00.jsonl: n=8 tags={None: 8} worlds=['S1'] arms=1 seeds=100-101(2) hist_marks={6: 8} dev={'?': 8} prec={'?': 8}
+code\results\lm\lm1t_wk10.jsonl: n=8 tags={None: 8} worlds=['S1'] arms=1 seeds=100-101(2) hist_marks={6: 8} dev={'?': 8} prec={'?': 8}
+code\results\lm\lm2e_wL0.jsonl: n=30 tags={None: 30} worlds=['H'] arms=3 seeds=70-79(10) hist_marks={6: 30} dev={'?': 30} prec={'?': 30}
+code\results\lm\lm2e_wk0.jsonl: n=35 tags={None: 35} worlds=['S1', 'X'] arms=4 seeds=70-78(5) hist_marks={6: 35} dev={'?': 35} prec={'?': 35}
+code\results\lm\lm2e_wk1.jsonl: n=35 tags={None: 35} worlds=['S1', 'X'] arms=4 seeds=71-79(5) hist_marks={6: 35} dev={'?': 35} prec={'?': 35}
+code\results\lm\lm2s_wL0.jsonl: n=10 tags={None: 10} worlds=['X'] arms=2 seeds=70-74(5) hist_marks={6: 10} dev={'?': 10} prec={'?': 10}
+code\results\lm\lm2s_wk0.jsonl: n=5 tags={None: 5} worlds=['X'] arms=2 seeds=75-79(5) hist_marks={6: 5} dev={'?': 5} prec={'?': 5}
+code\results\lm\lm2s_wk1.jsonl: n=5 tags={None: 5} worlds=['X'] arms=2 seeds=75-79(5) hist_marks={6: 5} dev={'?': 5} prec={'?': 5}
+code\results\lm\lm2t_wL0.jsonl: n=16 tags={None: 16} worlds=['H'] arms=2 seeds=100-101(2) hist_marks={6: 16} dev={'?': 16} prec={'?': 16}
+code\results\lm\lm2t_wk0.jsonl: n=16 tags={None: 16} worlds=['S1', 'X'] arms=2 seeds=100-101(2) hist_marks={6: 16} dev={'?': 16} prec={'?': 16}
+code\results\lm\lm2t_wk1.jsonl: n=16 tags={None: 16} worlds=['S1', 'X'] arms=2 seeds=100-101(2) hist_marks={6: 16} dev={'?': 16} prec={'?': 16}
+code\results\lm\lm3_wd0.jsonl: n=40 tags={None: 40} worlds=['X'] arms=2 seeds=80-99(20) hist_marks={6: 40} dev={'?': 40} prec={'?': 40}
+code\results\lm\lm4_wL0.jsonl: n=70 tags={None: 70} worlds=['H', 'S1'] arms=2 seeds=80-99(20) hist_marks={6: 70} dev={'?': 70} prec={'?': 70}
+code\results\lm\lm4_wd0.jsonl: n=10 tags={None: 10} worlds=['H'] arms=2 seeds=80-84(5) hist_marks={6: 10} dev={'?': 10} prec={'?': 10}
+code\results\lm\lm5_wd0.jsonl: n=40 tags={None: 40} worlds=['X'] arms=2 seeds=80-99(20) hist_marks={6: 40} dev={'?': 40} prec={'?': 40}
+code\results\lm\lm6_wd0.jsonl: n=40 tags={None: 40} worlds=['H', 'X'] arms=2 seeds=110-121(12) hist_marks={14: 40} dev={'?': 40} prec={'?': 40}
+code\results\lm\lm7_wL0.jsonl: n=80 tags={None: 80} worlds=['L', 'Q'] arms=4 seeds=130-139(10) hist_marks={6: 40, 4: 40} dev={'?': 80} prec={'?': 80}
+code\results\lm\lm7_wka00.jsonl: n=80 tags={None: 80} worlds=['H', 'X'] arms=2 seeds=130-149(20) hist_marks={6: 40, 4: 40} dev={'?': 80} prec={'?': 80}
+code\results\lm\lm7_wka10.jsonl: n=80 tags={None: 80} worlds=['H', 'X'] arms=2 seeds=130-149(20) hist_marks={6: 40, 4: 40} dev={'?': 80} prec={'?': 80}
+code\results\lm\lm7_wkb00.jsonl: n=40 tags={None: 40} worlds=['S1'] arms=2 seeds=130-149(20) hist_marks={6: 20, 4: 20} dev={'?': 40} prec={'?': 40}
+code\results\lm\lm7_wkb10.jsonl: n=40 tags={None: 40} worlds=['S1'] arms=2 seeds=130-149(20) hist_marks={6: 20, 4: 20} dev={'?': 40} prec={'?': 40}
+code\results\lm\lm7diag_wL0.jsonl: n=4 tags={None: 4} worlds=['X'] arms=2 seeds=144-148(2) hist_marks={6: 2, 4: 2} dev={'?': 4} prec={'?': 4}
+code\results\lm\lm7diagfl_wL0.jsonl: n=1 tags={None: 1} worlds=['X'] arms=1 seeds=148-148(1) hist_marks={6: 1} dev={'?': 1} prec={'?': 1}
+code\results\lm\lm7x_wL0.jsonl: n=80 tags={None: 80} worlds=['L', 'Q'] arms=4 seeds=140-149(10) hist_marks={6: 40, 4: 40} dev={'?': 80} prec={'?': 80}
+code\results\lm\lm8_wk00.jsonl: n=120 tags={None: 120} worlds=['H', 'X'] arms=6 seeds=150-159(10) hist_marks={6: 60, 4: 60} dev={'?': 120} prec={'?': 120}
+code\results\lm\lm8_wk10.jsonl: n=120 tags={None: 120} worlds=['H', 'X'] arms=6 seeds=160-169(10) hist_marks={6: 60, 4: 60} dev={'?': 120} prec={'?': 120}
+code\results\lm\lm8dev16_wd0.jsonl: n=2 tags={None: 2} worlds=['X'] arms=2 seeds=148-148(1) hist_marks={6: 1, 4: 1} dev={'?': 2} prec={'?': 2}
+code\results\lm\lm8dev\check_lm8.jsonl: n=7 tags={None: 7} worlds=['None', 'X'] arms=7 seeds=100-100(1) hist_marks={0: 7} dev={'?': 7} prec={'?': 7}
+code\results\lm\lm8dev_wL0.jsonl: n=4 tags={None: 4} worlds=['X'] arms=2 seeds=144-148(2) hist_marks={6: 2, 4: 2} dev={'?': 4} prec={'?': 4}
+code\results\lm\lm8dev_wd0.jsonl: n=16 tags={None: 16} worlds=['H', 'X'] arms=4 seeds=130-149(4) hist_marks={6: 8, 4: 8} dev={'?': 16} prec={'?': 16}
+code\results\lm\lm9_wd0.jsonl: n=160 tags={None: 160} worlds=['S1'] arms=8 seeds=170-189(20) hist_marks={6: 80, 4: 80} dev={'?': 160} prec={'?': 160}
+code\results\lm\lm9_wk00.jsonl: n=32 tags={None: 32} worlds=['X'] arms=8 seeds=170-173(4) hist_marks={6: 16, 4: 16} dev={'?': 32} prec={'?': 32}
+code\results\lm\lm9_wk10.jsonl: n=32 tags={None: 32} worlds=['X'] arms=8 seeds=180-183(4) hist_marks={6: 16, 4: 16} dev={'?': 32} prec={'?': 32}
+code\results\lm\lm9dev_wk00.jsonl: n=30 tags={None: 30} worlds=['H', 'X'] arms=6 seeds=130-168(5) hist_marks={6: 15, 4: 15} dev={'?': 30} prec={'?': 30}
+code\results\lm\lm9dev_wk10.jsonl: n=30 tags={None: 30} worlds=['H', 'X'] arms=6 seeds=130-168(5) hist_marks={6: 15, 4: 15} dev={'?': 30} prec={'?': 30}
+code\results\lm\lmf_check_wf0.jsonl: n=40 tags={None: 40} worlds=['X'] arms=2 seeds=80-99(20) hist_marks={6: 40} dev={'?': 40} prec={'?': 40}
+code\results\lm\pilot_p1.jsonl: n=3 tags={None: 3} worlds=['X'] arms=1 seeds=100-100(1) hist_marks={12: 3} dev={'?': 3} prec={'?': 3}
+code\results\lm\scaleX_wk00.jsonl: n=8 tags={None: 8} worlds=['X'] arms=4 seeds=100-101(2) hist_marks={5: 4, 4: 4} dev={'?': 8} prec={'none': 8}
+code\results\lm\scaleX_wk11.jsonl: n=8 tags={None: 8} worlds=['X'] arms=4 seeds=100-101(2) hist_marks={5: 4, 4: 4} dev={'?': 8} prec={'none': 8}
+code\results\lm\scalepilot0.002_w0.jsonl: n=4 tags={None: 4} worlds=['X'] arms=4 seeds=100-100(1) hist_marks={4: 4} dev={'?': 4} prec={'none': 4}
+code\results\lm\scalepilot0.005_w0.jsonl: n=4 tags={None: 4} worlds=['X'] arms=4 seeds=100-100(1) hist_marks={4: 4} dev={'?': 4} prec={'none': 4}
+code\results\lm\scalepilot0.01_w0.jsonl: n=4 tags={None: 4} worlds=['X'] arms=4 seeds=100-100(1) hist_marks={4: 4} dev={'?': 4} prec={'none': 4}
+code\results\lm\scalepilot0.02_w0.jsonl: n=4 tags={None: 4} worlds=['X'] arms=4 seeds=100-100(1) hist_marks={4: 4} dev={'?': 4} prec={'none': 4}
+code\results\lm\scalepilot0.05_w0.jsonl: n=4 tags={None: 4} worlds=['X'] arms=4 seeds=100-100(1) hist_marks={4: 4} dev={'?': 4} prec={'none': 4}
+code\results\lm\scalesmoke16_w0.jsonl: n=2 tags={None: 2} worlds=['X'] arms=2 seeds=100-100(1) hist_marks={0: 2} dev={'?': 2} prec={'torch.float16': 2}
+code\results\lm\scalesmoke32_w0.jsonl: n=2 tags={None: 2} worlds=['X'] arms=2 seeds=100-100(1) hist_marks={2: 2} dev={'?': 2} prec={'none': 2}
+code\results\lm\scalesmoke_lr0.2_k.jsonl: n=2 tags={None: 2} worlds=['X'] arms=2 seeds=100-100(1) hist_marks={2: 2} dev={'?': 2} prec={'torch.float16': 2}
+code\results\lm\separability.jsonl: n=63 tags={None: 63} worlds=['H', 'X'] arms=1 seeds=60-69(10) hist_marks={0: 63} dev={'?': 63} prec={'?': 63}
+code\results\lm\tau_start.jsonl: n=36 tags={None: 36} worlds=['H', 'S1', 'X'] arms=1 seeds=60-101(12) hist_marks={0: 36} dev={'?': 36} prec={'?': 36}
+code\results\lm\xhw_wk10.jsonl: n=2 tags={None: 2} worlds=['X'] arms=2 seeds=60-60(1) hist_marks={6: 2} dev={'?': 2} prec={'?': 2}
+research\d1\check_trcinf.jsonl: n=6 tags={None: 6} worlds=['X'] arms=6 seeds=175-175(1) hist_marks={1: 6} dev={'?': 6} prec={'?': 6}
+research\d1\lm9_fetch\code\results\lm\lm9_wd0.jsonl: n=574 tags={None: 574} worlds=['H', 'L', 'S1', 'X'] arms=8 seeds=170-189(20) hist_marks={6: 287, 4: 287} dev={'?': 574} prec={'?': 574}
+research\d1\lm9_res\lm9_wd0.jsonl: n=574 tags={None: 574} worlds=['H', 'L', 'S1', 'X'] arms=8 seeds=170-189(20) hist_marks={6: 287, 4: 287} dev={'?': 574} prec={'?': 574}
+research\d1\lm9_res\lm9_wk00.jsonl: n=32 tags={None: 32} worlds=['X'] arms=8 seeds=170-173(4) hist_marks={6: 16, 4: 16} dev={'?': 32} prec={'?': 32}
+research\d1\lm9_res\lm9_wk10.jsonl: n=32 tags={None: 32} worlds=['X'] arms=8 seeds=180-183(4) hist_marks={6: 16, 4: 16} dev={'?': 32} prec={'?': 32}
+research\d1\smoke_trc_X.jsonl: n=20 tags={None: 20} worlds=['X'] arms=4 seeds=148-179(5) hist_marks={6: 10, 4: 10} dev={'?': 20} prec={'?': 20}
+KEYS {'gpu': 6, 'torch': 6, 'precision': 6, 'batch': 6, 'seq': 6, 'top_k': 49, 'resident_mib': 6, 'analytic_top_full': 6, 'top': 6, 'full': 6, 'ckpt': 6, 'sketch': 3321, 'ratios': 6, 'check': 69, 'ok': 66, 'c_ratio': 44, 'max_proj_rel_diff': 1, 'secs': 3468, 'hp': 3479, 'T': 3505, 'xent_ref': 21, 'xent_scale': 3, 'xent_pp2_ref': 3, 'xent_pp2_scale': 3, 'steps': 3473, 'maxdiff_plain': 3, 'maxdiff_PP2': 3, 'theta_rel': 8, 'bitwise': 3, 'L': 1, 'adapters_per_layer': 1, 'groups': 2, 'lowest': 1, 'dl': 1, 'value': 1, 'frozen': 1, 'err': 1, 'block_shapes': 1, 'min_captured_over_top_r': 1, 'max_orth_err': 1, 'xent': 3475, 'xent_pp2': 4, 'base': 4, 'maxdiff': 1, 'tol': 1, 'point': 10, 'client': 10, 'seed': 3598, 'lr0': 3466, 'h_g': 10, 'lam_max_all': 10, 'lam_max_lower': 10, 'lam_max_top': 10, 'phi_emp_r0': 10, 'phi_pred_r0': 10, 'h_sec_r0': 10, 'lr_hg_s_r0': 10, 'lr_lammax_s_r0': 10, 'phi_emp_r20': 10, 'phi_pred_r20': 10, 'h_sec_r20': 10, 'lr_hg_s_r20': 10, 'lr_lammax_s_r20': 10, 'sec': 10, 'world': 3588, 'arm': 3504, 'decay': 3456, 'pc': 3456, 'pacc': 3456, 'worst': 3456, 'weak': 3456, 'mixt': 3456, 'acc': 3456, 'worst_acc': 3456, 'jitter': 3456, 'base_pc': 3456, 'base_acc': 3456, 'hist': 3456, 'deploy': 2908, 'engine': 2946, 'dc': 1453, 'timing': 1451, 'theta_new_vs_old': 9, 'theta_ctrl': 9, 'attack': 52, 'plain': 4, 'pp2': 4, 'finite': 11, 'wmax': 4, 'xent_fast': 18, 'd': 18, 'dpc': 18, 'steps_eq': 18, 'batch_R': 58, 'dc_ref': 18, 'dc_fast': 18, 's': 4, 'c': 4, 'w': 4, 'dnorm': 4, 'detail': 2, 'xent_unwrapped': 6, 'xent_wrapped': 6, 'xent_pp2_unwrapped': 6, 'xent_pp2_wrapped': 6, 'rounds_logged': 6, 'unwrapped_reproducible': 6, 'max_abs_err': 6, 'rounds': 12, 'mean_s': 6, 'max_rel_err': 6, 'layer_updates_checked': 6, 'min_clip_factor_seen': 6, 'tau_eff': 6, 'steps_full': 2, 'steps_excluded': 2, 'avail_restored': 2, 's0_always_null': 2, 'scope': 2, 'n_checks': 2, 'device': 2, 'T_a': 2, 'sg': 494, 'inf': 300, 'exclude': 300, 'ref_after_50_outliers': 1, 'setup': 7, 'round': 7, 'eval': 7, 'Rn': 7, 'peak_gb': 7, 'R': 7, 's_per_run_T40': 7, 'runs_per_hour': 7, 'model': 42, 'n_layers': 42, 'targets': 42, 'exploratory': 42, 'amp': 42, 'shards': 63, 'nb_half': 63, 'at': 99, 'within': 63, 'new': 63, 'tau2': 36, 'noise': 36, 'mu2': 36, 'd1_runner': 26, 'trc': 7}

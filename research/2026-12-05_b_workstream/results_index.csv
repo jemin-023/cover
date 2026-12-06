@@ -1,0 +1,76 @@
+file,tag,node,device_inferred,precision_inferred,prereg,analysis,added,rows,worlds,arms,seeds,marks
+code/results/lm/dcktime_wk0.jsonl,dcktime,k,Kaggle T4,fp16,,,5e2bce5 2026-11-27,2,X,2,100-100 (1),2
+code/results/lm/dcpL_wL0.jsonl,dcpL,L,laptop RTX 4050,bf16,,,88db9cc 2026-11-27,48,L Q S1 X,8,100-102 (3),4 6
+code/results/lm/dcp_wk00.jsonl,dcp,k,Kaggle T4,fp16,,,026e932 2026-11-27,66,X,14,100-102 (3),4 6
+code/results/lm/dcp_wk10.jsonl,dcp,k,Kaggle T4,fp16,,,026e932 2026-11-27,66,S1,14,100-102 (3),4 6
+code/results/lm/dcp_wk200.jsonl,dcp,k,Kaggle T4,fp16,,,718fb1a 2026-11-27,66,H,14,100-102 (3),4 6
+code/results/lm/dcp_wk210.jsonl,dcp,k,Kaggle T4,fp16,,,718fb1a 2026-11-27,72,L Q,12,100-102 (3),4 6
+code/results/lm/dcsmoke_wd0.jsonl,dcsmoke,d,d1 RTX A400,bf16,,,f7c3852 2026-11-26,4,X,4,100-100 (1),2
+code/results/lm/dq2/check_dqcap.jsonl,check_dqcap,-,unknown,unknown,,,13450b5 2026-11-27,5,Q,2,100-100 (1),0
+code/results/lm/dq2att_nlie3_wL0.jsonl,dq2att_nlie3,L,laptop RTX 4050,bf16,,,88db9cc 2026-11-27,8,Q,4,100-101 (2),4 6
+code/results/lm/dq2att_nlie4_wL0.jsonl,dq2att_nlie4,L,laptop RTX 4050,bf16,,,88db9cc 2026-11-27,8,Q,4,100-101 (2),4 6
+code/results/lm/dq2att_nslie0_wL0.jsonl,dq2att_nslie0,L,laptop RTX 4050,bf16,,,88db9cc 2026-11-27,8,Q,4,100-101 (2),4 6
+code/results/lm/dq2att_nslie3_wL0.jsonl,dq2att_nslie3,L,laptop RTX 4050,bf16,,,88db9cc 2026-11-27,12,Q,4,100-102 (3),4 6
+code/results/lm/dq2att_nslie4_wL0.jsonl,dq2att_nslie4,L,laptop RTX 4050,bf16,,,88db9cc 2026-11-27,12,Q,4,100-102 (3),4 6
+code/results/lm/dq2hon_wL0.jsonl,dq2hon,L,laptop RTX 4050,bf16,,,88db9cc 2026-11-27,6,Q,2,100-102 (3),4 6
+code/results/lm/equivfast_k.jsonl,equivfast_k,-,unknown,unknown,,,5e2bce5 2026-11-27,18,X,6,100-102 (3),0
+code/results/lm/lm10_wk00.jsonl,lm10,k,Kaggle T4,fp16,code/results/lm/prereg_lm10.md,code/results/lm/lm10_analysis.txt,88ff6f1 2026-11-30,60,Q,6,190-199 (10),4 6
+code/results/lm/lm10_wk10.jsonl,lm10,k,Kaggle T4,fp16,code/results/lm/prereg_lm10.md,code/results/lm/lm10_analysis.txt,88ff6f1 2026-11-30,60,Q,6,200-209 (10),4 6
+code/results/lm/lm10_ws00.jsonl,lm10,s,Kaggle T4,fp16,code/results/lm/prereg_lm10.md,code/results/lm/lm10_analysis.txt,88ff6f1 2026-11-30,90,QX,6,190-199 (10),4 6
+code/results/lm/lm10_ws10.jsonl,lm10,s,Kaggle T4,fp16,code/results/lm/prereg_lm10.md,code/results/lm/lm10_analysis.txt,88ff6f1 2026-11-30,90,QX,6,195-209 (15),4 6
+code/results/lm/lm1e_w0.jsonl,lm1e,-,unknown,unknown,,,5586c14 2026-10-25,51,H X,4,60-69 (10),6
+code/results/lm/lm1e_wk00.jsonl,lm1e,k,Kaggle T4,fp16,,,d9504fc 2026-10-25,15,S1 X,2,60-69 (10),6
+code/results/lm/lm1e_wk10.jsonl,lm1e,k,Kaggle T4,fp16,,,d9504fc 2026-10-25,14,S1 X,2,60-69 (10),6
+code/results/lm/lm1t_w0.jsonl,lm1t,-,unknown,unknown,,,f964e10 2026-10-24,40,H X,3,100-101 (2),6
+code/results/lm/lm1t_wk00.jsonl,lm1t,k,Kaggle T4,fp16,,,0c00a09 2026-10-25,8,S1,1,100-101 (2),6
+code/results/lm/lm1t_wk10.jsonl,lm1t,k,Kaggle T4,fp16,,,0c00a09 2026-10-25,8,S1,1,100-101 (2),6
+code/results/lm/lm2e_wL0.jsonl,lm2e,L,laptop RTX 4050,bf16,,,f60f910 2026-10-25,30,H,3,70-79 (10),6
+code/results/lm/lm2e_wk0.jsonl,lm2e,k,Kaggle T4,fp16,,,31a0c3e 2026-10-25,35,S1 X,4,70-78 (5),6
+code/results/lm/lm2e_wk1.jsonl,lm2e,k,Kaggle T4,fp16,,,31a0c3e 2026-10-25,35,S1 X,4,71-79 (5),6
+code/results/lm/lm2s_wL0.jsonl,lm2s,L,laptop RTX 4050,bf16,,,25199b5 2026-10-25,10,X,2,70-74 (5),6
+code/results/lm/lm2s_wk0.jsonl,lm2s,k,Kaggle T4,fp16,,,172a38d 2026-10-25,5,X,2,75-79 (5),6
+code/results/lm/lm2s_wk1.jsonl,lm2s,k,Kaggle T4,fp16,,,172a38d 2026-10-25,5,X,2,75-79 (5),6
+code/results/lm/lm2t_wL0.jsonl,lm2t,L,laptop RTX 4050,bf16,,,f9a7107 2026-10-25,16,H,2,100-101 (2),6
+code/results/lm/lm2t_wk0.jsonl,lm2t,k,Kaggle T4,fp16,,,492f120 2026-10-25,16,S1 X,2,100-101 (2),6
+code/results/lm/lm2t_wk1.jsonl,lm2t,k,Kaggle T4,fp16,,,492f120 2026-10-25,16,S1 X,2,100-101 (2),6
+code/results/lm/lm3_wd0.jsonl,lm3,d,d1 RTX A400,bf16,code/results/lm/prereg_lm3.md,code/results/lm/lm345_analysis.txt,7bba734 2026-11-23,40,X,2,80-99 (20),6
+code/results/lm/lm4_wL0.jsonl,lm4,L,laptop RTX 4050,bf16,code/results/lm/prereg_lm4_lm5.md,code/results/lm/lm345_analysis.txt,b151461 2026-11-23,70,H S1,2,80-99 (20),6
+code/results/lm/lm4_wd0.jsonl,lm4,d,d1 RTX A400,bf16,code/results/lm/prereg_lm4_lm5.md,code/results/lm/lm345_analysis.txt,b151461 2026-11-23,10,H,2,80-84 (5),6
+code/results/lm/lm5_wd0.jsonl,lm5,d,d1 RTX A400,bf16,code/results/lm/prereg_lm4_lm5.md,code/results/lm/lm345_analysis.txt,b151461 2026-11-23,40,X,2,80-99 (20),6
+code/results/lm/lm6_wd0.jsonl,lm6,d,d1 RTX A400,bf16,code/results/lm/prereg_lm6.md,code/results/lm/lm6_analysis.txt,f3b8792 2026-11-26,40,H X,2,110-121 (12),14
+code/results/lm/lm7_wL0.jsonl,lm7,L,laptop RTX 4050,bf16,code/results/lm/prereg_lm7.md,code/results/lm/lm7_analysis.txt,b2fbac3 2026-11-27,80,L Q,4,130-139 (10),4 6
+code/results/lm/lm7_wka00.jsonl,lm7,k,Kaggle T4,fp16,code/results/lm/prereg_lm7.md,code/results/lm/lm7_analysis.txt,05aeabd 2026-11-27,80,H X,2,130-149 (20),4 6
+code/results/lm/lm7_wka10.jsonl,lm7,k,Kaggle T4,fp16,code/results/lm/prereg_lm7.md,code/results/lm/lm7_analysis.txt,05aeabd 2026-11-27,80,H X,2,130-149 (20),4 6
+code/results/lm/lm7_wkb00.jsonl,lm7,k,Kaggle T4,fp16,code/results/lm/prereg_lm7.md,code/results/lm/lm7_analysis.txt,f44002a 2026-11-27,40,S1,2,130-149 (20),4 6
+code/results/lm/lm7_wkb10.jsonl,lm7,k,Kaggle T4,fp16,code/results/lm/prereg_lm7.md,code/results/lm/lm7_analysis.txt,f44002a 2026-11-27,40,S1,2,130-149 (20),4 6
+code/results/lm/lm7diag_wL0.jsonl,lm7diag,L,laptop RTX 4050,bf16,,,ce75ce1 2026-11-27,4,X,2,144-148 (2),4 6
+code/results/lm/lm7diagfl_wL0.jsonl,lm7diagfl,L,laptop RTX 4050,bf16,,,ce75ce1 2026-11-27,1,X,1,148-148 (1),6
+code/results/lm/lm7x_wL0.jsonl,lm7x,L,laptop RTX 4050,bf16,,,ce75ce1 2026-11-27,80,L Q,4,140-149 (10),4 6
+code/results/lm/lm8_wk00.jsonl,lm8,k,Kaggle T4,fp16,code/results/lm/prereg_lm8.md,code/results/lm/lm8_analysis.txt,b6cb5d6 2026-11-27,120,H X,6,150-159 (10),4 6
+code/results/lm/lm8_wk10.jsonl,lm8,k,Kaggle T4,fp16,code/results/lm/prereg_lm8.md,code/results/lm/lm8_analysis.txt,b6cb5d6 2026-11-27,120,H X,6,160-169 (10),4 6
+code/results/lm/lm8dev16_wd0.jsonl,lm8dev16,d,d1 RTX A400,bf16,,,7a4855f 2026-11-27,2,X,2,148-148 (1),4 6
+code/results/lm/lm8dev/check_lm8.jsonl,check_lm8,-,unknown,unknown,,,ed50211 2026-11-27,3,X,3,100-100 (1),0
+code/results/lm/lm8dev_wL0.jsonl,lm8dev,L,laptop RTX 4050,bf16,,,ed50211 2026-11-27,4,X,2,144-148 (2),4 6
+code/results/lm/lm8dev_wd0.jsonl,lm8dev,d,d1 RTX A400,bf16,,,7a4855f 2026-11-27,16,H X,4,130-149 (4),4 6
+code/results/lm/lm9_wd0.jsonl,lm9,d,d1 RTX A400,bf16,code/results/lm/prereg_lm9.md,research/d1/lm9_res/lm9_analysis.txt,88ff6f1 2026-11-30,160,S1,8,170-189 (20),4 6
+code/results/lm/lm9_wk00.jsonl,lm9,k,Kaggle T4,fp16,code/results/lm/prereg_lm9.md,research/d1/lm9_res/lm9_analysis.txt,88ff6f1 2026-11-30,32,X,8,170-173 (4),4 6
+code/results/lm/lm9_wk10.jsonl,lm9,k,Kaggle T4,fp16,code/results/lm/prereg_lm9.md,research/d1/lm9_res/lm9_analysis.txt,88ff6f1 2026-11-30,32,X,8,180-183 (4),4 6
+code/results/lm/lm9dev/check_lm8.jsonl,check_lm8,-,unknown,unknown,,,ea85741 2026-11-28,5,X,5,100-100 (1),0
+code/results/lm/lm9dev_wk00.jsonl,lm9dev,k,Kaggle T4,fp16,,,ea85741 2026-11-28,30,H X,6,130-168 (5),4 6
+code/results/lm/lm9dev_wk10.jsonl,lm9dev,k,Kaggle T4,fp16,,,ea85741 2026-11-28,30,H X,6,130-168 (5),4 6
+code/results/lm/lmf_check_wf0.jsonl,lmf_check,f,unknown,unknown,,,f3b8792 2026-11-26,40,X,2,80-99 (20),6
+code/results/lm/pilot_p1.jsonl,pilot_p1,-,unknown,unknown,,,f964e10 2026-10-24,3,X,1,100-100 (1),12
+code/results/lm/scaleX_wk00.jsonl,scaleX,k,Kaggle T4,fp32,,,88ff6f1 2026-11-30,8,X,4,100-101 (2),4 5
+code/results/lm/scaleX_wk11.jsonl,scaleX,k,Kaggle T4,fp32,,,88ff6f1 2026-11-30,8,X,4,100-101 (2),4 5
+code/results/lm/scalepilot0.002_w0.jsonl,scalepilot0.002,-,unknown,fp32,,,88ff6f1 2026-11-30,4,X,4,100-100 (1),4
+code/results/lm/scalepilot0.005_w0.jsonl,scalepilot0.005,-,unknown,fp32,,,88ff6f1 2026-11-30,4,X,4,100-100 (1),4
+code/results/lm/scalepilot0.01_w0.jsonl,scalepilot0.01,-,unknown,fp32,,,88ff6f1 2026-11-30,4,X,4,100-100 (1),4
+code/results/lm/scalepilot0.02_w0.jsonl,scalepilot0.02,-,unknown,fp32,,,88ff6f1 2026-11-30,4,X,4,100-100 (1),4
+code/results/lm/scalepilot0.05_w0.jsonl,scalepilot0.05,-,unknown,fp32,,,88ff6f1 2026-11-30,4,X,4,100-100 (1),4
+code/results/lm/scalesmoke16_w0.jsonl,scalesmoke16,-,unknown,torch.float16,,,88ff6f1 2026-11-30,2,X,2,100-100 (1),0
+code/results/lm/scalesmoke32_w0.jsonl,scalesmoke32,-,unknown,fp32,,,88ff6f1 2026-11-30,2,X,2,100-100 (1),2
+code/results/lm/scalesmoke_lr0.2_k.jsonl,scalesmoke_lr0.2_k,-,unknown,torch.float16,,,d7a0f02 2026-11-28,2,X,2,100-100 (1),2
+code/results/lm/xhw_wk10.jsonl,xhw,k,Kaggle T4,fp16,,,d9504fc 2026-10-25,2,X,2,60-60 (1),6
+research/d1/lm9_res/lm9_wd0.jsonl,lm9,d,d1 RTX A400,bf16,code/results/lm/prereg_lm9.md,research/d1/lm9_res/lm9_analysis.txt,aa63a48 2026-12-04,574,H L S1 X,8,170-189 (20),4 6
+research/d1/lm9_res/lm9_wk00.jsonl,lm9,k,Kaggle T4,fp16,code/results/lm/prereg_lm9.md,research/d1/lm9_res/lm9_analysis.txt,aa63a48 2026-12-04,32,X,8,170-173 (4),4 6
+research/d1/lm9_res/lm9_wk10.jsonl,lm9,k,Kaggle T4,fp16,code/results/lm/prereg_lm9.md,research/d1/lm9_res/lm9_analysis.txt,aa63a48 2026-12-04,32,X,8,180-183 (4),4 6

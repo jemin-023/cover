@@ -1,0 +1,13 @@
+(1) binomial checks, n = 20
+  0/20 Clopper-Pearson upper: one-sided 95% 0.1391, two-sided 95% 0.1684; rule of three 0.150
+  0/20 Wilson upper (two-sided 95%) 0.1611
+  order-statistic CI [x(6), x(15)] coverage: 0.9586
+  19/20 wins: CP one-sided 95% lower 0.7839, two-sided 95% CI [0.7513, 0.9987]
+  18/20 wins: CP one-sided 95% lower 0.7174, two-sided 95% CI [0.6830, 0.9877]
+  11/20 wins: CP one-sided 95% lower 0.3469, two-sided 95% CI [0.3153, 0.7694]
+  sign test 17/20 one-sided p = 0.00129 vs Bonferroni .05/41 = 0.00122
+  sign test 18/20 one-sided p = 0.00020 vs Bonferroni .05/41 = 0.00122
+  FWER of 41 independent tests at .05: 0.878
+
+(2) cross-device pairing: (tag, world, seed) whose arms come from files with different node prefixes
+  ('lm1e', 'X', 'arms on different devices'): 9 seeds
