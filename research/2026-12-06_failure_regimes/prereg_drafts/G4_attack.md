@@ -1,7 +1,7 @@
 # G4 draft: one malicious weak client vs SAFE2
 
-- **Toy result (R4):** a sign-flipping or targeted weak client gets ~9× the pull under SAFE2 compared with
-  FedNova-clip. Scaling is caught by the clip. FedAvg-n is immune (5 % weight).
+- **Toy result (R4):** a sign-flipping or targeted weak client gets 6.3× the raw pull under SAFE2 compared
+  with FedNova-clip. Scaling is caught by the clip. FedAvg-n is immune (5 % weight).
 - **World:** X. Client 4 (code) is the attacker.
   - `flip`: reports −y.
   - `target`: reports 3× its honest norm along a fixed random unit direction, over the blocks it trains.

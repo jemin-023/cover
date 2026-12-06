@@ -101,3 +101,9 @@ Seeds **400-499 are reserved for D4** (weak-device compute allocation; the D1 ag
 D1 used **no new GPT-2 seeds**. Its smoke runs reused LM7/LM8/LM9 seeds X 148, 168, 170, 175, 179 (dev, laptop bf16).
 Toy-model seeds 0-199 (dev) and 1000-1999 (toy prereg) are numpy-only and not part of the GPT-2 registry. A D1
 confirmatory GPT-2 run, if approved, takes 216-235 (still unused).
+
+## Failure-regime seed note (2026-12-06)
+Toy seeds **2000-2359** are used (dev, numpy-only `research/2026-12-06_failure_regimes/scripts/ftoy.py`: tuning 2000-2009 /
+2300-2305, evaluation 2010-2059, 2100-2199, 2200-2299, 2310-2359). Toy block 2000-2999 is proposed for this work.
+GPT-2 seeds **500-549** are PROPOSED (not used, not claimed) for G1-G4 confirmatory follow-ups, pending the user's decision.
+The 216+ block is double-booked by D1 (216-235) and workstream B (216-254); the user decides.

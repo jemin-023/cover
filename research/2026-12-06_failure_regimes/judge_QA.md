@@ -16,12 +16,12 @@ Numbers trace to `PHASE1.md`, `regimes/`, `scripts/*.out`, LM9/LM10 analyses and
    gains almost nothing. The gain goes to the weak domains (legal −0.51, code −0.34).
 5. **"Does a data-rich device dominate?"** Not under COVER: its pull is 0.29–0.35 of an equal share, against 2.9 under
    naive FedAvg (LM10, 20/20). Naive FedAvg leaves the weak domains worse than untrained; COVER does not.
-6. **"Isn't equal voice exploitable?"** Yes [toy only]. A lying weak client gets ~9× the pull of the same attack under
+6. **"Isn't equal voice exploitable?"** Yes [toy only]. A lying weak client gets about 6× the pull of the same attack under
    FedNova-clip. The clip catches pure scaling, not direction. COVER assumes honest-but-weak devices; it is not a
    Byzantine-robust method.
-7. **"What happens if your strongest node dies mid-run?"** SAFE2's trust region holds: in the toy a 3-round loss of
-   the three strong nodes explodes 1/100 runs, against 37/100 for FedNova-clip. A long stretch with only a weak device
-   reporting still degrades it (+25 %).
+7. **"What happens if your strongest node dies mid-run?"** In the toy, short outages of the strong nodes are absorbed
+   as well as by FedNova-clip: 1/100 vs 0/100 runs explode over a 3-round outage. A long stretch where only a weak device
+   reports degrades SAFE2's worst runs more (q90 +71 % vs +21 %). This is untested on GPT-2.
 8. **"Training was unstable earlier: 6/20 blow-ups."** That was COVER-clip. SAFE2 (robust trust region) had 0 blow-ups
    in 80 LM9 runs, a one-sided 95 % bound below 13.9 % per world. One degraded run (X 175) failed the strict stability
    rule; with PP2 deployment it disappears (post hoc).

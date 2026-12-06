@@ -18,21 +18,27 @@ Scope tags: [existing GPT-2 rows], [toy only], [untested on GPT-2].
      devices meaningfully contribute" holds only when they hold data nobody else has.
 2. **Under COVER the strong client does slightly worse:** news +0.020 vs FedNova-clip, 1/20 wins (LM9 X). The X gain is
    entirely in the two weak domains [existing GPT-2 rows].
-3. **SAFE2 is the most stable clipped arm when strong clients drop out** [toy only]. A 3-round burst makes COVER-clip
-   explode on 90/100 seeds and FedNova-clip on 37/100, but SAFE2 on only 1/100.
-   - **The demo still runs COVER-clip**, so killing a strong node on stage is its worst case. Land M4 (SAFE2 in Flower)
-     first, or kill only weak nodes on stage.
-   - Long weak-only stretches still degrade SAFE2 (+25 % median loss).
+3. **Strong-client dropout: SAFE2 ties FedNova-clip on short outages, and has a heavier tail on long weak-only
+   stretches** [toy only]. Server steps as deployed on GPT-2.
+   - 3-round loss of clients 0–2: explosive 1/100 vs 0/100.
+   - 8 rounds: q90 +71 % vs +21 %.
+   - COVER-clip without the trust region explodes on 90/100 with full budgets, but only 2/100 with the demo budgets
+     (8/4/2/1/1).
+   - The demo still runs COVER-clip: dry-run a strong-node kill on the demo profile before the finals, or land M4
+     first.
 4. **Equal voice cuts both ways** [toy only]. A malicious weak client that sign-flips or pushes a direction gets
-   ~9× the pull under SAFE2 compared with FedNova-clip, and causes 20/100 explosive runs (FedNova-clip 2/100). The clip
+   6.3× the raw pull under SAFE2 compared with FedNova-clip, and causes 20/100 explosive runs (FedNova-clip 0/100). The clip
    catches pure scaling. Naive FedAvg-n is immune (the weak client has 5 % of the weight). COVER's threat model must be
    stated: honest-but-weak devices.
 5. **Local AdamW cuts the gain by about 30 %** [toy only, grid-edge caveat]. COVER is specified with local SGD; say so.
 6. **The README's PP2-in-Q claim does not replicate** [existing GPT-2 rows]. "−0.0098, 10/10" becomes +0.0073, 5/10 on
    seeds 140–149, and HL −0.006, 15/20 pooled. COVER-clip in L: 5/20 blow-ups (that arm is superseded by SAFE2).
-7. **Two predictions were wrong**, and the report says so:
-   - SAFE2 is *not* more fragile than FedNova-clip under strong dropout;
+7. **Two predictions were partly wrong**, and the report says so:
+   - under strong dropout SAFE2 is not worse on median or on short outages, only in the tail of long weak-only
+     stretches;
    - Adam shrinks the gain by about 30 %, not by half.
+   - A first run gave FedNova-clip a harsher server step than GPT-2 uses and made SAFE2 look the most stable arm. That
+     claim is withdrawn (R3).
 8. **The toy cannot answer the data-split questions.** It overstates coverage (it shows a gain in H, where GPT-2 shows
    a cost), so P1 and P2 need GPT-2. Dev probes G1 + G2 cost 2.1 T4-h on used seeds and decide what the deck can say
    about where COVER works.
@@ -55,7 +61,7 @@ Scope tags: [existing GPT-2 rows], [toy only], [untested on GPT-2].
 | weak-only share 0.5–0.9 | unknown; predicted win only at ≥ ~0.75 | none (G1) | — |
 | weak devices hold low-headroom domains | predicted small or no gain | hypothesis (G2) | low-medium |
 | data-rich client = weakest device (REV) | predicted lead over FedAvg-n shrinks sharply | small-net precedent | low |
-| strong-client dropout burst | **most stable clipped arm**; long weak-only stretches degrade it | toy | medium |
+| strong-client dropout burst | ties FedNova-clip on short outages; heavier tail on long weak-only stretches | toy | medium |
 | one malicious weak client | **more exposed** than FedNova-clip / FedAvg-n (direction attacks) | toy | medium |
 | local AdamW | gain ~30 % smaller | toy | low |
 | 10× (sourced) instead of 28× compute spread | predicted win holds; time claim improves | reasoning only | medium |
@@ -71,7 +77,7 @@ Scope tags: [existing GPT-2 rows], [toy only], [untested on GPT-2].
 | # | item | type | fix | when |
 |---|---|---|---|---|
 | 1 | W1 win needs weak-held domain | B | deck scope statement + G1 (1.2 T4-h) | before finals |
-| 2 | demo arm is the strong-kill worst case | A+B | M4 first, or kill weak nodes only | before finals |
+| 2 | demo arm (COVER-clip) is the most fragile arm under a strong-node kill | A+B | dry-run on the demo profile; M4 if it lands | before finals |
 | 3 | naive FedAvg-n untuned | A | B's C0 tuning + tuned arm | before finals |
 | 4 | malicious weak client leverage | B | state threat model; G4 after finals | deck now |
 | 5 | strong / data-rich client slightly worse | B | reword R4 claim | before finals |
@@ -91,7 +97,8 @@ Scope tags: [existing GPT-2 rows], [toy only], [untested on GPT-2].
    cost to the strong client (+0.02 on news) and with no gain for the data-rich client."
 4. Threat-model line: honest-but-weak devices. Direction attacks are bounded by the clip and trust region, not
    neutralised.
-5. Demo: no live strong-node kill until M4 lands. Kill a weak node instead.
+5. Demo: dry-run a strong-node kill on the demo profile before the finals. If it wobbles and M4 has not landed, kill
+   a weak node on stage instead.
 6. Dashboard: change the pull definition and add the gain-vs-untrained panel (B report D3).
 
 **Before the finals, GPU** (needs your go-ahead, used seeds, dev only): G1 + G2 = 2.1 T4-h, plus B's C0 tuning

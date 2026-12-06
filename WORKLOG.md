@@ -12,12 +12,15 @@
   - Analysed the never-read `lm7x` rows. Setup: CPU, toy seeds from the proposed block 2000–2999; no memguard
     (Windows), no Lean, no GPU.
 - **Numbers:**
-  - P3 [toy only]:
-    - clients 0–2 absent for 3 rounds: explosive SAFE2 1/100, FedNova-clip 37, COVER-clip 90, FedAvg-n 0;
-    - only client 4 for 8 rounds: SAFE2 +25 % median loss, 6 explosive.
+  - P3 [toy only], server steps as deployed on GPT-2 X (FedNova-clip (0.3, 0.5), SAFE2 (1.0, 0.5)):
+    - clients 0–2 absent for 3 rounds: explosive SAFE2 1/100, FedNova-clip 0, COVER-clip 90, FedAvg-n 0;
+    - 8 rounds: SAFE2 median +3 %, q90 +71 %; FedNova-clip +5 %, q90 +21 %;
+    - demo budgets 8/4/2/1/1: COVER-clip explodes 2/100 (+7 % median) on a 3-round burst.
+    - A first run with FedNova-clip at (1.0, 0.5) made SAFE2 look the most stable arm (FedNova-clip explosive 37/100).
+      That claim is withdrawn.
   - P4 [toy only]: weak client 4 attacks.
-    - Target push: pull 0.55 under SAFE2 vs 0.06 under FedNova-clip.
-    - Sign flip: 20/100 explosive vs 2/100.
+    - Target push: raw pull 1.92 under SAFE2 vs 0.30 under FedNova-clip (6.3×).
+    - Sign flip: 20/100 explosive vs 0/100.
     - ×5 scaling is caught by the clip (+0.2 % honest loss). FedAvg-n is immune.
   - P5 [toy only]: local Adam cuts the X gain over top-only from −65.5 % to −46.4 %. SAFE2's Adam lr sits at the grid
     edge.
@@ -25,7 +28,8 @@
     - Q PP2 − plain is +0.0073, 5/10 on seeds 140–149 (README claims −0.0098, 10/10); pooled HL −0.006, 15/20.
     - L COVER-clip has 5/20 blow-ups pooled.
 - **Verdict:**
-  - P3 prediction wrong in direction: SAFE2 is the most stable clipped arm under strong dropout.
+  - P3 prediction partly right: SAFE2 ties FedNova-clip on short outages, with a heavier tail on long weak-only
+    stretches.
   - P4 supported for direction attacks: equal voice gives a lying weak client leverage.
   - P5 direction right, size smaller than predicted.
   - P1/P2 cannot be probed on CPU (the toy has no power), so they go to GPT-2 dev probes G1/G2 (2.1 T4-h, drafts only).
