@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  16%|#6        | 24/148 [00:00<00:00, 224.94it/s]Loading weights:  32%|###1      | 47/148 [00:00<00:00, 205.29it/s]Loading weights:  46%|####5     | 68/148 [00:00<00:00, 169.64it/s]Loading weights: 100%|##########| 148/148 [00:00<00:00, 372.76it/s]
+Xf25 COVER-rtr2-r0-clip seed 170 hp (1.0, 0.5): plain 2.7797 PP2 2.7730  341s
+Xf25 FedNova-clip seed 170 hp (0.3, 0.5): plain 2.8414 PP2 2.8502  342s
+Xf50 COVER-rtr2-r0-clip seed 170 hp (1.0, 0.5): plain 2.7817 PP2 2.7698  299s
+Xf50 FedNova-clip seed 170 hp (0.3, 0.5): plain 2.8165 PP2 2.8277  307s
+Xf25 COVER-rtr2-r0-clip seed 171 hp (1.0, 0.5): plain 2.8051 PP2 2.7989  314s
+Xf25 FedNova-clip seed 171 hp (0.3, 0.5): plain 2.8749 PP2 2.8856  300s
+Xf50 COVER-rtr2-r0-clip seed 171 hp (1.0, 0.5): plain 2.7954 PP2 2.7976  369s
+Xf50 FedNova-clip seed 171 hp (0.3, 0.5): plain 2.8421 PP2 2.8533  385s
+Xf25 COVER-rtr2-r0-clip seed 172 hp (1.0, 0.5): plain 2.7943 PP2 2.7865  368s
+Xf25 FedNova-clip seed 172 hp (0.3, 0.5): plain 2.8917 PP2 2.8822  387s
+Xf50 COVER-rtr2-r0-clip seed 172 hp (1.0, 0.5): plain 2.8006 PP2 2.7938  393s
+Xf50 FedNova-clip seed 172 hp (0.3, 0.5): plain 2.8605 PP2 2.8574  379s
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  10%|#         | 15/148 [00:00<00:00, 138.79it/s]Loading weights:  24%|##3       | 35/148 [00:00<00:00, 156.89it/s]Loading weights:  38%|###7      | 56/148 [00:00<00:00, 178.84it/s]Loading weights:  51%|#####     | 75/148 [00:00<00:00, 154.05it/s]Loading weights: 100%|##########| 148/148 [00:00<00:00, 308.38it/s]
+Xp COVER-rtr2-r0-clip seed 170 hp (1.0, 0.5): plain 2.7881 PP2 2.7823  330s
+Xp FedNova-clip seed 170 hp (0.3, 0.5): plain 2.8476 PP2 2.8584  355s
+Xp FedAvg-n seed 170 hp (1.0, 0.0): plain 2.9090 PP2 2.9047  347s
+Xp COVER-rtr2-r0-clip seed 171 hp (1.0, 0.5): plain 2.7746 PP2 2.7707  347s
+Xp FedNova-clip seed 171 hp (0.3, 0.5): plain 2.8556 PP2 2.8715  323s
+Xp FedAvg-n seed 171 hp (1.0, 0.0): plain 2.9058 PP2 2.9174  334s
+Xp COVER-rtr2-r0-clip seed 172 hp (1.0, 0.5): plain 2.7745 PP2 2.7680  337s
+Xp FedNova-clip seed 172 hp (0.3, 0.5): plain 2.8607 PP2 2.8599  296s
+Xp FedAvg-n seed 172 hp (1.0, 0.0): plain 2.8957 PP2 2.9051  300s
+exit 0

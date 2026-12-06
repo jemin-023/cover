@@ -18,7 +18,7 @@
   - G2: world Xp; SAFE2, FedNova-clip, FedAvg-n (untuned). 9 runs.
   - Seeds X 170–172 (used by LM9: dev, exploratory, no preregistration). T = 40, lr0 0.2, decay 20.
   - Server steps pinned to X's picks: SAFE2 (1.0, 0.5), FedNova-clip (0.3, 0.5), FedAvg-n (1.0, 0.0). Not retuned.
-  - Reading rules: `research/2026-12-06_failure_regimes/prereg_drafts/G1_weak_share_sweep.md`, `G2_*.md`.
+  - Reading rules: `research/2026-12-06_failure_regimes/prereg_drafts/G1_weak_share.md`, `G2_permuted.md`.
     Analysis: `research/2026-12-06_failure_regimes/scripts/analyze_g12.py`. Tags `g1dev`, `g2dev`.
 - **Declared deviations:**
   - Device: this Windows laptop, RTX 4050 Laptop 6 GB, bf16, FEDLORA_COMPILE=0. There is no Kaggle token or d1 access
