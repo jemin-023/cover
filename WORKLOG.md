@@ -1,5 +1,31 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-06 (night) - G1 + G2 GPT-2 dev probes: config frozen before launch (approved by the user, 2.1 T4-h budget)
+- **Tried (pre-launch record):**
+  - New runner `code/lm/fedlora_regimes.py`. It imports the frozen `fedlora.py` (md5 checked), `fedlora_dc.run_ref`
+    and `dc_arms` unchanged, and adds worlds by wrapping `make_world` for one run at a time.
+    - Xf<p>: X, then the first floor(f n) train blocks of client 3 (legal) and client 4 (code) move to clients 0–2
+      (2000:800:600, largest remainder). Test sets as X. Weak-only share = 1 − f.
+    - Xp: weak devices 3–4 hold news/wiki, strong 0–2 hold dialog/legal/code. Devices and sizes stay with the index.
+  - Acceptance check (`code/results/lm/check_regimes.jsonl`), ALL OK:
+    - data level, seeds 170–172: Xf0 equals X bitwise; Xf25/50/75 conserve every block and move only legal/code rows;
+      test sets unchanged; Xp clients are single-domain;
+    - run level, seed 170, T = 5, replayed sketch: Xf0 through the wrapper equals `run_ref` X bitwise (final theta and
+      every row number) for SAFE2 and FedNova-clip.
+- **Frozen dev config:**
+  - G1: worlds Xf25, Xf50 (weak-only share 0.75, 0.5); arms SAFE2 (`COVER-rtr2-r0-clip`) and FedNova-clip. 12 runs.
+    - Changed from the draft (f 0.5, 0.75) before launch: share 0.25 lies below H and Q, where COVER already loses.
+  - G2: world Xp; SAFE2, FedNova-clip, FedAvg-n (untuned). 9 runs.
+  - Seeds X 170–172 (used by LM9: dev, exploratory, no preregistration). T = 40, lr0 0.2, decay 20.
+  - Server steps pinned to X's picks: SAFE2 (1.0, 0.5), FedNova-clip (0.3, 0.5), FedAvg-n (1.0, 0.0). Not retuned.
+  - Reading rules: `research/2026-12-06_failure_regimes/prereg_drafts/G1_weak_share_sweep.md`, `G2_*.md`.
+    Analysis: `research/2026-12-06_failure_regimes/scripts/analyze_g12.py`. Tags `g1dev`, `g2dev`.
+- **Declared deviations:**
+  - Device: this Windows laptop, RTX 4050 Laptop 6 GB, bf16, FEDLORA_COMPILE=0. There is no Kaggle token or d1 access
+    on this machine. Every arm runs on this device; nothing is paired with LM9 rows (other devices).
+  - Python 3.14, torch 2.14.1+cu130, transformers 5.20.2, peft 0.21.2 (the d1/Kaggle pins), in `.venv-lm`.
+  - No memguard (it needs systemd). Windows does not OOM-kill like the Linux laptop; a GPU OOM fails the run loudly.
+
 ## 2026-12-06 (later) - Failure-regime research, Phase 2: CPU probes (`research/2026-12-06_failure_regimes/`)
 - **Tried:**
   - Built `scripts/ftoy.py`, a numpy copy of the harness's server rules (FedNova-uniform per block, constant τ_eff,
