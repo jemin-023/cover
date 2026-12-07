@@ -29,6 +29,11 @@ STRONG_W = np.array([2000, 800, 600])
 PLANS = {   # job order: the most informative pairs first, so a partial output can already be read
     "g1": [("Xf25", ["COVER-rtr2-r0-clip", "FedNova-clip"]), ("Xf50", ["COVER-rtr2-r0-clip", "FedNova-clip"])],
     "g2": [("Xp", ["COVER-rtr2-r0-clip", "FedNova-clip", "FedAvg-n"])],
+    # G1 follow-up (2026-12-07): FedNova-clip at its H pick (1.0, 0.5) on Xf50 / Xf25 (baseline-step check), and the
+    # pure share-0.25 world Xf75 (share vs mixing). An arm entry is a name (step from HP) or (name, step).
+    "g1b": [("Xf50", [("FedNova-clip", (1.0, 0.5))]),
+            ("Xf75", ["COVER-rtr2-r0-clip", ("FedNova-clip", (1.0, 0.5))]),
+            ("Xf25", [("FedNova-clip", (1.0, 0.5))])],
 }
 
 
@@ -214,7 +219,8 @@ def main():
         for sd in args.seeds:                         # seed-major: each seed's pairs finish together
             for w, arms in PLANS[plan]:
                 for a in arms:
-                    jobs.append((w, a, sd, HP[a]))
+                    a, hp = (a, HP[a]) if isinstance(a, str) else a
+                    jobs.append((w, a, sd, tuple(hp)))
     done = FL.done_keys(args.tag)
     jobs = [j for j in jobs if FL.key(j) not in done]
     out = open(os.path.join(FL.RES, f"{args.tag}_w{args.node}0.jsonl"), "a")

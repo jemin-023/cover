@@ -78,10 +78,32 @@ def main():
     for base in ("FedNova-clip", "FedAvg-n"):
         print()
         show(f"G2 Xp (weak devices hold news, wiki), SAFE2 - {base}, plain", pairs(g2, "Xp", base, seeds), dp)
+    g1b = table(load("g1bdev"))
+    if g1b:
+        print()
+        print("G1 follow-up (g1bdev): FedNova-clip at its H step (1.0, 0.5); rules frozen in WORKLOG 2026-12-07")
+        for w, share in (("Xf25", 0.75), ("Xf50", 0.5)):
+            print(f"  {w} (share {share}): d* = F(SAFE2) - min over FedNova-clip steps (0.3,0.5) / (1.0,0.5)")
+            ds = []
+            for s in seeds:
+                a, b03, b10 = g1.get((w, SAFE2, s)), g1.get((w, "FedNova-clip", s)), g1b.get((w, "FedNova-clip", s))
+                if None in (a, b03, b10):
+                    continue
+                best = min(b03["xent"], b10["xent"])
+                ds.append(a["xent"] - best)
+                print(f"    seed {s}: FedNova (0.3,0.5) {b03['xent']:.4f}  (1.0,0.5) {b10['xent']:.4f}  "
+                      f"SAFE2 {a['xent']:.4f}  d* {a['xent'] - best:+.4f}")
+            if ds:
+                ds = np.array(ds)
+                print(f"    mean d* {ds.mean():+.4f}; d* < 0 on {int((ds < 0).sum())}/{len(ds)}; "
+                      f"d* < -0.05 on {int((ds < -0.05).sum())}/{len(ds)}")
+        show("  Xf75 (pure world, share 0.25): SAFE2 - FedNova-clip (1.0, 0.5), plain",
+             pairs(g1b, "Xf75", "FedNova-clip", seeds), DOM)
+        show("  Xf75, PP2 deployment (secondary)", pairs(g1b, "Xf75", "FedNova-clip", seeds, "+PP2"), DOM)
     print()
     print("Base CE (untrained) and gains, plain, by client:")
-    for (w, a, s), r in sorted({**g1, **g2}.items()):
-        if a.endswith("+PP2") or not r.get("ok", True):
+    for (w, a, s), r in sorted({**g1, **g2}.items()) + sorted((((w, a + "/g1b", s), r) for (w, a, s), r in g1b.items())):
+        if "+PP2" in a or not r.get("ok", True):
             continue
         g = np.subtract(r["pc"], r["base_pc"])
         print(f"  {w:5s} {a:20s} {s}: F {r['xent']:.4f}  base {np.round(r['base_pc'], 3).tolist()}  "

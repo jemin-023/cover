@@ -1,5 +1,22 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-07 (later) - G1 follow-up: config and reading rules frozen before launch (approved by the user, 12 runs)
+- **Runs** (`fedlora_regimes.py run --plan g1b --tag g1bdev`; same device, precision, seeds 170–172 and T as G1):
+  - FedNova-clip at its H pick (1.0, 0.5) on Xf50 and Xf25 (6 runs);
+  - Xf75 (pure world, weak-only share 0.25; data check passed 2026-12-06): SAFE2 (1.0, 0.5) and FedNova-clip
+    (1.0, 0.5) (6 runs). FedNova-clip gets its H step there, the step of the most H-like world; it has only one step
+    in Xf75, and the report says so.
+- **Reading rules (dev, descriptive):**
+  - Baseline step, Xf25 and Xf50: d* = F(SAFE2) − min(F(FedNova-clip at 0.3, 0.5), F(at 1.0, 0.5)) per seed.
+    - The win at that share holds if d* < 0 on 3/3.
+    - It is gone if d* ≥ 0 on ≥ 2/3.
+    - Otherwise it is mixed.
+  - Share vs mixing, Xf75: d = F(SAFE2) − F(FedNova-clip at 1.0, 0.5).
+    - d < 0 on 3/3: the cost in H and Q comes from mixing, not from low share.
+    - d ≥ 0 on 3/3: share drives the sign, and the crossover is between 0.25 and 0.5.
+    - Otherwise mixed.
+  - Analysis: `scripts/analyze_g12.py` (follow-up section), output kept in `scripts/analyze_g12.out`.
+
 ## 2026-12-07 - G1 + G2 GPT-2 dev probes: results (`research/2026-12-06_failure_regimes/regimes/R7_G1_G2_gpt2_dev.md`)
 - **Tried:**
   - 21 runs as frozen in the entry below: laptop RTX 4050, bf16, about 5–6.5 min per run, 2 h in total.
