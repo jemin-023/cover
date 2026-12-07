@@ -1,5 +1,24 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-07 (night) - Baseline-step checks: config and reading rules frozen before launch (approved by the user, 9 runs)
+- **Runs** (`fedlora_regimes.py run --plan g2b x0 --seeds 170 171 172 --tag bchkdev --node L`; laptop RTX 4050 bf16,
+  T = 40, same code and settings as G1/G2; dev seeds X 170–172, no new seeds used). Plan order: Xp first.
+  - g2b: FedNova-clip at (1.0, 0.5) on Xp (3 runs).
+  - x0: FedNova-clip at (0.3, 0.5) and (1.0, 0.5) on X (6 runs).
+- **Reading rules (dev, descriptive):**
+  - G2: d* = F(SAFE2) − min(F(FedNova-clip at 0.3, 0.5), F(at 1.0, 0.5)) on Xp, per seed (SAFE2 and the (0.3, 0.5) row
+    from g2dev, same device). Rule from `prereg_drafts/G2_permuted.md`: predicted d in [−0.06, 0]; refuted if
+    d* < −0.10 on 3/3. Said up front: d* ≥ the −0.076 already measured, so "refuted" is now very unlikely and a pass
+    is weak evidence. The useful number is the size of d*; G2 enters the scope sentence only if d* < 0 on 3/3.
+  - X step (within the laptop, no device pairing): if FedNova-clip (1.0, 0.5) beats (0.3, 0.5) on X by > 0.03 on
+    3/3, the −0.165 anchor is partly a step effect on these seeds, and the scope sentence and the share-sweep slope
+    in R7 / REPORT must be revised. If (0.3, 0.5) wins or ties (difference ≤ 0.01) on ≥ 2/3, the anchor stands as tuned.
+    In between: report as mixed.
+  - Device drift: drift = F(laptop FedNova-clip 0.3, 0.5) − F(LM9 same arm, same seed). If |drift| ≤ 0.01 on 3/3,
+    report an X d* = F(LM9 SAFE2) − min(laptop steps), with a device caveat. Otherwise the anchor cannot be paired
+    across devices; say so and propose 3 laptop SAFE2 runs on X (not run without approval).
+- **Deviations as before:** no memguard on Windows; dev seeds already used by LM9.
+
 ## 2026-12-07 (evening) - G1 follow-up results; the first G1 verdict is withdrawn (`regimes/R7_G1_G2_gpt2_dev.md`)
 - **Tried:**
   - 12 runs as frozen in the entry below (log `code/results/lm/g1bdev_laptop.log`, exit 0, 24 rows, none failed).

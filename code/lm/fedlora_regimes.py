@@ -34,6 +34,11 @@ PLANS = {   # job order: the most informative pairs first, so a partial output c
     "g1b": [("Xf50", [("FedNova-clip", (1.0, 0.5))]),
             ("Xf75", ["COVER-rtr2-r0-clip", ("FedNova-clip", (1.0, 0.5))]),
             ("Xf25", [("FedNova-clip", (1.0, 0.5))])],
+    # Baseline-step checks (2026-12-07 night): FedNova-clip at (1.0, 0.5) on Xp (G2 best step), and both FedNova-clip
+    # steps on X itself (seeds 170-172; X is not a regime world, so run() passes it straight to run_ref). The X (0.3, 0.5)
+    # rerun doubles as a device-drift probe against LM9's rows on the same seeds.
+    "g2b": [("Xp", [("FedNova-clip", (1.0, 0.5))])],
+    "x0": [("X", ["FedNova-clip", ("FedNova-clip", (1.0, 0.5))])],
 }
 
 
