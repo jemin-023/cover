@@ -1,5 +1,33 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-07 (evening) - G1 follow-up results; the first G1 verdict is withdrawn (`regimes/R7_G1_G2_gpt2_dev.md`)
+- **Tried:**
+  - 12 runs as frozen in the entry below (log `code/results/lm/g1bdev_laptop.log`, exit 0, 24 rows, none failed).
+  - CPU: the LM10 rows and prereg show QX's FedNova-clip at X's step (0.3, 0.5), untuned in QX.
+- **Numbers** [GPT-2 dev rows, seeds 170–172]:
+  - FedNova-clip at (1.0, 0.5) beats (0.3, 0.5) by 0.034–0.052 on Xf25 and by 0.035–0.038 on Xf50 (every seed).
+  - d* = SAFE2 − best FedNova-clip step:
+    - share 0.75: −0.028 / −0.032 / −0.045, mean −0.035 (PP2 −0.038);
+    - share 0.5: +0.001 / −0.008 / −0.024, mean −0.011 (PP2 −0.013);
+    - share 0.25 (Xf75, FedNova-clip at (1.0, 0.5)): +0.014 / +0.005 / −0.013, mean +0.002.
+- **Verdict:**
+  - Frozen follow-up rules:
+    - share 0.75: the win holds (d* < 0 on 3/3), but it fails G1's original bar (d < −0.05 on 0/3);
+    - share 0.5: mixed (2/3);
+    - share 0.25: mixed (1/3), so it does not separate share from mixing.
+  - **The 2026-12-07 results entry below is withdrawn where it rests on the X-step baseline:**
+    - "share 0.75 −0.076, share 0.5 −0.047";
+    - "P1 partly wrong";
+    - "the weak-only share alone does not set the sign";
+    - "Xp is pure, so X's step applies".
+  - P1 ("win only at share ≥ ~0.75") holds.
+  - G2's −0.076 is against the X-step baseline and is now unestablished. Its direction (smaller than X) survives.
+- **Consequence:**
+  - Scope sentence rewritten: −0.165 at share 1.0, a small −0.035 at 0.75, about zero at 0.5 or less.
+  - R7 rewritten; REPORT, judge_QA Q2/Q3, register W1/W2 and PHASE1 pointer updated.
+  - New register row W21: new-world baselines at borrowed steps (QX, G1 first pass, G2).
+  - Proposed, not run: FedNova-clip (1.0, 0.5) on Xp (3 runs); FedNova-clip at both steps on X, seeds 170–172 (6 runs).
+
 ## 2026-12-07 (later) - G1 follow-up: config and reading rules frozen before launch (approved by the user, 12 runs)
 - **Runs** (`fedlora_regimes.py run --plan g1b --tag g1bdev`; same device, precision, seeds 170–172 and T as G1):
   - FedNova-clip at its H pick (1.0, 0.5) on Xf50 and Xf25 (6 runs);

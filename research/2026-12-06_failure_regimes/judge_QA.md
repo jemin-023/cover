@@ -6,15 +6,13 @@ Numbers trace to `PHASE1.md`, `regimes/`, `scripts/*.out`, LM9/LM10 analyses and
    the gap is closed by FedNova-style aggregation alone. Against tuned FedNova-clip the gain is −0.165, 20/20. Stopping
    FedAvg-n at its best stored mark still leaves −0.345, but that mark is the first one, so this is not a bound. A tuned
    FedAvg-n run is [planned / done: fill in].
-2. **"When does COVER help, and when doesn't it?"** When some domain's data is concentrated on weak devices. If only
-   they hold it (X, QX): −0.16, 20/20. If they hold three quarters of it: about −0.08 (dev, 3/3 seeds), half: −0.05
-   (3/3, but the baseline may be slightly off its best step there). When every client's data mixes all domains (H, Q)
-   it costs about +0.01, and with IID data +0.016 to +0.028. Moving the weak devices onto easier domains (news, wiki)
-   shrinks the gain to −0.08 (dev, 3/3).
+2. **"When does COVER help, and when doesn't it?"** When weak devices hold most of a domain's data. If only they hold
+   it (X): −0.165, 20/20. If they hold three quarters: a small −0.035 (dev, 3/3 seeds). At half or less it is about
+   zero (dev). When every client's data mixes all domains (H, Q) it costs about +0.01, and with IID data +0.016 to
+   +0.028. With the weak devices on easier domains the gain is smaller than in X (dev; size still being checked).
 3. **"Real deployments rarely have a domain only on weak phones. So is this useful?"** It is useful wherever the weak
-   devices are where the unusual data is: field sensors, small branches, specialist users. The data need not be
-   exclusive: with three quarters of a domain on weak devices it still gains (dev rows). It is not a general
-   accelerator. When no such domain exists, COVER's cost is small, and PP2 deployment roughly halves it (post hoc).
+   devices are where the unusual data is: field sensors, small branches, specialist users. With three quarters of a
+   domain on weak devices it still gains a little (dev rows); at half it does not. It is not a general accelerator. When no such domain exists, COVER's cost is small, and PP2 deployment roughly halves it (post hoc).
 4. **"Who loses under COVER?"** The strong news client, +0.020 vs FedNova-clip (1/20 wins). The data-rich client in QX
    gains almost nothing. The gain goes to the weak domains (legal −0.51, code −0.34).
 5. **"Does a data-rich device dominate?"** Not under COVER: its pull is 0.29–0.35 of an equal share, against 2.9 under

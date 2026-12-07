@@ -55,9 +55,11 @@ All of them match `research/d1/lm9_res/lm9_analysis.txt`. Additions and correcti
 
 **F1 (main finding). The win needs a domain whose training data sits mostly on weak devices**
 
-> Update 2026-12-07: G1 on GPT-2 (`regimes/R7_G1_G2_gpt2_dev.md`) narrows this. In pure-data worlds SAFE2 still wins at
-> weak-only share 0.75 (−0.076, 3/3 dev seeds), and probably at 0.5 (−0.047, 3/3, but within the baseline-step caveat).
-> So the share alone does not set the sign: the mixing in H and Q also matters. The text below is the 6 Dec record.
+> Update 2026-12-07: G1 on GPT-2 (`regimes/R7_G1_G2_gpt2_dev.md`), against the better of FedNova-clip's two steps,
+> supports F1. In pure-data worlds: share 0.75 −0.035 (3/3 dev seeds), 0.5 −0.011 (2/3), 0.25 +0.002.
+> - QX's −0.162 used X's baseline step, untuned in QX.
+> - A first G1 analysis at X's step only (−0.076 / −0.047) is withdrawn.
+> The text below is the 6 Dec record.
 [existing GPT-2 rows] (`scripts/p1_weak_share.out`). `make_world` draws the mixture part of each client's data from
 all five domains. So in H and Q the strong full-depth clients already hold much of the legal and code data.
 
