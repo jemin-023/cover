@@ -36,7 +36,9 @@
 
 - **Note on the anchor (checked).** On the laptop, seeds 170–172, FedNova-clip at (0.3, 0.5) beats (1.0, 0.5) on X by
   0.017 / 0.010 / 0.006 (3/3). So X's tuned step is also the best step on these seeds, and the −0.165 is not a step
-  effect (frozen rule: "anchor stands").
+  effect (frozen rule: "anchor stands"). This is plain deployment. Under PP2, FedNova-clip's better step on X is
+  (1.0, 0.5), by 0.007 / 0.018 / 0.007: still within the 0.01 tie bound on 2/3, so the anchor stands there too, but
+  narrowly.
   - Device drift: the laptop's (0.3, 0.5) rows sit +0.003 / +0.007 / +0.003 above LM9's on the same seeds, inside the
     frozen 0.01 bound. So the share-1.0 d* on these seeds pairs LM9's SAFE2 with the laptop's best FedNova-clip step:
     −0.186 mean. This pairing crosses devices, so read it as ±0.01.
@@ -67,6 +69,7 @@
 | baseline | d per seed 170 / 171 / 172 | mean d |
 |---|---|---|
 | FedNova-clip, **best of (0.3, 0.5) and (1.0, 0.5)** (here (1.0, 0.5) on every seed) | −0.037 / −0.063 / −0.056 | **−0.052** |
+| same, PP2 deployment (secondary) | −0.039 / −0.071 / −0.064 | −0.058 |
 | FedNova-clip at X's step (0.3, 0.5) only (first pass; superseded) | −0.060 / −0.081 / −0.086 | −0.076 |
 | FedAvg-n (untuned) | −0.121 / −0.131 / −0.121 | −0.124 |
 
@@ -85,8 +88,8 @@
 - News has little headroom (SAFE2 gains only −0.02 to −0.03 from untrained). The smaller win than in
   X is consistent with the headroom story: one of the two weak domains has almost nothing to gain.
 - **Reading (rule frozen in `prereg_drafts/G2_permuted.md` and WORKLOG 2026-12-07 night):** predicted d in [−0.06, 0];
-  refuted if d* < −0.10 on 3/3. Best-step d* = −0.052, inside the band, 0/3 below −0.10: **not refuted**, prediction
-  holds (dev). As said before launch, "not refuted" was the likely outcome once the baseline could only improve; the
+  refuted if d* < −0.10 on 3/3. Best-step d* = −0.052: the mean is inside the band, 1/3 seeds (171, −0.063) is
+  slightly below −0.06, and the refutation bar (−0.10) is not approached (0/3): **not refuted**, prediction holds (dev). As said before launch, "not refuted" was the likely outcome once the baseline could only improve; the
   informative number is the size, −0.052, about a third of X's.
 
 ## Consequences

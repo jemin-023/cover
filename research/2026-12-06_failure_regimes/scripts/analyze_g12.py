@@ -126,6 +126,12 @@ def main():
             ds = np.array(ds)
             print(f"    mean d* {ds.mean():+.4f}; d* < 0 on {int((ds < 0).sum())}/{len(ds)}; "
                   f"d* < -0.10 on {int((ds < -0.10).sum())}/{len(ds)}")
+        P = "+PP2"
+        dpp = [g2k[("Xp", SAFE2 + P, s, S10)]["xent"] - min(g2k[("Xp", "FedNova-clip" + P, s, S03)]["xent"],
+                                                             bk[("Xp", "FedNova-clip" + P, s, S10)]["xent"])
+               for s in seeds if ("Xp", "FedNova-clip" + P, s, S10) in bk]
+        if dpp:
+            print("    PP2 deployment d* per seed " + " / ".join(f"{v:+.4f}" for v in dpp) + f"; mean {np.mean(dpp):+.4f}")
         print("  X: FedNova-clip steps on the laptop; drift vs LM9 (0.3,0.5); X d* = F(LM9 SAFE2) - min(laptop steps)")
         diffs, drifts, dxs = [], [], []
         for s in seeds:
@@ -148,6 +154,10 @@ def main():
             print(f"    (1.0,0.5) better by > 0.03 on {int((diffs < -0.03).sum())}/{len(diffs)}; "
                   f"(0.3,0.5) wins or ties (diff >= -0.01) on {int((diffs >= -0.01).sum())}/{len(diffs)}; "
                   f"mean diff {diffs.mean():+.4f}")
+        pp = [bk[("X", "FedNova-clip" + P, s, S10)]["xent"] - bk[("X", "FedNova-clip" + P, s, S03)]["xent"]
+              for s in seeds if ("X", "FedNova-clip" + P, s, S10) in bk]
+        if pp:
+            print("    PP2 deployment, X: (1.0)-(0.3) per seed " + " / ".join(f"{v:+.4f}" for v in pp))
         if drifts:
             dr = np.abs(drifts)
             print(f"    |drift| <= 0.01 on {int((dr <= 0.01).sum())}/{len(dr)}; max |drift| {dr.max():.4f}")

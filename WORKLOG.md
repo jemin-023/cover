@@ -12,8 +12,10 @@
     0.017 / 0.010 / 0.006. Drift vs LM9's (0.3, 0.5) rows: +0.003 / +0.007 / +0.003. Anchor d* (LM9 SAFE2 − laptop
     best step): −0.170 / −0.191 / −0.198, mean −0.186.
 - **Verdict (frozen rules):**
-  - G2: d* in [−0.06, 0], 0/3 below −0.10: not refuted, P2 holds (dev). d* < 0 on 3/3, so G2 enters the scope sentence.
-  - X step: (0.3, 0.5) wins on 3/3, so the anchor stands as tuned. Drift ≤ 0.01 on 3/3, so the cross-device anchor d* is
+  - G2: mean d* inside [−0.06, 0] (seed 171, −0.063, slightly below), 0/3 below −0.10: not refuted, P2 holds (dev).
+    PP2 deployment: −0.039 / −0.071 / −0.064, mean −0.058. d* < 0 on 3/3, so G2 enters the scope sentence.
+  - X step: (0.3, 0.5) wins on 3/3 (plain), so the anchor stands as tuned. Under PP2 (1.0, 0.5) is better by
+    0.007 / 0.018 / 0.007, a tie on 2/3 under the 0.01 bound: the anchor stands there too, narrowly. Drift ≤ 0.01 on 3/3, so the cross-device anchor d* is
     reported (±0.01).
   - Same seeds, so FedNova-clip's best-step jump between X and Xf25 is a world effect, not a seed effect.
 - **Consequence:**
