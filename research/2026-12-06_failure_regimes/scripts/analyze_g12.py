@@ -100,6 +100,59 @@ def main():
         show("  Xf75 (pure world, share 0.25): SAFE2 - FedNova-clip (1.0, 0.5), plain",
              pairs(g1b, "Xf75", "FedNova-clip", seeds), DOM)
         show("  Xf75, PP2 deployment (secondary)", pairs(g1b, "Xf75", "FedNova-clip", seeds, "+PP2"), DOM)
+    bchk = load("bchkdev")
+    if bchk:
+        # keyed by step: FedNova-clip appears at two steps in the same world
+        bk = {(r["world"], r["arm"], r["seed"], tuple(r["hp"])): r for r in bchk}
+        g2k = {(r["world"], r["arm"], r["seed"], tuple(r["hp"])): r for r in load("g2dev")}
+        lm9k = {(r["world"], r["arm"], r["seed"], tuple(r["hp"])): r for r in load("lm9")}
+        S03, S10 = (0.3, 0.5), (1.0, 0.5)
+        print()
+        print("Baseline-step checks (bchkdev); rules frozen in WORKLOG 2026-12-07 (night)")
+        print("  G2 Xp: d* = F(SAFE2) - min over FedNova-clip steps (SAFE2 and (0.3,0.5) from g2dev, same device)")
+        ds = []
+        for s in seeds:
+            a, b03, b10 = g2k.get(("Xp", SAFE2, s, S10)), g2k.get(("Xp", "FedNova-clip", s, S03)), \
+                bk.get(("Xp", "FedNova-clip", s, S10))
+            if None in (a, b03, b10):
+                continue
+            best = min(b03["xent"], b10["xent"])
+            ds.append(a["xent"] - best)
+            print(f"    seed {s}: FedNova (0.3,0.5) {b03['xent']:.4f}  (1.0,0.5) {b10['xent']:.4f}  "
+                  f"SAFE2 {a['xent']:.4f}  d* {a['xent'] - best:+.4f}  | per client (vs best): "
+                  + " ".join(f"{n} {v:+.3f}" for n, v in
+                             zip(dp, np.subtract(a["pc"], (b03 if b03["xent"] <= b10["xent"] else b10)["pc"]))))
+        if ds:
+            ds = np.array(ds)
+            print(f"    mean d* {ds.mean():+.4f}; d* < 0 on {int((ds < 0).sum())}/{len(ds)}; "
+                  f"d* < -0.10 on {int((ds < -0.10).sum())}/{len(ds)}")
+        print("  X: FedNova-clip steps on the laptop; drift vs LM9 (0.3,0.5); X d* = F(LM9 SAFE2) - min(laptop steps)")
+        diffs, drifts, dxs = [], [], []
+        for s in seeds:
+            b03, b10 = bk.get(("X", "FedNova-clip", s, S03)), bk.get(("X", "FedNova-clip", s, S10))
+            l03, l9s = lm9k.get(("X", "FedNova-clip", s, S03)), lm9k.get(("X", SAFE2, s, S10))
+            if None in (b03, b10):
+                continue
+            diff = b10["xent"] - b03["xent"]
+            diffs.append(diff)
+            line = f"    seed {s}: laptop (0.3,0.5) {b03['xent']:.4f}  (1.0,0.5) {b10['xent']:.4f}  (1.0)-(0.3) {diff:+.4f}"
+            if l03 is not None:
+                drifts.append(b03["xent"] - l03["xent"])
+                line += f"  | LM9 (0.3,0.5) {l03['xent']:.4f} drift {drifts[-1]:+.4f}"
+            if l9s is not None:
+                dxs.append(l9s["xent"] - min(b03["xent"], b10["xent"]))
+                line += f"  LM9 SAFE2 {l9s['xent']:.4f} X d* {dxs[-1]:+.4f}"
+            print(line)
+        if diffs:
+            diffs = np.array(diffs)
+            print(f"    (1.0,0.5) better by > 0.03 on {int((diffs < -0.03).sum())}/{len(diffs)}; "
+                  f"(0.3,0.5) wins or ties (diff >= -0.01) on {int((diffs >= -0.01).sum())}/{len(diffs)}; "
+                  f"mean diff {diffs.mean():+.4f}")
+        if drifts:
+            dr = np.abs(drifts)
+            print(f"    |drift| <= 0.01 on {int((dr <= 0.01).sum())}/{len(dr)}; max |drift| {dr.max():.4f}")
+        if dxs:
+            print(f"    X d* mean {np.mean(dxs):+.4f} (device caveat; LM9 preregistered 20-seed mean -0.165)")
     print()
     print("Base CE (untrained) and gains, plain, by client:")
     for (w, a, s), r in sorted({**g1, **g2}.items()) + sorted((((w, a + "/g1b", s), r) for (w, a, s), r in g1b.items())):

@@ -1,5 +1,28 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-07 (night, later) - Baseline-step checks: results (`regimes/R7_G1_G2_gpt2_dev.md`)
+- **Tried:** the 9 runs frozen in the entry below (log `code/results/lm/bchkdev_laptop.log`, exit 0, 18 rows, none
+  failed; analysis `scripts/analyze_g12.out`).
+- **Numbers** [GPT-2 dev rows, seeds 170–172, laptop RTX 4050 bf16]:
+  - Xp: FedNova-clip (1.0, 0.5) 2.825 / 2.838 / 2.831, better than (0.3, 0.5) by 0.018–0.030 on every seed.
+    G2 d* = SAFE2 − best step: −0.037 / −0.063 / −0.056, mean −0.052 (was −0.076 at X's step).
+    Per domain vs the best baseline: wiki −0.18 to −0.26, news −0.07 to −0.09 (the baseline leaves news +0.05 above
+    untrained), dialog +0.02 to +0.03.
+  - X: FedNova-clip (0.3, 0.5) 2.977 / 3.003 / 3.008, (1.0, 0.5) 2.994 / 3.013 / 3.014: X's tuned step wins by
+    0.017 / 0.010 / 0.006. Drift vs LM9's (0.3, 0.5) rows: +0.003 / +0.007 / +0.003. Anchor d* (LM9 SAFE2 − laptop
+    best step): −0.170 / −0.191 / −0.198, mean −0.186.
+- **Verdict (frozen rules):**
+  - G2: d* in [−0.06, 0], 0/3 below −0.10: not refuted, P2 holds (dev). d* < 0 on 3/3, so G2 enters the scope sentence.
+  - X step: (0.3, 0.5) wins on 3/3, so the anchor stands as tuned. Drift ≤ 0.01 on 3/3, so the cross-device anchor d* is
+    reported (±0.01).
+  - Same seeds, so FedNova-clip's best-step jump between X and Xf25 is a world effect, not a seed effect.
+- **Consequence:**
+  - Scope sentence gains: "When the weak devices' domains are easy ones (news, wiki) the win is smaller: −0.052 (dev,
+    3/3)."
+  - R7, REPORT (bullets 1, 7, 8, map, top-10 row 10, fix plan, open decision 1), judge_QA Q2, register W1/W2/W21,
+    prereg README and NEXT_STEPS seed note updated.
+  - Still open: QX tuned-baseline recheck (LM10's −0.162 used X's step); confirmatory runs on fresh seeds.
+
 ## 2026-12-07 (night) - Baseline-step checks: config and reading rules frozen before launch (approved by the user, 9 runs)
 - **Runs** (`fedlora_regimes.py run --plan g2b x0 --seeds 170 171 172 --tag bchkdev --node L`; laptop RTX 4050 bf16,
   T = 40, same code and settings as G1/G2; dev seeds X 170–172, no new seeds used). Plan order: Xp first.

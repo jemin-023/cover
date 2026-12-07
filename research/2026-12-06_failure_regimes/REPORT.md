@@ -19,8 +19,10 @@ Scope tags: [existing GPT-2 rows], [GPT-2 dev rows] (3 used seeds, laptop bf16),
      - share 0.25: +0.002 (1/3).
    - Mixed worlds H, Q (share 0.38–0.47): +0.01, a loss.
    - "Weak devices meaningfully contribute" holds when they hold data that strong devices mostly lack.
-   - G2 (weak devices on easier domains, news and wiki): −0.076 against FedNova-clip at X's step, so smaller than in
-     X; its best-step baseline is not checked yet.
+   - G2 (weak devices on easier domains, news and wiki): −0.052 against the better of FedNova-clip's two steps (dev,
+     3/3), about a third of X's gain. The win is wiki, plus keeping news from ending worse than untrained.
+   - The X anchor holds at its best step: on seeds 170–172 X's tuned step (0.3, 0.5) beats (1.0, 0.5) on 3/3, and
+     the anchor's d* there is −0.186 (cross-device, drift ≤ 0.007).
    - A first G1 analysis compared SAFE2 with FedNova-clip at X's step in every world, and reported −0.076 at share 0.75
      and −0.047 at 0.5. That analysis is withdrawn.
 2. **Under COVER the strong client does slightly worse:** news +0.020 vs FedNova-clip, 1/20 wins (LM9 X). The X gain is
@@ -40,9 +42,9 @@ Scope tags: [existing GPT-2 rows], [GPT-2 dev rows] (3 used seeds, laptop bf16),
 5. **Local AdamW cuts the gain by about 30 %** [toy only, grid-edge caveat]. COVER is specified with local SGD; say so.
 6. **The README's PP2-in-Q claim does not replicate** [existing GPT-2 rows]. "−0.0098, 10/10" becomes +0.0073, 5/10 on
    seeds 140–149, and HL −0.006, 15/20 pooled. COVER-clip in L: 5/20 blow-ups (that arm is superseded by SAFE2).
-7. **Two predictions were partly wrong, one is pending, and two first analyses were withdrawn**, and the report says so:
+7. **Two predictions were partly wrong, two held (dev), and two first analyses were withdrawn**, and the report says so:
    - P1 (win only at share ≥ ~0.75) holds on the best-step baseline (R7);
-   - P2 (gain in [−0.06, 0] on easier domains): pending its baseline check;
+   - P2 (gain in [−0.06, 0] on easier domains) holds: −0.052 against the best-step baseline (R7, dev);
    - under strong dropout SAFE2 is not worse on median or on short outages, only in the tail of long weak-only
      stretches;
    - Adam shrinks the gain by about 30 %, not by half.
@@ -50,7 +52,8 @@ Scope tags: [existing GPT-2 rows], [GPT-2 dev rows] (3 used seeds, laptop bf16),
      stable arm" claim (R3) and the first G1 analysis (R7) are both withdrawn.
    - New rule: in every new world, compare against the best of the baseline's candidate steps.
 8. **The toy could not answer the data-split questions** (it shows a gain in H, where GPT-2 shows a cost), so P1 and P2
-   went to GPT-2: G1 + G2 dev probes plus a 12-run baseline follow-up, 33 runs on the laptop GPU (R7). They are dev
+   went to GPT-2: G1 + G2 dev probes, a 12-run baseline follow-up and 9 baseline-step checks, 42 runs on the laptop
+   GPU (R7). They are dev
    rows on used seeds: enough for the deck's scope sentence, not a confirmed claim.
 9. **Most 3 Dec audit doc fixes are still open:**
    - the README headline;
@@ -71,7 +74,7 @@ Scope tags: [existing GPT-2 rows], [GPT-2 dev rows] (3 used seeds, laptop bf16),
 | weak-only share 0.75 (pure data) | small win (−0.035, 3/3, best-step baseline) | GPT-2 dev (G1) | medium |
 | weak-only share 0.5 (pure data) | ≈ 0 (−0.011, 2/3), mixed | GPT-2 dev (G1) | medium |
 | weak-only share 0.25 (pure data) | ≈ 0 (+0.002, 1/3), mixed | GPT-2 dev (G1) | medium |
-| weak devices hold easier domains (news, wiki) | smaller than X; −0.076 vs FedNova-clip at X's step (best step unchecked); −0.124 vs FedAvg-n | GPT-2 dev (G2) | low-medium |
+| weak devices hold easier domains (news, wiki) | smaller win: −0.052 (3/3, best-step baseline); −0.124 vs FedAvg-n | GPT-2 dev (G2) | medium |
 | data-rich client = weakest device (REV) | predicted lead over FedAvg-n shrinks sharply | small-net precedent | low |
 | strong-client dropout burst | ties FedNova-clip on short outages; heavier tail on long weak-only stretches | toy | medium |
 | one malicious weak client | **more exposed** than FedNova-clip / FedAvg-n (direction attacks) | toy | medium |
@@ -97,15 +100,15 @@ Scope tags: [existing GPT-2 rows], [GPT-2 dev rows] (3 used seeds, laptop bf16),
 | 7 | PP2-in-Q claim does not replicate | A | README 50–51 → pooled numbers | before finals |
 | 8 | alike-world cost | B | disclose; deploy with PP2 | before finals |
 | 9 | worst client not lifted | B | disclose; worst-client panel | before finals |
-| 10 | borrowed baseline steps in new worlds (QX, G2) | A | best-step baseline; Xp + X checks (9 runs) | before finals |
+| 10 | borrowed baseline steps in new worlds (QX) | A | best-step baseline (Xp, X done); QX recheck | before finals |
 
 ## Fix plan
 
 **Before the finals, CPU only** (hours, no approval needed beyond normal review):
 1. Deck and README scope sentence: "COVER helps when weak devices hold most of a domain's data: −0.165 (20/20,
    preregistered) when only they hold it, and a small −0.035 when they hold three quarters (dev, 3/3 seeds). At half or
-   less the gain is about zero (dev). When every client's data mixes all domains it costs ≈ +0.01; with IID data
-   +0.016 to +0.028."
+   less the gain is about zero (dev). When the weak devices' domains are easy ones (news, wiki) the win is smaller:
+   −0.052 (dev, 3/3). When every client's data mixes all domains it costs ≈ +0.01; with IID data +0.016 to +0.028."
 2. README 50–51: the pooled lm7x numbers (R6). The midway report and SUBMISSION: the same rewrites as the 3 Dec audit P0.
 3. Reword R4 (dominance): "removes naive FedAvg's dominance (weak domains no longer end worse than untrained), at a small
    cost to the strong client (+0.02 on news) and with no gain for the data-rich client."
@@ -116,11 +119,8 @@ Scope tags: [existing GPT-2 rows], [GPT-2 dev rows] (3 used seeds, laptop bf16),
 6. Dashboard: change the pull definition and add the gain-vs-untrained panel (B report D3).
 
 **Before the finals, GPU:**
-- G1 + G2 and the 12-run follow-up: **done** (R7).
-- Proposed checks (dev, used seeds, about 50 min on the laptop GPU; needs your go-ahead):
-  - FedNova-clip at (1.0, 0.5) on Xp (3 runs): G2 against a best-step baseline;
-  - FedNova-clip at both steps on X, seeds 170–172 (6 runs): is the −0.165 anchor at its best step on these seeds?
-  - QX with a tuned baseline is the same question for LM10's −0.162.
+- G1 + G2, the 12-run follow-up and the 9 baseline-step checks (Xp, X): **done** (R7).
+- Still open: QX with a tuned baseline (FedNova-clip at (1.0, 0.5) in QX) for LM10's −0.162; needs your go-ahead.
 - B's C0 tuning (2.4 T4-h) if quota allows.
 
 **After the finals:**
@@ -134,7 +134,8 @@ Scope tags: [existing GPT-2 rows], [GPT-2 dev rows] (3 used seeds, laptop bf16),
 
 ## Open decisions for the team
 
-1. Approve the 9 baseline-step checks (Xp + X), about 50 min on the laptop GPU?
+1. QX tuned-baseline recheck (FedNova-clip at (1.0, 0.5) in QX, a few dev runs on the laptop GPU): run it before the
+   finals, or disclose that QX's −0.162 used X's step?
 2. Seeds: settle the 216+ double-booking (D1 vs B). The proposed blocks for this work are GPT-2 500–549 and toy 2000–2999
    (2000–2399 used here, dev).
 3. Live demo: kill a weak node only, or wait for M4?

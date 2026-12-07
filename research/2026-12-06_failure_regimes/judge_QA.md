@@ -9,7 +9,8 @@ Numbers trace to `PHASE1.md`, `regimes/`, `scripts/*.out`, LM9/LM10 analyses and
 2. **"When does COVER help, and when doesn't it?"** When weak devices hold most of a domain's data. If only they hold
    it (X): −0.165, 20/20. If they hold three quarters: a small −0.035 (dev, 3/3 seeds). At half or less it is about
    zero (dev). When every client's data mixes all domains (H, Q) it costs about +0.01, and with IID data +0.016 to
-   +0.028. With the weak devices on easier domains the gain is smaller than in X (dev; size still being checked).
+   +0.028. With the weak devices on easier domains (news, wiki) the gain is smaller: −0.052 (dev, 3/3), about a
+   third of X's.
 3. **"Real deployments rarely have a domain only on weak phones. So is this useful?"** It is useful wherever the weak
    devices are where the unusual data is: field sensors, small branches, specialist users. With three quarters of a
    domain on weak devices it still gains a little (dev rows); at half it does not. It is not a general accelerator. When no such domain exists, COVER's cost is small, and PP2 deployment roughly halves it (post hoc).
