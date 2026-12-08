@@ -1,0 +1,381 @@
+{
+  "config": {
+    "world": "X",
+    "profile": "tiny",
+    "device": "cpu",
+    "T_mia": 6,
+    "seeds_mia": [
+      100,
+      101,
+      102
+    ]
+  },
+  "elapsed_s": 264.24825382232666,
+  "experiment_a_mia": [
+    {
+      "arm": "COVER-clip",
+      "seed": 100,
+      "cid": 0,
+      "domain": "news",
+      "gen_gap": 0.2642,
+      "auc_raw_loss": 0.609,
+      "auc_ref_norm": 0.594
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 100,
+      "cid": 1,
+      "domain": "wiki",
+      "gen_gap": 0.0726,
+      "auc_raw_loss": 0.534,
+      "auc_ref_norm": 0.551
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 100,
+      "cid": 2,
+      "domain": "dialog",
+      "gen_gap": -0.0189,
+      "auc_raw_loss": 0.477,
+      "auc_ref_norm": 0.51
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 100,
+      "cid": 3,
+      "domain": "legal",
+      "gen_gap": -0.0397,
+      "auc_raw_loss": 0.497,
+      "auc_ref_norm": 0.499
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 100,
+      "cid": 4,
+      "domain": "code",
+      "gen_gap": 0.0282,
+      "auc_raw_loss": 0.491,
+      "auc_ref_norm": 0.483
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 101,
+      "cid": 0,
+      "domain": "news",
+      "gen_gap": 0.1535,
+      "auc_raw_loss": 0.553,
+      "auc_ref_norm": 0.51
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 101,
+      "cid": 1,
+      "domain": "wiki",
+      "gen_gap": -0.0345,
+      "auc_raw_loss": 0.487,
+      "auc_ref_norm": 0.531
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 101,
+      "cid": 2,
+      "domain": "dialog",
+      "gen_gap": 0.0121,
+      "auc_raw_loss": 0.507,
+      "auc_ref_norm": 0.518
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 101,
+      "cid": 3,
+      "domain": "legal",
+      "gen_gap": -0.2219,
+      "auc_raw_loss": 0.409,
+      "auc_ref_norm": 0.538
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 101,
+      "cid": 4,
+      "domain": "code",
+      "gen_gap": 0.182,
+      "auc_raw_loss": 0.539,
+      "auc_ref_norm": 0.456
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 102,
+      "cid": 0,
+      "domain": "news",
+      "gen_gap": 0.0167,
+      "auc_raw_loss": 0.497,
+      "auc_ref_norm": 0.438
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 102,
+      "cid": 1,
+      "domain": "wiki",
+      "gen_gap": 0.0171,
+      "auc_raw_loss": 0.514,
+      "auc_ref_norm": 0.523
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 102,
+      "cid": 2,
+      "domain": "dialog",
+      "gen_gap": -0.0239,
+      "auc_raw_loss": 0.484,
+      "auc_ref_norm": 0.545
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 102,
+      "cid": 3,
+      "domain": "legal",
+      "gen_gap": -0.0682,
+      "auc_raw_loss": 0.482,
+      "auc_ref_norm": 0.515
+    },
+    {
+      "arm": "COVER-clip",
+      "seed": 102,
+      "cid": 4,
+      "domain": "code",
+      "gen_gap": 0.1545,
+      "auc_raw_loss": 0.529,
+      "auc_ref_norm": 0.51
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 100,
+      "cid": 0,
+      "domain": "news",
+      "gen_gap": 0.261,
+      "auc_raw_loss": 0.619,
+      "auc_ref_norm": 0.614
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 100,
+      "cid": 1,
+      "domain": "wiki",
+      "gen_gap": 0.0591,
+      "auc_raw_loss": 0.535,
+      "auc_ref_norm": 0.569
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 100,
+      "cid": 2,
+      "domain": "dialog",
+      "gen_gap": -0.0305,
+      "auc_raw_loss": 0.479,
+      "auc_ref_norm": 0.504
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 100,
+      "cid": 3,
+      "domain": "legal",
+      "gen_gap": -0.0488,
+      "auc_raw_loss": 0.492,
+      "auc_ref_norm": 0.49
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 100,
+      "cid": 4,
+      "domain": "code",
+      "gen_gap": 0.0613,
+      "auc_raw_loss": 0.501,
+      "auc_ref_norm": 0.498
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 101,
+      "cid": 0,
+      "domain": "news",
+      "gen_gap": 0.2153,
+      "auc_raw_loss": 0.582,
+      "auc_ref_norm": 0.584
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 101,
+      "cid": 1,
+      "domain": "wiki",
+      "gen_gap": -0.0631,
+      "auc_raw_loss": 0.478,
+      "auc_ref_norm": 0.509
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 101,
+      "cid": 2,
+      "domain": "dialog",
+      "gen_gap": 0.0026,
+      "auc_raw_loss": 0.502,
+      "auc_ref_norm": 0.496
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 101,
+      "cid": 3,
+      "domain": "legal",
+      "gen_gap": -0.303,
+      "auc_raw_loss": 0.394,
+      "auc_ref_norm": 0.457
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 101,
+      "cid": 4,
+      "domain": "code",
+      "gen_gap": 0.1958,
+      "auc_raw_loss": 0.535,
+      "auc_ref_norm": 0.451
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 102,
+      "cid": 0,
+      "domain": "news",
+      "gen_gap": 0.2671,
+      "auc_raw_loss": 0.61,
+      "auc_ref_norm": 0.615
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 102,
+      "cid": 1,
+      "domain": "wiki",
+      "gen_gap": -0.0451,
+      "auc_raw_loss": 0.485,
+      "auc_ref_norm": 0.49
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 102,
+      "cid": 2,
+      "domain": "dialog",
+      "gen_gap": -0.1041,
+      "auc_raw_loss": 0.439,
+      "auc_ref_norm": 0.53
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 102,
+      "cid": 3,
+      "domain": "legal",
+      "gen_gap": -0.127,
+      "auc_raw_loss": 0.452,
+      "auc_ref_norm": 0.497
+    },
+    {
+      "arm": "FedAvg-n",
+      "seed": 102,
+      "cid": 4,
+      "domain": "code",
+      "gen_gap": 0.1118,
+      "auc_raw_loss": 0.51,
+      "auc_ref_norm": 0.512
+    }
+  ],
+  "experiment_b1_alignment": {
+    "seed": 100,
+    "cid": 4,
+    "domain": "code",
+    "sketch": {
+      "n_examples": 2,
+      "n_non_members": 40,
+      "n_elements": 56623104,
+      "mem_cos_mean": 0.7166950640715345,
+      "mem_cos_vals": [
+        0.790553150858952,
+        0.642836977284117
+      ],
+      "non_cos_mean": 0.13925903520246105,
+      "non_cos_std": 0.06834425637700552,
+      "auc": 1.0,
+      "tpr10": 1.0
+    },
+    "fit": {
+      "steps": 2,
+      "batch": 2,
+      "lowest": 0,
+      "n_unique_examples": 4,
+      "n_non_members": 40,
+      "n_elements_raw": 368640,
+      "mem_cos_mean": 0.31172938633071234,
+      "mem_cos_vals": [
+        0.33359557510393145,
+        0.3111499891889647,
+        0.3407516600591365,
+        0.2614203209708168
+      ],
+      "non_cos_mean": 0.12490459196300377,
+      "non_cos_std": 0.06334850772896447,
+      "auc": 1.0,
+      "tpr10": 1.0
+    }
+  },
+  "experiment_b2_inversion": {
+    "seed": 100,
+    "seq_len": 16,
+    "note": "Controlled probe with known target_ids[:, 1:] labels to isolate embedding-space invertibility from label-recovery.",
+    "sketch_W0": {
+      "label": "client_sketch_W0_c_attn",
+      "param_shape": [
+        768,
+        2304
+      ],
+      "param_numel": 1769472,
+      "opt_steps": 120,
+      "final_cos_sim": 0.6734353303909302,
+      "token_exact_acc": 0.1875,
+      "token_set_overlap": 0.26666666666666666,
+      "history": [
+        {
+          "step": 0,
+          "cos_loss": 0.8538278341293335
+        },
+        {
+          "step": 60,
+          "cos_loss": 0.4674476981163025
+        },
+        {
+          "step": 119,
+          "cos_loss": 0.3265646696090698
+        }
+      ]
+    },
+    "fit_B0": {
+      "label": "client_fit_B0_c_attn",
+      "param_shape": [
+        2304,
+        8
+      ],
+      "param_numel": 18432,
+      "opt_steps": 120,
+      "final_cos_sim": 0.8598145246505737,
+      "token_exact_acc": 0.0,
+      "token_set_overlap": 0.2,
+      "history": [
+        {
+          "step": 0,
+          "cos_loss": 0.7855393290519714
+        },
+        {
+          "step": 60,
+          "cos_loss": 0.23329418897628784
+        },
+        {
+          "step": 119,
+          "cos_loss": 0.14018547534942627
+        }
+      ]
+    }
+  }
+}
