@@ -1,6 +1,7 @@
 import Audit.Chorus
 import Audit.Chorus2
 import Audit.DriftMemory
+import Audit.Extra
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.LinearCombination
@@ -16,17 +17,22 @@ Claims covered:
 * Thm DQ1: the DQ target weights `w*_k = (π_kτ² + μ)/(τ² + v_k)` are exactly the CHORUS weights `Chorus.om`
   of `02_math/03` Thm 3.1 with `J = univ` (`wstar_eq_om`), so they sum to one, minimise the risk
   `E(w) = τ²Σ(w−π)² + Σw²v` with the exact expansion `E(w) − E(w*) = Σ(w−w*)²(τ²+v)` (`dq_excess`,
-  `dq_optimal`, `dq_gain_pi`);
+  `dq_optimal`, `dq_unique` (uniqueness), `dq_gain_pi`);
 * Cor DQ1b: floor `π_kα_k ≤ w*_k` (`dq_floor`), domination ceiling (`dq_ceiling`, `dq_ceiling_simple`),
-  monotonicity in v (`dq_mono`), IID limit `τ² = 0` (`wstar_zero`, `iid_sum_one`, `iid_excess`, `iid_value`),
+  monotonicity in v (`dq_mono` across clients, `dq_mono_own` in the client's own `v_k`), IID limit `τ² = 0` (`wstar_zero`, `iid_sum_one`, `iid_excess`, `iid_value`),
   the small-net number 1.7466… (`iid_ratio_smallnet`);
 * Lemma DQ1a: the decomposition of the fixed-point error and its second moment (`excess_decomp`,
-  `client_decomp`, `second_moment`), the IID per-client identity (`client_risk_iid`);
+  `client_decomp`, `second_moment`), the per-client risk `τ²Σ(w−1_i)²+Σw²v` (`client_risk`) and its IID
+  case `Σw²v` for every client i (`client_risk_iid`);
 * DQ1d: the sample-noise de-biased τ̂² (`tau_pop_unbiased`, `tau_emp_inflated`);
 * DQ1e: the effective target under DC with shrinkage `λ` (`eff_target`);
 * DQ1 remark (manipulation): the harm bound `C²x ≤ A/κ` (`liar_harm`, `ceiling_mul_tau_le`);
 * Lemma DQ2: the without-replacement variance identity (`wor_var_identity`), its value at a full epoch
-  (`wor_full_epoch_zero`), nonnegativity (`wor_nonneg`) and `WOR ≤ WR` (`wor_le_wr`).
+  (`wor_full_epoch_zero`), nonnegativity (`wor_nonneg`) and `WOR ≤ WR` (`wor_le_wr`); the factorised form
+  `Var_WR·(n − B a_eff)/(n−1)` (`wor_factorised`), `a_eff ≤ a` (`aeff_le`), `a_eff ≥ 1` for `c ≥ 0`
+  (`aeff_ge_one`), the T1 path weights `c_j = (1−ηh)^{a−1−j}/a` (`cpath`): `0 < ηh ≤ 1 ⇒ c ≥ 0, 1 ≤ a_eff ≤ a,
+  Var_WOR ≤ Var_WR` (`cpath_dq2`), and the exact counterexample for `ηh = 3/2` (`dq2_counterexample`;
+  review 2026-11-25 §1.1: the doc's `a_eff ∈ [1,a]` and `WOR ≤ WR` are false for `1 < ηh < 2`).
 
 Probabilistic content (random-effects expectations, the BLUP/Bayes floor DQ1c, the permutation covariance
 of WOR batch means) is not formalised; expectations appear through their covariance algebra
@@ -98,6 +104,26 @@ theorem dq_optimal [Nonempty ι] {π v : ι → ℝ} {t : ℝ} (hπ1 : ∑ k, π
     sum_nonneg fun k _ => by have := hv k; positivity
   linarith
 
+/-- Doc Thm DQ1, uniqueness ("minimised uniquely"): if `Σa = 1` attains the minimal risk `E(w*)` then `a = w*`.
+Same added hypotheses as `dq_excess` (`Σπ = 1`, `v ≥ 0`, `τ² > 0`; `τ² + v_k > 0` is automatic). -/
+theorem dq_unique [Nonempty ι] {π v : ι → ℝ} {t : ℝ} (hπ1 : ∑ k, π k = 1) (hv : ∀ k, 0 ≤ v k)
+    (ht : 0 < t) (a : ι → ℝ) (ha1 : ∑ k, a k = 1)
+    (hmin : Chorus.risk univ π v t a = Chorus.risk univ π v t (wstar π v t)) : a = wstar π v t := by
+  have h := dq_excess hπ1 hv ht a ha1
+  rw [hmin, sub_self] at h
+  have hnn : ∀ k ∈ (univ : Finset ι), 0 ≤ (a k - wstar π v t k) ^ 2 * (t + v k) :=
+    fun k _ => by have := hv k; positivity
+  have h0 := (sum_eq_zero_iff_of_nonneg hnn).mp h.symm
+  funext k
+  have hk := h0 k (mem_univ k)
+  have hpos : 0 < t + v k := by have := hv k; linarith
+  have : (a k - wstar π v t k) ^ 2 = 0 := by
+    rcases mul_eq_zero.mp hk with h1 | h1
+    · exact h1
+    · exact absurd h1 hpos.ne'
+  have := pow_eq_zero_iff (two_ne_zero) |>.mp this
+  linarith
+
 /-- Doc Thm DQ1 (gain of DQ over the constitutional weights): `E(π) − E(w*) = Σ(π_k − w*_k)²(τ²+v_k)`. -/
 theorem dq_gain_pi [Nonempty ι] {π v : ι → ℝ} {t : ℝ} (hπ1 : ∑ k, π k = 1) (hv : ∀ k, 0 ≤ v k)
     (ht : 0 < t) :
@@ -167,6 +193,24 @@ theorem dq_mono [Nonempty ι] {π v : ι → ℝ} {t : ℝ} (hπ0 : ∀ k, 0 ≤
   have hk := hv k
   apply div_le_div_of_nonneg_left (by have := hπ0 k; positivity) (by positivity)
   linarith
+
+/-- Doc Cor DQ1b (v), own-`v_k` comparative statics: holding every other client's `v_j` (and `π`, `τ²`) fixed,
+`w*_k` is non-increasing in client k's own variance `v_k` (`v_k = x` versus `v_k = y`, `0 ≤ x ≤ y`). Instance of
+`Extra.antitone_in_vk` at `J = univ` via `wstar_eq_om`. Added: `π ≥ 0`, `Σπ = 1`, `v ≥ 0`, `τ² > 0`.
+(The doc says "for uniform π"; uniformity is not needed: `π ≥ 0` suffices.) -/
+theorem dq_mono_own [Nonempty ι] {π v : ι → ℝ} {t : ℝ} (hπ0 : ∀ k, 0 ≤ π k) (hπ1 : ∑ k, π k = 1)
+    (hv : ∀ k, 0 ≤ v k) (ht : 0 < t) (k : ι) {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
+    wstar π (Function.update v k y) t k ≤ wstar π (Function.update v k x) t k := by
+  have hvx : ∀ i, 0 ≤ Function.update v k x i := by
+    intro i; by_cases h : i = k
+    · subst h; simpa using hx
+    · simpa [Function.update_of_ne h] using hv i
+  have hvy : ∀ i, 0 ≤ Function.update v k y i := by
+    intro i; by_cases h : i = k
+    · subst h; simpa using le_trans hx hxy
+    · simpa [Function.update_of_ne h] using hv i
+  rw [wstar_eq_om hπ1 hvy ht, wstar_eq_om hπ1 hvx ht]
+  exact Extra.antitone_in_vk hπ0 (fun i _ => hv i) ht univ_nonempty (mem_univ k) hx hxy
 
 end weights
 
@@ -301,12 +345,35 @@ theorem second_moment {Ω : ℕ} (p : Fin Ω → ℝ) (o e : Fin Ω → Fin K �
     simp [sq]
   rw [s1, s2, s3]; ring
 
-/-- Doc (domination framing, IID): with `τ² = 0` every client's population excess equals the same
-`Σ w_k² v_k` (the `client_decomp` second moment with `a = w − 1_i`); hence one weight vector minimises every
-client's risk at once, and extra weight on a data-rich client costs no client anything. -/
-theorem client_risk_iid (w v : Fin K → ℝ) (i : Fin K) :
-    (0 : ℝ) * ∑ k, (w k - if k = i then 1 else 0) ^ 2 + ∑ k, w k ^ 2 * v k = ∑ k, w k ^ 2 * v k := by
-  ring
+/-- Doc Lemma DQ1a + R4 (domination framing), the per-client risk. Let `θ̂_k = c + o_k + e_k` on a finite law `p`
+with `E[o_i o_j] = τ²δ_ij`, `E[e_i e_j] = v_iδ_ij`, `E[o_i e_j] = 0`. Then client i's own second moment of the
+error `θ°(w) − θ_i` (`θ_i = c + o_i`) is `R_i(w) = τ² Σ_k (w_k − 1{k=i})² + Σ_k w_k² v_k`
+(`client_decomp` followed by `second_moment` with `a = w − 1_i`, `b = w`). Added: `Σw = 1`; moments for a
+finite law. -/
+theorem client_risk {Ω : ℕ} (p : Fin Ω → ℝ) (o e : Fin Ω → Fin K → ℝ) (c : Fin Ω → ℝ) (w v : Fin K → ℝ)
+    (τ2 : ℝ) (i : Fin K) (hw : ∑ k, w k = 1)
+    (hoo : ∀ i j, ∑ ω, p ω * (o ω i * o ω j) = if i = j then τ2 else 0)
+    (hee : ∀ i j, ∑ ω, p ω * (e ω i * e ω j) = if i = j then v i else 0)
+    (hoe : ∀ i j, ∑ ω, p ω * (o ω i * e ω j) = 0) :
+    ∑ ω, p ω * (∑ k, w k * (c ω + o ω k + e ω k) - (c ω + o ω i)) ^ 2
+      = τ2 * ∑ k, (w k - if k = i then 1 else 0) ^ 2 + ∑ k, w k ^ 2 * v k := by
+  have h := second_moment p o e (fun k => w k - if k = i then 1 else 0) w v τ2 hoo hee hoe
+  rw [← h]
+  refine sum_congr rfl fun ω _ => ?_
+  rw [client_decomp w (o ω) (e ω) (c ω) i hw]
+
+/-- Doc R4, IID (`τ² = 0`): every client's population second moment equals the same `Σ_k w_k² v_k`; in particular
+it does not depend on i, so one weight vector minimises every client's risk at once and extra weight on a
+data-rich client costs no client anything. Instance of `client_risk` at `τ² = 0` (the `o`-moment hypothesis is
+`E[o_i o_j] = 0`). Added: `Σw = 1`; moments for a finite law. -/
+theorem client_risk_iid {Ω : ℕ} (p : Fin Ω → ℝ) (o e : Fin Ω → Fin K → ℝ) (c : Fin Ω → ℝ) (w v : Fin K → ℝ)
+    (hw : ∑ k, w k = 1)
+    (hoo : ∀ i j, ∑ ω, p ω * (o ω i * o ω j) = 0)
+    (hee : ∀ i j, ∑ ω, p ω * (e ω i * e ω j) = if i = j then v i else 0)
+    (hoe : ∀ i j, ∑ ω, p ω * (o ω i * e ω j) = 0) (i : Fin K) :
+    ∑ ω, p ω * (∑ k, w k * (c ω + o ω k + e ω k) - (c ω + o ω i)) ^ 2 = ∑ k, w k ^ 2 * v k := by
+  have h := client_risk p o e c w v 0 i hw (fun i j => by rw [hoo]; split_ifs <;> rfl) hee hoe
+  rw [h]; ring
 
 end decomp
 
@@ -340,7 +407,8 @@ theorem tau_emp_inflated {K : ℕ} (p : Fin K → ℝ) (hp : ∑ k, p k = 1) (hd
 /-- Doc DQ1e: per curvature direction `h ≠ 0`, with aggregation (tilt) weights `ν` and gauge weights `w`
 (both summing to one), the mean fixed point of the corrected local gradients
 `h(θ − θ̂_k) − λ h(θ_w − θ̂_k)`, `θ_w = Σ w_j θ̂_j`, is `θ = (1−λ)Σν_kθ̂_k + λΣw_jθ̂_j`.
-Added: `h ≠ 0`, `Σν = Σw = 1` (the doc: normalised weights). -/
+Added: `h ≠ 0`, `Σν = 1`. (`Σw = 1` is not used: the identity holds for any gauge weights `w`; the doc's
+normalisation of `w` is only needed for `θ_w` to be a weighted mean.) -/
 theorem eff_target {K : ℕ} (ν w th : Fin K → ℝ) (h l θ : ℝ) (hh : h ≠ 0) (hν : ∑ k, ν k = 1) :
     ∑ k, ν k * (h * (θ - th k) - l * h * (∑ j, w j * th j - th k)) = 0 ↔
       θ = (1 - l) * ∑ k, ν k * th k + l * ∑ j, w j * th j := by
@@ -467,6 +535,84 @@ theorem wor_le_wr (n B s : ℝ) (hn : 1 < n) (hB : 1 ≤ B) (hs : 0 ≤ s) (c : 
   rw [div_mul_eq_mul_div, div_le_iff₀ hn1]
   calc s * ((n / B) * Q - P) ≤ s * ((n - 1) * (Q / B)) := this
     _ = s / B * Q * (n - 1) := by ring
+
+/-- Effective number of independent batches `a_eff = (Σc)²/Σc²` (doc Lemma DQ2). -/
+noncomputable def aeff (c : Fin a → ℝ) : ℝ := (∑ i, c i) ^ 2 / ∑ i, c i ^ 2
+
+/-- Doc Lemma DQ2, factorised form: `Var_WOR = Var_WR · (n − B·a_eff)/(n − 1)` with `Var_WR = (s/B)Σc²`.
+Added: `n ≠ 1`, `B ≠ 0`, `Σc² ≠ 0`. -/
+theorem wor_factorised (n B s : ℝ) (hn : n - 1 ≠ 0) (hB : B ≠ 0) (c : Fin a → ℝ)
+    (hQ : ∑ i, c i ^ 2 ≠ 0) :
+    s / (n - 1) * ((n / B) * ∑ i, c i ^ 2 - (∑ i, c i) ^ 2)
+      = (s / B * ∑ i, c i ^ 2) * ((n - B * aeff c) / (n - 1)) := by
+  unfold aeff
+  field_simp
+
+/-- Doc Lemma DQ2: `a_eff ≤ a` (Cauchy–Schwarz), for every `c` (any sign) with `Σc² > 0`. -/
+theorem aeff_le (c : Fin a → ℝ) (hQ : 0 < ∑ i, c i ^ 2) : aeff c ≤ a := by
+  have hcs : (∑ i, c i) ^ 2 ≤ (a : ℝ) * ∑ i, c i ^ 2 := by
+    have := sq_sum_le_card_mul_sum_sq (s := (univ : Finset (Fin a))) (f := c)
+    simpa using this
+  unfold aeff
+  rw [div_le_iff₀ hQ]; exact hcs
+
+/-- Doc Lemma DQ2: `a_eff ≥ 1` for nonnegative `c` with `Σc² > 0`. -/
+theorem aeff_ge_one (c : Fin a → ℝ) (hc : ∀ i, 0 ≤ c i) (hQ : 0 < ∑ i, c i ^ 2) : 1 ≤ aeff c := by
+  have hsq : ∑ i, c i ^ 2 ≤ (∑ i, c i) ^ 2 := sum_sq_le_sq_sum_of_nonneg fun i _ => hc i
+  unfold aeff
+  rw [le_div_iff₀ hQ]; linarith
+
+/-- The T1 path weights `c_j = (1 − ηh)^{a−1−j}/a`, with `x = ηh` (doc Lemma DQ2). -/
+noncomputable def cpath (x : ℝ) (a : ℕ) (j : Fin a) : ℝ := (1 - x) ^ (a - 1 - (j : ℕ)) / a
+
+lemma cpath_nonneg {x : ℝ} (hx : x ≤ 1) (j : Fin a) : 0 ≤ cpath x a j := by
+  unfold cpath; have : 0 ≤ 1 - x := by linarith
+  positivity
+
+lemma cpath_sq_pos (x : ℝ) (ha : 0 < a) : 0 < ∑ i, cpath x a i ^ 2 := by
+  have hlast : cpath x a ⟨a - 1, by omega⟩ = 1 / (a : ℝ) := by
+    unfold cpath; simp
+  have h1 : cpath x a ⟨a - 1, by omega⟩ ^ 2 ≤ ∑ i, cpath x a i ^ 2 :=
+    single_le_sum (f := fun i => cpath x a i ^ 2) (fun i _ => sq_nonneg _) (mem_univ _)
+  have h2 : 0 < cpath x a ⟨a - 1, by omega⟩ ^ 2 := by
+    rw [hlast]; have : (0 : ℝ) < a := by exact_mod_cast ha
+    positivity
+  linarith
+
+/-- Doc Lemma DQ2 (corrected setting `0 < ηh ≤ 1`): for the T1 path weights `c_j = (1−ηh)^{a−1−j}/a`,
+`c ≥ 0`, `1 ≤ a_eff ≤ a`, and `Var_WOR ≤ Var_WR`. Added: `0 < ηh ≤ 1` (the doc's `0 < ηh < 2` is too wide,
+see `dq2_counterexample`), `a > 0`, `B ≥ 1`, `n > 1`, `s ≥ 0`. -/
+theorem cpath_dq2 (x : ℝ) (hx : x ≤ 1) (ha : 0 < a) (n B s : ℝ) (hn : 1 < n) (hB : 1 ≤ B) (hs : 0 ≤ s) :
+    (∀ j, 0 ≤ cpath x a j) ∧ 1 ≤ aeff (cpath x a) ∧ aeff (cpath x a) ≤ a ∧
+      s / (n - 1) * ((n / B) * ∑ i, cpath x a i ^ 2 - (∑ i, cpath x a i) ^ 2)
+        ≤ s / B * ∑ i, cpath x a i ^ 2 :=
+  ⟨cpath_nonneg hx, aeff_ge_one _ (cpath_nonneg hx) (cpath_sq_pos x ha), aeff_le _ (cpath_sq_pos x ha),
+    wor_le_wr n B s hn hB hs _ (cpath_nonneg hx)⟩
+
+/-- Doc Lemma DQ2, exact counterexample for `1 < ηh < 2`: `a = 2`, `B = 1`, `n = 6`, `s = 1`, `ηh = 3/2` gives
+`c = (−1/4, 1/2)`, `a_eff = 1/5 < 1`, `Var_WOR = 29/80 > 5/16 = Var_WR` (computed from the covariance matrix
+`Cwor` itself). So `a_eff ∈ [1,a]` and `Var_WOR ≤ Var_WR` need `ηh ≤ 1`. -/
+theorem dq2_counterexample :
+    (∀ i : Fin 2, cpath (3 / 2) 2 i = if i = 0 then -1 / 4 else 1 / 2) ∧
+    aeff (cpath (3 / 2) 2) = 1 / 5 ∧
+    ∑ i, ∑ j, cpath (3 / 2) 2 i * cpath (3 / 2) 2 j * Cwor 6 1 1 i j = 29 / 80 ∧
+    (1 : ℝ) / 1 * ∑ i, cpath (3 / 2) 2 i ^ 2 = 5 / 16 ∧
+    (1 : ℝ) / 1 * ∑ i, cpath (3 / 2) 2 i ^ 2 < ∑ i, ∑ j, cpath (3 / 2) 2 i * cpath (3 / 2) 2 j * Cwor 6 1 1 i j := by
+  have c0 : cpath (3 / 2) 2 0 = -1 / 4 := by unfold cpath; norm_num
+  have c1 : cpath (3 / 2) 2 1 = 1 / 2 := by unfold cpath; norm_num
+  have hQ : ∑ i, cpath (3 / 2 : ℝ) 2 i ^ 2 = 5 / 16 := by
+    simp only [Fin.sum_univ_two, c0, c1]; norm_num
+  have hP : ∑ i, cpath (3 / 2 : ℝ) 2 i = 1 / 4 := by
+    simp only [Fin.sum_univ_two, c0, c1]; norm_num
+  have hV : ∑ i, ∑ j, cpath (3 / 2) 2 i * cpath (3 / 2) 2 j * Cwor 6 1 1 i j = 29 / 80 := by
+    rw [wor_var_identity 6 1 1 (by norm_num) (by norm_num), hQ, hP]; norm_num
+  refine ⟨?_, ?_, hV, ?_, ?_⟩
+  · intro i; fin_cases i
+    · simpa using c0
+    · simpa using c1
+  · unfold aeff; rw [hQ, hP]; norm_num
+  · rw [hQ]; norm_num
+  · rw [hV, hQ]; norm_num
 
 end wor
 

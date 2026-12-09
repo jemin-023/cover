@@ -100,6 +100,7 @@ R(a) = E‖Σ a_k y_k − g_π‖²/D = τ² Σ_k (a_k − π_k)²  +  Σ_k a_k�
 and `ω = argmin R`. KKT: `a_k = π_kλ_k + (ν/2)w_k` with `ν/2 = Λ/W`. `R(ω) = Var(g_π|y)`.
 (Verified numerically, `check_identities.py` [8].) **Reading:** stay close to the constitution π
 (deviating from π costs τ² per unit of misweighting) but move weight away from noisy measurements.
+**Verification scope.** Lean `Extra.risk_eq_posterior_var` proves only that `R(ω)` equals the closed form `Σ_J π_k²λ_kv_k + τ²Σ_{k∉J}π_k² + Λ²/W` (hypotheses `v_k ≥ 0`, `τ² > 0`, `J ≠ ∅`). The identification of that closed form with `Var(g_π|y)` (Gaussian conditioning / total variance, Thm 3.1) is hand-checked and numerically checked, [derived, Lean pending]. The KKT form and the exact excess risk are `Chorus.kkt`, `Chorus.excess_risk` (see `lean/STATUS.md`). **Reading:** stay close to the constitution π
 
 ### Corollary 3.3 (influence factorisation and ceiling)
 For k ∈ J, using `τ²w_k + v_kw_k = 1`:
@@ -186,6 +187,8 @@ stationary law has mean `θ° − β/μ` and covariance `η Σ_ε / (μ(2 − η
 
 *Proof.* Mean: fixed point of the mean recursion. Covariance: `C = (1−ημ)²C + η²Σ_ε` ⇒
 `C = η²Σ_ε/(1−(1−ημ)²) = ηΣ_ε/(μ(2−ημ))`. ∎
+
+*Verification scope.* Lean `Algebra1.noise_transmission` takes the scalar covariance recursion `C = (1−ημ)²C + η²Σ_ε` as a hypothesis and proves only the fixed-point algebra `C = ηΣ_ε/(μ(2−ημ))` (for `0 < ημ < 2`); `Algebra1.noise_transmission_mse` proves the scalar identity `μ²(‖β/μ‖² + C) = ‖β‖² + cΣ_ε`. The stationary mean, the derivation of the recursion from the SGD update, the extension from scalar/isotropic to `tr Σ_ε`, and stationarity itself are hand-checked, [derived, Lean pending].
 
 **Heuristic extension beyond the quadratic model.** For the proxy final-model quality, zero-mean measurement noise counts c times, while bias
 counts fully. Bias includes both misweighting (`τ²‖a−π‖²`) and staleness drift (`d_k`). The per-round

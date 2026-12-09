@@ -106,8 +106,10 @@ theorem l1_bound (hπ0 : ∀ k, 0 ≤ π k) (hv : ∀ k ∈ J, 0 ≤ v k) (ht : 
   have hL : Lam J π v t = ∑ k ∈ J, π k * (1 - lam v t k) + ∑ k ∈ Jᶜ, π k := rfl
   linarith
 
-/-- KKT in difference form used by Thm 4: for `k ∈ J`,
-`(τ²+vp_k) ωp_k − τ²π_k = cP` and `(τ²+va_k) ωa_k − τ²π_k = cA`. -/
+/-- Weight perturbation bound (Thm 4): if the variance vectors `vp`, `va` differ only at one client `j ∈ J`,
+then `Σ_k (ωᵖ_k − ωᵃ_k)² ≤ (ωᵃ_j · |vp_j − va_j| / τ²)²`.
+Proof idea: the KKT identities `(τ²+vp_k) ωᵖ_k − τ²π_k = cP` and `(τ²+va_k) ωᵃ_k − τ²π_k = cA`
+(`kkt`) are subtracted, and the constant difference `cP − cA` is eliminated using `Σ_k (ωᵖ_k − ωᵃ_k) = 0`. -/
 theorem weight_perturbation (hπ1 : ∑ k, π k = 1) (hπ0 : ∀ k, 0 ≤ π k) (vp va : ι → ℝ)
     (hvp : ∀ k ∈ J, 0 ≤ vp k) (hva : ∀ k ∈ J, 0 ≤ va k) (ht : 0 < t) (hJ : J.Nonempty)
     (j : ι) (hj : j ∈ J) (hsame : ∀ k, k ≠ j → vp k = va k) :

@@ -75,7 +75,7 @@ No discrepancy found in those.
 ## E. Coverage — what was and was not verified
 
 Verified step by step (hand + numbers; Lean where the content is deterministic algebra, see `lean/STATUS.md`, 45
-theorems, only the three standard axioms): all numbered results of `02_math/01–08`, `swarm/optim/theory.md` (O1–O9, Lemma 0),
+theorems at the time (145 at the 2026-11-25 rebuild), only the three standard axioms): all numbered results of `02_math/01–08`, `swarm/optim/theory.md` (O1–O9, Lemma 0),
 `swarm/bayes/REPORT.md` (A0–A7, B1, N1/N2, G, W), the proof sketch of Thm 5, the tex session update, ROUND1 abstract,
 the two Round-1 PDFs (theory sections), `03_design/algorithm_spec.md`, `README.md`.
 
@@ -139,7 +139,22 @@ Lean check of the fix pass: every mathematical change above is formalised in `le
 (29 theorems, standard axioms only; table in `lean/STATUS.md`), including the new arguments A02(ii), A12, A13, A14
 and C01. Only A10, A15, A19, A20, C02 (citations/notation) have nothing to formalise.
 
-## H. 02_math/12_strategic_clients.md vs lean/Audit/Strategic.lean (logged 2026-11-26)
+## H. Independent review (2026-11-25) — findings and fixes
+Nine clean-context reviewers (`lean/REVIEW_2026-11-25.md`). No Lean theorem was false; the items below are doc errors or
+Lean citations that did not support the doc.
+
+| ID | Where | Sev | Discrepancy → fix |
+|---|---|---|---|
+| R01 | `02_math/10_data_quantity.md` Lemma DQ2 | M | Claimed `a_eff=(Σc)²/Σc² ∈ [1,a]` and `Var_WOR ≤ Var_WR` under 0<ηh<2. False for 1<ηh<2 (c_j=(1−ηh)^{a−1−j}/a alternates in sign): a=2, B=1, n=6, ηh=3/2 gives c=(−1/4,1/2), a_eff=1/5, Var_WOR=29/80 σ̂² > Var_WR=5/16 σ̂². Lean `wor_le_wr` was right (assumes c≥0) but the doc never stated it. **Fixed:** claims restricted to ηh≤1 (`cpath_dq2`), counterexample stated (`dq2_counterexample`); identity, factorised form and a_eff≤a hold for all ηh. |
+| R02 | `02_math/10_data_quantity.md` R4 | M | Cited `client_risk_iid`, which was the tautology `0·x+y=y`. **Fixed:** `client_risk` instantiates `client_decomp` + `second_moment`; `client_risk_iid` is its τ²=0 case. |
+| R03 | `02_math/10` DQ1, (v) | L | "minimised uniquely" and "w*_k decreasing in v_k" were cited to Lean that proved only minimality and a cross-client comparison. **Fixed:** `dq_unique`, `dq_mono_own`. |
+| R04 | `02_math/06` Prop 6.3 | L | Lean `protected_radius` needs `P ≥ 0` (P=−10τ², s=0 breaks the ⇔); doc and STATUS omitted it. **Fixed** in both. |
+| R05 | `02_math/09` | L | K*≈0.538 cited to a Lean theorem proving only K*>½; "iff ≥ 2 reporters" proved one way; "bias exactly q" (only before truncation); K4 "unbiased" (ratio of expectations only); τ̂² "Lean-verified" (independence encoded as diagonal C). **Fixed:** `ReviewDrift.k05_*`, `one_sub_sq_*`, `gainfloor_V_tendsto`; wording corrected. |
+| R06 | `swarm/optim/REPORT.md` O2 row, theory O2(c), A11 | L | "For x ∈ (1,2) the cap n_eff ≤ (2−x)/x fails" is true only for odd a: n_eff−(2−x)/x = −2(2−x)u^a/(x(1+u^a)) > 0 iff u^a < 0. At x=1.5: a=2 → 0.20, a=4 → 0.29 (both ≤ 1/3); a=3 → 3/7. **Fixed** in REPORT and theory; Lean `ReviewOptim.cap_fails_iff_odd`. `Fixes1.a11_cap_fails` (a=3) was already correct. |
+| R07 | theory O2b, O5b, O6, O7, O9; 07 Prop 7.5; 04 Thm 5; 03 Cor 3.2, Lemma 5.1; 08 T3 | L | Lean citations covered less than the text implied. **Fixed:** new Lean (`O2b_efficiency`, `kappa_eq_one_iff`, `propW_*`, `hb_variance_of_yw`, `thm5_chain`) and explicit scope labels; probabilistic steps marked [derived, Lean pending]. |
+| R08 | `swarm/optim/theory.md` O8(a′), tex T1a/T3 | L | ‖ν−π‖² should use ν/Σν (equal only on the GPT-2 law); tex not updated for A03/A04. **Fixed.** |
+
+## H2. 02_math/12_strategic_clients.md vs lean/Audit/Strategic.lean (logged 2026-11-26)
 The Lean statements add premises that the doc does not state explicitly. Until the doc is updated, read the doc
 items with these premises:
 - S0a `clip_displacement_cover`: |y| ≤ C (the clip bound is binding on the report).

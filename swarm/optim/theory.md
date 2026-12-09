@@ -38,6 +38,8 @@ No external referee was used (project-lead instruction). The lead will check eve
 4. θ − x_a = e_0 − e_a, since x_0 = θ.
 5. Substitute 3 into 4: θ − x_a = (I − (I − ηH)^a)e_0 + η Σ_{j<a}(I−ηH)^{a−1−j}ξ_j, with e_0 = θ − θ̃_k. ∎
 
+*Lean status.* Step 3 only, in the scalar (one eigen-direction) form: [Lean: `Audit.Extra.unroll`: e_{j+1} = u e_j − ηξ_j ⇒ e_a = u^a e_0 − ηΣ_{j<a}u^{a−1−j}ξ_j]. Steps 1, 2, 4, 5 and the matrix form are hand-checked [derived, Lean pending].
+
 **Corollary 0a.** Per eigen-direction (scalar h, x = ηh), using I − (I−ηH)^a → 1 − u^a = x S_a:
 - E[y_k | θ] = (1 − u^a)(θ − θ̃_k)/(ηa) = φ_a(x) h (θ − θ̃_k);
 - under exact DFC, θ̃_k = θ_k + H⁻¹H(θ* − θ_k) = θ*, so E[y_k|θ] = φ_{a_k}(x) h (θ − θ*).
@@ -85,7 +87,17 @@ and step counts are **variance-only knobs** under DFC.
 Properties:
 - (a) n_eff(1,x) = 1;
 - (b) n_eff ≤ a, with equality iff a = 1 (for x ∈ (0,2));
-- (c) for x ∈ (0,1], n_eff(a,x) = (2−x)(1−u^a)/(x(1+u^a)) ≤ (2−x)/x (the saturation cap).
+- (c) for x ∈ (0,1], n_eff(a,x) = (2−x)(1−u^a)/(x(1+u^a)) ≤ (2−x)/x (the saturation cap). The closed form holds for all
+  x ∈ (0,2), but the cap does **not** extend to x ∈ (1,2) in general: there u = 1−x < 0 and
+  n_eff − (2−x)/x = −2(2−x)u^a/(x(1+u^a)), so for x ∈ (1,2), a ≥ 1: **n_eff > (2−x)/x iff a is odd**; for even a the cap
+  holds (strictly). (Corrected 2026-11-25, review item A11: an earlier wording said the cap fails for every
+  x ∈ (1,2). Example x = 1.5: a = 3 gives 3/7 > 1/3, a = 2 gives 0.20 and a = 4 gives 0.29, both < 1/3.)
+
+*Lean status.* [Lean: `Audit.Optim.neff_closed`, `neff_cap` (c, x ≤ 1); `Audit.ReviewOptim.neff_one` (a);
+`Audit.Optim.neff_le`, `ReviewOptim.neff_eq_iff`, `neff_lt` (b, including the equality case a = 1);
+`ReviewOptim.neff_sub_cap`, `cap_fails_iff_odd`, `cap_holds_of_even` (cap for x ∈ (1,2))]. Steps 1–5 (variance of the
+de-filtered report: Lemma 0, Cor. 0a, independence of ξ_j) are probabilistic and **not in Lean**
+[derived, Lean pending]; the Lean content starts at the definition n_eff := S_a²/Q_a.
 
 *Proof.*
 1. Cor. 0a: E y_k = φ_a(x)h(θ − θ*), so E ĝ_k = h(θ − θ*).
@@ -104,6 +116,12 @@ Properties:
 11. For u ∈ [0,1), 0 < (1−u^a)/(1+u^a) ≤ 1, so n_eff ≤ (2−x)/x. ∎
 
 **Corollary O2b (sample weights are ≥ 8/9-efficient under exact DFC) — PROVEN (self-checked; `verify.py` V2: worst 0.916).**
+[Lean: `Audit.ReviewOptim.O2b_efficiency` states the final claim ε = (Σq)²/(Σp·Σq²/p) ≥ 8/9 for p_k = n_eff,k/σ²,
+q_k = S_k, any finite nonempty reporter set, any a_k ≥ 1, common x ∈ (0,1], σ² > 0; it assembles `Optim.kantorovich`,
+`Optim.eight_ninths` and `Optim.Q_div_S_bounds`. Step 7's "Q_a/S_a decreases in a" is `ReviewOptim.Q_div_S_antitone`.
+Steps 3–4 (the BLUE variance 1/Σp and the variance of the q-weighted mean, i.e. the *meaning* of ε as a variance
+ratio for independent unbiased ĝ_k) are probabilistic and **not in Lean**: [derived, Lean pending]. Lean takes ε as the
+displayed ratio.]
 
 **Statement.** In one round, with reporters k = 1..n all at the same x ∈ (0,1], aggregate the raw reports with
 coefficients ∝ a_k (equivalently, sum the raw deltas θ − x_end). The resulting unbiased estimate of h(θ − θ*), after
@@ -120,7 +138,8 @@ the common rescaling 1/Σ_k S_k, has variance at most (9/8)× that of the best l
 7. Bounds on Q_k/S_k:
    - it equals 1 at a = 1;
    - Q_a/S_a = Σu^{2i}/Σu^i is a weighted mean of u^i (weights u^i) over i < a, so it lies in (0, 1] and decreases
-     as a grows (adding a smaller u^a);
+     as a grows (adding a smaller u^a). (Lean uses the closed form Q_a/S_a = (1+u^a)/(2−x), `Optim.Q_div_S`; the
+     bounds and the monotonicity then follow for u ∈ [0,1).)
    - its limit as a → ∞ is (1−u)/(1−u²) = 1/(1+u).
 
    So t_k ∈ [σ²/(1+u), σ²], and max t/min t ≤ 1+u ≤ 2.
@@ -290,6 +309,11 @@ plain heavy-ball iterate effectively averages. Special cases:
 - β = 0 gives R = (2−G)/G;
 - G = 1, β = 0 gives R = 1.
 
+*Lean status (a).* [Lean: `Audit.Misc.ar2_variance` (Yule–Walker algebra), `Misc.hb_variance`, `Misc.RHB_form`,
+and the corollary `Audit.ReviewOptim.hb_variance_RHB_of_yw`, which derives γ_0 = (q/G²)/R_HB from the Yule–Walker
+equations for φ_1 = 1+β−G, φ_2 = −β, σ_ε² = q by substitution.] The Yule–Walker equations themselves (stationarity of the
+AR(2)), the stability region and the Monte-Carlo check are **not in Lean**: [derived, Lean pending] / numerical (V6).
+
 *Proof.*
 1. Prop 7.5 of the submission (re-derived in `08` §1, row 5) gives the AR(2) stationary variance
    γ_0 = q(1+β)/(G(1−β)(2(1+β) − G)), with α h ≡ G.
@@ -330,6 +354,13 @@ corrections to a single R are the participation factor P_k and saturation (n_eff
 9. Lagrangian: L = Σ(ω_k−π_k)²m_k + Σω_k²v_k − μ(Σω_k − 1), with v_k = σ²/N_k.
    ∂/∂ω_k: 2(ω_k−π_k)m_k + 2ω_kv_k − μ = 0, so ω_k = (π_km_k + μ/2)/(m_k + v_k).
    L is strictly convex when m_k + v_k > 0, so this is the minimiser. ∎
+
+*Lean status (b).* [Lean: `Audit.ReviewOptim.propW_mu_exists` (a μ with Σω = 1 exists, ι nonempty, m_k+v_k > 0),
+`propW_obj_sub` (identity obj(w) − obj(ω) = Σ(m_k+v_k)(w_k−ω_k)² for every w with Σw = 1), `propW_minimiser`
+(ω minimises the objective over {Σw = 1} and is the unique minimiser); `Misc.propW_kkt` (stationarity). Completing the
+square, no differentiation needed.] The reduction of the deployed MSE to this objective (statement items 1–3: variance of
+the noise term, independence, cross terms) is probabilistic and **not in Lean**: [derived, Lean pending]. Part (c)
+(capped weights): [Lean: `Audit.Fixes1.a13_optimal` and companions].
 
 *Calibration check (handcalc H6).* At the bayes tuned point, R_HB rises from 11 (t = 0) to 23 (t = 30), and the weak
 clients' effective factor P_k·R_HB is about 9 at the evaluation window. This is consistent with the hand-picked R = 10
@@ -380,6 +411,11 @@ for s_k ≠ s_j.
 6. Two polynomials equal on an interval are equal identically, so they have equal degree.
 7. Client 0 has degree 40 (q_0 = 0, a = 40 always); client 4 has degree 2. Contradiction. ∎
 
+*Lean status.* Step 3, plain-SGD case: [Lean: `Audit.Optim2.degree_P`: 1 − (1 − ηh)^a has degree exactly a for
+η ≠ 0, a ≥ 1]. The heavy-ball and Nesterov cases of step 3 are in Lean too [Lean: `Audit.Fixes2.hb_degree` (η ≠ 0), `Audit.Fixes2.nest_degree` (η ≠ 0, β ≠ −1)], as is the plain-SGD interval version (`Fixes2.mix_inj`, `t1c_interval`). Steps 1–2 and steps 4–7 for momentum (random step law, T1 step 2 link,
+polynomial identity on an interval ⇒ equal degree, the degree-40-vs-2 contradiction) are **not in Lean**:
+[derived, Lean pending].
+
 *Corollary.* Matching is possible only at a single chosen curvature, or to first order in ηh. First order requires
 (a_k − 1)η_k equal for all clients; with a 1-step client that forces (a_k − 1)η_k = 0, i.e. no local progress. Under
 DFC the question is moot: O1 makes η_k a variance-only knob.
@@ -398,8 +434,9 @@ DFC the question is moot: O1 makes η_k a variance-only knob.
 3. The mean fixed point solves Σ_kν_kH(θ − θ_k) = 0 (O1 steps 3–5 with 𝓜 = I·Σν, which is ≻ 0 iff P(R ≠ ∅) > 0),
    i.e. θ° = Σ_kν_kθ_k/Σ_kν_k. In general Σ_kν_k = P(R ≠ ∅) ≤ 1, not 1. ∎
 
-**(a′) Consequence — REFUTED (as an improvement in X).** By T1b, the fixed-point excess becomes τ²/(2h)‖ν − π‖².
-On the GPT-2 law ‖ν − π‖² = .0285, against COVER's ‖ω(h) − π‖² = .0095–.0120 (`handcalc.md` H5). The tilts cancel
+**(a′) Consequence — REFUTED (as an improvement in X).** By T1b, the fixed-point excess becomes τ²/(2h)‖ω^{UNF} − π‖², where ω^{UNF} = ν/Σν is the tilt of (a) (the object in
+the norm is the normalised ν/Σν, not ν itself; they coincide only when Σν = 1, as on the GPT-2 law). On the GPT-2 law
+‖ν − π‖² = ‖ν/Σν − π‖² = .0285, against COVER's ‖ω(h) − π‖² = .0095–.0120 (`handcalc.md` H5). The tilts cancel
 partially in COVER, and un-filtering destroys that cancellation. In X this predicts an excess about 2.4–3× COVER's
 tilt term. *Numerical:* COVER-UNF (oracle de-filter) tuned is in §E of `REPORT.md`.
 
@@ -441,6 +478,13 @@ f(n) = min(1, c/‖s+n‖)(s+n). Then E f = κ(s)s with κ(s) ≥ 0, and κ(s) >
     - So P > 0 on some ball {‖n‖ < r}, r > 0, which has positive probability. Together with P ≥ 0 everywhere
       (steps 5–9), E[P] > 0, so κ > 0. ∎
 
+    *Lean status.* What is Lean-verified is exactly **E⟨f(s+n), s⟩ > 0** (= κ‖s‖²), under a reflection-invariant noise law
+    that charges every ball around 0 and any cap c > 0: [Lean: `Audit.Fixes3.kappa_pos`, with `Fixes3.pairSum_nonneg`
+    (steps 5–9), `pairSum_zero`, `pairSum_continuous` (step 10); algebraic core `Optim2.gclip_mono`, `pair_sum_nonneg`].
+    That E f(s+n) is a multiple κs of s (steps 1–2: reflection equivariance) and hence that κ = E⟨f,s⟩/‖s‖², so that
+    E⟨f,s⟩ > 0 ⇔ κ > 0, is **not formalised** [derived, Lean pending]; neither is the conclusion "κ ≥ 0" as a statement
+    about κ itself. The Consequences (i)–(iii) are not in Lean.
+
     This argument covers every c > 0, including c = σ_s. (Corrected 2026-11-22, audit A12: the first version used the
     event {‖n‖ < min(σ_s, c, |c − σ_s|)/2}, which is empty when c = σ_s.) *(An earlier self-check had already fixed a
     defect here: the first draft claimed κ > 0 always. A two-point noise ±2 with s = 1, c = 1 in d = 1 gives κ = 0.)*
@@ -468,7 +512,9 @@ suffix average over s ∈ {t0, …, t}, with W = t − t0 + 1:
 
 Var( (1/W)Σ_s b_s ) = κ(t0,t)·Var(b_t),  with κ(t0,t) = (t/W²) Σ_{m=t0}^{t} (2(m − t0) + 1)/m ≥ 1.
 
-Equality κ = 1 holds iff W = 1. For t0 = 1, κ = (2t − H_t)/t (H_t the harmonic number), which is 1.87 at t = 30 (`verify_o5b.py`: formula 1.8668, MC 1.8695). For
+Equality κ = 1 holds iff W = 1 [Lean: `Audit.Optim2.kappa_ge_one` (κ ≥ 1), `Audit.ReviewOptim.kappa_eq_one_iff` (κ = 1 ↔ t = t0, i.e. W = 1); also
+`Optim2.Tsum_closed`, `odd_sum` (steps 3–4)]. Steps 1–2 (covariance of running means) and 6–7 (harmonic-number and
+continuum limits) are **not in Lean** [derived, Lean pending]. For t0 = 1, κ = (2t − H_t)/t (H_t the harmonic number), which is 1.87 at t = 30 (`verify_o5b.py`: formula 1.8668, MC 1.8695). For
 t0 ≈ t/2, κ → 4(1 − ln 2) ≈ 1.23.
 
 *Proof.*

@@ -63,9 +63,9 @@ Thus the first-order norm is at most ‖e₀‖+L‖δ‖; with an L₂-Lipschit
 `‖e₀‖ + (‖∇²F_k(θ̃)−diag h‖ + L₂‖δ‖/2)‖δ‖`.
 The displacement-only bounds require an exact snapshot. Diagonal quadratics remove curvature approximation error, but not snapshot error.
 
-**Proposition 6.3 (sufficient protected radius).** For fixed τ²,P and κ>0 with P≤τ²,
+**Proposition 6.3 (sufficient protected radius).** For fixed τ²>0, P ≥ 0 (P is a pooled variance), D>0 and κ>0 with P≤τ²,
 `λ_k=τ²/(τ²+P+κ‖δ‖²/D)`. Since ω_k≥π_kλ_k, solving λ_k≥1/2 gives
-`‖δ‖≤sqrt(D(τ²−P)/κ)`. This is sufficient, not necessary: the pooled component can also protect ω_k.
+`‖δ‖≤sqrt(D(τ²−P)/κ)`. (Lean `Algebra1.protected_radius` proves the ⇔ `λ_k ≥ 1/2 ⇔ ‖δ‖ ≤ sqrt(D(τ²−P)/κ)` with hypotheses D>0, τ²>0, 0≤P≤τ², κ>0 and s=‖δ‖≥0. Without P≥0 the ⇔ fails, e.g. P=−10τ², s=0. The step ω_k≥π_kλ_k is not in Lean: [derived, Lean pending].) This is sufficient, not necessary: the pooled component can also protect ω_k.
 For the same P and τ², replacing positive q by positive r scales this sufficient radius by sqrt(q/r).
 Changing estimates of P,τ² or κ invalidate an unconditional lifetime interpretation. If κ=0 and P≤τ² the bound holds at every displacement; P>τ² yields no radius from this argument.
 

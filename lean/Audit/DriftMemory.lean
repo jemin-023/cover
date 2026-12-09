@@ -149,10 +149,11 @@ theorem gainfloor_Pstar {g R q : ℝ} (hg0 : 0 < g) (hg1 : g < 1) (hR : 0 < R)
 example : (2 - (1 / 2 : ℝ)) / (1 - 1 / 2) = 3 := by norm_num
 example : (2 - (1 / 20 : ℝ)) / (1 - 1 / 20) = 39 / 19 := by norm_num
 
-/-- Doc (§0 and §6): "`-k0.5` is the drift-aware counterpart of `-g0.5` (same steady-state gain …)".
-With 5 equal reporters `R = 0.8 s²`, so `q = 0.5 s²` gives `r = q/R = 5/8`, and the steady-state gain is
-strictly above `1/2` (it is `(√185 − 5)/16 ≈ 0.5376`).  So the gain is NOT the same as `g = 0.5`; it is
-the same only when `R = s²`.  (Doc correction.) -/
+/-- Doc (§6): with 5 equal reporters `R = 0.8 s²`, so `-k0.5` (`q = 0.5 s²`) has `r = q/R = 5/8` and steady-state
+gain `K* = (√185 − 5)/16 ≈ 0.538`, strictly above `1/2` (this theorem proves only `K* > 1/2`; the closed form and the
+bounds `0.5375 < K* < 0.5377` are `Audit.ReviewDrift.k05_closed_form`, `k05_bounds`, `k05_gain`).
+History: an earlier doc claimed `-k0.5` has "the same steady-state gain as `-g0.5`"; corrected, it is the same only
+when `R = s²`. -/
 theorem k05_gain_gt_half {K : ℝ} (h0 : 0 < K) (h1 : K < 1) (h : K ^ 2 / (1 - K) = 5 / 8) :
     1 / 2 < K := by
   have h1K : 0 < 1 - K := by linarith

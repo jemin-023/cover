@@ -24,7 +24,7 @@ the GPT-2 tests. One GPT-2 run (T = 40) ≈ 0.1 T4-hour (340–370 s on a T4), s
 | Small net, preregistered, seeds 80–99 (`code/results/dfc/`) | **FAILED** (P1 3/5, P2 2/5, P3). Wins S2 −.065 (20/20), S1 −.021 (20/20), O −.030 (18/20); loses L (client departs) +.171, REV +.130 (heavy-tailed, median −.088). |
 | Small net, dev only | Memory ageing (drop offsets of clients absent > 10 rounds) fixes L for plain COVER+DC (+.175 → −.056, 4/5); COVER+DC+PA still has blow-up seeds in REV. |
 | GPT-2 (Round 1 / LM1–LM2) | COVER-clip wins world X (−0.116 nats, 9/10, preregistered); H and S1 no win. COVER+DC not yet run on GPT-2. |
-| Theory | 80 Lean theorems (standard axioms only); audit fixed (`AUDIT_DISCREPANCIES.md` §G). |
+| Theory | 145 Lean theorems (2026-11-25, before the review fixes; standard axioms only); audit fixed (`AUDIT_DISCREPANCIES.md` §G). |
 | GPT-2 curvature (Kaggle, `code/lm/curvature.py`, exploratory, 1 seed) | Local runs heavily saturated: measured φ = .05 (40 steps), .11 (20), .19 (10), .15/.24 (4/2) at the start; lr·h·s = 2–55 → the step tilt is large on GPT-2, and the quadratic model is quantitatively off (lr·h ≫ 2). Next: repeat on 2–3 seeds and worlds H/S1, and at the COVER step counts. |
 
 **Root cause of the small-net failure:** the offset memory goes stale. Lemma T2a ("drift-free") holds only with a

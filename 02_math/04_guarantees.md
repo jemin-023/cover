@@ -96,6 +96,15 @@ Young's inequality and `γ ≤ 1/(4L)` give `≤ F_π(θ_t) − (γ/4)‖∇F_π
 the χ² condition. Telescope. Staleness: `‖θ_t − θ̃_k‖ ≤ S_max γ G`, so `s̄² = O(L²S_max²γ²G²)` and `δ̄ = O(ηLτG)`,
 both vanishing with the step size. ∎
 
+*Verification status of the sketch (Thm 5 part only).* **Lean-verified, as pure real arithmetic on the abstract
+quantities a_t = ‖∇F_π(θ_t)‖², e_t² = ‖e_t‖², ip_t = ⟨∇F_π, e_t⟩, V_t:** (i) the Young/Cauchy–Schwarz step
+[Lean: `Audit.Misc.descent_step`]; (ii) the telescoping to the averaged bound with constants 8, 4, 18, given the per-round
+inequality [Lean: `Audit.Misc.averaged_bound`]; (iii) the chain is closed: the descent-lemma inequality plus
+the ‖e_t‖² bound give the averaged bound [Lean: `Audit.ReviewOptim.hF_of_descent` (one round), `thm5_chain` (whole chain)].
+**Assumed, not proved in Lean** [sketch]: the descent lemma itself (L-smoothness, expectation), the split
+‖e_t‖² ≤ 3‖Σ(ω−π)∇F_k‖² + 3δ̄² + 3s̄², the χ²/Cauchy–Schwarz bound with A3, and the staleness/drift estimates; they enter
+`thm5_chain` as hypotheses (`hraw`, `he2`).
+
 **Terms in the conditional upper bound.** This is an upper error bound, not a lower-bound impossibility theorem. Its assumptions must be checked separately for each implementation:
 
 | method | χ̄²(ω‖π) in the floor | vanishes? |

@@ -83,7 +83,7 @@ So $y_k=\varphi_{a_k}(\eta H)H(\theta-\theta_k)+\text{noise}$.
 
 \textbf{Corollaries.}
 \begin{itemize}
-\item \textbf{T1a.} As $\eta h\to0$, $\omega\to\nu=(.298,.256,.217,.136,.093)$: the participation tilt. For $a\eta h\gg1$, $\varphi_a\approx1/(a\eta h)$, so strong clients are \emph{down}-weighted.
+\item \textbf{T1a.} As $\eta h\to0$, $\omega\to\nu/\sum_j\nu_j$: the participation tilt. (In general $\sum_k\nu_k=P(R\neq\emptyset)\le1$. On the GPT-2 law client~0 always reports, so $\sum\nu=1$ and the limit is $\nu=(.298,.256,.217,.136,.093)$; audit finding A03.) For $a\eta h\gg1$, $\varphi_a\approx1/(a\eta h)$, so strong clients are \emph{down}-weighted.
 \item \textbf{T1b.} If $\theta_k=c+o_k$ with iid $o_k$ of covariance $\mathrm{diag}(\tau_i^2/h_i^2)$, then $\E[F_\pi(\theta^\circ)-F^\star]=\sum_i\frac{\tau_i^2}{2h_i}\|\omega(h_i)-\pi\|^2$. Proof: $\theta^\circ-\theta^\star=\sum_k(\omega_k-\pi_k)o_k$, and the $o_k$ are independent.
 \item \textbf{T1c.} No per-client scalar reweighting $c_k$ fixes this. Equality $\omega=\pi$ at two curvatures would force $\bar\varphi_k(x_1)/\bar\varphi_k(x_2)$ to be the same for every $k$; this fails for a 1-step against a 40-step client ($\varphi_1\equiv1$ while $\varphi_{40}$ is strictly decreasing), though at one fixed pair $x_1,x_2$ two different step laws can coincide. Equality on an \emph{interval} of curvatures forces identical conditional step laws, since $\varphi_a$ is a polynomial of degree $a-1$ with $\varphi_a(0)=1$.
 \end{itemize}
@@ -110,7 +110,7 @@ So step heterogeneity is the dominant error term.
 \begin{itemize}
 \item \textbf{T2$'$.} For general smooth $F_k$, a converged correction makes any stationary point of $F_\pi$ a fixed point. This is SCAFFOLD's property.
 \item \textbf{T2a (drift-free offsets).} Use the \emph{first} local minibatch gradient $z_k$, taken at $\theta_t$, which is free. Then $\E[z_k-z_j\mid\theta_t]=H(\theta_j-\theta_k)$ does not depend on $\theta_t$, so the memory has no staleness bias. By contrast, path-average memories drift as $(\varphi_{a_k}-\varphi_{a_j})(\eta H)H\theta$. This is why KOMA, P\&P and FedVARP-style memory failed.
-\item \textbf{T3 (shrinkage).} Write $\hat\delta_k=\delta_k+\varepsilon_k$ with $\mathrm{Var}\,\varepsilon_k=V_k$. The residual $\delta_k-\lambda\hat\delta_k$ has second moment $(1-\lambda)^2\tau^2+\lambda^2V_k$. It is minimised at $\lambda_k^\ast=\tau^2/(\tau^2+V_k)$, where it equals $\tau^2V_k/(\tau^2+V_k)\le\min(\tau^2,V_k)$. So the rule is never worse than no correction (COVER) or full correction (SCAFFOLD).
+\item \textbf{T3 (shrinkage).} Write $\hat\delta_k=\delta_k+\varepsilon_k$ with $\mathrm{Var}\,\varepsilon_k=V_k$, and assume the offsets are centred: $\E\delta_k=0$ with second moment $\tau^2$, and $\varepsilon_k$ independent of $\delta_k$ with mean 0, so $\E[\delta_k\varepsilon_k]=0$ (audit finding A04; $\delta_k=H(\theta_{\rm ref}-\theta_k)$ is centred for the gauge $\theta_{\rm ref}=c$ in the random-effects model $\theta_k=c+o_k$, and for general $\theta_{\rm ref}$ $\tau^2$ is not the variance of $\delta_k$). The residual $\delta_k-\lambda\hat\delta_k$ has second moment $(1-\lambda)^2\tau^2+\lambda^2V_k$. It is minimised at $\lambda_k^\ast=\tau^2/(\tau^2+V_k)$, where it equals $\tau^2V_k/(\tau^2+V_k)\le\min(\tau^2,V_k)$. So the rule is never worse than no correction (COVER) or full correction (SCAFFOLD).
 \item \textbf{T4.} Under exact correction the fixed point does not depend on the weights, so the weights can be chosen for variance alone.
 \end{itemize}
 

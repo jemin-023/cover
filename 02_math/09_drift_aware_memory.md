@@ -5,15 +5,25 @@ Written 2026-11-22 (NEXT_STEPS A1). Builds on `08_consistency_and_DFC.md` §3–
 `-ka`.
 
 **Verification (`agent.md` rule).** The algebraic core of K1–K5 and of the τ̂² step is verified in Lean:
-`lean/Audit/DriftMemory.lean`, 30 theorems. They use only the standard axioms (`propext`, `Classical.choice`,
-`Quot.sound`), and the rows are in `lean/STATUS.md`. Lean does *not* cover:
+`lean/Audit/DriftMemory.lean`, 30 theorems, plus the review additions in `lean/Audit/ReviewDrift.lean`
+(`k05_*`, `gainfloor_V_tendsto`, `one_sub_sq_iff`, `one_sub_sq_eq_zero_iff`, `one_sub_sq_pos_iff_two`). They use only
+the standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and the rows are in `lean/STATUS.md`. Lean does
+*not* cover:
 - that the Kalman recursion is the MMSE filter (a standard result);
+- convergence of the Riccati iteration for P (the steady state is the unique positive fixed point, `ss_unique`, but
+  the iteration is not proved to converge to it; only the V iteration of K1a is, `gainfloor_V_tendsto`);
 - the integral mean-value step and the C² assumption of K3;
-- the moment model E d² = κΣM + R + R′ of K4 (independence and the neglected gauge term enter there).
+- the moment model E d² = κΣM + R + R′ of K4 (independence and the neglected gauge term enter there);
+- that independence of the errors implies a diagonal second-moment matrix: in the τ̂² step (`tau_moment_diag`,
+  `tau_unbiased`) and in `obs_noise`, independence is *encoded* as a diagonal matrix C (resp. covariance s²I);
+- that E[N/D] = κ̂ in K4: Lean shows only that the *ratio of the pooled expectations* equals κ (`pooled_ratio`).
 
 The steady state, K1a and K5 were also checked numerically: the Riccati iteration and a 400k-step Monte Carlo agree
-with the closed forms to 3 digits. Lean added hypotheses: q, R > 0; 0 < g < 1 (K1a), 0 < g < 2 (K5); Σp = 1;
-1 − Σp² ≠ 0, i.e. at least two reporters.
+with the closed forms to 3 digits. Lean added hypotheses (copied from `lean/STATUS.md`): q, R > 0 (steady state);
+0 < g < 1, R > 0 (K1a); 0 < g < 2, R > 0, 0 < K < 1 (K5); τ² > 0, V ≥ 0, q ≥ 0 (K2; q > 0 for the bound, the limit
+and the half-life); D, D_l > 0 (K3); Σ w·den > 0 and κ ≥ 0 for the truncation (K4); Σp = 1 and 1 − Σp² ≠ 0 (τ̂²
+step; on the simplex this holds iff no client has all the weight, i.e. at least two reporters, `one_sub_sq_iff`,
+`one_sub_sq_pos_iff_two`); independence as diagonal covariance (τ̂² step, `obs_noise`).
 
 ## 0. Summary
 
@@ -67,7 +77,7 @@ past noise. E w = 0 is the modelling assumption: the server does not predict the
 (it could in principle; that is the T2′ residual (H_k − H_π)Δθ. Predicting it needs D² numbers per client; see §7).
 
 **Proposition K1 (drift-aware memory) [standard Kalman filter; exact MMSE under Gaussian model, best linear
-otherwise; step 5's τ̂² identity Lean-verified: `tau_moment_diag`, `tau_unbiased`, `obs_noise`].** Keep, per client and coordinate (or block), the mean δ̂_k and the *predicted* variance P_k (variance of
+otherwise; step 5's τ̂² identity Lean-verified with independence encoded as a diagonal second-moment matrix: `tau_moment_diag`, `tau_unbiased`, `obs_noise`; Riccati convergence not formalised].** Keep, per client and coordinate (or block), the mean δ̂_k and the *predicted* variance P_k (variance of
 δ̂_k − δ_{k,t} at the next round's point). With a flat prior:
 1. First report: δ̂_k ← e_k, posterior variance V = R_{k,t}.
 2. Later report: K_k = P_k/(P_k + R_{k,t}); δ̂_k ← δ̂_k + K_k(e_k − δ̂_k); V = (1 − K_k)P_k.
@@ -79,8 +89,8 @@ otherwise; step 5's τ̂² identity Lean-verified: `tau_moment_diag`, `tau_unbia
      unbiased pooled form of `swarm/bayes`, with V_k (for an absent client, its accumulated P from earlier rounds).
    - **λ at θ_{t+1}, with P.** λ_k = τ̂²/(τ̂² + P_k), P_k = V_k + q_{l,t} (Lemma T3 with V_k := P_k).
    *Erratum (2026-11-22, found in the first dev run):* the first version used P_k in τ̂² as well. That subtracts an
-   extra q from the spread, so τ̂² is biased low by exactly q (q common to the block, since Σp(1−p) = 1 − Σp²;
-   Lean `tau_bias_eq_q`). In the run τ̂² was driven to 0 for whole stretches,
+   extra q from the spread, so τ̂² is biased low by exactly q **before truncation at 0** (q common to the block, since Σp(1−p) = 1 − Σp²;
+   Lean `tau_bias_eq_q`; after the max(0,·) the bias is not exactly q). In the run τ̂² was driven to 0 for whole stretches,
    and Prop-W weights then fell back to pure precision weights in heterogeneous worlds.
 *Proof.* Steps 1–4 are the Kalman recursion for a scalar local-level model, coordinate by coordinate (equal P across
 the coordinates of a block, because s² and q are per block). In step 5, E Q = (1 − Σp²)τ² + Σp(1−p)V for
@@ -94,10 +104,12 @@ P² − qP − qR = 0, so
 ```
 P* = R·(r + √(r² + 4r))/2 ,   gain K* = (−r + √(r² + 4r))/2 ,   K*²/(1 − K*) = r ,   V* = K*R ,  P* = K*R/(1 − K*).
 ```
-Check: r = 0.5 gives P* = R, K* = 0.5. For small r, K* ≈ √r: the memory's effective window is 1/√r rounds.
+Lean proves that P* is the unique positive fixed point of the Riccati map; that the Riccati iteration converges to it
+is **not formalised** (checked numerically). Check: r = 0.5 gives P* = R, K* = 0.5. For small r, K* ≈ √r: the memory's effective window is 1/√r rounds.
 
-**Corollary K1a (what the gain floor g got wrong) [Lean: `gainfloor_V`, `gainfloor_ratio`, `gainfloor_Pstar`; numerically checked].** A constant gain g with the `08` recursion
-V ← (1−g)²V + g²R converges to V_run = gR/(2 − g). If the offsets really drift with q = g²R/(1−g) (the drift for which
+**Corollary K1a (what the gain floor g got wrong) [Lean: `gainfloor_V`, `gainfloor_V_tendsto`, `gainfloor_ratio`, `gainfloor_Pstar`; numerically checked].** A constant gain g with the `08` recursion
+V ← (1−g)²V + g²R converges to V_run = gR/(2 − g) (Lean: unique fixed point `gainfloor_V`, convergence from any start
+`gainfloor_V_tendsto`, since (1−g)² < 1). If the offsets really drift with q = g²R/(1−g) (the drift for which
 g is optimal), the true predicted error variance is P* = gR/(1 − g). So
 
 ```
@@ -109,11 +121,16 @@ factor 2 − g; the extra 1/(1 − g) is the prediction step, which B1 left out 
 ## 3. Ageing of absent clients falls out
 
 **Corollary K2 (continuous ageing) [Lean: `ageing_antitone(_nat, _seq)`, `ageing_bound`, `ageing_tendsto`, `ageing_half`].** If client k is absent for m rounds, P_k grows by Σ_{r} q_{l,r} over
-those rounds. Hence
+those rounds. Here V_k is the *posterior* variance at the client's last report (the variance before any prediction
+step, as in §2 step 5), and every prediction step since then, including the one to the round where λ is applied,
+adds its q. Hence
 
 ```
-λ_k = τ̂² / (τ̂² + V_k + Σ_{absent rounds} q_{l,r})  →  0 .
+λ_k = τ̂² / (τ̂² + P_k) = τ̂² / (τ̂² + V_k + Σ_{prediction steps since the last report} q_{l,r})  →  0 .
 ```
+(The Lean `lam τ2 V q m = τ²/(τ²+V+mq)` takes V to be the posterior variance at the last report and m the number of
+prediction steps since then. In the τ̂² of step 5 an absent client enters with its accumulated variance at the
+current round's point, i.e. its P from the previous prediction steps.)
 For constant q, λ_k halves after m½ = (τ̂² + V_k)/q rounds and then decays like τ̂²/(mq). Consequences:
 - a departed client's offset leaves the correction (λ_k → 0) and also leaves the gauge mean Σπ_jλ_jδ̂_j;
 - its growing P_k enters the Vt term of τ̂², so its stale spread does not inflate τ̂²;
@@ -150,7 +167,7 @@ What this says:
   Δθ-weighted version of the same quantity. The online estimate in K4 measures the effective κ along the actual
   path, so it does not rely on isotropy.
 
-**Proposition K4 (online estimate of κ, method of moments) [derived, unbiased under the stated model; the pooling algebra is Lean-verified: `pooled_ratio`, `pooled_ratio_trunc`, `drift_sum`].**
+**Proposition K4 (online estimate of κ, method of moments) [derived; under the stated model the *ratio of the pooled expectations* E N/E D equals κ, the pooling algebra being Lean-verified: `pooled_ratio`, `pooled_ratio_trunc`, `drift_sum`. E[N/D] = κ, i.e. unbiasedness of the ratio estimator itself, is not formalised and is only approximate (ratio estimator with random D)].**
 For a client reporting at rounds t' < t (consecutive reports), d = e_{k,t} − e_{k,t'} has, per coordinate,
 
 ```
@@ -194,7 +211,8 @@ near K* for the whole run. At q → 0, X(g) → gR/(2−g) > 0, while the 1/n me
 Arm suffixes (combine with `EBDFC` / `EBDFC-W`):
 - `-k<r>`: K1 with fixed drift q_l = r·s²_l per round (s²_l = the round's pooled noise estimate). `-k0.5` is
   *close to*, not equal to, the drift-aware counterpart of `-g0.5`. The Kalman arms use R = s²(1 − 2p + Σp²) = 0.8 s²
-  with 5 equal reporters, so r = q/R = 5/8 and K* = (√185 − 5)/16 ≈ 0.538 (Lean `k05_gain_gt_half`). The exact
+  with 5 equal reporters, so r = q/R = 5/8 and K* = (√185 − 5)/16 ≈ 0.538 [Lean: `ReviewDrift.k05_ratio` (R = 0.8 s², r = 5/8), `k05_closed_form`
+  (K* = (√185 − 5)/16), `k05_bounds` (0.5375 < K* < 0.5377), `k05_gain` (whole chain from q = s²/2, R = 0.8 s²); `k05_gain_gt_half`: K* > 1/2] The exact
   counterpart of g = 0.5 would be q = 0.5·R = 0.4 s² (`-k0.4`).
 - `-ka[<ρ>]`: K1 + K3 + K4: q_{l,t} = κ̂_l·M_t, κ̂_l from consecutive reports, ρ = 0.99 by default.
 - The memory update runs after the whole server step (it needs M_t of all layers). The old arms' code path is

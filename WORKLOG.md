@@ -680,6 +680,45 @@
 - **Consequence:** the frozen COVER-clip method is supported at the longer horizon; next: build COVER+DC / drift-memory arms and use
   the engine for them. Nothing here tests those arms. No Lean content (empirical only).
 
+## Session 2026-11-25 (part 2) — the review's math changes vs the code and GPT-2
+
+- **Tried:** checked every formula the code implements against the corrected, Lean-verified math; new
+  `code/check_review_2026_11_25.py` (calls `dfc_smallnet.dq_weights` and `osim.pooled_tau2_exact` directly; copies the inline
+  Kalman, Prop W and `-rr` sampler lines with file:line references).
+- **Numbers:** 19/19 PASS (`code/results/check_review_2026_11_25.txt`): dq_weights = w* = CHORUS ω (J = all), unique
+  minimiser, antitone in own v; τ̂² unbiased before truncation, truncated code estimator biased up (0.722 vs 0.7); code Kalman
+  gain at q = 0.5 s², 5 reporters = 0.537592 = (√185−5)/16; Prop W code weights = proved minimiser; `-rr` sampler WOR/WR
+  0.69 at ηh = 0.5, 0.91 at 1.0, **1.17 at ηh = 1.5** (a=2, n=6, B=1: the DQ2 counterexample shows in the code's sampler).
+  First run had 1 false FAIL in C1 (perturbation 1e-3 gave a 1e-13 objective gap at roundoff); fixed by a 0.1 perturbation.
+- **GPT-2:** none of the ~470 trained runs uses a changed formula (`fedlora.py` md5 unchanged; COVER, FedNova normalisation,
+  clipping, heavy ball, WR sampling only), so **no retraining is needed**. Measured GPT-2 lr·h is 0.7–14 (λ_max up to 90), so a
+  future GPT-2 `-rr` arm has no DQ2 guarantee. Status and gap: `code/results/lm/GPT2_RETRAIN_AND_STATUS_2026-11-25.md`.
+- **Code edits:** comments only (`-rr` caveat in `code/kill/dfc_smallnet.py`, `dfc_jax.py`); no behaviour change.
+- **Verdict:** code matches the math. GPT-2 is ~5–8 working days of engineering + 1–2 GPU days behind (only COVER-clip
+  tested; DC, k0.4, DQ, DC+DQ, PP2 not ported; engine unverified; LM6 waiting on d1).
+
+## Session 2026-11-25 — independent review of all Lean code vs the docs (9 clean-context reviewers)
+
+- **Tried:** a fresh Lean 4.36.0 + Mathlib v4.36.0 build (`lake build Audit`, 5760 jobs, exit 0; `Axioms.lean` prints
+  145 theorems, all on propext/Classical.choice/Quot.sound). 9 independent reviewers re-derived every formalised doc claim.
+- **Numbers:** 0 false Lean theorems, 0 vacuous hypothesis sets, 0 chain-reaction bugs (all root definitions are faithful and
+  every cross-file reuse is correct). 2 doc errors: DQ2 `a_eff ∈ [1,a]`/WOR ≤ WR is false for 1 < ηh < 2 (a=2, B=1, n=6,
+  ηh=1.5: 29/80 > 5/16); the A11 cap fails only for odd a. 1 tautological citation: `client_risk_iid` is `0·x+y=y`.
+  ~10 places where doc text claims more than its cited Lean proves, plus bookkeeping gaps.
+- **Verdict:** the Lean core is sound; the docs need the corrections listed in `lean/REVIEW_2026-11-25.md`.
+- **Consequence:** fixes dispatched to 4 agents the same day (below).
+- **Fixes (2026-11-25, same session):** 4 agents with separate file ownership, lead checked every new statement against the doc.
+  New Lean: `DataQuantity` (+8: `dq_unique`, `dq_mono_own`, `client_risk` and a rewritten `client_risk_iid`, `wor_factorised`,
+  `aeff_le`, `aeff_ge_one`, `cpath_dq2`, `dq2_counterexample`), `ReviewDrift.lean` (+9 main: K*=(√185−5)/16 ∈ (0.5375, 0.5377),
+  V-iteration convergence, 1−Σp² iff), `ReviewOptim.lean` (+18: A11 odd/even iff, n_eff equality, κ=1 iff, O2b ≥ 8/9 assembled,
+  YW ⇒ R_HB, Prop W minimiser, Thm 5 chain). Docs fixed: 10 DQ2 restricted to ηh ≤ 1 with the counterexample; A11 wording
+  (REPORT, theory O2(c)); 06 Prop 6.3 states P ≥ 0; scope labels in 03, 04, 07, 08, 09, 10, theory O2b/O5b/O6/O7/O9/Lemma 0;
+  O8(a′) uses ν/Σν; tex T1a/T3 (A03/A04); `chk.sh` relative path. Lead correction: the O7 fixer wrongly marked the heavy-ball/
+  Nesterov degree as not in Lean (`Fixes2.hb_degree`/`nest_degree` exist); wording fixed.
+  **Build:** `lake build Audit` exit 0 (5764 jobs; modules built one at a time because 4 parallel workers exceeded the 5 GB RSS
+  guard, a stand-in for memguard, which needs a systemd bus the container lacks). 182 theorems on the 3 standard axioms
+  (`lean/axioms_2026-11-25.log`). Records: STATUS.md review section, AUDIT_DISCREPANCIES §H (R01–R08).
+
 ## Session 2026-11-24 — batched GPT-2 engine `code/lm/fedlora_fast.py`: fp32 equivalence test (d1 A400)
 
 - **Tried:** the pre-registered engine-vs-reference test of `code/lm/test_fast_equiv.py` (acceptance bars fixed 2026-11-23).

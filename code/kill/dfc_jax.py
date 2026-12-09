@@ -176,6 +176,7 @@ def replay(seed, T, present, drop, frac, fam, ntrain, rr=False):
     K = sm.K
     rng = np.random.default_rng(seed + 11)
     rr_rng = np.random.default_rng([seed, 9917])                    # -rr: per-client permutation pointer, shared stream
+    # (-rr lowers report noise only for eta*h <= 1: see the -rr note in dfc_smallnet.py and 02_math/10 Lemma DQ2)
     perm, ptr = [None] * K, [0] * K
 
     def sampler(k):
