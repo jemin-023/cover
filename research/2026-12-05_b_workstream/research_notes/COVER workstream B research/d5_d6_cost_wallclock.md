@@ -39,12 +39,12 @@ LLM-FL papers report **peak GPU memory, message size per round (bytes) and wall-
 - FedScale's mobile backend measures per-mini-batch training time and power. ResNet34 runs at higher instantaneous power than ShuffleNet but uses less total energy per mini-batch because its latency is shorter. Energy is therefore power × time, and the two must not be confused. [abs+text] — [FedScale, arXiv:2105.11367](https://arxiv.org/abs/2105.11367)
 
 ### Inferences
-- **FLOP check of the team's T4 numbers.** This is a numerical/arithmetic check, not a proved result. It is not Lean-verified; label it [derived, Lean pending] if it is copied into a REPORT.
+- **FLOP check of the team's T4 numbers.** This is a numerical/arithmetic check. Its arithmetic (every number below, from the stated dimensions) is Lean-checked as exact rational arithmetic (`Audit.Dec09.gpt2_flops`, `kaplan_cancellation`, `lm_head_fraction`, 2026-12-09); the model (which FLOPs a LoRA step counts) and the comparison with the measured T4 numbers (`gpt2_flops_vs_measured`: within 0.7 %) are not derivations.
   - GPT-2 small dimensions: 12 blocks; 12·d² = 7.078 M weights per block, so N_nonemb = 84.93 M; tied LM head 50257 × 768 = 38.60 M; T = 8 × 128 = 1024 tokens.
   - **Forward:** 2·(84.93 + 38.60) M·1024 = 253.0 GFLOP of matmuls, plus 4.8 GFLOP of attention scores (QKᵀ and AV at ctx 128) ≈ **257.8 GFLOP**.
   - **Full-depth LoRA step:** forward + activation-gradient backward (253.0 + 9.7 for attention) ≈ **520.5 GFLOP**, against **523** measured (−0.5%).
   - **Top-2-only step:** forward + LM-head backward (79.0) + 2-block backward (29.0) + attention backward (1.6) ≈ **367.5 GFLOP**, against **366** measured.
-  - **Activation checkpointing:** full-depth + one recomputed block forward (173.9 + 4.8) ≈ **699 GFLOP**, against **704** measured.
+  - **Activation checkpointing:** full-depth + one recomputed forward through all 12 blocks (173.9 matmul + 4.8 attention; corrected 2026-12-09, the earlier wording "one recomputed block" would be 14.5) ≈ **699 GFLOP**, against **704** measured.
   - **Trap:** the naive Kaplan figure 6·N_nonemb·T = 521.8 GFLOP lands on the full-depth measurement only by coincidence. Kaplan counts 4N of backward on non-embedding weights. LoRA instead skips the weight-gradient 2N and pays for the LM head (≈31% of forward FLOPs at this size), which Kaplan excludes. Report the decomposition (forward / activation-backward / recompute), not "6N".
   - Measured time ratios track the FLOP ratios: 137/215 = 0.64 vs 366/523 = 0.70; 294/215 = 1.37 vs 704/523 = 1.35. FLOPs are therefore an acceptable hardware-neutral proxy here.
 - **Reporting practice.** Judges from the systems side will expect TTA and bytes. Judges from the LLM-FL side will expect peak memory and message size. Report all four, plus GFLOP per step as the hardware-neutral column.

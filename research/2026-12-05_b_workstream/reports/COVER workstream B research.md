@@ -12,7 +12,7 @@ How to read the numbers:
   - The repo computes PP2 from the same run as plain (`code/lm/analyze_dcpilot.py`: "PP2 vs plain of the same run"), so PP2 costs no extra runs below.
 - COVER+DC and COVER+DC+PA failed earlier tests. They appear in no proposed run below.
 - No GPU run, Kaggle fetch or fresh seed was used. Every GPU item is a **proposal**. Each one needs the team's go-ahead, a preregistration, and fresh seeds from 216 upward.
-- Every formula taken from the notes is **[derived, Lean pending]**. This machine has no Lean toolchain.
+- Every formula taken from the notes was **[derived, Lean pending]** when this report was written (no Lean toolchain on that machine). On 2026-12-09 the algebraic cores were checked in `lean/Audit/Dec09.lean` (see `lean/STATUS.md`, section "2026-12-09 Dec09"). Each formula below carries its own tag: **[Lean-checked: theorem]** or it stays **[derived, Lean pending]**.
 
 ## Executive summary
 
@@ -31,7 +31,7 @@ How to read the numbers:
   - 19/20 wins give CP lower bounds of **0.751** (two-sided 95 %) and **0.784** (one-sided 95 %). 18/20 gives **0.683 / 0.717**.
   - 41 uncorrected tests have a familywise error rate of **0.878**.
 - **The GPU plan is one shared, fully instrumented fresh-seed campaign.** It turns on dense eval, checkpoints, per-round influence logging and provenance fields together. The same COVER runs then serve D3, D7, D11 and D13.
-- **No formula in this report is proved.** Each one stays [derived, Lean pending] until its Lean core builds under `lean/Audit/`.
+- **Only formulas tagged [Lean-checked: ...] are proved**, and only in the scope `lean/STATUS.md` states (algebraic core; the Taylor remainder, the near-orthogonality approximation and all measured numbers stay numeric). Every other formula stays [derived, Lean pending].
 
 ---
 
@@ -75,7 +75,7 @@ No evidence was found that Flower, FATE, FedML, NVFlare or IBM FL show per-clien
 
 What the table shows:
 - Under the dashboard definition, **every arm flags someone in 20/20 runs**, so the flag does not separate arms.
-- Under COVER it flags the weak devices, which hold the least data. The cause is the median-clip envelope, which allows pull up to nκ²/(κ²+n−1) = 2.29–2.5 (gap audit ed403ae; **[derived, Lean pending]**: no matching row was found in `lean/STATUS.md`). It is not dominance.
+- Under COVER it flags the weak devices, which hold the least data. The cause is the median-clip envelope, which allows pull up to nκ²/(κ²+n−1) = 2.29–2.5 (gap audit ed403ae). **[Lean-checked, equal-norm case: `Audit.Dec09.envelope_pull`, `envelope_attained`, `envelope_numbers`]**. The bound needs the equal-norm assumption: a median clip alone gives only that half the reports are at least the median, and with norms (κc, c, c, 0, 0) at n = 5, κ = 2 the pull is 10/3 > 5/2 (`Audit.Dec09.envelope_needs_equal_norm`; correction logged in `AUDIT_DISCREPANCIES.md` §J, J01). It is not dominance.
 
 Share does not track benefit. Within a run, the Spearman correlation between cumulative share and per-client gain is:
 - +0.90 for COVER;
@@ -94,9 +94,9 @@ Outcome numbers tell the dominance story directly.
 
 So LOO and share rank client 0 the same way across three arms. That is three points, not a validation. The gap audit also found share ≈ squared-norm share (r = 0.965). The gain share G_k is unstable when the total gain is near zero: QX FedAvg-n gives G = −0.65, −2.13 … 3.64.
 
-The algebra behind this, all **[derived, Lean pending]**:
-- Σ_k s_k = 1, with s_k = (w_k²‖u_k‖² + Σ_{j≠k} w_k w_j⟨u_k,u_j⟩)/‖Δ‖².
-- When updates from different domains are nearly orthogonal, s_k ≈ q_k, the squared-norm share. This step is an approximation; it needs a numerical check, not Lean.
+The algebra behind this:
+- Σ_k s_k = 1, with s_k = (w_k²‖u_k‖² + Σ_{j≠k} w_k w_j⟨u_k,u_j⟩)/‖Δ‖². **[Lean-checked: `Audit.Dec09.share_sum_one`, `share_decomp`; Δ ≠ 0]**
+- When updates from different domains are nearly orthogonal, s_k ≈ q_k, the squared-norm share. For exactly orthogonal updates s_k = q_k **[Lean-checked: `Audit.Dec09.share_orthogonal`]**. The near-orthogonal step is an approximation; it needs a numerical check, not Lean.
 - For a data-rich client the FedAvg weight therefore enters **squared**.
 
 ### Gap
@@ -116,8 +116,8 @@ The panel has no loss-based measure. A judge watching it would see COVER's weake
 - **State the coalition convention** on the panel.
   - With fixed weights, per-round Shapley_k = a_k + ½b_kk + ½Σ_{j≠k} b_kj, and LOO_k = a_k + ½b_kk + Σ_{j≠k} b_kj. The two coincide at first order.
   - With renormalised weights (what a retrained LOO run does), LOO_k = a_k − (w_k/(1−w_k))Σ_{j≠k} a_j. This can flip sign for the data-rich client.
-  - All three formulas are **[derived, Lean pending]**.
-- **Write the Lean cores** (P0, on a machine with the toolchain): Σ s_k = 1 with its decomposition, the quadratic-game Shapley and LOO formulas, first-order additivity, and the renormalised LOO formula.
+  - All three formulas are **[Lean-checked: `Audit.Dec09.qgame_loo`, `qgame_shapley`, `qgame_shapley_sum`, `qgame_loo_sum`, `renorm_loo`, `renorm_loo_flip`, `renorm_factor_08`]** for an exactly quadratic loss (`utilL_eq_qgame`); the Taylor remainder o(‖Δ‖²) of a general loss is not formalised. The note's remark "any semivalue equals a_k for an additive game" is proved here only for Shapley and LOO (`first_order_coincide`).
+- **Lean cores** (done 2026-12-09, `lean/Audit/Dec09.lean`): Σ s_k = 1 with its decomposition, the quadratic-game Shapley and LOO formulas, first-order additivity, and the renormalised LOO formula.
 
 **GPU proposal**
 - Turn φ and per-round-LOO logging on in the shared campaign C1 (no extra runs).
@@ -172,7 +172,7 @@ What this shows:
 - The wall-clock ratio of top to full steps is 0.654, against a FLOP ratio of 0.700. Report both.
 - COVER-B's chunked schedule reaches 804 MiB at full depth on d1 (`research/d4`).
 
-The LLM-FL note gives an analytic check (**[derived, Lean pending]**; it is a numerical check, not a proof):
+The LLM-FL note gives an analytic check (**[Lean-checked as exact arithmetic: `Audit.Dec09.gpt2_flops`, `gpt2_flops_vs_measured`, `kaplan_cancellation`, `lm_head_fraction`]**; the decomposition into forward / activation backward / recompute is the note's model, and the agreement with the measured numbers is a numerical comparison):
 - forward plus activation-gradient backward ≈ 520.5 GFLOP, against 523.3 measured;
 - top-2 ≈ 367.5, against 366.3 measured;
 - the naive Kaplan figure 6·N_nonemb·T lands near the full-depth value only by coincidence;
@@ -260,7 +260,7 @@ In the correlated worst case (weak devices on 1 Mbit/s), the ratio is **2.77×**
   - half-normal per-round jitter with σ swept, since σ itself is unsourced;
   - an event-driven FedBuff simulation with K = 2 or 3 (K = 10 is impossible with 5 clients);
   - a row for the nested-rank (r_w = 4) upload.
-- **Write all policies with one per-client time model:** T_i = s_i·t_step·m_i + U_i/BW_i + D_down/BW_i^down + L (**[derived, Lean pending]**; a model definition from the notes).
+- **Write all policies with one per-client time model:** T_i = s_i·t_step·m_i + U_i/BW_i + D_down/BW_i^down + L (a model definition from the notes, not a derivation; its consequences for WAIT-E / DROP-E / COVER round times are **[Lean-checked: `Audit.Dec09.wait_round_time`, `drop_reporter_iff`, `drop_reporters_table`, `wait_table`, `cover_within_deadline`]**).
 - **On slides, show both cases.** Use the 28× case labelled "stress case" next to the sourced 10× case.
 - **For Flower**, return per-client training and upload time in the reply metrics. That gives a virtual clock. Compare it with Docker container times once PR #17 lands.
 
@@ -329,9 +329,9 @@ About 70 % of the naive-FedAvg gap survives stopping at the best *stored* mark, 
 - **Count COVER's own tuned configs and seeds.** Either match the baseline's budget or disclose the difference.
 - **Treat a strong-client step cap K_max as a fair FedAvg knob.** Per-client step normalisation is not one, because that is FedNova.
 - **For the deferred baselines, prepare implementations and grids only:**
-  - FedProx with μ scaled to η·K_strong (the prox term caps strong clients at about 1/(ημ) effective steps via exp(−ημK); **[derived, Lean pending]**);
-  - FedAdam with τ checked against the measured median |ΔB| (**[derived, Lean pending]** regime argument);
-  - MIFA with step normalisation and a staleness cap (memory about 0.9 MB fp32 per client for c_attn-only r = 8; **[derived, Lean pending]**);
+  - FedProx with μ scaled to η·K_strong (the prox term caps strong clients at about 1/(ημ) effective steps via exp(−ημK); **[Lean-checked: `Audit.Dec09.prox_contraction`, `prox_cap`, `prox_saturation`]**);
+  - FedAdam with τ checked against the measured median |ΔB| (regime argument **[Lean-checked for the single bias-corrected step m = Δ, v = Δ²: `Audit.Dec09.adam_bounds`, `adam_sgd_regime`, `adam_sign_regime`]**; the multi-round β2 behaviour stays [derived, Lean pending]);
+  - MIFA with step normalisation and a staleness cap (memory about 0.9 MB fp32 per client for c_attn-only r = 8 **[Lean-checked: `Audit.Dec09.lora_b_memory`]**; the K_strong/K_weak size ratio and its removal by step normalisation **[Lean-checked: `Audit.Dec09.mifa_normalised`]**; the staleness-cap rule is a design choice, not a derivation);
   - trimmed mean with an n ≤ 2 fallback.
 
 **GPU proposal**
@@ -450,7 +450,7 @@ What the data show:
 - **The main exhibit: a final per-domain table.**
   - Rows: the 5 domains, then mean, worst and weak.
   - Columns: untrained CE, and each arm's CE with a seed interval.
-  - Next to each, ΔCE in nats and the ppl change 1 − exp(ΔCE). The ppl ratio exp(ΔCE) follows from the definition ppl = exp(CE); it is labelled **[derived, Lean pending]** to follow the project rule.
+  - Next to each, ΔCE in nats and the ppl change 1 − exp(ΔCE). The ppl ratio exp(ΔCE) follows from the definition ppl = exp(CE); it is **[Lean-checked: `Audit.Dec09.ppl_ratio`; mean perplexity as the geometric mean: `mean_ppl_geometric`]**.
   - Mean perplexity is exp(mean CE), the geometric mean; say so in the caption.
 - **Extend the convergence figure.** Add a worst-client panel and seed bands. Plot at the real marks, with markers on an uneven x-axis.
 - **Paired estimation plot per world:** per-seed differences COVER − baseline, the median with the order-statistic CI, a zero line, and a right-hand axis in % ppl.
@@ -551,16 +551,16 @@ Binomial checks (`b7_rigour_checks.out`):
 8. **Power simulation** that resamples observed paired differences (D13).
 9. **SCALE2 fetch and analysis (D9).** Needs the credential holder; it is not a GPU run.
 10. **N = 20 partition and sequential simulation code (D9).**
-11. **Lean cores under `lean/Audit/`** (B lists them; C owns Lean), with `Axioms.lean` entries and `lean/STATUS.md` rows:
-    - Σ s_k = 1 and its decomposition;
-    - quadratic-game Shapley vs LOO;
-    - renormalised LOO;
-    - first-order additivity;
-    - the FedProx contraction;
-    - the LoRA forward / activation-backward FLOP decomposition;
-    - the median-clip envelope.
+11. **Lean cores under `lean/Audit/`** (B lists them; C owns Lean). **Status 2026-12-09: built** in `lean/Audit/Dec09.lean`, with `Axioms.lean` entries and `lean/STATUS.md` rows (standard axioms only):
+    - Σ s_k = 1 and its decomposition: `share_sum_one`, `share_decomp`, `share_orthogonal`;
+    - quadratic-game Shapley vs LOO: `qgame_loo`, `qgame_shapley`, `qgame_shapley_sum`, `qgame_loo_sum`;
+    - renormalised LOO: `renorm_loo`, `renorm_loo_flip`;
+    - first-order additivity: `first_order_coincide` (exactly quadratic loss: `utilL_eq_qgame`);
+    - the FedProx contraction: `prox_contraction`, `prox_cap`, `prox_saturation`;
+    - the LoRA forward / activation-backward FLOP decomposition: `gpt2_flops`, `gpt2_flops_vs_measured`;
+    - the median-clip envelope: `envelope_pull` (equal-norm case only; see the correction at the clip-envelope bullet in D3 and `AUDIT_DISCREPANCIES.md` §J).
 
-    None of these has a row in `lean/STATUS.md` today. The top/full cost ratio is already covered by `Audit.D4.cost_top_full_ratio`. This work needs a machine with Lean 4.36.0 + Mathlib. Until each builds, the claim stays [derived, Lean pending].
+    Not formalised (numeric or measured): the Taylor remainder of a general loss, the near-orthogonality approximation s_k ≈ q_k, the bandwidth Monte Carlo, and every measured number.
 
 ### P1: GPU proposals (each needs go-ahead, preregistration, fresh seeds)
 

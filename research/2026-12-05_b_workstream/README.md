@@ -15,5 +15,6 @@ literature notes and a CPU re-analysis only. No GPU run, Kaggle fetch or fresh s
 Rerun any script from the repo root with `py -3 -I research/2026-12-05_b_workstream/scripts/<name>.py .` (numpy and
 scipy only). `b3_wallclock.py` takes no argument.
 
-Status of claims: no theorem is claimed. Every formula from the notes is **[derived, Lean pending]**, because no Lean
-toolchain was available here. 12 key arXiv IDs were spot-checked against their abstract pages and all matched.
+Status of claims: no theorem is claimed by this workstream itself. Every formula from the notes was **[derived, Lean pending]**
+because no Lean toolchain was available here; on 2026-12-09 their algebraic cores were checked in `lean/Audit/Dec09.lean`
+(tags in the report say which: **[Lean-checked: theorem]** or still pending). 12 key arXiv IDs were spot-checked against their abstract pages and all matched.

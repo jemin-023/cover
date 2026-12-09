@@ -8,8 +8,9 @@ Ground rules:
 - Sources are LM9 (`research/d1/lm9_res/`, seeds 170–189, worlds X/H/L/S1), LM10 (`code/results/lm/lm10_w*.jsonl`, seeds
   190–209, Q/QX), the TinyLlama exploratory rows (`scaleX_w*.jsonl`) and `bench_cost.jsonl`.
 - No new theorem is claimed. The cost and wall-clock tables are accounting from measured inputs. Their assumptions are stated
-  in each script's docstring, and any closed form is **[derived, Lean pending]**, because no Lean toolchain was available on
-  this machine.
+  in each script's docstring, and any closed form was **[derived, Lean pending]** because no Lean toolchain was available on
+  this machine; the cost-model arithmetic and the clip envelope were Lean-checked on 2026-12-09
+  (`Audit.Dec09.gpt2_flops`, `envelope_pull` in the equal-norm case, `lean/STATUS.md`).
 
 COVER below means `COVER-rtr2-r0-clip` (SAFE2), the arm the evidence supports. "Plain" is the last iterate; "+PP2" is the
 averaged deployment.

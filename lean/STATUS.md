@@ -1,7 +1,7 @@
 # Lean 4 formalisation — status and faithfulness record
 
 Toolchain: Lean 4.36.0, Mathlib `v4.36.0` (commit fc4f59e5…), project `lean/` (`lake build Audit`).
-`lean/Audit/Axioms.lean` prints `#print axioms` for every main theorem of every Audit file (290 main theorems after the 2026-12-09 merge of the independent review (`lean/axioms_2026-12-09.log`); earlier tallies: 145 at 2026-11-25 = 51 + 29 (Fixes1–3) + 30 (DriftMemory) + 8 (MultiModel) + 27 (DataQuantity), then +21 Async, +23 Strategic, +26 Privacy and the TrustRegion/RobustTR/D1Trc/D4/D4B rows below) (helpers are used transitively): **every one uses only `propext`,
+`lean/Audit/Axioms.lean` prints `#print axioms` for every main theorem of every Audit file (356 on 2026-12-09 = 290 after merging the independent review + 66 in `Dec09`; log `lean/axioms_2026-12-09.log`; earlier tallies: 145 at 2026-11-25 = 51 + 29 (Fixes1–3) + 30 (DriftMemory) + 8 (MultiModel) + 27 (DataQuantity), then +21 Async, +23 Strategic, +26 Privacy and the TrustRegion/RobustTR/D1Trc/D4/D4B rows below) (helpers are used transitively): **every one uses only `propext`,
 `Classical.choice`, `Quot.sound`**. No `sorry`, `admit`, `axiom`, `native_decide` anywhere (`grep` in `lean/Audit/`).
 Memory-guarded builds only (`lean/chk.sh` wraps `tools/memguard.sh`). Final unfiltered `lake build Audit`: exit 0, 3526 jobs at the first pass, 5754 after the fix pass, 5760 at the 2026-11-25 independent rebuild (fresh Lean 4.36.0 + Mathlib cache).
 
@@ -226,6 +226,49 @@ chain-reaction bug. The doc errors and the over-claimed citations they found wer
 
 Full build after these fixes: `lake build Audit` exit 0, 5764 jobs (modules built one at a time under a 5 GB RSS guard). `Audit/Axioms.lean` prints **182** theorems, all `[propext, Classical.choice, Quot.sound]`; log kept in `lean/axioms_2026-11-25.log`.
 
+## 2026-12-09 Dec09: derivations written 2026-12-05 .. 07 (`lean/Audit/Dec09.lean`)
+Sources: Workstream B (`research/2026-12-05_b_workstream`), the failure-regimes pass (`lean_wishlist.md` L1-L6, branch
+`research/failure-regimes-2026-12-06`), the 2026-12-03 gap audit (clip envelope, amplification) and the LM11/LM12
+preregistrations. Only algebraic cores; probabilistic/analytic parts and measured numbers are listed below the table.
+Build: `lake build Audit` exit 0, 5784 jobs; `Audit/Axioms.lean` 356 theorems incl. the merged review (log `axioms_2026-12-09.log`).
+
+| Doc item | Lean theorem | Hypotheses added beyond the doc |
+|---|---|---|
+| B D3 / L5: `Σ_k s_k = 1`, `s_k = ⟨w_k u_k, Δ⟩/‖Δ‖²` | `Dec09.share_sum_one` | `Δ ≠ 0` (shares undefined otherwise) |
+| B D3: `s_k‖Δ‖² = w_k²‖u_k‖² + Σ_{j≠k} w_k w_j⟨u_k,u_j⟩` | `Dec09.share_decomp` | `Δ ≠ 0` |
+| B D3: `s_k ≈ q_k` (squared-norm share), so `ρ_0 ≈ n_t q_0`, weight enters squared | `Dec09.share_orthogonal`, `norm_Delta_sq_orth` | **exactly** orthogonal updates (the doc's "nearly orthogonal" approximation is numeric: r = 0.965 / 0.97) |
+| B D3: coalition utility of a quadratic loss `U(S) = Σ_S a_k + ½Σ_{S×S} b_kj` | `Dec09.utilL_eq_qgame`, `attrB_symm` | loss **exactly** quadratic (Taylor remainder `o(‖Δ‖²)` not formalised); `b` symmetric needs self-adjoint `H` |
+| B D3: round-LOO `= a_k + ½b_kk + Σ_{j≠k} b_kj` | `Dec09.qgame_loo` | `b` symmetric |
+| B D3: Shapley `= a_k + ½b_kk + ½Σ_{j≠k} b_kj` (subset-weight form `s!(n-1-s)!/n!`) | `Dec09.qgame_shapley` (+ `sw_total`, `sw_half`) | `b` symmetric |
+| B D3: Shapley sums to the round's utility, LOO overshoots by `½Σ_kΣ_{j≠k} b_kj` | `Dec09.qgame_shapley_sum`, `qgame_loo_sum` | `b` symmetric |
+| B D3: LOO = Shapley = `a_k` at first order | `Dec09.first_order_coincide` | only Shapley and LOO (the note's "any semivalue" is not proved) |
+| B D3: renormalised first-order LOO `a_k − (w_k/(1−w_k))Σ_{j≠k} a_j`; factor 4 at `w_0 = 0.8`; sign flip | `Dec09.renorm_loo`, `renorm_factor_08`, `renorm_loo_flip` | `Σw = 1`, `w_k < 1`; flip needs `0<w_k`, `a_k>0` and `Σ_{j≠k}a_j > (1−w_k)a_k/w_k` (stated threshold) |
+| B D5: GPT-2 FLOP decomposition (520.5 / 367.5 / 699 GFLOP; Kaplan 521.8; LM head ≈ 31 %) | `Dec09.gpt2_flops`, `gpt2_nonemb`, `kaplan_cancellation`, `kaplan_cancellation_numbers`, `lm_head_fraction` | exact rational arithmetic at `L=12, d=768, V=50257, T=1024, ctx=128`; which FLOPs a LoRA step counts is the note's model |
+| B D5: agreement with measured T4 GFLOP (523.3 / 366.3 / 703.6) | `Dec09.gpt2_flops_vs_measured` | measured values are inputs; within 0.6 / 0.4 / 0.7 % |
+| B D5/D7: `|B| = rΣd_out = 221184`, 884736 B, 4423680 B for 5 clients; FedProx axpy ≪ 0.1 % of a step | `Dec09.lora_b_memory`, `prox_cost_fraction` | arithmetic; step FLOPs from the analytic model |
+| B D6: WAIT-E round `= E/r_min·D`; DROP-E reporters `= {i : E ≤ r_i}`; COVER within `D`; table (3 / 4 / 1 / 5 reporters, `E/1.41` deadlines) | `Dec09.wait_round_time`, `drop_reporter_iff`, `cover_within_deadline`, `drop_reporters_table`, `drop_loses_iff`, `wait_table` | the time model `E/r_i·D` itself (a definition); speeds 40/20/10/2.81/1.41 are the harness budgets. `wait_table`: `40/1.41 ∈ (28.3, 28.4)` (script prints 28.32) |
+| B D7: FedProx deviation `(1−ημ)e − ηg`; saturation `≤ ‖g‖/μ`; `1−ημK ≤ (1−ημ)^K ≤ exp(−ημK)`; cap `exp(−c)` | `Dec09.proxIter_closed`, `prox_saturation`, `prox_contraction`, `prox_cap` | constant gradient `g` of `f`; `0 ≤ ημ ≤ 1`; doc's "saturates near" is the bound `≤` |
+| B D7: FedAdam regimes (`|Δ|≪τ`: SGD-like; `|Δ|≫τ`: sign-like) | `Dec09.adam_bounds`, `adam_sgd_regime`, `adam_sign_regime` | first bias-corrected step `m = Δ`, `v = Δ²`; the multi-round β2 / non-bias-corrected discussion is not formalised |
+| B D7: MIFA stored update `K_s/K_w` times larger, removed by `G_i/K_i` | `Dec09.mifa_normalised` | common mean gradient `g` (stored update `K_i g`) |
+| B D11: ppl ratio `exp(Δ CE)`; mean ppl = geometric mean | `Dec09.ppl_ratio`, `mean_ppl_geometric` | `n > 0` |
+| B D13 / prereg LM11-12: sign-test p-values (18/20 passes 0.05/41, 17/20 fails; 16/20 needed with Holm over 3 at n=20, 9/10 at n=10, 6/6 at n=6), order-statistic CI coverage 0.9586, FWER(41) = 0.878, one-sided CP bounds 0/20 → 0.139, 19/20 → 0.7839 | `Dec09.sign_test_facts`, `sign_test_values`, `order_stat_coverage`, `fwer_41`, `cp_zero_of_twenty`, `cp_19_of_20` | exact rationals / interval checks; the preregistered test is Wilcoxon (needs fewer wins when shifts are large): the win counts are sign-test thresholds |
+| L2: weak-only share `Σ_{k∈W}C_kd/Σ_kC_kd`, `C_kd = n_k(ρ1[k=d]+(1−ρ)/5)`: X 1, H 13/30 and 8/25 (legal + code 21/55 ≈ 0.38), IID 3/20 | `Dec09.strat_total`, `weak_share_table` | `n = (2000,800,600,400,200)`, weak = clients 3, 4; ±1-block remainder ignored (as the doc) |
+| L3: clipped report contributes `≤ ητ_eff κ·med/m`; unclipped n-weighted `(n_a/N)‖raw‖` | `Dec09.clip_pull_bound`, `nweight_pull` | `‖y‖ ≤ κ·med` (what the clip gives); `m > 0` |
+| L4: amplification `A_k = w_kτ_eff/i_k`; ratio `i_k/i_j` (20× between the 40- and 2-step devices) | `Dec09.amplification_identity`, `amplification_ratio` | `i ≠ 0` |
+| L6: clip envelope `pull ≤ nκ²/(κ²+n−1)` = 16/7 (n=4), 5/2 (n=5); attained; `κ² = 4/3` (n=5) or `15/11` (n=4) for pull 1.25 | `Dec09.envelope_pull`, `envelope_attained`, `envelope_numbers` | **equal-norm** case: others have norm ≥ c, clipped ≤ κc, orthogonal updates, equal voices `1/n`, `n ≥ 2` |
+| L6 caveat: a median clip alone does not give that bound (n=5, norms (κc,c,c,0,0): pull 10/3 > 5/2) | `Dec09.envelope_needs_equal_norm` | arithmetic counterexample; the median condition on the norms is checked by hand |
+| L1 / 07 Thm 7.1(a): error `≥ Σ_Out π_k² E‖β_k‖²` | `Dec09.pythagoras_floor`, `weighted_offset_variance`, `offset_floor` | finite law; independence + mean 0 replaced by the two orthogonality facts it implies (`E⟨β_j,β_k⟩=0`, `E⟨X,Σπβ⟩=0`) |
+| L1 / 07 Thm 7.1′: no linear predictor beats the Schur complement, `tr(A−C Bᵀ−B Cᵀ+C D Cᵀ) ≥ tr(A−B D⁻¹Bᵀ)` | `Dec09.schur_error_identity`, `schur_trace_floor` | `D` positive semidefinite **and invertible** (doc: pseudo-inverse `Σ^+`) |
+| LM12 C5: inclusion probability `K/N` of a client (`1/4` for 20, 5); 2 sampled weak devices per round on average; X20 totals; `τ_eff = 15.2` | `Dec09.sample_inclusion`, `sample_inclusion_c5`, `x20_world` | uniform sampling without replacement |
+
+Not formalised (hand-checked / numeric): Gaussian minimax (07 Thm 7.1(b)), Gaussian conditioning and total variance for
+7.1′, the through-training arguments (7.1s, 7.1′ second part); the Taylor remainder of a general loss and the
+`s_k ≈ q_k` approximation (D3); the bandwidth Monte Carlo and every measured/simulated table (D5, D6, regimes R0-R7, toy
+runs); the per-client time model `T_i` (a definition); binomial/Clopper-Pearson values beyond `cp_zero_of_twenty` and
+`cp_19_of_20` (18/20, two-sided and Wilson intervals: `scripts/b7_rigour_checks.out`); experiment preregistration
+design choices (grids, thresholds, seeds). Items in `owner-a-deliverables` D6/D10 and the midway report are inventories or
+measured numbers, with no derivation to formalise.
+
 ## Counterexamples / discrepancies witnessed by Lean `example`s
 - A01: `Optim2` (first `example`): K=2 numbers where 08 §4's un-centred fixed-point formula gives −7/2, the true
   value (and the O3 gauge form) 1/2.
@@ -234,7 +277,7 @@ Full build after these fixes: `lake build Audit` exit 0, 5764 jobs (modules buil
 - A12 (boundary c=σ): `Optim2` `example` (pair sum strictly positive at a point); O9 self-check `example` (κ=0 for ±2 noise).
 
 ## Not formalised (hand-checked; see `AUDIT_DISCREPANCIES.md` for the outcome)
-Thm 3.1 posterior law (total-variance/Gaussian conjugacy), 04 Thm 2(a), 7.1(a)(b) (independence + Gaussian minimax),
-7.1s, 7.1′, 7.2 (Schur complement / Gaussian conditioning), 7.4 (inverse-Wishart moments, Belkin–Hsu–Xu), 7.6 (smoothness /
+Thm 3.1 posterior law (total-variance/Gaussian conjugacy), 04 Thm 2(a), 7.1(a)(b) (independence + Gaussian minimax; the orthogonality core of 7.1(a) is `Dec09.offset_floor`),
+7.1s, 7.1′, 7.2 (Gaussian conditioning; the Schur-complement identity is `Dec09.schur_error_identity`), 7.4 (inverse-Wishart moments, Belkin–Hsu–Xu), 7.6 (smoothness /
 PL — trivial given the hypotheses), T1 (mean recursion under random participation), T1b/O3(ii)/O4 (second moments of
 random effects), O4 Jensen/Bayes bound, O5c (continuum integrals), O6 stationarity claims, Prop 6.2 (FTC), Cor 0a (hand-checked), all Monte-Carlo and training results (empirical).

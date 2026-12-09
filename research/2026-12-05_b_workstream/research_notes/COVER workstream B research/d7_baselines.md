@@ -28,7 +28,7 @@ The original μ grid is {0.001, 0.01, 0.1, 1}. LLM-FL benchmarks report μ=0.01 
 
 ### Inferences
 - **Our naive FedAvg already aggregates partial work** (sample-size weights, no dropping). So the part of FedProx's original advantage that came from μ=0 is already in our baseline. Only the μ>0 drift-damping can add anything.
-- **Scale of the proximal term [derived, Lean pending].** With local SGD at step size η on f_i + (μ/2)‖θ−θ_g‖², the prox part multiplies the deviation from θ_g by (1−ημ) each step. Over K steps the pull is ≈ exp(−ημK), and the deviation saturates near ‖∇f_i‖/μ.
+- **Scale of the proximal term [Lean-checked: `Audit.Dec09.proxIter_closed`, `prox_saturation` (ημ ≤ 1, constant gradient: deviation ≤ ‖g‖/μ), `prox_contraction` (1 − ημK ≤ (1−ημ)^K ≤ exp(−ημK)), `prox_cap`].** With local SGD at step size η on f_i + (μ/2)‖θ−θ_g‖², the prox part multiplies the deviation from θ_g by (1−ημ) each step. Over K steps the pull is ≈ exp(−ημK), and the deviation saturates near ‖∇f_i‖/μ.
   - Weak clients (K ≤ 30) have ημK ≪ 1 for any μ ≤ 1 at typical LoRA SGD learning rates, so FedProx leaves them untouched.
   - Strong clients (K in the hundreds) are capped at roughly 1/(ημ) "effective steps".
   - So FedProx acts here as a **soft local-step cap on strong clients**. That is a different mechanism from FedNova's exact normalisation, and a cruder one.
@@ -90,7 +90,7 @@ Reddi et al. tuned client and server LR on half-decade log grids and τ over {1e
 - **Field Guide:** "a server learning rate of 1.0 is not always optimal, even for FedAvg". It describes FedAdam/FedYogi as "more robust to hyperparameter changes". [abs+text] — [A Field Guide to Federated Optimization, Wang et al. 2021](https://arxiv.org/abs/2107.06917)
 
 ### Inferences
-- **τ sets the regime [derived, Lean pending].** For a coordinate whose aggregated pseudo-gradient |Δ| ≪ τ, the FedAdam step ≈ (η_g/τ)·m, i.e. SGD with momentum at lr η_g/τ. When |Δ| ≫ τ the step is sign-like with magnitude ≈ η_g. LoRA-B starts at zero and per-round B updates for GPT-2 at SGD learning rates may be ≲1e-3 per coordinate. So **measure the median |coordinate| of the aggregated ΔB in round 1-2 (call it τ_meas)** and compare it with 1e-3 before trusting Reddi's τ default.
+- **τ sets the regime [Lean-checked for the single bias-corrected step m = Δ, v = Δ²: `Audit.Dec09.adam_bounds`, `adam_sgd_regime`, `adam_sign_regime`; the multi-round β2 discussion below is not formalised].** For a coordinate whose aggregated pseudo-gradient |Δ| ≪ τ, the FedAdam step ≈ (η_g/τ)·m, i.e. SGD with momentum at lr η_g/τ. When |Δ| ≫ τ the step is sign-like with magnitude ≈ η_g. LoRA-B starts at zero and per-round B updates for GPT-2 at SGD learning rates may be ≲1e-3 per coordinate. So **measure the median |coordinate| of the aggregated ΔB in round 1-2 (call it τ_meas)** and compare it with 1e-3 before trusting Reddi's τ default.
 - **β2=0.99 versus T=40.** The second-moment EMA window (~1/(1−β2) = 100 rounds) exceeds T. With Reddi's non-bias-corrected v (init ≈ τ²), v stays small for most of the run and FedAdam behaves like large-lr sign descent early. Check whether the implementation you plug in (e.g. Flower's FedAdam, torch Adam on the server) bias-corrects. If it does not, add β2=0.9 to the grid.
 - **With 2-5 reporters**, Δ is high-variance round to round. Adaptive normalisation then amplifies noise in coordinates where the true signal is small. Expect FedAdam to be at best on par with COVER's heavy-ball momentum plus clipping, as in the LLM benchmarks where server adaptivity ≈ FedAvg ± 0.1 MT-Bench. FedYogi's additive v update is the more conservative variant under noisy Δ.
 - **Grid (≤ 6 configs).** FedAdam with β1=0.9, β2=0.99 and client lr fixed at the tuned FedAvg value:
@@ -131,7 +131,7 @@ MIFA keeps each client's latest update (normalised by the lr) and averages all N
 - **LoRA/LLM use.** Searches found no paper applying MIFA to LoRA or LLM fine-tuning. Related stale-update work: [FedStale](https://arxiv.org/abs/2405.04171) and [FedAR](https://arxiv.org/abs/2407.19103), which approximates missing updates. [search]
 
 ### Inferences
-- **Memory here is negligible [derived, Lean pending].** |B| = r·Σ_layers d_out over the adapted modules. For r=8 on GPT-2's fused c_attn (d_out=2304) in 12 layers, |B| = 8·2304·12 ≈ 221k params ≈ 0.9 MB fp32, so 5 clients need ≈ 4.4 MB. Scale linearly if MLP and c_proj are also adapted. MIFA's main cost objection (N·d) does not bite at N=5.
+- **Memory here is negligible [Lean-checked arithmetic: `Audit.Dec09.lora_b_memory`; the K_strong/K_weak ratio: `mifa_normalised`].** |B| = r·Σ_layers d_out over the adapted modules. For r=8 on GPT-2's fused c_attn (d_out=2304) in 12 layers, |B| = 8·2304·12 ≈ 221k params ≈ 0.9 MB fp32, so 5 clients need ≈ 4.4 MB. Scale linearly if MLP and c_proj are also adapted. MIFA's main cost objection (N·d) does not bite at N=5.
 - **Heterogeneous K is the real issue.** G_i = (w_t − w_{i,K})/η is a *sum* of K gradients, so a strong client's stored update is ~K_strong/K_weak times larger and dominates the uniform 1/N average. MIFA was validated only with equal K. Two variants must be named:
   - (a) raw MIFA (strong clients dominate);
   - (b) MIFA with per-client step normalisation G_i/K_i, i.e. MIFA+FedNova. This is the fair variant, but it overlaps COVER's normalisation, so report it as such.
@@ -249,7 +249,7 @@ All baselines are cheap at this scale. Proximal and server-optimizer costs are O
 - FedAdam/Yogi/Adagrad keep server state m and v (Algorithm 2). [abs+text] — [Reddi et al.](https://arxiv.org/abs/2003.00295)
 
 ### Inferences
-- **Cost estimates [derived, Lean pending]** (|B| ≈ 0.22M params if only c_attn is adapted; scale linearly otherwise):
+- **Cost estimates [|B| and the FedProx axpy fraction Lean-checked: `Audit.Dec09.lora_b_memory`, `prox_cost_fraction`; the FedAdam/FedYogi state counts are bookkeeping, not derivations]** (|B| ≈ 0.22M params if only c_attn is adapted; scale linearly otherwise):
   - FedProx: +1 axpy of size |B| per local step and +|B| memory per client for θ_g. Under 0.1% of step FLOPs.
   - FedAdam/FedYogi/FedAdagrad: +2|B| server state and O(|B|) per round.
   - MIFA: +N·|B| server memory (≈ 4.4 MB fp32 for N=5), O(N|B|) per round. Possibly extra wall-clock rounds if it waits for all clients initially.
