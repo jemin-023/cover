@@ -9,7 +9,7 @@ directions or ratios.
 
 ## 0. One mechanism behind R4, stability and dropout
 
-The following identity is exact **[derived, Lean pending]**:
+The following identity is exact **[Lean-checked core (2026-12-09): `Dec09.amplification_identity`, hypothesis i_k ≠ 0; the two code facts it starts from are a reading of the code, not formalised]**:
 
 applied update of client k (before momentum/TR) = −lr·τ_eff·w_k·c_k·y_k = **A_k · c_k · raw_k**, with **A_k = w_k·τ_eff / i_k**
 
@@ -84,7 +84,7 @@ How A_k plays into each requirement:
   - Predicted full-profile ρ_0 in X is 0.21–0.32 (`s4_predict_rho_full.out`), so I2 (≤ 1.25) is close to automatic.
   - In M0, FedAvg-n has ρ_0 = 2.05 while ω_0/π = 4.0: the metric understates real dominance about 2×.
 - **The threshold.**
-  - Equal-norm envelope for a clipped report: pull = nκ²/(κ² + n − 1), giving **2.29 at n = 4 and 2.5 at n = 5** **[derived, Lean pending]**. This matches the demo's 2.26 / 2.39.
+  - Equal-norm envelope for a clipped report: pull ≤ nκ²/(κ² + n − 1), giving **2.29 (16/7) at n = 4 and 2.5 at n = 5**, attained **[Lean-checked: `Dec09.envelope_pull`, `envelope_attained`, `envelope_numbers`; hypotheses: the other reports have norm ≥ c, the clipped one ≤ κc, orthogonal updates, equal voices 1/n, n ≥ 2]**. A plain median clip does **not** give this bound: norms (κc, c, c, 0, 0) at n = 5 give pull 10/3 > 5/2 (`Dec09.envelope_needs_equal_norm`; AUDIT_DISCREPANCIES J01). This matches the demo's 2.26 / 2.39.
   - Reaching 1.25 needs κ ≈ 1.16, and in M0 κ = 1.15 makes the excess worse.
   - The 1.25 bound has no derivation (`prereg_lm10.md:109`).
 - **Two definitions of pull.**

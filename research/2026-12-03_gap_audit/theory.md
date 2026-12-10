@@ -112,7 +112,7 @@ error was found.** The problems are in how the theory is linked to the GPT-2 evi
 - **New: PASS below the floor.** `check_07_coverage.txt` [6] prints PASS for MC values below the floor. Add a tolerance.
 
 ## T-F9 (Low). Unstated modelling assumptions.
-- **Shared Σ.** It generalises to Σ_Out π_k² tr Σ_{k,bb} with the same proof [derived, Lean pending].
+- **Shared Σ.** It generalises to Σ_Out π_k² tr Σ_{k,bb} with the same proof [Lean-checked core (2026-12-09): `Dec09.weighted_offset_variance`, `offset_floor`; independence + mean 0 replaced by the orthogonality facts it implies, E⟨β_j,β_k⟩ = 0 and E⟨X, Σπβ⟩ = 0; tr Σ_{k,bb} = E‖β_{k,b}‖² for mean-zero offsets].
 - **Random offsets.** "Random offsets" over 5 fixed domains is a modelling device, so the floor is a Bayes or two-world statement.
 
 ## What is solid

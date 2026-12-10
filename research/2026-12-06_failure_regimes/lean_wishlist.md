@@ -3,6 +3,8 @@
 Every item stays **[derived, Lean pending]** until it builds under `lean/Audit/`, with an entry in `Axioms.lean` and a
 row in `lean/STATUS.md`.
 
+**Status 2026-12-10 (after the merge into main):** all six items are Lean-checked in `lean/Audit/Dec09.lean` (build 2026-12-09, 356 theorems, standard axioms only; rows in `lean/STATUS.md`, section Dec09). L1 `pythagoras_floor`, `weighted_offset_variance`, `offset_floor` (orthogonality facts replace independence + mean 0); L2 `weak_share_table`; L3 `clip_pull_bound`, `nweight_pull`; L4 `amplification_identity`, `amplification_ratio`; L5 `share_sum_one`; L6 `envelope_pull`, `envelope_attained`, `envelope_numbers` **for equal norms only** (others ≥ c, clipped ≤ κc, orthogonal, equal voices). L6 as written below ("clip envelope pull ≤ nκ²/(κ²+n−1)" for a median clip) is **false**: `envelope_needs_equal_norm` (n = 5, norms (κc,c,c,0,0): 10/3 > 5/2), AUDIT_DISCREPANCIES J01. The table below is kept as written on 2026-12-06.
+
 | id | statement (informal) | Lean shape | hypotheses | numeric part |
 |---|---|---|---|---|
 | L1 | Coverage-floor algebraic core (Thm 7.1): with independent offsets, the error a coverage-restricted block cannot remove equals Π_out² × the offset variance of uncovered clients, i.e. Gaussian conditioning as a Schur complement | Schur-complement identity on `Matrix`; a quadratic-form minimum | Σ positive definite on the covered blocks | the minimax / independence step stays numeric (`check_07_coverage.txt`) |

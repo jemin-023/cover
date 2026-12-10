@@ -12,8 +12,10 @@ PS phrase: "training stays **stable** even when devices **drop out mid-run**" (H
 2. **The open risk is strong devices leaving, so that only weak devices report** [toy only, 100 fresh seeds + 100
    held-out seeds]. On GPT-2 the effect is much smaller than the toy says (item 4).
    - Mechanism: SAFE2 gives every reporter an equal (π) share and scales each per-step report to τ_eff = 15.2 steps.
-     A round in which only a weak device reports therefore applies its 1–2 noisy steps ×8–15. With one reporter the
-     in-round clip (2 × median) does nothing, so only the trust region acts. The trust region bounds each jump, but
+     A round in which only a weak device reports therefore applies its 1–2 noisy steps ×8–15 (15.2/2 = 7.6 and 15.2/1)
+     [Lean-checked core: `Dec09.amplification_identity` (applied update = w·τ_eff/i × own displacement),
+     τ_eff = 15.2 in `Dec09.x20_world`]. With one reporter the in-round clip (2 × median) does nothing
+     [Lean: `TrustRegion.clip_two_vacuous` with a = b, the one-reporter instance], so only the trust region acts. The trust region bounds each jump, but
      its reference can still grow by ×2 every few rounds.
    - Short outage of all strong devices (3 rounds): a tie, as R3 found.
    - **High-churn fleet** (every device at 50 % availability, 30 % crashes): SAFE2 explodes in 46–52/100 toy runs.
