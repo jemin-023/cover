@@ -1,0 +1,60 @@
+LM13-P2 analysis (prereg_lm13_p2.md). F = plain-deploy xent at T = 40, lower is better; COVER = COVER-rtr2-r0-clip (LM11 rows, lr0 0.2, server (1.0, 0.5)).
+baselines run at local lr0 0.02, FedAvg-n local training and reporting; small tuning grids (12 configs, 2 seeds, world X): 'COVER vs baselines tuned on a small grid', not 'COVER vs the best possible FedProx / FedAdam / MIFA / trimmed mean'.
+
+== tuning (seeds 236-237, world X): mean plain F over the two seeds, non-finite = 10
+  FedProx   FedProx-mu0.01     hp (1.0, 0.0)  n=2  mean F 3.0822
+  FedProx   FedProx-mu0.1      hp (1.0, 0.0)  n=2  mean F 3.0817
+  FedAdam   FedAdam-tau0.001   hp (0.01, 0.9)  n=2  mean F 3.1007
+  FedAdam   FedAdam-tau0.001   hp (0.03, 0.9)  n=2  mean F 3.1642
+  FedAdam   FedAdam-tau0.001   hp (0.1, 0.9)  n=2  mean F 3.2937
+  FedAdam   FedAdam-tau0.01    hp (0.01, 0.9)  n=2  mean F 3.0866
+  FedAdam   FedAdam-tau0.01    hp (0.03, 0.9)  n=2  mean F 3.0710
+  FedAdam   FedAdam-tau0.01    hp (0.1, 0.9)  n=2  mean F 3.1019
+  MIFA      MIFA               hp (0.3, 0.0)  n=2  mean F 3.0917
+  MIFA      MIFA               hp (1.0, 0.0)  n=2  mean F 3.0673
+  TrimMean  TrimMean           hp (1.0, 0.0)  n=2  mean F 3.0442
+  TrimMean  TrimMean           hp (3.1623, 0.0)  n=2  mean F 3.0552
+  -> FedProx: selected FedProx-mu0.1 hp (1.0, 0.0) F 3.0817  [2-point grid: the optimum cannot be located inside it, only compared between the two points]
+  -> FedAdam: selected FedAdam-tau0.01 hp (0.03, 0.9) F 3.0710
+  -> MIFA: selected MIFA hp (1.0, 0.0) F 3.0673  [2-point grid: the optimum cannot be located inside it, only compared between the two points]
+  -> TrimMean: selected TrimMean hp (1.0, 0.0) F 3.0442  [2-point grid: the optimum cannot be located inside it, only compared between the two points]
+  kernel's own selection: {'FedProx': {'arm': 'FedProx-mu0.1', 'hp': [1.0, 0.0], 'F': 3.081749597744679}, 'FedAdam': {'arm': 'FedAdam-tau0.01', 'hp': [0.03, 0.9], 'F': 3.0710037438099778}, 'MIFA': {'arm': 'MIFA', 'hp': [1.0, 0.0], 'F': 3.06732578884335}, 'TrimMean': {'arm': 'TrimMean', 'hp': [1.0, 0.0], 'F': 3.044208514115942}}  (agrees with this script: True)
+
+== primary rules (X, seeds 238-257, n = 20): d = F(COVER) - F(baseline at its X-selected config) < 0, one-sided exact Wilcoxon, Holm over the 4 baselines, alpha .05; a baseline run that is non-finite counts as F = 10; an incomplete pair set (n < 20) counts as FAIL
+  P1 [X: COVER vs FedProx FedProx-mu0.1 (1.0, 0.0)] n=20 mean -0.2670 median -0.2700 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 Holm-adjusted p 3.81e-06 95%CI [-0.2724, -0.2615] -> PASS
+      reverse direction (baseline better than COVER, descriptive): p = 1.00e+00
+  P2 [X: COVER vs FedAdam FedAdam-tau0.01 (0.03, 0.9)] n=20 mean -0.2568 median -0.2598 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 Holm-adjusted p 3.81e-06 95%CI [-0.2625, -0.2511] -> PASS
+      reverse direction (baseline better than COVER, descriptive): p = 1.00e+00
+  P3 [X: COVER vs MIFA MIFA (1.0, 0.0)] n=20 mean -0.2529 median -0.2572 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 Holm-adjusted p 3.81e-06 95%CI [-0.2585, -0.2472] -> PASS
+      reverse direction (baseline better than COVER, descriptive): p = 1.00e+00
+  P4 [X: COVER vs TrimMean TrimMean (1.0, 0.0)] n=20 mean -0.2299 median -0.2332 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 Holm-adjusted p 3.81e-06 95%CI [-0.2352, -0.2245] -> PASS
+      reverse direction (baseline better than COVER, descriptive): p = 1.00e+00
+  summary: COVER beats 4 of 4 tuned baselines in X at Holm-adjusted alpha .05 (family of 4).
+
+== secondary (no claim on failure)
+  QX (seeds 238-242, n = 5, DESCRIPTIVE: the smallest attainable one-sided p is 1/32 = .031, so no Holm-significant claim is possible): d = F(COVER) - F(baseline)
+  QX  FedProx  : n= 5 mean -0.2764 median -0.2820 wins 5/5 p(one-sided exact Wilcoxon, <0) 3.12e-02 95%CI [-0.2982, -0.2545]  per-seed d [-0.288, -0.282, -0.273, -0.291, -0.247]
+  QX  FedAdam  : n= 5 mean -0.2669 median -0.2724 wins 5/5 p(one-sided exact Wilcoxon, <0) 3.12e-02 95%CI [-0.2878, -0.2459]  per-seed d [-0.279, -0.272, -0.264, -0.28, -0.239]
+  QX  MIFA     : n= 5 mean -0.2625 median -0.2664 wins 5/5 p(one-sided exact Wilcoxon, <0) 3.12e-02 95%CI [-0.2865, -0.2385]  per-seed d [-0.278, -0.266, -0.256, -0.28, -0.233]
+  QX  TrimMean : n= 5 mean -0.2181 median -0.2223 wins 5/5 p(one-sided exact Wilcoxon, <0) 3.12e-02 95%CI [-0.2385, -0.1977]  per-seed d [-0.227, -0.222, -0.211, -0.237, -0.194]
+  PP2 deployment (X, n = 20): d = F(COVER+PP2) - F(baseline+PP2), same hp; descriptive
+  X   FedProx  +PP2: n=20 mean -0.2762 median -0.2766 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.2804, -0.2719]
+  X   FedAdam  +PP2: n=20 mean -0.2657 median -0.2653 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.2697, -0.2616]
+  X   MIFA     +PP2: n=20 mean -0.2640 median -0.2640 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.2683, -0.2598]
+  X   TrimMean +PP2: n=20 mean -0.2466 median -0.2475 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.2501, -0.2432]
+  baseline vs tuned FedAvg-n (LM12 rows lm12t, lr0 0.02): e = F(baseline) - F(FedAvg-n tuned) < 0 means the baseline improves on a tuned FedAvg-n
+  X   FedProx   - FedAvg-n tuned: n=20 mean -0.0004 median -0.0005 wins 18/20 p(one-sided exact Wilcoxon, <0) 6.05e-04 95%CI [-0.0006, -0.0002]
+  X   FedAdam   - FedAvg-n tuned: n=20 mean -0.0106 median -0.0106 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.0118, -0.0094]
+  X   MIFA      - FedAvg-n tuned: n=20 mean -0.0145 median -0.0148 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.0161, -0.0128]
+  X   TrimMean  - FedAvg-n tuned: n=20 mean -0.0375 median -0.0370 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 95%CI [-0.0389, -0.0360]
+  QX  FedProx   - FedAvg-n tuned: n= 5 mean -0.0006 median -0.0006 wins 5/5 p(one-sided exact Wilcoxon, <0) 3.12e-02 95%CI [-0.0007, -0.0006]
+  QX  FedAdam   - FedAvg-n tuned: n= 5 mean -0.0101 median -0.0101 wins 5/5 p(one-sided exact Wilcoxon, <0) 3.12e-02 95%CI [-0.0112, -0.0090]
+  QX  MIFA      - FedAvg-n tuned: n= 5 mean -0.0144 median -0.0154 wins 5/5 p(one-sided exact Wilcoxon, <0) 3.12e-02 95%CI [-0.0180, -0.0109]
+  QX  TrimMean  - FedAvg-n tuned: n= 5 mean -0.0589 median -0.0603 wins 5/5 p(one-sided exact Wilcoxon, <0) 3.12e-02 95%CI [-0.0641, -0.0537]
+  worst-client CE (mean over seeds), D1 blow-ups (a test-CE mark above the base model; F counted 10 if non-finite), D2 (F > arm median + 0.08), X
+  COVER      : worst-client CE 3.7426; median F 2.8192; D1 0
+  FedProx   : worst-client CE 3.9202; median F 3.0841; D1 0; D2 0; steps/run 2659
+  FedAdam   : worst-client CE 3.9027; median F 3.0749; D1 0; D2 0; steps/run 2659
+  MIFA      : worst-client CE 3.8994; median F 3.0712; D1 0; D2 0; steps/run 2659
+  TrimMean  : worst-client CE 3.8555; median F 3.0477; D1 0; D2 0; steps/run 2659
+  Per-method report conventions: FedProx, FedAdam, MIFA, TrimMean use FedAvg-n reporting (a mid-round crash discards the client, weak clients keep their short top-only budgets); the COVER rows use the COVER allocation (equal-compute, full-depth weak clients) and server (1.0, 0.5) at lr0 0.2.

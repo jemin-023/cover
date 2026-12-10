@@ -202,7 +202,8 @@ oscillations (+0.006 to +0.025 at rounds 24–39, plain only), not dropout blow-
 3. **Demo**:
    - Removing the strongest device (client 0, this run) or the weakest (client 4, LM9) is supported in simulation.
      Clients 1–3 were never removed alone.
-   - A live kill on the demo stack still depends on PR #15 (without it a kill stalls ~120 s per round).
+   - The fast dropout and rejoin handling is merged (PR #15, main `189572e`). The live dropout check against current
+     main (`dropout_check.py`, FINALS_CHECKLIST section 0) has not been run yet.
    - Do not demo a churn storm or "kill all the strong devices" as a stability showcase.
    - Show the deployed (PP2) curve, not the raw iterate.
 4. **Fixes**:

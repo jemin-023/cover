@@ -33,10 +33,10 @@ It is NOT met: M4, own-shard mounts and `demo.sh` are absent at HEAD. Rule: C pa
 ## C: Jemin
 **GPT-2 runs (status 9 Dec)**
 - [x] LM12-A/B/D fetched and read: tuned FedAvg-n (lr0 0.02), COVER wins -0.267 X, -0.288 QX, 20/20. WAIT-E non-inferiority FAIL (upper CI +0.0208 vs +0.02).
-- [ ] C5 (N = 20, K = 5; 50 runs; kernel `iiitpune/iitb-lm12c`, queued). Fetch, run `analyze_lm12.py`, log.
-- [ ] LM13-A (lower-lr0 FedAvg-n grid; `pandeyysurabhi/iitb-lm13a`, running). Fetch, run `analyze_lm13.py`; if the winner changes, its 20-seed rerun is in the same kernel.
+- [x] C5 (N = 20, K = 5; 50 runs; kernel `iiitpune/iitb-lm12c`). Fetched and read 10 Dec: **ALL PASS** (C5a vs FedNova-clip -0.118, C5b vs tuned FedAvg-n -0.203, C5c vs NoWeak -0.304; 10/10 each, Holm p 2.9e-3).
+- [x] LM13-A (lower-lr0 FedAvg-n grid; `pandeyysurabhi/iitb-lm13a`). Fetched and read 10 Dec: winner moved to lr0 0.00632, eta_s 3.1623 (X F 3.0765, QX 3.0985); rerun **B1pp X -0.261, B2pp QX -0.263, 20/20, PASS**. Caveat: eta_s 3.1623 is the upper edge of a 2-point eta_s grid, so "tuned FedAvg-n" = best of a 6 x 2 grid, eta_s optimum not established.
 - [ ] LM12-E bf16 device check (5 runs left): d1 has been offline since ~19:00 on 7 Dec. Someone must power-cycle it, or run it on the laptop GPU (memguard).
-- [ ] P2 baselines FedProx / FedAdam / MIFA / trimmed mean (~130 runs): code and draft prereg are being written. Review, freeze the prereg, launch on alibabawan by Fri 11 noon, or cut to a smaller grid.
+- [x] P2 baselines FedProx / FedAdam / MIFA / trimmed mean (`alibabawan/iitb-lm13p2`, 124 runs). Fetched and read 10 Dec: **COVER beats all 4 in X, 20/20 each, Holm p 3.8e-6** (d -0.267 / -0.257 / -0.253 / -0.230); QX 5/5 each (descriptive). Small grids (2-6 configs), local lr0 inherited.
 - [ ] Optional if GPU is available: G1/G2 confirmatory, G3/G4 (toy-backed, 5.1 T4-h), AdamW probe (~1 T4-h), TinyLlama follow-up. All need a frozen prereg first.
 
 **Lean (agent.md rule)**

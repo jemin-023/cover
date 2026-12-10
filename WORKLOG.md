@@ -1,5 +1,26 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-10 - Fetched C5, LM13-A, LM13-P2 (3 accounts); all primary rules PASS
+- **Tried:** fetched `iiitpune/iitb-lm12c`, `pandeyysurabhi/iitb-lm13a`, `alibabawan/iitb-lm13p2` (all COMPLETE) into new
+  dirs outside the repo. In every kernel: frozen md5s equal to the repo files (fedlora e5e4be07, fedlora_dc 58f75c32,
+  dc_arms 047ac69c, fedlora_inf 7399a133, check_inf f3119952, lm12_run 579d46f0, lm12_c5 a8235c95, lm13_run b37c9250);
+  `check_inf` 15/15 ok on cuda; all workers exit 0. Rows in `code/results/lm/lm12/` (lm12c5, lm12s5), `lm13/`, `lm13p2/`;
+  analyses `lm12_analysis.txt`, `lm13_analysis.txt`, `lm13p2_analysis.txt` (analyzers run unchanged, system Python + scipy).
+- **Numbers:**
+  - **C5** (N = 20, 5 sampled per round, X20, seeds 261-270): COVER vs FedNova-clip -0.118, vs tuned FedAvg-n -0.203,
+    vs NoWeak -0.304; 10/10 each, Holm p 2.9e-3: **ALL PASS**. COVER median F 2.864, D1 0; NoWeak D1 2.
+    Tier 0-2 CE: COVER slightly worse than NoWeak/FedNova-clip (+0.02 to +0.06); tiers 3-4: -0.26 to -0.90.
+  - **LM13-A**: FedAvg-n grid winner moves to lr0 0.00632, eta_s 3.1623 in both worlds (X F 3.0765, QX 3.0985;
+    lr0 0.002 is worse, so lr0 is interior). Rerun: **B1pp X -0.261, B2pp QX -0.263, 20/20, Holm p 1.9e-6, PASS**.
+  - **LM13-P2** (X, 238-257): COVER vs FedProx -0.267, FedAdam -0.257, MIFA -0.253, TrimMean -0.230; 20/20 each,
+    Holm p 3.8e-6, **4/4 PASS**. QX n = 5: 5/5 each (descriptive). Every baseline improves on tuned FedAvg-n
+    (by 0.0004 to 0.038); TrimMean is the strongest.
+- **Verdict:** all primary rules pass. Caveats: LM13-A's eta_s winner is at the upper edge of a 2-point grid; the P2
+  grids are small (2-6 configs, local lr0 inherited, not co-tuned).
+- **Consequence:** "COVER beats tuned FedAvg-n" now refers to lr0 0.00632, eta_s 3.16 (-0.26, 20/20) and holds against four
+  standard baselines. Left on GPT-2: LM12-E (bf16 noise floor, d1 offline). Correction: PR #15 is merged on main
+  (`189572e`); the DR1 REPORT, the 10 Dec entry and the H5 row said it was unmerged (fixed).
+
 ## 2026-12-10 - DR1 GPT-2 dropout test run: results (`research/2026-12-09_dropout/REPORT.md`)
 - **Tried:** Kaggle kernel `tarunahujawork/iitb-dr1` as frozen in `prereg_dr1.md`. Gate ALL OK; 96 runs (6 scenarios
   x 4 arms x seeds 600-603), both workers exit 0, about 6.6 h. Rows in `code/results/lm/dr1/`; frozen analysis
@@ -27,7 +48,7 @@
 - **Consequence:**
   - H5/SG1 stay PARTIAL. The claim covers single-device loss (weak or strong), an 8-round strong outage and rejoin;
     disclose churn and mass strong departure.
-  - Demo: remove client 0 or client 4 (others were never removed alone), show the PP2 curve; a live kill still needs PR #15.
+  - Demo: remove client 0 or client 4 (others were never removed alone), show the PP2 curve; PR #15 (fast dropout/rejoin) is merged, the live dropout check on current main is not yet run.
   - Any churn or DM fix needs a new prereg on seeds 604+.
   - No new derivation, nothing for Lean.
 
