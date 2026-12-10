@@ -1,0 +1,24 @@
+SCALE3 analysis (prereg_scale3.md); TinyLlama-1.1B, world X, T=30, seeds 271-280; F = xent, lower is better
+  PP2   COVER-rtr2-r0-clip   n=10  F 2.092 2.096 2.082 2.101 2.084 2.088 2.173 2.083 2.073 2.088  | mean 2.0960
+  PP2   FedNova-clip         n=10  F 2.158 2.590 2.160 2.163 2.169 2.148 2.162 2.167 2.157 2.165  | mean 2.2039
+  PP2   FedAvg-n             n=10  F 2.179 2.891 2.177 2.307 3.853 2.198 2.239 6.908 2.166 2.173  | mean 2.9092
+  plain COVER-rtr2-r0-clip   n=10  F 2.102 2.096 2.088 2.104 2.089 2.086 2.229 2.105 2.080 2.088  | mean 2.1066
+  plain FedNova-clip         n=10  F 2.155 2.306 2.155 2.157 2.165 2.143 2.160 2.164 2.153 2.159  | mean 2.1717
+  plain FedAvg-n             n=10  F 2.180 2.234 2.176 2.216 3.053 2.177 2.279 6.550 2.165 2.169  | mean 2.7199
+  missing (arm, seed): []
+
+== primary (PP2 deploy; Holm over T-A, T-B; alpha .05; pairs < 8 -> FAIL)
+  T-A d = F_PP2(COVER) - F_PP2(FedAvg-n): n=10 mean -0.8132 median -0.1026 wins 10/10 p(one-sided exact Wilcoxon, <0) 0.000977
+  T-B d = F_PP2(COVER) - F_PP2(FedNova-clip): n=10 mean -0.1079 median -0.0772 wins 9/10 p(one-sided exact Wilcoxon, <0) 0.00195
+  T-A: Holm-adjusted p 0.001953 (n=10) -> PASS
+  T-B: Holm-adjusted p 0.001953 (n=10) -> PASS
+  T-C (every COVER-rtr2-r0-clip run finite, plain F below base; n=10): PASS  violations []
+
+== secondary (no claim on failure)
+  plain S-A d = F_plain(COVER) - F_plain(FedAvg-n): n=10 mean -0.6133 median -0.0894 wins 10/10 p(one-sided exact Wilcoxon, <0) 0.000977
+  plain S-B d = F_plain(COVER) - F_plain(FedNova-clip): n=10 mean -0.0652 median -0.0631 wins 9/10 p(one-sided exact Wilcoxon, <0) 0.0137
+  COVER-rtr2-r0-clip   worst-client CE mean 2.641; clients below base 4.80/5; D1 seeds [277]; final F >= base []
+  FedNova-clip         worst-client CE mean 2.647; clients below base 4.00/5; D1 seeds [272]; final F >= base []
+  FedAvg-n             worst-client CE mean 3.227; clients below base 3.60/5; D1 seeds [272, 274, 275, 277, 278]; final F >= base [275, 278]
+
+VERDICT: ALL PRIMARY RULES PASS  {'T-A': 'PASS', 'T-B': 'PASS', 'T-C': 'PASS'}

@@ -110,7 +110,7 @@ Update 2026-12-07: SCALE2 210-215 read (rules not met); LM11 uses 236-237 (C0 tu
 3. LM11 caveat for the deck: B1/B2 "tuned FedAvg-n" came from a 2-config grid at the lower-lr edge until lm12a says otherwise.
 4. Not scheduled: FedProx/FedAdam/MIFA/trimmed mean (~88 runs), TinyLlama fp16 timing (C6). Next fresh seed 271.
 
-**Update 2026-12-11 (supersedes 1-4 above):** lm12a/b, C5, LM13-A and LM13-P2 (FedProx/FedAdam/MIFA/trimmed mean) are all done and pass (FINALS_CHECKLIST C). LM12-E is not run (no laptop GPU; T4 lacks bf16). SCALE3 TinyLlama is running (seeds 271-280, claimed). Next fresh seed **281**.
+**Update 2026-12-11 (supersedes 1-4 above):** lm12a/b, C5, LM13-A and LM13-P2 (FedProx/FedAdam/MIFA/trimmed mean) are all done and pass (FINALS_CHECKLIST C). LM12-E is queued on d1 (see the d1 queue seed note below). SCALE3 TinyLlama is done (seeds 271-280): all primary rules pass. Next fresh seed **301** (see the d1 queue seed note).
 
 ## Failure-regime seed note (2026-12-06)
 Toy seeds **2000-2359** are used (dev, numpy-only `research/2026-12-06_failure_regimes/scripts/ftoy.py`: tuning 2000-2009 /
@@ -128,7 +128,7 @@ Toy seeds (numpy-only): **2400-2499** (scenario probe `p_scen.py`), **2500-2549*
 **2600-2699** (held-out toy-fix check `p_fix_confirm.out`, used).
 
 ## SCALE3 seed note (2026-12-10)
-TinyLlama SCALE3 (`code/results/lm/prereg_scale3.md`) uses fresh seeds **271-280** (claimed and launched 2026-12-10). Next fresh GPT-2/TinyLlama seed: **281**.
+TinyLlama SCALE3 (`code/results/lm/prereg_scale3.md`) uses fresh seeds **271-280** (claimed 2026-12-10; all 10 used, read 2026-12-11). Next fresh seed: see the latest seed note (301 as of 11 Dec).
 
 ## D1 stability part 2 seed note (2026-12-11)
 Small-net seeds (numpy, `research/d1/2026-12-11_stability/sc_smallnet.py`): **3000-3009 dev** and **3100-3139 confirmatory**

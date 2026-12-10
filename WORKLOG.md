@@ -1,5 +1,28 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-11 - SCALE3 (TinyLlama-1.1B) fetched: all primary rules pass
+- **Tried:** prereg `code/results/lm/prereg_scale3.md` (frozen 10 Dec), seeds 271-280. TinyLlama-1.1B-Chat, LoRA r = 8
+  on q/k/v/o, FFA-LoRA, world X, fp32, T = 30. COVER-rtr2-r0-clip vs FedNova-clip vs FedAvg-n. 30 runs on 3 Kaggle
+  accounts, nodes a/b/c, about 57-60 min per run. All kernels COMPLETE. md5s match the prereg in all 3 logs
+  (fedlora_scale fb73d2d2, fedlora e5e4be07, fedlora_dc 58f75c32, dc_arms 047ac69c). 30/30 runs, no errors, no NaN.
+  Kernel/analyser/push md5s unchanged since the freeze.
+- **Numbers (PP2, primary):**
+  - COVER mean 2.096, 10/10 seeds in 2.073-2.173.
+  - FedNova-clip mean 2.204, median about 2.163.
+  - FedAvg-n mean 2.909. It diverged or degraded on several seeds: PP2 2.89, 3.85, 6.91; final F at or above base on
+    275 and 278.
+  - T-A (vs FedAvg-n): median d -0.103, mean -0.813, 10/10, exact one-sided Wilcoxon p 0.00098.
+  - T-B (vs FedNova-clip): median -0.077, mean -0.108, 9/10 (loss on seed 277: COVER 2.173 vs 2.162; COVER's one D1
+    flag is also on 277), p 0.00195.
+  - Holm-adjusted 0.00195 each. T-C: every COVER run finite and below base.
+  - Secondary (plain): S-A 10/10, S-B 9/10, p 0.014. Worst-client CE: COVER 2.641, FedNova 2.647, FedAvg-n 3.227.
+- **Verdict:** ALL PRIMARY RULES PASS (T-A, T-B, T-C).
+- **Consequence:**
+  - The GPT-2 result carries to a 1.1B model at n = 10. SCALE2's n = 6 failure is superseded, but it is disclosed
+    because PP2 became primary after SCALE2's secondary result.
+  - On slides, report medians and win counts for FedAvg-n, since its mean is driven by divergences.
+  - Rows are in `code/results/lm/scale3/`, kernel logs as `kernel_{a,b,c}.log`; analysis in
+    `code/results/lm/scale3_analysis.txt`.
 ## 2026-12-11 03:46 IST - d1 GPT-2 queue launched (LM12-E, COVER+PW GPT-2 prereg, COVER+AG probe, PW block B)
 - **Tried:** built `~pw` arm in `code/lm/fedlora_dropout.py` (cut-short report x done/planned steps; md5 56d631be -> 895ec0fb),
   `code/lm/fedlora_attack.py` (IPM / flip by client 4, COVER+AG guard, guard off in round 0), analysis scripts
