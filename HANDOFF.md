@@ -4,6 +4,18 @@ The binding rules are in `agent.md`: every derivation is Lean-verified before it
 fresh seeds; COVER framing. The results log is `WORKLOG.md` (newest first), the long-range work list is `NEXT_STEPS.md`,
 the short to-do list is `TODOS.md`. Deadline: venue / hackathon 2026-12-15.
 
+## 000000000000. UPDATE 2026-12-11 (read first): D1/D2/D3 research pass done, all pushed; d1 GPT-2 queue launched (see section below if present)
+Three Opus-medium agents ran the research pipeline (repo knowledge -> Haiku web research -> ideas ranked -> Lean -> small-net prereg on d1, stop before GPT-2). Outputs under `research/d1|d2|d3/2026-12-11_*/` (start with `COVER_SC.md`, `COVER_PW.md`/`IDEAS.md`, `COVER_AG.md`/`COVER_CERT.md`). Lean: 404 theorems, standard axioms only (`lean/Audit/D1Bounce.lean`, `D2PartialWork.lean`, `D3Guard.lean`, `D3Cert.lean`; `lean/axioms_2026-12-11*.log`). No GPT-2 prereg was written by those agents because each missed a small-net rule.
+| Dir | Idea | Lean | Small net (d1, fresh seeds) | Verdict |
+|---|---|---|---|---|
+| D1 stability | COVER+SC bounce-back step control | 11 thms | 2/4 rules failed (blow-ups 11 vs 19 SAFE2; PP2 not improved); seeds 3000-3139 | stop; SAFE2+PP2 stays deployed |
+| D2 dropout/churn | COVER+PW (divide report by planned steps, not finished steps) | 11 thms | H2-H4 pass, H1 churn blow-ups 23 vs 40 (need <=20); seeds 4000-4139 | promising; GPT-2 test queued on d1 |
+| D3 influence | COVER+AG anti-consensus guard; runner-up certificate "max pull per device" | 15 + 3 thms | H2-H4 pass, H1 IPM ratio 0.566 vs 0.5; seeds 5000-5139 | opt-in guard, no GPT-2 claim; certificate is open-loop only |
+- Open items: B's citation Sendros et al. arXiv 2611.16065 was not found by search; verify before any slide. D3: in world REV a weak client flipping sign / pushing a fixed direction blows SAFE2 up in 40/40 runs with or without AG (disclose).
+- Rules for agents (user, 2026-12-11): research agents do not WebSearch themselves, a Haiku subagent does all web work; run directions one at a time; push only when the user says.
+- Seeds: next fresh GPT-2/TinyLlama seed 281 (SCALE3 uses 271-280). Dropout GPT-2 block 604-649 is the D2 PW test block. Small-net blocks 3000-3999 (D1), 4000-4999 (D2), 5000-5999 (D3).
+- d1: back online 11 Dec (RTX A400 4 GB, 87 % disk). Details of what was queued, how to fetch and how to cancel: section "D1 GPT-2 queue" in this file once the launching agent has written it, else WORKLOG top entry.
+
 ## 00000000000. UPDATE 2026-11-30 ~21:45 IST (read first): LM10 PASSED; LM9 + TinyLlama SCALE2 queued (d1 allowed again 22:10: jeminm quota ~4 h left)
 Fetched 30 Nov: LM10 both legs (ALL PRIMARY PASS, `code/results/lm/lm10_analysis.txt`), LM9 S1 (d1, complete), LM9 X 8/20 seeds (kernel
 cancelled), LM9 L/Q 0 rows (died: missing data), TinyLlama scale check (2 dev seeds). WORKLOG 2026-11-30. Fetch into a NEW empty dir.
