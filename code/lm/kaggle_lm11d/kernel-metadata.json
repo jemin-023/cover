@@ -1,0 +1,15 @@
+{
+  "id": "iiitpune/iitb-lm11d",
+  "title": "iitb-lm11d",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "iiitpune/iitb-lm11-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

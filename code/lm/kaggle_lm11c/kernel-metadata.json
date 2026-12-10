@@ -1,0 +1,15 @@
+{
+  "id": "alibabawan/iitb-lm11c",
+  "title": "iitb-lm11c",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "alibabawan/iitb-lm11-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

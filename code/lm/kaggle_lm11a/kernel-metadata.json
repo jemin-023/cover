@@ -1,0 +1,15 @@
+{
+  "id": "pandeyysurabhi/iitb-lm11a",
+  "title": "iitb-lm11a",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "pandeyysurabhi/iitb-lm11-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
