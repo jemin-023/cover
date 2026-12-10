@@ -393,3 +393,14 @@ open Audit
 #print axioms Audit.D1Bounce.sc_bounded
 #print axioms Audit.D1Bounce.sc_N_exists
 #print axioms Audit.D1Bounce.no_control_diverges
+#print axioms Audit.D2PartialWork.pw_at_plan
+#print axioms Audit.D2PartialWork.pw_factor
+#print axioms Audit.D2PartialWork.geom_s_mul
+#print axioms Audit.D2PartialWork.disp_eq
+#print axioms Audit.D2PartialWork.s_mono
+#print axioms Audit.D2PartialWork.avg_anti
+#print axioms Audit.D2PartialWork.fednova_overshoot
+#print axioms Audit.D2PartialWork.overshoot_one
+#print axioms Audit.D2PartialWork.pw_no_overshoot
+#print axioms Audit.D2PartialWork.pw_no_overshoot_sep
+#print axioms Audit.D2PartialWork.pw_bias_bound

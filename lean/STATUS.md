@@ -1,7 +1,7 @@
 # Lean 4 formalisation — status and faithfulness record
 
 Toolchain: Lean 4.36.0, Mathlib `v4.36.0` (commit fc4f59e5…), project `lean/` (`lake build Audit`).
-`lean/Audit/Axioms.lean` prints `#print axioms` for every main theorem of every Audit file (375 on 2026-12-11 = 364 + 11 in `D1Bounce`, log `lean/axioms_2026-12-11.log`; 364 on 2026-12-10 = 356 + 8 in `Dec10`, log `lean/axioms_2026-12-10.log`; 356 on 2026-12-09 = 290 after merging the independent review + 66 in `Dec09`, log `lean/axioms_2026-12-09.log`; earlier tallies: 145 at 2026-11-25 = 51 + 29 (Fixes1–3) + 30 (DriftMemory) + 8 (MultiModel) + 27 (DataQuantity), then +21 Async, +23 Strategic, +26 Privacy and the TrustRegion/RobustTR/D1Trc/D4/D4B rows below) (helpers are used transitively): **every one uses only `propext`,
+`lean/Audit/Axioms.lean` prints `#print axioms` for every main theorem of every Audit file (386 on 2026-12-11 = 375 + 11 in `D2PartialWork`, log `lean/axioms_2026-12-11_d2.log`; 375 on 2026-12-11 = 364 + 11 in `D1Bounce`, log `lean/axioms_2026-12-11.log`; 364 on 2026-12-10 = 356 + 8 in `Dec10`, log `lean/axioms_2026-12-10.log`; 356 on 2026-12-09 = 290 after merging the independent review + 66 in `Dec09`, log `lean/axioms_2026-12-09.log`; earlier tallies: 145 at 2026-11-25 = 51 + 29 (Fixes1–3) + 30 (DriftMemory) + 8 (MultiModel) + 27 (DataQuantity), then +21 Async, +23 Strategic, +26 Privacy and the TrustRegion/RobustTR/D1Trc/D4/D4B rows below) (helpers are used transitively): **every one uses only `propext`,
 `Classical.choice`, `Quot.sound`**. No `sorry`, `admit`, `axiom`, `native_decide` anywhere (`grep` in `lean/Audit/`).
 Memory-guarded builds only (`lean/chk.sh` wraps `tools/memguard.sh`). Final unfiltered `lake build Audit`: exit 0, 3526 jobs at the first pass, 5754 after the fix pass, 5760 at the 2026-11-25 independent rebuild (fresh Lean 4.36.0 + Mathlib cache).
 
@@ -305,3 +305,20 @@ Thm 3.1 posterior law (total-variance/Gaussian conjugacy), 04 Thm 2(a), 7.1(a)(b
 7.1s, 7.1′, 7.2 (Gaussian conditioning; the Schur-complement identity is `Dec09.schur_error_identity`), 7.4 (inverse-Wishart moments, Belkin–Hsu–Xu), 7.6 (smoothness /
 PL — trivial given the hypotheses), T1 (mean recursion under random participation), T1b/O3(ii)/O4 (second moments of
 random effects), O4 Jensen/Bayes bound, O5c (continuum integrals), O6 stationarity claims, Prop 6.2 (FTC), Cor 0a (hand-checked), all Monte-Carlo and training results (empirical).
+
+## 2026-12-11 D2PartialWork: COVER+PW plan-normalised partial work (`research/d2/2026-12-11_dropout/COVER_PW.md`, `lean/Audit/D2PartialWork.lean`)
+Built on the laptop (Lean 4.36.0, local Mathlib cache): `lake build Audit` exit 0, 5792 jobs; `Audit/Axioms.lean` 386 theorems
+(375 + 11), all on a subset of `[propext, Classical.choice, Quot.sound]`; no `sorry`/`admit`/`axiom`/`native_decide` (log `axioms_2026-12-11_d2.log`).
+First compile passed (one import path fix, one unused hypothesis dropped from `overshoot_one`); no doc error found.
+
+| Doc item | Lean theorem | Hypotheses added beyond the doc |
+|---|---|---|
+| PW1: a = τ ⇒ PW report = FedNova report | `D2PartialWork.pw_at_plan` | none |
+| PW2: PW report = (a/τ) × FedNova report, factor in (0,1] | `D2PartialWork.pw_factor` | 0 < a ≤ τ (doc states a ≤ τ, a ≥ 1) |
+| Δ(a) = (1 − ρ^a)e = (1 − ρ)s(a)e | `D2PartialWork.geom_s_mul`, `disp_eq` | none |
+| PW3 lemma: s nondecreasing, a·s(b) ≤ b·s(a) for a ≤ b | `D2PartialWork.s_mono`, `avg_anti` | 0 ≤ ρ ≤ 1 (doc: ρ ∈ [0,1)) |
+| PW3a: (b/a)(1 − ρ^a) ≥ 1 − ρ^b | `D2PartialWork.fednova_overshoot` | 0 < a ≤ b, 0 ≤ ρ ≤ 1 |
+| PW3b: τ/s(τ) ≥ τ(1 − ρ) | `D2PartialWork.overshoot_one` | ρ ≥ 0, τ ≥ 1 |
+| PW3c: 0 ≤ 1 − ρ^a ≤ 1 − ρ^τ; separable ‖Δ(a)‖² ≤ ‖Δ(τ)‖² | `D2PartialWork.pw_no_overshoot`, `pw_no_overshoot_sep` | every ρᵢ ∈ [0,1], a ≤ τ, same start point (doc model) |
+| PW4: ‖Σ w_k(1 − r_k)g_k‖ ≤ Σ w_k(1 − r_k)‖g_k‖ | `D2PartialWork.pw_bias_bound` | w_k ≥ 0, r_k = a_k/τ_k ≤ 1, any real normed space |
+Not formalised (stated in the doc): stochastic gradients, the oscillating regime lr·h ∈ (1,2), nonconvex dynamics (small-net test).
