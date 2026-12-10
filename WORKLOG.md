@@ -377,7 +377,6 @@
   - GPU probes on used seeds, about 2.1 T4-h, need approval.
   - Proposed seed blocks: GPT-2 500–549 and toy 2000–2999 (216+ is double-booked by D1 and B).
 
-
 ## 2026-12-05 - Workstream B research (D3, D5, D6, D7, D9, D11, D13): literature + CPU re-analysis (`research/2026-12-05_b_workstream/`)
 - **Tried:**
   - Five literature tracks (influence measures, baselines, cost and wall-clock, scale and evaluation, rigour). Notes are in
@@ -564,6 +563,53 @@
   falsifiable D1 seed lists, Clopper-Pearson wording, and the extra LM10 measures. The P0 doc fixes and the P1 GPU list
   (about 12–15 T4-h) are in `REPORT.md` §5.
 
+## 2026-12-01 - First real Compose runs with the dashboard, M6 branch checked
+- Tried: cover-fl:cpu (Python 3.12.16, torch 2.14.1+cpu) built on Tarun's laptop. (1) plain `main` core, FedAvg-n and COVER-clip,
+  X seed 100, demo, T = 12; (2) the same with `core.py` of `flower/m6-ledger` 8dab065 mounted; (3) client3 killed after round 2.
+- Numbers: (1) both arms valid, 10.5 min. (2) identical to (1): CE, theta norm and schedule differ by exactly 0.0; every stream
+  valid. M6 and M1 tests on 8dab065 in the container: 43 passed, 0 skipped. Dashboard: 0 warnings on (1) and (3), no console errors.
+  (3) rounds 3, 5, 6 show client3 `failed`, training went on; rounds 3-6 took 158 s at a 40 s timeout.
+- Influence (one seed, demo size, not evidence): pull (prereg_lm10 ratio) clients 0..4, FedAvg-n 3.01 0.34 0.10 0.003 0.002;
+  COVER-clip 0.55 0.88 1.19 2.26 2.39. The weak clients reported 3 and 2 rounds and were clipped in all of them. COVER curbs
+  client 0, but its weak clients exceed 1.25 when they report. Not tuned or hidden; for Jemin (I2 only binds client 0).
+- Final summary xent: FedAvg-n 3.983, COVER-clip 3.911. COVER was behind until round 6 (4.07 vs 3.98). Reporters carry no `train_s`.
+- What was wrong: the cost table counted a download for the killed device (now only answered rounds); the influence callout left out
+  a device above the limit with fewer than 3 rounds (now named); labels crowded with one method; a page opened after a run could
+  land on a replay; finished runs were labelled Live.
+- Not verified: rejoin, PR #15, the second arm after a kill, a diverged arm in Compose. memguard does not run on Windows: the test
+  container was capped at 5 GB, the Compose clients by their own limits (the server has none; 2.9 GB seen once).
+- Recordings of (2): `code/fl/dashboard/recordings/` (real runs, seed 100; stage fallback).
+
+## 2026-12-01 - Dashboard wired into Compose (branch `dashboard/v1`)
+- Tried: the `dashboard` service now runs `code/fl/dashboard/server.py` (folder mounted read-only, 127.0.0.1:8501, 0.5 CPU, 256 MB, no
+  wait for the server). READMEs use `up -d`, because `--abort-on-container-exit` also stops the page.
+- Numbers: `docker compose config` accepts it; the container command run on Linux (WSL) with a synthetic stream followed two arms
+  (12 + 12 rounds, live file deleted and recreated, archives) with 0 warnings, peak RSS 25 MB. 18 unit tests pass on Windows and Linux.
+- Later the same day, in Docker: the Compose `dashboard` service with a Python 3.11 stand-in image (cover-fl:cpu does not fit on C:),
+  synthetic stream from a second container on the `events` volume: 12 + 12 rounds, 0 warnings, 17 MB, both mounts read-only, port on
+  127.0.0.1 only. Docker's disk file is 44 GB for 13 GB of data.
+- Not verified: the real cover-fl:cpu image (Python 3.12) and a real Flower stream.
+- Consequence: a teammate with the image, or a Docker data folder on D:, is needed for the real run.
+
+## 2026-12-01 - Dashboard: influence and cost panels for M6 (branch `dashboard/v1`)
+- Tried: two new panels that read the SPEC 6.1 fields. Pull = mean share / mean equal share (prereg_lm10 ratio), 1.25 marked.
+- Numbers: 18 Python tests and the `store.js` checks pass. Checked in a browser on SYNTHETIC streams only (with and without
+  `train_s`, a negative share, a Delta = 0 round, an early stop), light and dark, 375 and 1600 px, no console errors.
+- Finding (read of `origin/flower/m6-ledger` 8dab065): not on main. `flower_apps.py` packs only k, t, steps, lowest into `meta`, so
+  Compose runs carry no `train_s`. 8dab065 only makes the key optional, which the spec allows.
+- Not verified: `test_m6_audit.py` and M1 on that branch (no torch on this laptop), and any real M6 stream.
+- Consequence: the panels stay empty on stage until M6 is merged and the image rebuilt; seconds also need the Flower change (Jemin).
+
+## 2026-12-01 - Dashboard v1 (`code/fl/dashboard/`, branch `dashboard/v1`)
+- Tried: a read-only dashboard for the `cover-fl/v1` stream (standard-library server, plain JS), plus 12 replay streams rebuilt from
+  `lm9dev_wk*.jsonl` (X 140, X 148, H 159; 4 arms).
+- Numbers: 17 unit tests pass; every replay passes `validate_stream` and its schedule equals the row's recorded `steps`.
+- Finding: demo profile, X seed 100, T = 12: weak clients 3/4 train in 3/2 rounds under COVER-clip and 6/6 under FedAvg-n, because
+  `int(C_RATIO * 1 + u)` (C_RATIO 0.7035) is often 0. The full profile never rounds to 0.
+- Not verified: a real Compose/Flower stream, Python 3.12. Replays are not evidence (the arm was selected on these seeds).
+- Consequence: the dashboard leads with layer coverage; the demo weak-step counts or seed need a decision (Jemin). Still open:
+  Compose wiring, influence/cost panels (need M6), evidence tab.
+
 ## 2026-11-30 ~21:30 - Fetch of LM9 / LM10 / TinyLlama scale; next queue (Kaggle only from now: user said no d1 compute)
 - **LM10 (prereg_lm10, seeds 190-209): ALL PRIMARY RULES PASS.** check_inf gate ok on both kernels (14 checks, cuda). QX: COVER-rtr2-r0-clip
   vs FedAvg-n F -0.524 (20/20, CI [-0.541, -0.506]); rho_0 -2.62 (20/20); G_0 -0.96 (20/20). Q, QX: COVER rho_0 0.35 / 0.29 <= 1.25 (FedAvg-n
@@ -579,6 +625,7 @@
   COVER-clip 2.433 / 3.964 (base 2.354 / 2.352). The robust trust region fixes COVER-clip's instability on a second model too.
 - **Queued (all Kaggle):** `jeminm/iitb-lm9r` (X rest + H, 128 runs, ~7 h), `jeminm/iitb-lm9lq` (L then Q, 160 runs, ~9 h), and
   `pandeyysurabhi/iitb-lm-scale2` (prereg_scale2.md, TinyLlama, rtr2-r0 vs FedNova-clip vs FedAvg-n, fresh seeds 210-215, ~9.5 h). Commit bc3b9ab.
+
 
 ## 2026-11-28 22:30 - Judging-panel review (read-only, 3 agents) + session wrap-up
 - Tried: a read-only panel (chair + research + system reviewers) scored the entry against the PS PDF rubric (sponsor: Optiver).

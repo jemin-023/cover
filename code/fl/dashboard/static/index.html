@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COVER federation</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><strong>COVER</strong><span>federated fine-tuning across weak devices</span></div>
+  <div id="badge" class="badge" role="status"></div>
+  <div id="roundtext" class="roundtext"></div>
+  <button id="theme" type="button" class="ghost">Dark</button>
+</header>
+
+<section class="controls" aria-label="Run selection">
+  <label>Session <select id="session"></select></label>
+  <label>Compare <select id="armB"></select></label>
+  <label>against <select id="armA"></select></label>
+  <div class="player">
+    <button id="play" type="button">Play</button>
+    <label class="scrub"><span class="sr">Round</span><input id="scrub" type="range" min="0" max="1" value="0"></label>
+    <label id="speedwrap">Speed <select id="speed"><option value="1000">1x</option><option value="400" selected>2.5x</option><option value="150">7x</option></select></label>
+    <button id="follow" type="button" hidden>Latest</button>
+  </div>
+</section>
+
+<div id="notice" class="notice" hidden></div>
+<main id="main">
+  <p id="caveat" class="caveat" hidden><strong>Not evidence.</strong> Recorded runs on development seeds. The COVER variant was chosen using these same seeds, so these numbers favour it.</p>
+  <section id="kpis" class="kpis" aria-label="Headline numbers"></section>
+
+  <section class="card">
+    <div class="cardhead"><h2>Which layers did each device train?</h2>
+      <p>Stronger colour = trained in more rounds so far. A crossed cell = never trained.</p></div>
+    <div id="coverage" class="two"></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <div class="cardhead"><h2>Loss of the shared model</h2>
+        <div class="seg" id="metric" role="group" aria-label="Loss shown"></div></div>
+      <div id="loss"></div>
+      <details><summary>Table</summary><div id="losstable" class="scroll"></div></details>
+    </section>
+    <section class="card">
+      <div class="cardhead"><h2>What each device gained</h2>
+        <p>Drop in loss on the device's own data since the untrained model. Left of zero = worse than untrained.</p></div>
+      <div id="gain"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="cardhead"><h2>Who took part, round by round</h2><div id="statuslegend" class="legend"></div></div>
+    <div id="timeline"></div>
+    <p id="killhint" class="hint" hidden></p>
+  </section>
+
+  <section class="card">
+    <div class="cardhead"><h2>Does any device dominate the shared model?</h2>
+      <p>Each device's pull on the combined update, compared with an equal share among the devices that reported that round. A device that sends fewer layers pulls less for that reason alone.</p></div>
+    <p id="influencenote" class="sub"></p>
+    <div id="influencebody">
+      <div id="influence"></div>
+      <div id="influencecall"></div>
+      <p class="hint">The 1.25x limit was fixed before measuring, for the data-rich device over 20 seeds (LM10). Here it is a live indicator for one run, not a test.</p>
+      <details><summary>Table</summary><div id="influencetable" class="scroll"></div></details>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="cardhead"><h2>What it costs each device</h2>
+      <p>Model updates only. The one-time setup before round 1 is not counted.</p></div>
+    <div id="cost" class="two"></div>
+  </section>
+
+  <div class="two wide">
+    <section class="card">
+      <div class="cardhead"><h2>Devices</h2></div>
+      <div id="devices" class="scroll"></div>
+    </section>
+    <section class="card">
+      <div class="cardhead"><h2>Stability</h2></div>
+      <div id="stability"></div>
+    </section>
+  </div>
+  <footer id="foot" class="foot"></footer>
+</main>
+<div id="tip" class="tip" hidden></div>
+</body>
+</html>
