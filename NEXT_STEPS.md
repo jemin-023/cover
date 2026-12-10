@@ -109,3 +109,18 @@ Update 2026-12-07: SCALE2 210-215 read (rules not met); LM11 uses 236-237 (C0 tu
 2. C5 (N = 20, K = 5): read the `iitb-lm12cdev` dev diagnostic first, fix the smoke gate or `lm12_c5.py`, then relaunch kernel c (seeds 261-270 unspent).
 3. LM11 caveat for the deck: B1/B2 "tuned FedAvg-n" came from a 2-config grid at the lower-lr edge until lm12a says otherwise.
 4. Not scheduled: FedProx/FedAdam/MIFA/trimmed mean (~88 runs), TinyLlama fp16 timing (C6). Next fresh seed 271.
+
+## Failure-regime seed note (2026-12-06)
+Toy seeds **2000-2359** are used (dev, numpy-only `research/2026-12-06_failure_regimes/scripts/ftoy.py`: tuning 2000-2009 /
+2300-2305, evaluation 2010-2059, 2100-2199, 2200-2299, 2310-2359). Toy block 2000-2999 is proposed for this work.
+G1/G2 dev probes, the g1b follow-up and the bchkdev baseline checks (2026-12-07) used only LM9's X seeds 170-172 (dev,
+no new seeds).
+GPT-2 seeds **500-549** are PROPOSED (not used, not claimed) for G1-G4 confirmatory follow-ups, pending the user's decision.
+The 216+ block is double-booked by D1 (216-235) and workstream B (216-254); the user decides.
+
+## Dropout workstream seed note (2026-12-09)
+GPT-2 seeds **600-649 are claimed for the dropout workstream** (`research/2026-12-09_dropout/`). DR1 test run (Kaggle,
+exploratory, prereg `research/2026-12-09_dropout/prereg_dr1.md`) **used 600-603** (run and read 2026-12-10); 604-649
+untouched, kept for a confirmatory follow-up. The acceptance gate and the laptop smoke test reuse used seed 100 (T = 5).
+Toy seeds (numpy-only): **2400-2499** (scenario probe `p_scen.py`), **2500-2549** (fix-candidate dev `p_fix.py`);
+**2600-2699** (held-out toy-fix check `p_fix_confirm.out`, used).

@@ -1,0 +1,11 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  10%|#         | 15/148 [00:00<00:00, 137.01it/s]Loading weights:  26%|##5       | 38/148 [00:00<00:00, 181.00it/s]Loading weights:  39%|###8      | 57/148 [00:00<00:00, 120.86it/s]Loading weights: 100%|##########| 148/148 [00:00<00:00, 332.36it/s]
+Xp FedNova-clip seed 170 hp (1.0, 0.5): plain 2.8252 PP2 2.8208  327s
+Xp FedNova-clip seed 171 hp (1.0, 0.5): plain 2.8377 PP2 2.8420  319s
+Xp FedNova-clip seed 172 hp (1.0, 0.5): plain 2.8306 PP2 2.8322  308s
+X FedNova-clip seed 170 hp (0.3, 0.5): plain 2.9768 PP2 2.9706  332s
+X FedNova-clip seed 170 hp (1.0, 0.5): plain 2.9937 PP2 2.9639  340s
+X FedNova-clip seed 171 hp (0.3, 0.5): plain 3.0033 PP2 3.0035  348s
+X FedNova-clip seed 171 hp (1.0, 0.5): plain 3.0129 PP2 2.9852  352s
+X FedNova-clip seed 172 hp (0.3, 0.5): plain 3.0084 PP2 2.9911  347s
+X FedNova-clip seed 172 hp (1.0, 0.5): plain 3.0139 PP2 2.9844  350s
+EXIT 0

@@ -1,0 +1,5 @@
+X   rho=1.0  weak-only share: news:0.00  wiki:0.00  dialog:0.00  legal:1.00  code:1.00  | weak domains legal+code 1.00  | COVER - FedNova-clip -0.165
+H   rho=0.5  weak-only share: news:0.04  wiki:0.07  dialog:0.09  legal:0.43  code:0.32  | weak domains legal+code 0.38  | COVER - FedNova-clip +0.012
+S1  rho=0.0  weak-only share: news:0.15  wiki:0.15  dialog:0.15  legal:0.15  code:0.15  | weak domains legal+code 0.15  | COVER - FedNova-clip +0.016
+Q   rho=0.5  weak-only share: news:0.05  wiki:0.13  dialog:0.13  legal:0.47  code:0.47  | weak domains legal+code 0.47  | COVER - FedNova-clip +0.009
+QX  rho=1.0  weak-only share: news:0.00  wiki:0.00  dialog:0.00  legal:1.00  code:1.00  | weak domains legal+code 1.00  | COVER - FedNova-clip -0.162

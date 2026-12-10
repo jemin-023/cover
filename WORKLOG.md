@@ -1,5 +1,36 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-10 - DR1 GPT-2 dropout test run: results (`research/2026-12-09_dropout/REPORT.md`)
+- **Tried:** Kaggle kernel `tarunahujawork/iitb-dr1` as frozen in `prereg_dr1.md`. Gate ALL OK; 96 runs (6 scenarios
+  x 4 arms x seeds 600-603), both workers exit 0, about 6.6 h. Rows in `code/results/lm/dr1/`; frozen analysis
+  `scripts/analyze_dr1.out`; post hoc (R7) checks in `scripts/posthoc_dr1.py` → `.out`.
+- **Numbers** [GPT-2 test run, n = 4]:
+  - SAFE2+PP2 beats FedNova-clip (0.3, 0.5) by 0.10-0.19 nats and FedAvg-n by 0.19-0.39 in every scenario, on 4/4
+    seeds (24/24 pairs).
+  - S8 / D0 / RJ: SAFE2 has 0 D1; PP2 dF +0.012 / +0.010 / +0.006.
+  - Churn: SAFE2's plain iterate goes above the untrained CE at round 9 on 2/4 seeds (+0.43, +0.12); per-round traces
+    (post hoc, rough) suggest all 4/4 at rounds 4-15. PP2 dF +0.056.
+  - Mass departure (clients 0-2 leave at r15): plain D1 on 1/4 (r24, +0.17); PP2 dF +0.041; 13-19 trust-region caps
+    per seed.
+  - `~pm`: stable everywhere, but X cost +0.015 and DM PP2 wins 0/4.
+  - FedAvg-n: plain D1 3/4 in no-event X (+0.006 to +0.025, near-threshold oscillation). Its dF is negative in every
+    scenario, because losing the 40-step client's drift helps naive averaging.
+- **Verdict:**
+  - R1: SAFE2 is not stable in CH or DM (plain iterate); stable in X, S8, D0 and RJ.
+  - R2: SAFE2 is materially hurt in CH only.
+  - R3: never triggered (SAFE2 is never worse than FedNova-clip), so the toy mechanism is not "supported" on GPT-2.
+  - R4/P7 held.
+  - R5: `~pm` dropped.
+  - Scorecard: P2 held; P3 partly; P4 partly (stability failed); P5 and P6 failed; P7 held.
+  - Post hoc: DM excursions sit in ≤ 1-reporter rounds (10/12). Churn excursions have 2-4 reporters at rounds 4-13,
+    so churn is not the single-reporter case.
+- **Consequence:**
+  - H5/SG1 stay PARTIAL. The claim covers single-device loss (weak or strong), an 8-round strong outage and rejoin;
+    disclose churn and mass strong departure.
+  - Demo: remove client 0 or client 4 (others were never removed alone), show the PP2 curve; a live kill still needs PR #15.
+  - Any churn or DM fix needs a new prereg on seeds 604+.
+  - No new derivation, nothing for Lean.
+
 ## 2026-12-09 - LM12 fetched and read; C5 relaunched (amended); LM13-A and LM13-P2 launched; Lean caught up (356 theorems); A/B research compiled
 - **LM12 fetched** (a pandeyysurabhi, b alibabawan, cdev iiitpune; frozen md5s of every fetched code copy matched; rows in `code/results/lm/lm12/`, dev rows `lm12dev/`; analysis `code/results/lm/lm12_analysis.txt`, run unchanged).
   - **A (C0 repair, grid now 8 cells):** FedAvg-n best at lr0 0.02, eta_s 1.0 (X F 3.0821, QX 3.1053): the LOWER EDGE again (0.0632 -> 0.02). Tuned rerun on seeds 238-257: **B1p X COVER -0.2673 (20/20, Holm 1.9e-06) PASS; B2p QX -0.2876 (20/20) PASS.**
@@ -24,6 +55,33 @@
   - Proved: Σ s_k = 1 and the share decomposition, exact orthogonal case; quadratic-game LOO, Shapley (subset-weight form, via a complement-symmetry proof of the weight 1/2), efficiency, LOO overshoot; renormalised LOO and its sign flip; GPT-2 FLOP decomposition (520.5/367.5/699 GFLOP) and Kaplan cancellation; WAIT-E / DROP-E round-time and reporter facts; FedProx contraction/saturation/cap; FedAdam single-step regimes; MIFA ratio; LoRA-B memory; ppl identities; sign-test, order-statistic, FWER and Clopper-Pearson checks; weak-only share table; clip contribution bound; update amplification; clip envelope (equal-norm); C5 sampling probability; Thm 7.1(a) orthogonality core and the Schur-complement floor of Thm 7.1′.
 - **Verdict:** Lean found real doc errors, now fixed or logged (`AUDIT_DISCREPANCIES.md` §J): (1) the clip envelope `nκ²/(κ²+n−1)` (B report D3, gap audit M3, wishlist L6) is only valid for equal norms; with a plain median clip, norms (κc,c,c,0,0) give pull 10/3 > 5/2; (2) B's FLOP note said "one recomputed block" where all 12 blocks (173.9 GFLOP) are recomputed; (3) minor rounding / wording items J02-J11. Labels in the B workstream docs changed from [derived, Lean pending] to [Lean-checked: theorem] only where the theorem builds.
 - **Consequence:** still [derived, Lean pending] or numeric (see STATUS "Not formalised"): Taylor remainder and `s_k ≈ q_k`, FedAdam multi-round β2 argument, Gaussian minimax of Thm 7.1(b), conditioning/through-training arguments, bandwidth Monte Carlo, all measured tables. The gap-audit, failure-regimes and owner-a branches still carry the old [derived, Lean pending] tags and the "median clip" wording; update them when those branches merge (list in `lean_wishlist.md`: L1, L2, L3, L4, L5, L6 are now Lean-checked). Not pushed.
+
+## 2026-12-09 - Dropout workstream: toy probes, GPT-2 runner, DR1 test run frozen (`research/2026-12-09_dropout/`)
+- **Why:** the PS phrase "stable even when devices drop out mid-run" (H5/SG1) was PARTIAL. Every GPT-2 departure so
+  far is the weakest client (world L). Strong-device loss, mass departure, rejoin and a high-churn fleet were untested.
+- **Tried (toy, numpy, `scripts/dtoy.py` = ftoy.run + forced-absence mask + per-round trace, bitwise equal to ftoy on
+  the shared cases):** 8 scenarios x SAFE2 / FedNova-clip / FedAvg-n at the deployed X steps, seeds 2400-2499
+  (`p_scen.out`). Fix candidates on dev seeds 2500-2549 (`p_fix_dev.out`), held-out 2600-2699 (`p_fix_confirm.out`).
+- **Numbers [toy only]:** short strong outage = tie (as R3). High churn (av .5, crash .3 for all): SAFE2 explosive
+  52/100 (FedNova-clip 1, FedAvg-n 0). Mass departure of clients 0-2: SAFE2 explosive 11/100, beats FedAvg-n 2/100.
+  Strong client 0 leaving: SAFE2 stable-ish (3 expl) but cost ~2x FedNova-clip's; rejoin recovery median 13 vs 3 rounds.
+  Fix `~pm` (server step x pi-mass of reporters; bitwise SAFE2 at full participation): churn 46 -> 12 explosive on
+  held-out seeds, better than SAFE2 96/100, also D0 92/100, RJ 85/100, no-event 92/100; does NOT fix DM (hold1 does, 87/100).
+- **Verdict (toy):** predictions P4-P7 failed: SAFE2's equal-voice, tau_eff-scaled step amplifies weak-only rounds.
+  Toy magnitudes are not GPT-2 magnitudes; GPT-2 decides.
+- **GPT-2 harness:** `code/lm/fedlora_dropout.py` (frozen files untouched; wraps apply_depart / server_round /
+  clip_reports per run). Laptop acceptance check (seed 100, T = 5, bf16): masks OK; trace on == off bitwise for all 3
+  arms; `~pm` == SAFE2 bitwise under full participation (`code/results/lm/check_dropout.jsonl`).
+- **Frozen:** `prereg_dr1.md` (6 scenarios x 4 arms x seeds 600-603, Kaggle 2xT4 fp16, ~6 h), analysis
+  `scripts/analyze_dr1.py` written before any row. Kernel `code/lm/kaggle_dr1/` (+ `push.sh`). Seeds 600-649 claimed
+  (NEXT_STEPS). No Lean toolchain or memguard on this Windows laptop: no new theorem is claimed (amplification
+  tau_eff/s is a reading of the code, [derived, Lean pending] if ever stated as a result).
+- **Pushed:** dataset `tarunahujawork/iitb-dr1-code` (private) and kernel `tarunahujawork/iitb-dr1` (GPU T4 x2) on
+  2026-12-09; status RUNNING at push. Token is read from a file the user placed (`KAGGLE_API_TOKEN=<path>`, CLI 2.2.5
+  in `.venv-lm`). Fetch: `D=<new empty dir outside the repo>; KAGGLE_API_TOKEN=<path> .venv-lm/Scripts/kaggle kernels
+  output tarunahujawork/iitb-dr1 -p $D`, then `py -3 -I research/2026-12-09_dropout/scripts/analyze_dr1.py $D/res`.
+- **Laptop smoke** (T = 5, used seed 100, rows `code/results/lm/drsmoke_wL.jsonl`): runner and `analyze_dr1.py` work end to
+  end. Not evidence (T = 5).
 
 ## 2026-12-07 ~19:20 - LM12 status at session end: lm12a RUNNING, lm12b QUEUED, lm12c STOPPED BY ITS SMOKE GATE (no C5 seed run), d1 offline
 - **lm12c (C5, iiitpune): ERROR = my own smoke assertion, no C5 seed 261-270 ran.** Selftests and `check_inf` passed; the T = 5 COVER smoke (seed 100, X20) ran (finite, 20 per-client CE, 96 s) but plain F 3.3755 was above the base model 3.2896
@@ -104,6 +162,221 @@
   rate than GPT-2's 0 in 80), FedAvg-n diverged on seed 214 (6.93) and FedNova-clip was above base on 2 seeds. n = 6 cannot reach p < .05 with a single loss.
 - **Consequence:** the scale claim is limited to "COVER-rtr2-r0-clip is best on typical TinyLlama seeds, with a divergence on 1/6; the preregistered rules were not met".
   Midway report corrected. Open: whether TinyLlama needs a different trust region or smaller lr0 (P2 extension is not authorised by this result).
+
+## 2026-12-07 (night, later) - Baseline-step checks: results (`regimes/R7_G1_G2_gpt2_dev.md`)
+- **Tried:** the 9 runs frozen in the entry below (log `code/results/lm/bchkdev_laptop.log`, exit 0, 18 rows, none
+  failed; analysis `scripts/analyze_g12.out`).
+- **Numbers** [GPT-2 dev rows, seeds 170–172, laptop RTX 4050 bf16]:
+  - Xp: FedNova-clip (1.0, 0.5) 2.825 / 2.838 / 2.831, better than (0.3, 0.5) by 0.018–0.030 on every seed.
+    G2 d* = SAFE2 − best step: −0.037 / −0.063 / −0.056, mean −0.052 (was −0.076 at X's step).
+    Per domain vs the best baseline: wiki −0.18 to −0.26, news −0.07 to −0.09 (the baseline leaves news +0.05 above
+    untrained), dialog +0.02 to +0.03.
+  - X: FedNova-clip (0.3, 0.5) 2.977 / 3.003 / 3.008, (1.0, 0.5) 2.994 / 3.013 / 3.014: X's tuned step wins by
+    0.017 / 0.010 / 0.006. Drift vs LM9's (0.3, 0.5) rows: +0.003 / +0.007 / +0.003. Anchor d* (LM9 SAFE2 − laptop
+    best step): −0.170 / −0.191 / −0.198, mean −0.186.
+- **Verdict (frozen rules):**
+  - G2: mean d* inside [−0.06, 0] (seed 171, −0.063, slightly below), 0/3 below −0.10: not refuted, P2 holds (dev).
+    PP2 deployment: −0.039 / −0.071 / −0.064, mean −0.058. d* < 0 on 3/3, so G2 enters the scope sentence.
+  - X step: (0.3, 0.5) wins on 3/3 (plain), so the anchor stands as tuned. Under PP2 (1.0, 0.5) is better by
+    0.007 / 0.018 / 0.007, a tie on 2/3 under the 0.01 bound: the anchor stands there too, narrowly. Drift ≤ 0.01 on 3/3, so the cross-device anchor d* is
+    reported (±0.01).
+  - Same seeds, so FedNova-clip's best-step jump between X and Xf25 is a world effect, not a seed effect.
+- **Consequence:**
+  - Scope sentence gains: "When the weak devices' domains are easy ones (news, wiki) the win is smaller: −0.052 (dev,
+    3/3)."
+  - R7, REPORT (bullets 1, 7, 8, map, top-10 row 10, fix plan, open decision 1), judge_QA Q2, register W1/W2/W21,
+    prereg README and NEXT_STEPS seed note updated.
+  - Still open: QX tuned-baseline recheck (LM10's −0.162 used X's step); confirmatory runs on fresh seeds.
+
+## 2026-12-07 (night) - Baseline-step checks: config and reading rules frozen before launch (approved by the user, 9 runs)
+- **Runs** (`fedlora_regimes.py run --plan g2b x0 --seeds 170 171 172 --tag bchkdev --node L`; laptop RTX 4050 bf16,
+  T = 40, same code and settings as G1/G2; dev seeds X 170–172, no new seeds used). Plan order: Xp first.
+  - g2b: FedNova-clip at (1.0, 0.5) on Xp (3 runs).
+  - x0: FedNova-clip at (0.3, 0.5) and (1.0, 0.5) on X (6 runs).
+- **Reading rules (dev, descriptive):**
+  - G2: d* = F(SAFE2) − min(F(FedNova-clip at 0.3, 0.5), F(at 1.0, 0.5)) on Xp, per seed (SAFE2 and the (0.3, 0.5) row
+    from g2dev, same device). Rule from `prereg_drafts/G2_permuted.md`: predicted d in [−0.06, 0]; refuted if
+    d* < −0.10 on 3/3. Said up front: d* ≥ the −0.076 already measured, so "refuted" is now very unlikely and a pass
+    is weak evidence. The useful number is the size of d*; G2 enters the scope sentence only if d* < 0 on 3/3.
+  - X step (within the laptop, no device pairing): if FedNova-clip (1.0, 0.5) beats (0.3, 0.5) on X by > 0.03 on
+    3/3, the −0.165 anchor is partly a step effect on these seeds, and the scope sentence and the share-sweep slope
+    in R7 / REPORT must be revised. If (0.3, 0.5) wins or ties (difference ≤ 0.01) on ≥ 2/3, the anchor stands as tuned.
+    In between: report as mixed.
+  - Device drift: drift = F(laptop FedNova-clip 0.3, 0.5) − F(LM9 same arm, same seed). If |drift| ≤ 0.01 on 3/3,
+    report an X d* = F(LM9 SAFE2) − min(laptop steps), with a device caveat. Otherwise the anchor cannot be paired
+    across devices; say so and propose 3 laptop SAFE2 runs on X (not run without approval).
+- **Deviations as before:** no memguard on Windows; dev seeds already used by LM9.
+
+## 2026-12-07 (evening) - G1 follow-up results; the first G1 verdict is withdrawn (`regimes/R7_G1_G2_gpt2_dev.md`)
+- **Tried:**
+  - 12 runs as frozen in the entry below (log `code/results/lm/g1bdev_laptop.log`, exit 0, 24 rows, none failed).
+  - CPU: the LM10 rows and prereg show QX's FedNova-clip at X's step (0.3, 0.5), untuned in QX.
+- **Numbers** [GPT-2 dev rows, seeds 170–172]:
+  - FedNova-clip at (1.0, 0.5) beats (0.3, 0.5) by 0.034–0.052 on Xf25 and by 0.035–0.038 on Xf50 (every seed).
+  - d* = SAFE2 − best FedNova-clip step:
+    - share 0.75: −0.028 / −0.032 / −0.045, mean −0.035 (PP2 −0.038);
+    - share 0.5: +0.001 / −0.008 / −0.024, mean −0.011 (PP2 −0.013);
+    - share 0.25 (Xf75, FedNova-clip at (1.0, 0.5)): +0.014 / +0.005 / −0.013, mean +0.002.
+- **Verdict:**
+  - Frozen follow-up rules:
+    - share 0.75: the win holds (d* < 0 on 3/3), but it fails G1's original bar (d < −0.05 on 0/3);
+    - share 0.5: mixed (2/3);
+    - share 0.25: mixed (1/3), so it does not separate share from mixing.
+  - **The 2026-12-07 results entry below is withdrawn where it rests on the X-step baseline:**
+    - "share 0.75 −0.076, share 0.5 −0.047";
+    - "P1 partly wrong";
+    - "the weak-only share alone does not set the sign";
+    - "Xp is pure, so X's step applies".
+  - P1 ("win only at share ≥ ~0.75") holds.
+  - G2's −0.076 is against the X-step baseline and is now unestablished. Its direction (smaller than X) survives.
+- **Consequence:**
+  - Scope sentence rewritten: −0.165 at share 1.0, a small −0.035 at 0.75, about zero at 0.5 or less.
+  - R7 rewritten; REPORT, judge_QA Q2/Q3, register W1/W2 and PHASE1 pointer updated.
+  - New register row W21: new-world baselines at borrowed steps (QX, G1 first pass, G2).
+  - Proposed, not run: FedNova-clip (1.0, 0.5) on Xp (3 runs); FedNova-clip at both steps on X, seeds 170–172 (6 runs).
+
+## 2026-12-07 (later) - G1 follow-up: config and reading rules frozen before launch (approved by the user, 12 runs)
+- **Runs** (`fedlora_regimes.py run --plan g1b --tag g1bdev`; same device, precision, seeds 170–172 and T as G1):
+  - FedNova-clip at its H pick (1.0, 0.5) on Xf50 and Xf25 (6 runs);
+  - Xf75 (pure world, weak-only share 0.25; data check passed 2026-12-06): SAFE2 (1.0, 0.5) and FedNova-clip
+    (1.0, 0.5) (6 runs). FedNova-clip gets its H step there, the step of the most H-like world; it has only one step
+    in Xf75, and the report says so.
+- **Reading rules (dev, descriptive):**
+  - Baseline step, Xf25 and Xf50: d* = F(SAFE2) − min(F(FedNova-clip at 0.3, 0.5), F(at 1.0, 0.5)) per seed.
+    - The win at that share holds if d* < 0 on 3/3.
+    - It is gone if d* ≥ 0 on ≥ 2/3.
+    - Otherwise it is mixed.
+  - Share vs mixing, Xf75: d = F(SAFE2) − F(FedNova-clip at 1.0, 0.5).
+    - d < 0 on 3/3: the cost in H and Q comes from mixing, not from low share.
+    - d ≥ 0 on 3/3: share drives the sign, and the crossover is between 0.25 and 0.5.
+    - Otherwise mixed.
+  - Analysis: `scripts/analyze_g12.py` (follow-up section), output kept in `scripts/analyze_g12.out`.
+
+## 2026-12-07 - G1 + G2 GPT-2 dev probes: results (`research/2026-12-06_failure_regimes/regimes/R7_G1_G2_gpt2_dev.md`)
+- **Tried:**
+  - 21 runs as frozen in the entry below: laptop RTX 4050, bf16, about 5–6.5 min per run, 2 h in total.
+  - Log `code/results/lm/g12dev_laptop.log`, exit 0. 42 rows (plain + PP2), none failed.
+- **Numbers** [GPT-2 dev rows, seeds 170–172]; d = F_pi(SAFE2) − F_pi(baseline):
+  - G1 vs FedNova-clip:
+    - share 0.75 (Xf25): −0.062 / −0.070 / −0.097, mean −0.076;
+    - share 0.5 (Xf50): −0.035 / −0.047 / −0.060, mean −0.047;
+    - with PP2: −0.087 and −0.059 (3/3 each).
+  - G2 (Xp):
+    - vs FedNova-clip −0.060 / −0.081 / −0.086, mean −0.076;
+    - vs FedAvg-n −0.124.
+    - The gain is wiki (−0.19 to −0.26). News barely trains under any arm.
+  - Baseline-step check (lm2t, CPU): in H, FedNova-clip at (0.3, 0.5) is 0.033–0.036 worse than at (1.0, 0.5); in X
+    the steps are within 0.008.
+- **Verdict:**
+  - P1 partly wrong. Pure worlds still gain at share 0.75 (clear) and 0.5 (3/3 negative; the rule's d < −0.05 holds on
+    1/3, and up to ~0.035 may be the baseline step).
+  - The weak-only share alone does not set the sign: Q (0.47, mixed) costs +0.009 while Xf50 (0.5, pure) gains.
+  - P2: −0.076 is outside the predicted band [−0.06, 0] but not past the refutation line (−0.10). The win depends on
+    the weak devices' domains (−0.165 in X) but less than predicted.
+- **Consequence:**
+  - Scope sentence rewritten (REPORT fix plan 1, judge_QA Q2/Q3, register W1/W2, PHASE1 F1 pointer).
+  - Proposed follow-up, not run: FedNova-clip (1.0, 0.5) on Xf25/Xf50, and Xf75 (share 0.25, pure), 12 dev runs.
+  - Confirmatory runs need fresh seeds and the seed decision.
+
+## 2026-12-06 (night) - G1 + G2 GPT-2 dev probes: config frozen before launch (approved by the user, 2.1 T4-h budget)
+- **Tried (pre-launch record):**
+  - New runner `code/lm/fedlora_regimes.py`. It imports the frozen `fedlora.py` (md5 checked), `fedlora_dc.run_ref`
+    and `dc_arms` unchanged, and adds worlds by wrapping `make_world` for one run at a time.
+    - Xf<p>: X, then the first floor(f n) train blocks of client 3 (legal) and client 4 (code) move to clients 0–2
+      (2000:800:600, largest remainder). Test sets as X. Weak-only share = 1 − f.
+    - Xp: weak devices 3–4 hold news/wiki, strong 0–2 hold dialog/legal/code. Devices and sizes stay with the index.
+  - Acceptance check (`code/results/lm/check_regimes.jsonl`), ALL OK:
+    - data level, seeds 170–172: Xf0 equals X bitwise; Xf25/50/75 conserve every block and move only legal/code rows;
+      test sets unchanged; Xp clients are single-domain;
+    - run level, seed 170, T = 5, replayed sketch: Xf0 through the wrapper equals `run_ref` X bitwise (final theta and
+      every row number) for SAFE2 and FedNova-clip.
+- **Frozen dev config:**
+  - G1: worlds Xf25, Xf50 (weak-only share 0.75, 0.5); arms SAFE2 (`COVER-rtr2-r0-clip`) and FedNova-clip. 12 runs.
+    - Changed from the draft (f 0.5, 0.75) before launch: share 0.25 lies below H and Q, where COVER already loses.
+  - G2: world Xp; SAFE2, FedNova-clip, FedAvg-n (untuned). 9 runs.
+  - Seeds X 170–172 (used by LM9: dev, exploratory, no preregistration). T = 40, lr0 0.2, decay 20.
+  - Server steps pinned to X's picks: SAFE2 (1.0, 0.5), FedNova-clip (0.3, 0.5), FedAvg-n (1.0, 0.0). Not retuned.
+  - Reading rules: `research/2026-12-06_failure_regimes/prereg_drafts/G1_weak_share.md`, `G2_permuted.md`.
+    Analysis: `research/2026-12-06_failure_regimes/scripts/analyze_g12.py`. Tags `g1dev`, `g2dev`.
+- **Declared deviations:**
+  - Device: this Windows laptop, RTX 4050 Laptop 6 GB, bf16, FEDLORA_COMPILE=0. There is no Kaggle token or d1 access
+    on this machine. Every arm runs on this device; nothing is paired with LM9 rows (other devices).
+  - Python 3.14, torch 2.14.1+cu130, transformers 5.20.2, peft 0.21.2 (the d1/Kaggle pins), in `.venv-lm`.
+  - No memguard (it needs systemd). Windows does not OOM-kill like the Linux laptop; a GPU OOM fails the run loudly.
+
+## 2026-12-06 (later) - Failure-regime research, Phase 2: CPU probes (`research/2026-12-06_failure_regimes/`)
+- **Tried:**
+  - Built `scripts/ftoy.py`, a numpy copy of the harness's server rules (FedNova-uniform per block, constant τ_eff,
+    2×median clip, rtr2-r0, naive FedAvg-n) on a separable quadratic model.
+  - Calibrated it to GPT-2 on a grid of 18 configs (`p2_calgrid.out`). No config fits: the toy overstates coverage
+    (H ratio 1.06 vs GPT-2 0.98) and never collapses FedAvg-n.
+  - Hence toy is used for server-rule questions only. Its stability setting (shared 2, lr0 .3, noise .3, hp (1, .5))
+    matches GPT-2: COVER-clip 10/60 explosive; SAFE2, FedNova-clip and FedAvg-n 0.
+  - Ran P3 dropout bursts (seeds 2100–2199), P4 malicious weak client (2200–2299) and P5 local Adam (2300–2359).
+  - Analysed the never-read `lm7x` rows. Setup: CPU, toy seeds from the proposed block 2000–2999; no memguard
+    (Windows), no Lean, no GPU.
+- **Numbers:**
+  - P3 [toy only], server steps as deployed on GPT-2 X (FedNova-clip (0.3, 0.5), SAFE2 (1.0, 0.5)):
+    - clients 0–2 absent for 3 rounds: explosive SAFE2 1/100, FedNova-clip 0, COVER-clip 90, FedAvg-n 0;
+    - 8 rounds: SAFE2 median +3 %, q90 +71 %; FedNova-clip +5 %, q90 +21 %;
+    - demo budgets 8/4/2/1/1: COVER-clip explodes 2/100 (+7 % median) on a 3-round burst.
+    - A first run with FedNova-clip at (1.0, 0.5) made SAFE2 look the most stable arm (FedNova-clip explosive 37/100).
+      That claim is withdrawn.
+  - P4 [toy only]: weak client 4 attacks.
+    - Target push: raw pull 1.92 under SAFE2 vs 0.30 under FedNova-clip (6.3×).
+    - Sign flip: 20/100 explosive vs 0/100.
+    - ×5 scaling is caught by the clip (+0.2 % honest loss). FedAvg-n is immune.
+  - P5 [toy only]: local Adam cuts the X gain over top-only from −65.5 % to −46.4 %. SAFE2's Adam lr sits at the grid
+    edge.
+  - lm7x [GPT-2 rows, exploratory]:
+    - Q PP2 − plain is +0.0073, 5/10 on seeds 140–149 (README claims −0.0098, 10/10); pooled HL −0.006, 15/20.
+    - L COVER-clip has 5/20 blow-ups pooled.
+- **Verdict:**
+  - P3 prediction partly right: SAFE2 ties FedNova-clip on short outages, with a heavier tail on long weak-only
+    stretches.
+  - P4 supported for direction attacks: equal voice gives a lying weak client leverage.
+  - P5 direction right, size smaller than predicted.
+  - P1/P2 cannot be probed on CPU (the toy has no power), so they go to GPT-2 dev probes G1/G2 (2.1 T4-h, drafts only).
+  - README's Q PP2 claim does not replicate.
+- **Consequence:**
+  - `REPORT.md`: register (20 rows), failure-regime map, fix plan, `judge_QA.md`, `lean_wishlist.md` (6 cores).
+  - Before-finals CPU fixes: scope sentence, R4 reword, threat model, README 50–51, no live strong-node kill until M4
+    lands, dashboard pull definition.
+  - Needs the user's decision: G1+G2 GPU go-ahead; the seed blocks.
+
+## 2026-12-06 - Failure-regime research, Phase 1: verification, merged weakness list, predictions (`research/2026-12-06_failure_regimes/`)
+- **Tried:** followed `research/OPUS_GAP_RESEARCH_PROMPT.md` Phase 1. Checked which 3 Dec audit and 5 Dec B P0 items
+  landed. Recomputed every LM9 snapshot number from the 638 rows (`scripts/p1_verify_lm9.py`). Broke world X down per
+  domain (`p1_domain_base.py`). Counted the share of each domain's train data held only by weak devices, per world,
+  from `make_world`'s rules (`p1_weak_share.py`). A 3-point fit against ρ (`p1_rho_fit.py`) was made, then withdrawn:
+  ρ changes the training split and the test split together.
+  Setup: CPU only, Windows, no memguard (it needs systemd), no Lean toolchain, no GPU, no fresh seed.
+- **Numbers:**
+  - All LM9 numbers match `research/d1/lm9_res/lm9_analysis.txt`. P1-L (secondary) also fails, because L is incomplete.
+  - The X gain sits only in the weak clients. SAFE2 − FedNova-clip, per client: news +0.020 (wins 1/20), wiki −0.014,
+    dialog +0.003, legal −0.514, code −0.342.
+  - The gain does not track untrained CE. Legal has the lowest base CE (2.667) and the largest COVER gain (+0.844 vs
+    +0.332 for FedNova). News gains ≤ 0.055 under every arm. That the gain sits on weak domains is true by construction
+    in X, so the headroom link is a hypothesis.
+  - Weak-only share of legal+code train data vs SAFE2 − FedNova-clip: X 1.00 → −0.165; QX 1.00 → −0.162;
+    Q 0.47 → +0.009; H 0.38 → +0.012; S1 0.15 → +0.016. No world sits between 0.47 and 1.0. H and Q also dilute the
+    test sets (50 % mixture).
+  - Post hoc, exploratory: PP2 roughly halves the alike-world cost (H +0.012 → +0.002, S1 +0.016 → +0.007 vs FedNova).
+    In H, SAFE2+PP2 beats FedAvg-n+PP2 17/20 (−0.005).
+  - Most 3 Dec P0 doc fixes are still open: README headline, midway "~0 at 120" for IID, [proved] tags, dashboard pull
+    definition, M4 not in Flower, shards baked into images, lm7x unanalysed.
+- **Verdict:** two new method weaknesses, from existing rows only.
+  - COVER's win needs a domain whose data lives mostly on weak devices. At a weak-only share of 0.38–0.47 there is
+    no win. This matches the floor theory's sign (a block loses only data that uncovered clients alone hold), so it
+    is also evidence for the theory.
+  - The strong client is slightly worse under COVER.
+  Merged weakness list: 20 items (`PHASE1.md` §4).
+- **Consequence:** top-5 regime predictions written before any test: weak-domain data partly on strong clients
+  (keeping X's test sets), permuted domains, strong-client dropout, malicious weak client, local AdamW. Phase 2 waits for the user's go-ahead.
+  - CPU probes on M0, the small net and the toy are proposed first.
+  - GPU probes on used seeds, about 2.1 T4-h, need approval.
+  - Proposed seed blocks: GPT-2 500–549 and toy 2000–2999 (216+ is double-booked by D1 and B).
+
 
 ## 2026-12-05 - Workstream B research (D3, D5, D6, D7, D9, D11, D13): literature + CPU re-analysis (`research/2026-12-05_b_workstream/`)
 - **Tried:**

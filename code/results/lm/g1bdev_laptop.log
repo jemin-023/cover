@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  14%|#3        | 20/148 [00:00<00:00, 174.73it/s]Loading weights:  26%|##5       | 38/148 [00:00<00:00, 173.86it/s]Loading weights:  38%|###7      | 56/148 [00:00<00:00, 113.30it/s]Loading weights: 100%|##########| 148/148 [00:00<00:00, 327.40it/s]
+Xf50 FedNova-clip seed 170 hp (1.0, 0.5): plain 2.7812 PP2 2.7794  304s
+Xf75 COVER-rtr2-r0-clip seed 170 hp (1.0, 0.5): plain 2.7850 PP2 2.7793  343s
+Xf75 FedNova-clip seed 170 hp (1.0, 0.5): plain 2.7711 PP2 2.7709  325s
+Xf25 FedNova-clip seed 170 hp (1.0, 0.5): plain 2.8078 PP2 2.8034  343s
+Xf50 FedNova-clip seed 171 hp (1.0, 0.5): plain 2.8038 PP2 2.8011  339s
+Xf75 COVER-rtr2-r0-clip seed 171 hp (1.0, 0.5): plain 2.7902 PP2 2.7831  336s
+Xf75 FedNova-clip seed 171 hp (1.0, 0.5): plain 2.7848 PP2 2.7844  305s
+Xf25 FedNova-clip seed 171 hp (1.0, 0.5): plain 2.8370 PP2 2.8334  335s
+Xf50 FedNova-clip seed 172 hp (1.0, 0.5): plain 2.8246 PP2 2.8199  339s
+Xf75 COVER-rtr2-r0-clip seed 172 hp (1.0, 0.5): plain 2.7925 PP2 2.7866  326s
+Xf75 FedNova-clip seed 172 hp (1.0, 0.5): plain 2.8054 PP2 2.7976  331s
+Xf25 FedNova-clip seed 172 hp (1.0, 0.5): plain 2.8395 PP2 2.8341  339s
+exit 0

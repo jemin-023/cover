@@ -1,0 +1,114 @@
+G1 / G2 dev probes (GPT-2, T = 40, laptop RTX 4050 bf16; dev seeds X 170-172, already used by LM9)
+
+Reference, NOT paired with the new rows (LM9, other device): X, SAFE2 - FedNova-clip
+  seed 170: d -0.1663  | per client: news +0.019 wiki -0.008 dialog -0.001 legal -0.530 code -0.312
+  seed 171: d -0.1841  | per client: news +0.014 wiki -0.057 dialog +0.000 legal -0.537 code -0.341
+  seed 172: d -0.1945  | per client: news -0.015 wiki -0.026 dialog -0.018 legal -0.557 code -0.357
+  mean d -0.1817; d < -0.05 on 3/3; d < 0 on 3/3; d >= 0 on 0/3
+
+G1 Xf25 (weak-only share 0.75), SAFE2 - FedNova-clip, plain
+  seed 170: d -0.0617  | per client: news +0.014 wiki -0.024 dialog -0.002 legal -0.163 code -0.133
+  seed 171: d -0.0698  | per client: news +0.021 wiki -0.045 dialog +0.000 legal -0.169 code -0.157
+  seed 172: d -0.0974  | per client: news -0.013 wiki -0.022 dialog -0.027 legal -0.204 code -0.222
+  mean d -0.0763; d < -0.05 on 3/3; d < 0 on 3/3; d >= 0 on 0/3
+G1 Xf25, PP2 deployment (secondary)
+  seed 170: d -0.0771  | per client: news +0.010 wiki -0.043 dialog -0.015 legal -0.194 code -0.143
+  seed 171: d -0.0867  | per client: news +0.008 wiki -0.045 dialog -0.006 legal -0.206 code -0.184
+  seed 172: d -0.0957  | per client: news -0.002 wiki -0.014 dialog -0.014 legal -0.219 code -0.230
+  mean d -0.0865; d < -0.05 on 3/3; d < 0 on 3/3; d >= 0 on 0/3
+
+G1 Xf50 (weak-only share 0.5), SAFE2 - FedNova-clip, plain
+  seed 170: d -0.0348  | per client: news +0.022 wiki -0.025 dialog -0.002 legal -0.101 code -0.068
+  seed 171: d -0.0467  | per client: news +0.021 wiki -0.051 dialog +0.001 legal -0.103 code -0.102
+  seed 172: d -0.0599  | per client: news -0.003 wiki -0.016 dialog -0.029 legal -0.098 code -0.153
+  mean d -0.0471; d < -0.05 on 1/3; d < 0 on 3/3; d >= 0 on 0/3
+G1 Xf50, PP2 deployment (secondary)
+  seed 170: d -0.0579  | per client: news +0.013 wiki -0.040 dialog -0.018 legal -0.138 code -0.106
+  seed 171: d -0.0557  | per client: news +0.011 wiki -0.045 dialog -0.006 legal -0.117 code -0.122
+  seed 172: d -0.0637  | per client: news +0.005 wiki -0.009 dialog -0.016 legal -0.122 code -0.176
+  mean d -0.0591; d < -0.05 on 3/3; d < 0 on 3/3; d >= 0 on 0/3
+
+G2 Xp (weak devices hold news, wiki), SAFE2 - FedNova-clip, plain
+  seed 170: d -0.0595  | per client: dialog -0.016 legal -0.023 code -0.025 news -0.041 wiki -0.192
+  seed 171: d -0.0810  | per client: dialog -0.030 legal -0.062 code -0.036 news -0.020 wiki -0.257
+  seed 172: d -0.0861  | per client: dialog -0.033 legal -0.043 code -0.068 news -0.037 wiki -0.250
+  mean d -0.0756; d < -0.05 on 3/3; d < 0 on 3/3; d >= 0 on 0/3
+
+G2 Xp (weak devices hold news, wiki), SAFE2 - FedAvg-n, plain
+  seed 170: d -0.1209  | per client: dialog +0.092 legal -0.045 code -0.200 news -0.136 wiki -0.316
+  seed 171: d -0.1312  | per client: dialog +0.077 legal -0.057 code -0.228 news -0.101 wiki -0.347
+  seed 172: d -0.1212  | per client: dialog +0.096 legal -0.052 code -0.182 news -0.113 wiki -0.355
+  mean d -0.1244; d < -0.05 on 3/3; d < 0 on 3/3; d >= 0 on 0/3
+
+G1 follow-up (g1bdev): FedNova-clip at its H step (1.0, 0.5); rules frozen in WORKLOG 2026-12-07
+  Xf25 (share 0.75): d* = F(SAFE2) - min over FedNova-clip steps (0.3,0.5) / (1.0,0.5)
+    seed 170: FedNova (0.3,0.5) 2.8414  (1.0,0.5) 2.8078  SAFE2 2.7797  d* -0.0281
+    seed 171: FedNova (0.3,0.5) 2.8749  (1.0,0.5) 2.8370  SAFE2 2.8051  d* -0.0318
+    seed 172: FedNova (0.3,0.5) 2.8917  (1.0,0.5) 2.8395  SAFE2 2.7943  d* -0.0452
+    mean d* -0.0350; d* < 0 on 3/3; d* < -0.05 on 0/3
+  Xf50 (share 0.5): d* = F(SAFE2) - min over FedNova-clip steps (0.3,0.5) / (1.0,0.5)
+    seed 170: FedNova (0.3,0.5) 2.8165  (1.0,0.5) 2.7812  SAFE2 2.7817  d* +0.0005
+    seed 171: FedNova (0.3,0.5) 2.8421  (1.0,0.5) 2.8038  SAFE2 2.7954  d* -0.0084
+    seed 172: FedNova (0.3,0.5) 2.8605  (1.0,0.5) 2.8246  SAFE2 2.8006  d* -0.0240
+    mean d* -0.0107; d* < 0 on 2/3; d* < -0.05 on 0/3
+  Xf75 (pure world, share 0.25): SAFE2 - FedNova-clip (1.0, 0.5), plain
+  seed 170: d +0.0138  | per client: news +0.003 wiki +0.041 dialog +0.015 legal +0.004 code +0.006
+  seed 171: d +0.0054  | per client: news +0.007 wiki +0.038 dialog +0.013 legal -0.024 code -0.008
+  seed 172: d -0.0129  | per client: news -0.000 wiki +0.048 dialog +0.006 legal -0.043 code -0.076
+  mean d +0.0021; d < -0.05 on 0/3; d < 0 on 1/3; d >= 0 on 2/3
+  Xf75, PP2 deployment (secondary)
+  seed 170: d +0.0085  | per client: news -0.004 wiki +0.047 dialog +0.016 legal -0.001 code -0.015
+  seed 171: d -0.0013  | per client: news +0.005 wiki +0.039 dialog +0.014 legal -0.035 code -0.030
+  seed 172: d -0.0109  | per client: news +0.001 wiki +0.061 dialog +0.012 legal -0.043 code -0.086
+  mean d -0.0013; d < -0.05 on 0/3; d < 0 on 2/3; d >= 0 on 1/3
+
+Baseline-step checks (bchkdev); rules frozen in WORKLOG 2026-12-07 (night)
+  G2 Xp: d* = F(SAFE2) - min over FedNova-clip steps (SAFE2 and (0.3,0.5) from g2dev, same device)
+    seed 170: FedNova (0.3,0.5) 2.8476  (1.0,0.5) 2.8252  SAFE2 2.7881  d* -0.0371  | per client (vs best): dialog +0.029 legal +0.029 code +0.022 news -0.087 wiki -0.178
+    seed 171: FedNova (0.3,0.5) 2.8556  (1.0,0.5) 2.8377  SAFE2 2.7746  d* -0.0631  | per client (vs best): dialog +0.021 legal +0.008 code -0.007 news -0.074 wiki -0.263
+    seed 172: FedNova (0.3,0.5) 2.8607  (1.0,0.5) 2.8306  SAFE2 2.7745  d* -0.0561  | per client (vs best): dialog +0.027 legal +0.003 code +0.001 news -0.073 wiki -0.238
+    mean d* -0.0521; d* < 0 on 3/3; d* < -0.10 on 0/3
+    PP2 deployment d* per seed -0.0386 / -0.0712 / -0.0641; mean -0.0580
+  X: FedNova-clip steps on the laptop; drift vs LM9 (0.3,0.5); X d* = F(LM9 SAFE2) - min(laptop steps)
+    seed 170: laptop (0.3,0.5) 2.9768  (1.0,0.5) 2.9937  (1.0)-(0.3) +0.0169  | LM9 (0.3,0.5) 2.9734 drift +0.0034  LM9 SAFE2 2.8070 X d* -0.1698
+    seed 171: laptop (0.3,0.5) 3.0033  (1.0,0.5) 3.0129  (1.0)-(0.3) +0.0096  | LM9 (0.3,0.5) 2.9967 drift +0.0066  LM9 SAFE2 2.8126 X d* -0.1907
+    seed 172: laptop (0.3,0.5) 3.0084  (1.0,0.5) 3.0139  (1.0)-(0.3) +0.0055  | LM9 (0.3,0.5) 3.0051 drift +0.0033  LM9 SAFE2 2.8106 X d* -0.1978
+    (1.0,0.5) better by > 0.03 on 0/3; (0.3,0.5) wins or ties (diff >= -0.01) on 3/3; mean diff +0.0107
+    PP2 deployment, X: (1.0)-(0.3) per seed -0.0067 / -0.0184 / -0.0067
+    |drift| <= 0.01 on 3/3; max |drift| 0.0066
+    X d* mean -0.1861 (device caveat; LM9 preregistered 20-seed mean -0.165)
+
+Base CE (untrained) and gains, plain, by client:
+  Xf25  COVER-rtr2-r0-clip   170: F 2.7797  base [3.58, 4.135, 2.792, 2.664, 3.281]  gain [-0.021, -0.424, -0.465, -0.937, -0.706]  n [2088, 835, 627, 300, 150]  341s
+  Xf25  COVER-rtr2-r0-clip   171: F 2.8051  base [3.566, 4.178, 2.794, 2.666, 3.391]  gain [-0.005, -0.447, -0.473, -0.903, -0.74]  n [2088, 835, 627, 300, 150]  314s
+  Xf25  COVER-rtr2-r0-clip   172: F 2.7943  base [3.578, 4.174, 2.779, 2.717, 3.363]  gain [-0.014, -0.434, -0.466, -0.936, -0.789]  n [2088, 835, 627, 300, 150]  368s
+  Xf25  FedNova-clip         170: F 2.8414  base [3.58, 4.135, 2.792, 2.664, 3.281]  gain [-0.035, -0.4, -0.463, -0.774, -0.573]  n [2088, 835, 627, 300, 150]  342s
+  Xf25  FedNova-clip         171: F 2.8749  base [3.566, 4.178, 2.794, 2.666, 3.391]  gain [-0.027, -0.402, -0.473, -0.734, -0.583]  n [2088, 835, 627, 300, 150]  300s
+  Xf25  FedNova-clip         172: F 2.8917  base [3.578, 4.174, 2.779, 2.717, 3.363]  gain [-0.002, -0.412, -0.439, -0.732, -0.568]  n [2088, 835, 627, 300, 150]  387s
+  Xf50  COVER-rtr2-r0-clip   170: F 2.7817  base [3.58, 4.135, 2.792, 2.664, 3.281]  gain [-0.014, -0.414, -0.461, -0.941, -0.713]  n [2177, 870, 653, 200, 100]  299s
+  Xf50  COVER-rtr2-r0-clip   171: F 2.7954  base [3.566, 4.178, 2.794, 2.666, 3.391]  gain [-0.008, -0.454, -0.472, -0.936, -0.748]  n [2177, 870, 653, 200, 100]  369s
+  Xf50  COVER-rtr2-r0-clip   172: F 2.8006  base [3.578, 4.174, 2.779, 2.717, 3.363]  gain [-0.016, -0.432, -0.466, -0.934, -0.76]  n [2177, 870, 653, 200, 100]  393s
+  Xf50  FedNova-clip         170: F 2.8165  base [3.58, 4.135, 2.792, 2.664, 3.281]  gain [-0.036, -0.389, -0.459, -0.84, -0.645]  n [2177, 870, 653, 200, 100]  307s
+  Xf50  FedNova-clip         171: F 2.8421  base [3.566, 4.178, 2.794, 2.666, 3.391]  gain [-0.029, -0.403, -0.473, -0.834, -0.646]  n [2177, 870, 653, 200, 100]  385s
+  Xf50  FedNova-clip         172: F 2.8605  base [3.578, 4.174, 2.779, 2.717, 3.363]  gain [-0.013, -0.416, -0.437, -0.836, -0.607]  n [2177, 870, 653, 200, 100]  379s
+  Xp    COVER-rtr2-r0-clip   170: F 2.7881  base [2.785, 2.651, 3.371, 3.609, 4.16]  gain [-0.443, -0.997, -0.94, -0.031, -0.223]  n [2000, 800, 600, 400, 200]  330s
+  Xp    COVER-rtr2-r0-clip   171: F 2.7746  base [2.774, 2.676, 3.344, 3.592, 4.158]  gain [-0.452, -1.018, -0.923, -0.015, -0.264]  n [2000, 800, 600, 400, 200]  347s
+  Xp    COVER-rtr2-r0-clip   172: F 2.7745  base [2.766, 2.661, 3.421, 3.58, 4.153]  gain [-0.45, -0.995, -0.976, -0.024, -0.263]  n [2000, 800, 600, 400, 200]  337s
+  Xp    FedAvg-n             170: F 2.9090  base [2.785, 2.651, 3.371, 3.609, 4.16]  gain [-0.536, -0.952, -0.74, 0.105, 0.093]  n [2000, 800, 600, 400, 200]  347s
+  Xp    FedAvg-n             171: F 2.9058  base [2.774, 2.676, 3.344, 3.592, 4.158]  gain [-0.529, -0.961, -0.695, 0.085, 0.084]  n [2000, 800, 600, 400, 200]  334s
+  Xp    FedAvg-n             172: F 2.8957  base [2.766, 2.661, 3.421, 3.58, 4.153]  gain [-0.546, -0.943, -0.795, 0.089, 0.092]  n [2000, 800, 600, 400, 200]  300s
+  Xp    FedNova-clip         170: F 2.8476  base [2.785, 2.651, 3.371, 3.609, 4.16]  gain [-0.427, -0.974, -0.915, 0.01, -0.031]  n [2000, 800, 600, 400, 200]  355s
+  Xp    FedNova-clip         171: F 2.8556  base [2.774, 2.676, 3.344, 3.592, 4.158]  gain [-0.422, -0.956, -0.887, 0.004, -0.007]  n [2000, 800, 600, 400, 200]  323s
+  Xp    FedNova-clip         172: F 2.8607  base [2.766, 2.661, 3.421, 3.58, 4.153]  gain [-0.418, -0.951, -0.909, 0.013, -0.012]  n [2000, 800, 600, 400, 200]  296s
+  Xf25  FedNova-clip/g1b     170: F 2.8078  base [3.58, 4.135, 2.792, 2.664, 3.281]  gain [-0.017, -0.454, -0.474, -0.854, -0.613]  n [2088, 835, 627, 300, 150]  343s
+  Xf25  FedNova-clip/g1b     171: F 2.8370  base [3.566, 4.178, 2.794, 2.666, 3.391]  gain [-0.002, -0.473, -0.484, -0.818, -0.632]  n [2088, 835, 627, 300, 150]  335s
+  Xf25  FedNova-clip/g1b     172: F 2.8395  base [3.578, 4.174, 2.779, 2.717, 3.363]  gain [-0.007, -0.459, -0.469, -0.828, -0.651]  n [2088, 835, 627, 300, 150]  339s
+  Xf50  FedNova-clip/g1b     170: F 2.7812  base [3.58, 4.135, 2.792, 2.664, 3.281]  gain [-0.019, -0.452, -0.472, -0.903, -0.699]  n [2177, 870, 653, 200, 100]  304s
+  Xf50  FedNova-clip/g1b     171: F 2.8038  base [3.566, 4.178, 2.794, 2.666, 3.391]  gain [-0.004, -0.483, -0.484, -0.91, -0.694]  n [2177, 870, 653, 200, 100]  339s
+  Xf50  FedNova-clip/g1b     172: F 2.8246  base [3.578, 4.174, 2.779, 2.717, 3.363]  gain [-0.011, -0.454, -0.464, -0.892, -0.667]  n [2177, 870, 653, 200, 100]  339s
+  Xf75  COVER-rtr2-r0-clip/g1b 170: F 2.7850  base [3.58, 4.135, 2.792, 2.664, 3.281]  gain [-0.016, -0.397, -0.461, -0.939, -0.713]  n [2264, 906, 680, 100, 50]  343s
+  Xf75  COVER-rtr2-r0-clip/g1b 171: F 2.7902  base [3.566, 4.178, 2.794, 2.666, 3.391]  gain [-0.005, -0.437, -0.472, -0.974, -0.754]  n [2264, 906, 680, 100, 50]  336s
+  Xf75  COVER-rtr2-r0-clip/g1b 172: F 2.7925  base [3.578, 4.174, 2.779, 2.717, 3.363]  gain [-0.019, -0.406, -0.465, -0.956, -0.802]  n [2264, 906, 680, 100, 50]  326s
+  Xf75  FedNova-clip/g1b     170: F 2.7711  base [3.58, 4.135, 2.792, 2.664, 3.281]  gain [-0.019, -0.438, -0.476, -0.944, -0.72]  n [2264, 906, 680, 100, 50]  325s
+  Xf75  FedNova-clip/g1b     171: F 2.7848  base [3.566, 4.178, 2.794, 2.666, 3.391]  gain [-0.013, -0.476, -0.486, -0.95, -0.746]  n [2264, 906, 680, 100, 50]  305s
+  Xf75  FedNova-clip/g1b     172: F 2.8054  base [3.578, 4.174, 2.779, 2.717, 3.363]  gain [-0.019, -0.454, -0.471, -0.913, -0.726]  n [2264, 906, 680, 100, 50]  331s

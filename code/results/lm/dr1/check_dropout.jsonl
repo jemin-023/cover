@@ -1,0 +1,6 @@
+{"check": "masks", "ok": true}
+{"check": "trace_off_on", "arm": "COVER-rtr2-r0-clip", "seed": 100, "T": 5, "theta_bitwise": true, "rows_equal": true, "trace_len": 5, "ok": true}
+{"check": "trace_off_on", "arm": "FedNova-clip", "seed": 100, "T": 5, "theta_bitwise": true, "rows_equal": true, "trace_len": 5, "ok": true}
+{"check": "trace_off_on", "arm": "FedAvg-n", "seed": 100, "T": 5, "theta_bitwise": true, "rows_equal": true, "trace_len": 5, "ok": true}
+{"check": "pm_full_participation", "seed": 100, "T": 5, "theta_bitwise": true, "xent": [2.954028818205586, 2.954028818205586], "ok": true}
+{"check": "all", "ok": true}

@@ -1,0 +1,15 @@
+== demo budgets: none
+   TOP    expl   0 medF   13.36 dF +0.0% q90 +0.0%
+   COVER  expl   0 medF    9.91 dF +0.0% q90 +0.0%
+   SAFE2  expl   0 medF    9.98 dF +0.0% q90 +0.0%
+   FEDAVG expl   0 medF   22.39 dF +0.0% q90 +0.0%
+== demo budgets: strong 0-2 absent r15-17
+   TOP    expl   0 medF   13.26 dF -1.0% q90 +0.7%
+   COVER  expl   2 medF   10.46 dF +7.4% q90 +15.7%
+   SAFE2  expl   0 medF   10.13 dF +0.6% q90 +5.5%
+   FEDAVG expl   0 medF   22.36 dF -0.1% q90 +1.3%
+== demo budgets: only client 4 r15-22
+   TOP    expl   0 medF   13.93 dF +4.4% q90 +13.9%
+   COVER  expl  15 medF   10.63 dF +3.8% q90 +40.3%
+   SAFE2  expl   0 medF    7.58 dF -19.2% q90 +70.5%
+   FEDAVG expl   0 medF   22.12 dF -1.1% q90 +0.8%

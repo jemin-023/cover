@@ -1,0 +1,5 @@
+== world X: base CE per domain (median over seeds)
+   news:3.579  wiki:4.171  dialog:2.787  legal:2.667  code:3.338
+   gain vs base COVER-rtr2-r0-clip   news:+0.009  wiki:+0.411  dialog:+0.470  legal:+0.844  code:+0.696
+   gain vs base FedNova-clip         news:+0.031  wiki:+0.401  dialog:+0.471  legal:+0.332  code:+0.351
+   gain vs base FedAvg-n             news:+0.055  wiki:+0.322  dialog:+0.335  legal:-0.361  code:-0.297
