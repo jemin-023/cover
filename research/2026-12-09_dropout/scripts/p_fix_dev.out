@@ -1,0 +1,49 @@
+seeds 2500-2549
+== none
+   SAFE2        expl   0 D1   0 F  10.569 dF   +0.0% /   +0.0%  vsSAFE2   0  vsTOP  38  vsFA  48 /50
+   SAFE2-pm     expl   0 D1   0 F   8.138 dF   +0.0% /   +0.0%  vsSAFE2  47  vsTOP  48  vsFA  50 /50
+   SAFE2-hold1  expl   0 D1   0 F  10.569 dF   +0.0% /   +0.0%  vsSAFE2   7  vsTOP  38  vsFA  48 /50
+   TOP          expl   0 D1   0 F  14.344 dF   +0.0% /   +0.0%  vsSAFE2  12  vsTOP   0  vsFA  45 /50
+   FEDAVG       expl   0 D1   0 F  20.331 dF   +0.0% /   +0.0%  vsSAFE2   2  vsTOP   5  vsFA   0 /50
+== S3
+   SAFE2        expl   0 D1   0 F  10.660 dF   +3.0% /  +12.0%  vsSAFE2   0  vsTOP  39  vsFA  48 /50
+   SAFE2-pm     expl   0 D1   0 F   8.380 dF   +2.1% /  +14.7%  vsSAFE2  45  vsTOP  48  vsFA  49 /50
+   SAFE2-hold1  expl   0 D1   0 F  10.945 dF   +2.6% /  +20.4%  vsSAFE2  27  vsTOP  39  vsFA  47 /50
+   TOP          expl   0 D1   0 F  14.536 dF   +0.1% /   +1.6%  vsSAFE2  11  vsTOP   0  vsFA  43 /50
+   FEDAVG       expl   0 D1   0 F  20.114 dF   -0.0% /   +1.1%  vsSAFE2   2  vsTOP   7  vsFA   0 /50
+== S8
+   SAFE2        expl   1 D1   5 F  10.688 dF   +2.7% /  +48.9%  vsSAFE2   0  vsTOP  40  vsFA  46 /50
+   SAFE2-pm     expl   0 D1   2 F   9.184 dF   +3.0% /  +95.5%  vsSAFE2  38  vsTOP  45  vsFA  48 /50
+   SAFE2-hold1  expl   0 D1   2 F  11.211 dF   +0.8% /  +37.1%  vsSAFE2  26  vsTOP  41  vsFA  45 /50
+   TOP          expl   0 D1   0 F  16.924 dF   +5.2% /  +25.6%  vsSAFE2  10  vsTOP   0  vsFA  40 /50
+   FEDAVG       expl   0 D1   0 F  20.149 dF   -0.2% /   +1.7%  vsSAFE2   4  vsTOP  10  vsFA   0 /50
+== D0
+   SAFE2        expl   0 D1   0 F  22.115 dF +103.9% / +206.1%  vsSAFE2   0  vsTOP  21  vsFA  28 /50
+   SAFE2-pm     expl   0 D1   0 F  13.219 dF  +60.5% / +135.3%  vsSAFE2  42  vsTOP  42  vsFA  44 /50
+   SAFE2-hold1  expl   0 D1   1 F  20.295 dF  +87.6% / +181.1%  vsSAFE2  30  vsTOP  26  vsFA  34 /50
+   TOP          expl   0 D1   0 F  19.549 dF  +32.9% /  +57.5%  vsSAFE2  29  vsTOP   0  vsFA  44 /50
+   FEDAVG       expl   0 D1   0 F  22.569 dF  +10.5% /  +70.8%  vsSAFE2  22  vsTOP   6  vsFA   0 /50
+== D4
+   SAFE2        expl   0 D1   0 F  13.529 dF  +27.8% /  +89.6%  vsSAFE2   0  vsTOP  35  vsFA  45 /50
+   SAFE2-pm     expl   0 D1   0 F  11.236 dF  +32.5% / +113.5%  vsSAFE2  45  vsTOP  48  vsFA  49 /50
+   SAFE2-hold1  expl   0 D1   0 F  13.529 dF  +24.6% /  +89.6%  vsSAFE2   6  vsTOP  35  vsFA  45 /50
+   TOP          expl   0 D1   0 F  15.298 dF   +5.3% /  +12.3%  vsSAFE2  15  vsTOP   0  vsFA  43 /50
+   FEDAVG       expl   0 D1   0 F  20.268 dF   +0.3% /   +1.4%  vsSAFE2   5  vsTOP   7  vsFA   0 /50
+== DM
+   SAFE2        expl   7 D1  18 F  48.143 dF +413.2% / +751.9%  vsSAFE2   0  vsTOP   4  vsFA   2 /50
+   SAFE2-pm     expl   0 D1   9 F  50.573 dF +549.2% / +992.8%  vsSAFE2  24  vsTOP   4  vsFA   1 /50
+   SAFE2-hold1  expl   0 D1   3 F  31.415 dF +207.2% / +354.6%  vsSAFE2  42  vsTOP  17  vsFA  14 /50
+   TOP          expl   0 D1   1 F  24.262 dF  +77.4% / +131.3%  vsSAFE2  46  vsTOP   0  vsFA  25 /50
+   FEDAVG       expl   0 D1   0 F  23.352 dF  +17.2% /  +57.9%  vsSAFE2  48  vsTOP  25  vsFA   0 /50
+== RJ
+   SAFE2        expl   0 D1   0 F  12.734 dF  +14.1% /  +78.0%  vsSAFE2   0  vsTOP  32  vsFA  41 /50
+   SAFE2-pm     expl   0 D1   0 F   9.612 dF  +12.7% /  +76.6%  vsSAFE2  47  vsTOP  46  vsFA  48 /50
+   SAFE2-hold1  expl   0 D1   1 F  11.890 dF  +13.4% /  +71.4%  vsSAFE2  21  vsTOP  34  vsFA  41 /50
+   TOP          expl   0 D1   0 F  15.897 dF   +6.7% /  +18.1%  vsSAFE2  18  vsTOP   0  vsFA  47 /50
+   FEDAVG       expl   0 D1   0 F  21.491 dF   +4.2% /  +15.0%  vsSAFE2   9  vsTOP   3  vsFA   0 /50
+== CH
+   SAFE2        expl  23 D1  20 F  33.652 dF +219.4% / +759.6%  vsSAFE2   0  vsTOP   7  vsFA  11 /50
+   SAFE2-pm     expl   6 D1   2 F  14.742 dF  +66.1% / +203.2%  vsSAFE2  46  vsTOP  34  vsFA  41 /50
+   SAFE2-hold1  expl  14 D1  21 F  36.205 dF +216.9% / +606.0%  vsSAFE2  23  vsTOP   4  vsFA  10 /50
+   TOP          expl   0 D1   1 F  19.260 dF  +30.7% /  +58.0%  vsSAFE2  43  vsTOP   0  vsFA  45 /50
+   FEDAVG       expl   0 D1   0 F  24.780 dF  +20.2% /  +55.3%  vsSAFE2  39  vsTOP   5  vsFA   0 /50

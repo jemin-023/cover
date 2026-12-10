@@ -1,0 +1,130 @@
+[{"stream_name":"stdout","time":4.451073406,"data":"fedlora.py md5 e5e4be071253ae2d732dcbc2b375e8f0\n"}
+,{"stream_name":"stdout","time":4.451156421,"data":"fedlora_dc.py md5 58f75c3274d1f036b9f8a2ad42fd00bc\n"}
+,{"stream_name":"stdout","time":4.451293639,"data":"dc_arms.py md5 047ac69c5048b6fe4c697c5f7d18bc07\n"}
+,{"stream_name":"stdout","time":4.451389081,"data":"fedlora_dropout.py md5 087aa6b164098beee735a9c7d7a2b412\n"}
+,{"stream_name":"stdout","time":4.483430964,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":4.483462411,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":4.483468034,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":16.234356005,"data":"{\"check\": \"masks\", \"ok\": true}\n"}
+,{"stream_name":"stderr","time":42.339319463,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":47.633316778,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2473.76it/s]\n"}
+,{"stream_name":"stdout","time":211.066638023,"data":"{\"check\": \"trace_off_on\", \"arm\": \"COVER-rtr2-r0-clip\", \"seed\": 100, \"T\": 5, \"theta_bitwise\": true, \"rows_equal\": true, \"trace_len\": 5, \"ok\": true}\n"}
+,{"stream_name":"stdout","time":374.499452988,"data":"{\"check\": \"trace_off_on\", \"arm\": \"FedNova-clip\", \"seed\": 100, \"T\": 5, \"theta_bitwise\": true, \"rows_equal\": true, \"trace_len\": 5, \"ok\": true}\n"}
+,{"stream_name":"stdout","time":538.076623357,"data":"{\"check\": \"trace_off_on\", \"arm\": \"FedAvg-n\", \"seed\": 100, \"T\": 5, \"theta_bitwise\": true, \"rows_equal\": true, \"trace_len\": 5, \"ok\": true}\n"}
+,{"stream_name":"stdout","time":697.321291608,"data":"{\"check\": \"pm_full_participation\", \"seed\": 100, \"T\": 5, \"theta_bitwise\": true, \"xent\": [2.954028818205586, 2.954028818205586], \"ok\": true}\n"}
+,{"stream_name":"stdout","time":697.321816571,"data":"ALL OK\n"}
+,{"stream_name":"stdout","time":701.074773022,"data":"check exit 0 last row {'check': 'all', 'ok': True}\n"}
+,{"stream_name":"stdout","time":701.194053985,"data":"RUN attempt 0 ['/usr/bin/python3', 'code/lm/fedlora_dropout.py', 'run', '--plan', 'dr1', '--tag', 'dr1', '--T', '40', '--node', 'k0', '--seeds', '600', '602']\n"}
+,{"stream_name":"stdout","time":701.19627356,"data":"RUN attempt 0 ['/usr/bin/python3', 'code/lm/fedlora_dropout.py', 'run', '--plan', 'dr1', '--tag', 'dr1', '--T', '40', '--node', 'k1', '--seeds', '601', '603']\n"}
+,{"stream_name":"stdout","time":702.827505722,"data":"48 jobs\n"}
+,{"stream_name":"stdout","time":702.839810351,"data":"48 jobs\n"}
+,{"stream_name":"stderr","time":709.658738574,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2784.20it/s]\n"}
+,{"stream_name":"stderr","time":709.752351896,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2668.91it/s]\n"}
+,{"stream_name":"stdout","time":1264.680311056,"data":"X COVER-rtr2-r0-clip seed 601: plain 2.8377 PP2 2.8325  550s\n"}
+,{"stream_name":"stdout","time":1264.954453932,"data":"X COVER-rtr2-r0-clip seed 600: plain 2.7719 PP2 2.7727  550s\n"}
+,{"stream_name":"stdout","time":1812.507490912,"data":"X FedNova-clip seed 600: plain 2.9616 PP2 2.9595  548s\n"}
+,{"stream_name":"stdout","time":1833.702564529,"data":"X FedNova-clip seed 601: plain 3.0172 PP2 3.0210  569s\n"}
+,{"stream_name":"stdout","time":2352.296892718,"data":"X FedAvg-n seed 600: plain 3.2395 PP2 3.1668  540s\n"}
+,{"stream_name":"stdout","time":2395.188801431,"data":"X FedAvg-n seed 601: plain 3.2280 PP2 3.1745  561s\n"}
+,{"stream_name":"stdout","time":2901.023751387,"data":"X COVER-rtr2-r0-clip~pm seed 600: plain 2.8012 PP2 2.7917  549s\n"}
+,{"stream_name":"stdout","time":2965.167577689,"data":"X COVER-rtr2-r0-clip~pm seed 601: plain 2.8487 PP2 2.8463  570s\n"}
+,{"stream_name":"stdout","time":3320.158013794,"data":"X~CH COVER-rtr2-r0-clip seed 600: plain 2.8638 PP2 2.8540  419s\n"}
+,{"stream_name":"stdout","time":3379.391611716,"data":"X~CH COVER-rtr2-r0-clip seed 601: plain 2.9665 PP2 2.8785  414s\n"}
+,{"stream_name":"stdout","time":3739.3640785,"data":"X~CH FedNova-clip seed 600: plain 2.9656 PP2 2.9476  419s\n"}
+,{"stream_name":"stdout","time":3792.972906283,"data":"X~CH FedNova-clip seed 601: plain 2.9911 PP2 2.9870  414s\n"}
+,{"stream_name":"stdout","time":4134.93349774,"data":"X~CH FedAvg-n seed 600: plain 3.0955 PP2 3.0568  396s\n"}
+,{"stream_name":"stdout","time":4185.188999682,"data":"X~CH FedAvg-n seed 601: plain 3.1197 PP2 3.0605  392s\n"}
+,{"stream_name":"stdout","time":4555.306740923,"data":"X~CH COVER-rtr2-r0-clip~pm seed 600: plain 2.8557 PP2 2.8372  420s\n"}
+,{"stream_name":"stdout","time":4599.408899188,"data":"X~CH COVER-rtr2-r0-clip~pm seed 601: plain 2.8847 PP2 2.8692  414s\n"}
+,{"stream_name":"stdout","time":4940.110607144,"data":"X~DM COVER-rtr2-r0-clip seed 600: plain 3.1789 PP2 2.8447  385s\n"}
+,{"stream_name":"stdout","time":5001.174141006,"data":"X~DM COVER-rtr2-r0-clip seed 601: plain 2.9787 PP2 2.8575  402s\n"}
+,{"stream_name":"stdout","time":5323.758736101,"data":"X~DM FedNova-clip seed 600: plain 2.9391 PP2 2.9422  384s\n"}
+,{"stream_name":"stdout","time":5404.31152426,"data":"X~DM FedNova-clip seed 601: plain 2.9852 PP2 2.9894  403s\n"}
+,{"stream_name":"stdout","time":5704.175971418,"data":"X~DM FedAvg-n seed 600: plain 3.0383 PP2 3.0462  380s\n"}
+,{"stream_name":"stdout","time":5804.659720815,"data":"X~DM FedAvg-n seed 601: plain 3.0743 PP2 3.0876  400s\n"}
+,{"stream_name":"stdout","time":6087.499472049,"data":"X~DM COVER-rtr2-r0-clip~pm seed 600: plain 2.9409 PP2 2.8510  383s\n"}
+,{"stream_name":"stdout","time":6207.909034668,"data":"X~DM COVER-rtr2-r0-clip~pm seed 601: plain 2.9358 PP2 2.8675  403s\n"}
+,{"stream_name":"stdout","time":6582.920864632,"data":"X~S8 COVER-rtr2-r0-clip seed 600: plain 2.7994 PP2 2.7970  495s\n"}
+,{"stream_name":"stdout","time":6722.841939141,"data":"X~S8 COVER-rtr2-r0-clip seed 601: plain 2.8423 PP2 2.8353  515s\n"}
+,{"stream_name":"stdout","time":7077.659984389,"data":"X~S8 FedNova-clip seed 600: plain 2.9427 PP2 2.9415  495s\n"}
+,{"stream_name":"stdout","time":7237.731895815,"data":"X~S8 FedNova-clip seed 601: plain 2.9889 PP2 2.9938  515s\n"}
+,{"stream_name":"stdout","time":7565.458796303,"data":"X~S8 FedAvg-n seed 600: plain 3.1283 PP2 3.0737  488s\n"}
+,{"stream_name":"stdout","time":7746.007382902,"data":"X~S8 FedAvg-n seed 601: plain 3.1508 PP2 3.1183  508s\n"}
+,{"stream_name":"stdout","time":8060.049521335,"data":"X~S8 COVER-rtr2-r0-clip~pm seed 600: plain 2.8070 PP2 2.8060  495s\n"}
+,{"stream_name":"stdout","time":8262.45889584,"data":"X~S8 COVER-rtr2-r0-clip~pm seed 601: plain 2.8417 PP2 2.8430  516s\n"}
+,{"stream_name":"stdout","time":8511.322948726,"data":"X~D0 COVER-rtr2-r0-clip seed 600: plain 2.8440 PP2 2.7830  451s\n"}
+,{"stream_name":"stdout","time":8732.358604855,"data":"X~D0 COVER-rtr2-r0-clip seed 601: plain 2.8946 PP2 2.8422  470s\n"}
+,{"stream_name":"stdout","time":8960.907352179,"data":"X~D0 FedNova-clip seed 600: plain 2.9876 PP2 2.9672  450s\n"}
+,{"stream_name":"stdout","time":9201.747559071,"data":"X~D0 FedNova-clip seed 601: plain 3.0489 PP2 3.0339  469s\n"}
+,{"stream_name":"stdout","time":9402.734825457,"data":"X~D0 FedAvg-n seed 600: plain 3.1345 PP2 3.0707  442s\n"}
+,{"stream_name":"stdout","time":9662.322694047,"data":"X~D0 FedAvg-n seed 601: plain 3.1635 PP2 3.1063  461s\n"}
+,{"stream_name":"stdout","time":9853.295460868,"data":"X~D0 COVER-rtr2-r0-clip~pm seed 600: plain 2.8059 PP2 2.7931  451s\n"}
+,{"stream_name":"stdout","time":10131.198833532,"data":"X~D0 COVER-rtr2-r0-clip~pm seed 601: plain 2.8608 PP2 2.8506  469s\n"}
+,{"stream_name":"stdout","time":10363.41115922,"data":"X~RJ COVER-rtr2-r0-clip seed 600: plain 2.8201 PP2 2.7807  510s\n"}
+,{"stream_name":"stdout","time":10658.933052665,"data":"X~RJ COVER-rtr2-r0-clip seed 601: plain 2.8455 PP2 2.8377  528s\n"}
+,{"stream_name":"stdout","time":10872.767102671,"data":"X~RJ FedNova-clip seed 600: plain 2.9632 PP2 2.9602  509s\n"}
+,{"stream_name":"stdout","time":11188.249711231,"data":"X~RJ FedNova-clip seed 601: plain 3.0293 PP2 3.0302  529s\n"}
+,{"stream_name":"stdout","time":11374.380863021,"data":"X~RJ FedAvg-n seed 600: plain 3.1377 PP2 3.0770  502s\n"}
+,{"stream_name":"stdout","time":11708.623336124,"data":"X~RJ FedAvg-n seed 601: plain 3.1562 PP2 3.1115  520s\n"}
+,{"stream_name":"stdout","time":11883.712540183,"data":"X~RJ COVER-rtr2-r0-clip~pm seed 600: plain 2.7935 PP2 2.7912  509s\n"}
+,{"stream_name":"stdout","time":12236.302632753,"data":"X~RJ COVER-rtr2-r0-clip~pm seed 601: plain 2.8503 PP2 2.8477  528s\n"}
+,{"stream_name":"stdout","time":12428.064055131,"data":"X COVER-rtr2-r0-clip seed 602: plain 2.8426 PP2 2.8334  540s\n"}
+,{"stream_name":"stdout","time":12804.030830059,"data":"X COVER-rtr2-r0-clip seed 603: plain 2.8326 PP2 2.8168  564s\n"}
+,{"stream_name":"stdout","time":12968.05161898,"data":"X FedNova-clip seed 602: plain 3.0098 PP2 3.0081  540s\n"}
+,{"stream_name":"stdout","time":13368.630219451,"data":"X FedNova-clip seed 603: plain 3.0136 PP2 3.0141  565s\n"}
+,{"stream_name":"stdout","time":13505.389098183,"data":"X FedAvg-n seed 602: plain 3.3103 PP2 3.2303  537s\n"}
+,{"stream_name":"stdout","time":13930.069782545,"data":"X FedAvg-n seed 603: plain 3.3090 PP2 3.2284  561s\n"}
+,{"stream_name":"stdout","time":14045.401076919,"data":"X COVER-rtr2-r0-clip~pm seed 602: plain 2.8416 PP2 2.8495  540s\n"}
+,{"stream_name":"stdout","time":14441.373339005,"data":"X~CH COVER-rtr2-r0-clip seed 602: plain 2.9452 PP2 2.8891  396s\n"}
+,{"stream_name":"stdout","time":14495.4015331,"data":"X COVER-rtr2-r0-clip~pm seed 603: plain 2.8352 PP2 2.8277  565s\n"}
+,{"stream_name":"stdout","time":14836.452182466,"data":"X~CH FedNova-clip seed 602: plain 2.9879 PP2 2.9757  395s\n"}
+,{"stream_name":"stdout","time":14925.690948671,"data":"X~CH COVER-rtr2-r0-clip seed 603: plain 2.8908 PP2 2.8578  430s\n"}
+,{"stream_name":"stdout","time":15206.796204864,"data":"X~CH FedAvg-n seed 602: plain 3.1091 PP2 3.0533  370s\n"}
+,{"stream_name":"stdout","time":15355.02154821,"data":"X~CH FedNova-clip seed 603: plain 2.9958 PP2 2.9854  429s\n"}
+,{"stream_name":"stdout","time":15602.401158197,"data":"X~CH COVER-rtr2-r0-clip~pm seed 602: plain 2.8900 PP2 2.9145  396s\n"}
+,{"stream_name":"stdout","time":15762.696038234,"data":"X~CH FedAvg-n seed 603: plain 3.1289 PP2 3.0877  408s\n"}
+,{"stream_name":"stdout","time":15983.653126715,"data":"X~DM COVER-rtr2-r0-clip seed 602: plain 3.0062 PP2 2.8593  381s\n"}
+,{"stream_name":"stdout","time":16191.103618079,"data":"X~CH COVER-rtr2-r0-clip~pm seed 603: plain 2.8535 PP2 2.8436  428s\n"}
+,{"stream_name":"stdout","time":16363.648424251,"data":"X~DM FedNova-clip seed 602: plain 2.9793 PP2 2.9850  380s\n"}
+,{"stream_name":"stdout","time":16593.490531858,"data":"X~DM COVER-rtr2-r0-clip seed 603: plain 2.9658 PP2 2.8593  402s\n"}
+,{"stream_name":"stdout","time":16743.123895992,"data":"X~DM FedAvg-n seed 602: plain 3.0964 PP2 3.1100  379s\n"}
+,{"stream_name":"stdout","time":16994.372288314,"data":"X~DM FedNova-clip seed 603: plain 2.9785 PP2 2.9829  401s\n"}
+,{"stream_name":"stdout","time":17123.55267116,"data":"X~DM COVER-rtr2-r0-clip~pm seed 602: plain 2.9426 PP2 2.8725  380s\n"}
+,{"stream_name":"stdout","time":17393.688534801,"data":"X~DM FedAvg-n seed 603: plain 3.0977 PP2 3.1100  399s\n"}
+,{"stream_name":"stdout","time":17610.58659021,"data":"X~S8 COVER-rtr2-r0-clip seed 602: plain 2.8537 PP2 2.8451  487s\n"}
+,{"stream_name":"stdout","time":17795.028197576,"data":"X~DM COVER-rtr2-r0-clip~pm seed 603: plain 3.0141 PP2 2.8794  401s\n"}
+,{"stream_name":"stdout","time":18097.658315753,"data":"X~S8 FedNova-clip seed 602: plain 2.9930 PP2 2.9919  487s\n"}
+,{"stream_name":"stdout","time":18306.843753921,"data":"X~S8 COVER-rtr2-r0-clip seed 603: plain 2.8463 PP2 2.8263  512s\n"}
+,{"stream_name":"stdout","time":18583.327525509,"data":"X~S8 FedAvg-n seed 602: plain 3.2153 PP2 3.1517  486s\n"}
+,{"stream_name":"stdout","time":18818.949103925,"data":"X~S8 FedNova-clip seed 603: plain 2.9949 PP2 2.9916  512s\n"}
+,{"stream_name":"stdout","time":19070.801634666,"data":"X~S8 COVER-rtr2-r0-clip~pm seed 602: plain 2.8476 PP2 2.8493  487s\n"}
+,{"stream_name":"stdout","time":19328.939646007,"data":"X~S8 FedAvg-n seed 603: plain 3.2096 PP2 3.1540  510s\n"}
+,{"stream_name":"stdout","time":19512.374118614,"data":"X~D0 COVER-rtr2-r0-clip seed 602: plain 2.9134 PP2 2.8422  442s\n"}
+,{"stream_name":"stdout","time":19840.899804241,"data":"X~S8 COVER-rtr2-r0-clip~pm seed 603: plain 2.8379 PP2 2.8364  512s\n"}
+,{"stream_name":"stdout","time":19953.78534645,"data":"X~D0 FedNova-clip seed 602: plain 3.0476 PP2 3.0211  441s\n"}
+,{"stream_name":"stdout","time":20303.929778586,"data":"X~D0 COVER-rtr2-r0-clip seed 603: plain 2.8684 PP2 2.8262  463s\n"}
+,{"stream_name":"stdout","time":20392.322459261,"data":"X~D0 FedAvg-n seed 602: plain 3.1862 PP2 3.1282  439s\n"}
+,{"stream_name":"stdout","time":20766.520375896,"data":"X~D0 FedNova-clip seed 603: plain 3.0380 PP2 3.0214  463s\n"}
+,{"stream_name":"stdout","time":20833.406414834,"data":"X~D0 COVER-rtr2-r0-clip~pm seed 602: plain 2.8678 PP2 2.8528  441s\n"}
+,{"stream_name":"stdout","time":21228.557746331,"data":"X~D0 FedAvg-n seed 603: plain 3.1531 PP2 3.1200  462s\n"}
+,{"stream_name":"stdout","time":21333.845051073,"data":"X~RJ COVER-rtr2-r0-clip seed 602: plain 2.8525 PP2 2.8380  500s\n"}
+,{"stream_name":"stdout","time":21692.695611758,"data":"X~D0 COVER-rtr2-r0-clip~pm seed 603: plain 2.8612 PP2 2.8252  464s\n"}
+,{"stream_name":"stdout","time":21834.322613464,"data":"X~RJ FedNova-clip seed 602: plain 3.0188 PP2 3.0129  500s\n"}
+,{"stream_name":"stdout","time":22217.159863185,"data":"X~RJ COVER-rtr2-r0-clip seed 603: plain 2.8529 PP2 2.8232  524s\n"}
+,{"stream_name":"stdout","time":22332.31681913,"data":"X~RJ FedAvg-n seed 602: plain 3.2255 PP2 3.1426  498s\n"}
+,{"stream_name":"stdout","time":22741.406450913,"data":"X~RJ FedNova-clip seed 603: plain 3.0127 PP2 3.0134  524s\n"}
+,{"stream_name":"stdout","time":22832.317868357,"data":"X~RJ COVER-rtr2-r0-clip~pm seed 602: plain 2.8420 PP2 2.8495  500s\n"}
+,{"stream_name":"stdout","time":23263.130072534,"data":"X~RJ FedAvg-n seed 603: plain 3.1929 PP2 3.1326  522s\n"}
+,{"stream_name":"stdout","time":23785.564795492,"data":"X~RJ COVER-rtr2-r0-clip~pm seed 603: plain 2.8371 PP2 2.8233  522s\n"}
+,{"stream_name":"stdout","time":23786.743311634,"data":"exit codes [0, 0]\n"}
+,{"stream_name":"stdout","time":23786.749028747,"data":"     6 /kaggle/working/res/check_dropout.jsonl\n"}
+,{"stream_name":"stdout","time":23786.749163371,"data":"    96 /kaggle/working/res/dr1_wk0.jsonl\n"}
+,{"stream_name":"stdout","time":23786.749329781,"data":"    96 /kaggle/working/res/dr1_wk1.jsonl\n"}
+,{"stream_name":"stdout","time":23786.749499305,"data":"   198 total\n"}
+,{"stream_name":"stderr","time":23788.872118025,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":23788.872158006,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":23789.099770277,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":23789.099796158,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":23789.890566401,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":23790.909442388,"data":"[NbConvertApp] Writing 288167 bytes to __results__.html\n"}
+]

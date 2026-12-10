@@ -109,3 +109,10 @@ G1/G2 dev probes, the g1b follow-up and the bchkdev baseline checks (2026-12-07)
 no new seeds).
 GPT-2 seeds **500-549** are PROPOSED (not used, not claimed) for G1-G4 confirmatory follow-ups, pending the user's decision.
 The 216+ block is double-booked by D1 (216-235) and workstream B (216-254); the user decides.
+
+## Dropout workstream seed note (2026-12-09)
+GPT-2 seeds **600-649 are claimed for the dropout workstream** (`research/2026-12-09_dropout/`). DR1 test run (Kaggle,
+exploratory, prereg `research/2026-12-09_dropout/prereg_dr1.md`) **used 600-603** (run and read 2026-12-10); 604-649
+untouched, kept for a confirmatory follow-up. The acceptance gate and the laptop smoke test reuse used seed 100 (T = 5).
+Toy seeds (numpy-only): **2400-2499** (scenario probe `p_scen.py`), **2500-2549** (fix-candidate dev `p_fix.py`);
+**2600-2699** (held-out toy-fix check `p_fix_confirm.out`, used).

@@ -1,0 +1,34 @@
+== none
+   SAFE2  expl   1 D1   0 dF   +0.0% /   +0.0%  surv   +0.0% /   +0.0%  spike   +0.0% /   +0.0%  cap 3.45 (3.45)  vsFA 93/100
+   TOP    expl   0 D1   0 dF   +0.0% /   +0.0%  surv   +0.0% /   +0.0%  spike   +0.0% /   +0.0%  vsFA 85/100
+   FEDAVG expl   0 D1   0 dF   +0.0% /   +0.0%  surv   +0.0% /   +0.0%  spike   +0.0% /   +0.0%
+== S3 strong 0-2 absent r15-17
+   SAFE2  expl   2 D1   0 dF   -0.9% /  +16.7%  surv   -0.1% /   +2.5%  spike +141.3% / +818.6%  cap 5.71 (3.45)  vsFA 94/100
+   TOP    expl   0 D1   0 dF   +0.4% /   +2.7%  surv   +0.1% /   +0.5%  spike  +94.6% / +286.3%  vsFA 87/100
+   FEDAVG expl   0 D1   0 dF   -0.2% /   +1.7%  surv   -0.1% /   +0.4%  spike  +13.9% /  +47.3%
+== S8 strong 0-2 absent r15-22
+   SAFE2  expl   7 D1   6 dF   +5.7% /  +82.9%  surv   +0.8% /  +11.6%  spike +707.2% / +1871.8%  cap 10.38 (3.45)  vsFA 85/100
+   TOP    expl   0 D1   0 dF   +4.9% /  +23.6%  surv   +1.0% /   +4.1%  spike +170.3% / +402.1%  vsFA 79/100
+   FEDAVG expl   0 D1   0 dF   -0.1% /   +1.5%  surv   -0.0% /   +0.4%  spike  +34.1% / +107.2%
+   reporters per round r15-22 (SAFE2): [0.82, 0.97, 0.92, 0.79, 0.91, 0.9, 0.99, 0.99]  share of rounds with <= 1 reporter 79%
+== D0 client 0 leaves r15
+   SAFE2  expl   3 D1   2 dF  +64.0% / +226.7%  surv   +5.0% /  +23.0%  spike +423.5% / +1190.8%  gone  +62.6%  cap 8.72 (3.45)  vsFA 60/100
+   TOP    expl   0 D1   0 dF  +31.5% /  +52.2%  surv   +2.0% /   +4.9%  spike  +59.0% / +104.3%  gone  +63.2%  vsFA 80/100
+   FEDAVG expl   0 D1   0 dF  +12.3% /  +51.2%  surv   -5.8% /   +2.5%  spike  +43.3% /  +95.6%  gone +858.0%
+== D4 client 4 leaves r15 (=L)
+   SAFE2  expl   1 D1   0 dF  +16.4% /  +68.5%  surv   -6.9% /   -0.5%  spike +328.1% / +541.4%  gone  +19.1%  cap 3.31 (3.45)  vsFA 90/100
+   TOP    expl   0 D1   0 dF   +4.6% /  +13.2%  surv   -0.9% /   +0.1%  spike  +11.7% /  +24.7%  gone   +3.5%  vsFA 84/100
+   FEDAVG expl   0 D1   0 dF   +0.5% /   +1.7%  surv   +0.0% /   +0.5%  spike   +4.0% /   +6.2%  gone   +0.2%
+== DM clients 0-2 leave r15
+   SAFE2  expl  11 D1  23 dF +348.3% / +913.9%  surv  -26.9% /   +4.2%  spike +1658.8% / +3937.6%  gone +292.1%  cap 15.83 (3.45)  vsFA 2/100
+   TOP    expl   0 D1   1 dF  +57.4% / +136.2%  surv   -1.5% /   +4.8%  spike +220.4% / +435.2%  gone  +90.7%  vsFA 54/100
+   FEDAVG expl   0 D1   0 dF  +22.0% /  +67.5%  surv   -6.6% /   -1.6%  spike  +51.8% / +125.3%  gone  +69.5%
+   reporters per round r15-22 (SAFE2): [0.82, 0.97, 0.92, 0.79, 0.91, 0.9, 0.99, 0.99]  share of rounds with <= 1 reporter 79%
+== RJ client 0 absent r15-24
+   SAFE2  expl   1 D1   1 dF  +16.6% /  +73.0%  surv   +2.5% /  +10.5%  spike +277.5% / +780.4%  cap 5.60 (3.45)  recover(<=5%) med 13 q90 15 rounds  cap@return 12% cap r25-27 23%  vsFA 84/100
+   TOP    expl   0 D1   0 dF   +7.3% /  +16.2%  surv   +1.4% /   +2.8%  spike  +46.6% /  +87.1%  recover(<=5%) med 3 q90 5 rounds  vsFA 90/100
+   FEDAVG expl   0 D1   0 dF   +2.1% /  +15.1%  surv   +0.4% /   +3.4%  spike  +37.0% /  +91.3%  recover(<=5%) med 0 q90 10 rounds
+== CH churn av .5 crash .3
+   SAFE2  expl  52 D1  44 dF +202.6% / +696.0%  surv  +33.1% / +100.1%  spike +2042.3% / +6719.5%  cap 6.49 (3.45)  vsFA 26/100
+   TOP    expl   1 D1   0 dF  +33.4% /  +64.5%  surv   +6.5% /  +10.8%  spike +118.1% / +244.5%  vsFA 84/100
+   FEDAVG expl   0 D1   0 dF  +20.9% /  +46.2%  surv   +5.1% /   +9.9%  spike  +87.0% / +124.7%

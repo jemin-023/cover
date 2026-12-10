@@ -1,5 +1,63 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-10 - DR1 GPT-2 dropout test run: results (`research/2026-12-09_dropout/REPORT.md`)
+- **Tried:** Kaggle kernel `tarunahujawork/iitb-dr1` as frozen in `prereg_dr1.md`. Gate ALL OK; 96 runs (6 scenarios
+  x 4 arms x seeds 600-603), both workers exit 0, about 6.6 h. Rows in `code/results/lm/dr1/`; frozen analysis
+  `scripts/analyze_dr1.out`; post hoc (R7) checks in `scripts/posthoc_dr1.py` → `.out`.
+- **Numbers** [GPT-2 test run, n = 4]:
+  - SAFE2+PP2 beats FedNova-clip (0.3, 0.5) by 0.10-0.19 nats and FedAvg-n by 0.19-0.39 in every scenario, on 4/4
+    seeds (24/24 pairs).
+  - S8 / D0 / RJ: SAFE2 has 0 D1; PP2 dF +0.012 / +0.010 / +0.006.
+  - Churn: SAFE2's plain iterate goes above the untrained CE at round 9 on 2/4 seeds (+0.43, +0.12); per-round traces
+    (post hoc, rough) suggest all 4/4 at rounds 4-15. PP2 dF +0.056.
+  - Mass departure (clients 0-2 leave at r15): plain D1 on 1/4 (r24, +0.17); PP2 dF +0.041; 13-19 trust-region caps
+    per seed.
+  - `~pm`: stable everywhere, but X cost +0.015 and DM PP2 wins 0/4.
+  - FedAvg-n: plain D1 3/4 in no-event X (+0.006 to +0.025, near-threshold oscillation). Its dF is negative in every
+    scenario, because losing the 40-step client's drift helps naive averaging.
+- **Verdict:**
+  - R1: SAFE2 is not stable in CH or DM (plain iterate); stable in X, S8, D0 and RJ.
+  - R2: SAFE2 is materially hurt in CH only.
+  - R3: never triggered (SAFE2 is never worse than FedNova-clip), so the toy mechanism is not "supported" on GPT-2.
+  - R4/P7 held.
+  - R5: `~pm` dropped.
+  - Scorecard: P2 held; P3 partly; P4 partly (stability failed); P5 and P6 failed; P7 held.
+  - Post hoc: DM excursions sit in ≤ 1-reporter rounds (10/12). Churn excursions have 2-4 reporters at rounds 4-13,
+    so churn is not the single-reporter case.
+- **Consequence:**
+  - H5/SG1 stay PARTIAL. The claim covers single-device loss (weak or strong), an 8-round strong outage and rejoin;
+    disclose churn and mass strong departure.
+  - Demo: remove client 0 or client 4 (others were never removed alone), show the PP2 curve; a live kill still needs PR #15.
+  - Any churn or DM fix needs a new prereg on seeds 604+.
+  - No new derivation, nothing for Lean.
+
+## 2026-12-09 - Dropout workstream: toy probes, GPT-2 runner, DR1 test run frozen (`research/2026-12-09_dropout/`)
+- **Why:** the PS phrase "stable even when devices drop out mid-run" (H5/SG1) was PARTIAL. Every GPT-2 departure so
+  far is the weakest client (world L). Strong-device loss, mass departure, rejoin and a high-churn fleet were untested.
+- **Tried (toy, numpy, `scripts/dtoy.py` = ftoy.run + forced-absence mask + per-round trace, bitwise equal to ftoy on
+  the shared cases):** 8 scenarios x SAFE2 / FedNova-clip / FedAvg-n at the deployed X steps, seeds 2400-2499
+  (`p_scen.out`). Fix candidates on dev seeds 2500-2549 (`p_fix_dev.out`), held-out 2600-2699 (`p_fix_confirm.out`).
+- **Numbers [toy only]:** short strong outage = tie (as R3). High churn (av .5, crash .3 for all): SAFE2 explosive
+  52/100 (FedNova-clip 1, FedAvg-n 0). Mass departure of clients 0-2: SAFE2 explosive 11/100, beats FedAvg-n 2/100.
+  Strong client 0 leaving: SAFE2 stable-ish (3 expl) but cost ~2x FedNova-clip's; rejoin recovery median 13 vs 3 rounds.
+  Fix `~pm` (server step x pi-mass of reporters; bitwise SAFE2 at full participation): churn 46 -> 12 explosive on
+  held-out seeds, better than SAFE2 96/100, also D0 92/100, RJ 85/100, no-event 92/100; does NOT fix DM (hold1 does, 87/100).
+- **Verdict (toy):** predictions P4-P7 failed: SAFE2's equal-voice, tau_eff-scaled step amplifies weak-only rounds.
+  Toy magnitudes are not GPT-2 magnitudes; GPT-2 decides.
+- **GPT-2 harness:** `code/lm/fedlora_dropout.py` (frozen files untouched; wraps apply_depart / server_round /
+  clip_reports per run). Laptop acceptance check (seed 100, T = 5, bf16): masks OK; trace on == off bitwise for all 3
+  arms; `~pm` == SAFE2 bitwise under full participation (`code/results/lm/check_dropout.jsonl`).
+- **Frozen:** `prereg_dr1.md` (6 scenarios x 4 arms x seeds 600-603, Kaggle 2xT4 fp16, ~6 h), analysis
+  `scripts/analyze_dr1.py` written before any row. Kernel `code/lm/kaggle_dr1/` (+ `push.sh`). Seeds 600-649 claimed
+  (NEXT_STEPS). No Lean toolchain or memguard on this Windows laptop: no new theorem is claimed (amplification
+  tau_eff/s is a reading of the code, [derived, Lean pending] if ever stated as a result).
+- **Pushed:** dataset `tarunahujawork/iitb-dr1-code` (private) and kernel `tarunahujawork/iitb-dr1` (GPU T4 x2) on
+  2026-12-09; status RUNNING at push. Token is read from a file the user placed (`KAGGLE_API_TOKEN=<path>`, CLI 2.2.5
+  in `.venv-lm`). Fetch: `D=<new empty dir outside the repo>; KAGGLE_API_TOKEN=<path> .venv-lm/Scripts/kaggle kernels
+  output tarunahujawork/iitb-dr1 -p $D`, then `py -3 -I research/2026-12-09_dropout/scripts/analyze_dr1.py $D/res`.
+- **Laptop smoke** (T = 5, used seed 100, rows `code/results/lm/drsmoke_wL.jsonl`): runner and `analyze_dr1.py` work end to
+  end. Not evidence (T = 5).
+
 ## 2026-12-07 (night, later) - Baseline-step checks: results (`regimes/R7_G1_G2_gpt2_dev.md`)
 - **Tried:** the 9 runs frozen in the entry below (log `code/results/lm/bchkdev_laptop.log`, exit 0, 18 rows, none
   failed; analysis `scripts/analyze_g12.out`).
