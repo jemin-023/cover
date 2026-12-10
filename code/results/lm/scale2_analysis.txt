@@ -1,0 +1,14 @@
+SCALE2 analysis (prereg_scale2.md); TinyLlama-1.1B, world X, T=30, seeds 210-215; plain-deploy F_pi, lower is better
+  COVER-rtr2-r0-clip   n=6  F per seed 3.692 2.118 2.078 2.094 2.099 2.118  | mean 2.3666  base 2.3397
+  FedNova-clip         n=6  F per seed 2.158 2.491 2.227 2.157 2.446 2.158  | mean 2.2727  base 2.3397
+  FedAvg-n             n=6  F per seed 2.189 2.181 2.193 2.177 6.931 2.183  | mean 2.9757  base 2.3397
+  S-A d = F(COVER-rtr2-r0-clip) - F(FedAvg-n): n=6 mean -0.6091 median -0.0740 wins 5/6 p(one-sided exact Wilcoxon) 0.1562
+  S-B d = F(COVER-rtr2-r0-clip) - F(FedNova-clip): n=6 mean +0.0939 median -0.1056 wins 5/6 p(one-sided exact Wilcoxon) 0.2188
+  S-A: Holm-adjusted p 0.3125 -> FAIL
+  S-B: Holm-adjusted p 0.3125 -> FAIL
+  S-C (every COVER-rtr2-r0-clip run finite and below base F): FAIL  violations [(210, 'F 3.692 vs base 2.337')]
+secondary (no claim on failure):
+  COVER-rtr2-r0-clip   worst-client CE mean 2.871; clients below base 4.17/5; PP2 deploy F mean 2.2847 (n=6)
+  FedNova-clip         worst-client CE mean 2.730; clients below base 3.33/5; PP2 deploy F mean 2.3702 (n=6)
+  FedAvg-n             worst-client CE mean 3.586; clients below base 4.17/5; PP2 deploy F mean 3.0443 (n=6)
+VERDICT: NOT ALL PRIMARY RULES PASS  {'S-A': 'FAIL', 'S-B': 'FAIL', 'S-C': 'FAIL'}

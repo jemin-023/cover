@@ -1,0 +1,49 @@
+# Prereg LM11: baseline strength and straggler baseline for COVER (Workstream B items C0-C4), frozen 2026-12-07 before any seed ran
+
+**Questions.** (1) Does COVER (COVER-rtr2-r0-clip, "SAFE2") still beat naive FedAvg once FedAvg-n is *tuned* (it never was: every
+campaign ran it at local lr0 0.2, server (1.0, 0.0))? (2) Does COVER beat the obvious deadline rule "drop the weak devices"
+(`NoWeak`, DROP-3), which has never been run on GPT-2? (3) How much do re-executions of the same seed differ (noise floor)?
+Source of the design: `research/2026-12-05_b_workstream/reports/COVER workstream B research.md` (items C0, C1, C2, C3, C4).
+
+**Fixed setup.** GPT-2 small, T = 40, five clients, worlds X (cross-domain) and QX (data-rich off-domain client 0), as LM9/LM10.
+Platform Kaggle T4, fp16, no compile. Frozen code (md5, asserted by every kernel): fedlora.py e5e4be07, fedlora_dc.py 58f75c32,
+dc_arms.py 047ac69c, fedlora_inf.py 7399a133, check_inf.py f3119952 (the LM10 files). Each kernel first runs `check_inf.py`
+(scope full) on GPU 0 and stops if it fails. The influence-ledger runner `fedlora_inf.py` is used for C0, C1 and C3
+(numerically identical to fedlora_dc.py; plain and +PP2 rows both stored); `fedlora_dc.py` for C2 and C4.
+**Seeds (all fresh; used so far: 0-79, 100-102, 148, 168-215, 216-235 SAFE2, 300-359, 400-429, 1000-1999 toy):**
+C0 tuning 236-237; C1 and C2 confirmatory **238-257** (20 seeds, paired); C4 re-execution of 238-240; C3 LOO 238-242 (paired with C1).
+
+**Arms and server settings (not tuned here except FedAvg-n):** COVER = COVER-rtr2-r0-clip (1.0, 0.5) in X and QX;
+FedNova-clip: X (0.3, 0.5), QX (1.0, 0.5) (LM9/LM10 picks); FedAvg-n untuned (1.0, 0.0), lr0 0.2; NoWeak = NoWeak-rtr2-r0-clip
+(1.0, 0.5) (same server rule and hyper-parameters as COVER, weak clients (3, 4) send nothing: the "drop at the deadline" rule).
+
+**C0: FedAvg-n tuning (seeds 236-237, 24 runs).** Grid: local lr0 in {0.0632, 0.2, 0.6325} (0.2 x 10^-0.5, 0.2, 0.2 x 10^0.5) x server
+step eta_s in {1.0, 3.1623}, server momentum 0, per world (X, QX). **Selection rule, fixed now:** per world, the config with the lowest
+mean plain F_pi over the two tuning seeds (a non-finite run counts as 10); ties go to the smaller lr0, then the smaller eta_s. The kernel
+applies the rule itself and writes `lm11_selection.json`; the chosen config is "FedAvg-n tuned" in C1 (tag lm11t, seeds 238-257).
+Server momentum and local steps are NOT tuned (stated limitation; the grid is 6 configs, not a full sweep).
+
+**Primary rules** (F = plain-deploy `xent` at T = 40, paired by seed, d = F(COVER) - F(other), one-sided exact Wilcoxon signed-rank
+d < 0, Holm over the three, alpha 0.05, n = 20; a run whose arm is non-finite counts as F = 10):
+- B1 [X]: COVER vs FedAvg-n tuned.   - B2 [QX]: COVER vs FedAvg-n tuned.   - B3 [X]: COVER vs NoWeak.
+A PASS needs the Holm-adjusted p < .05; with n = 20 that needs about 16/20 wins or a large paired shift. **Whatever the outcome it is
+reported as written**; if B1 or B2 fails, the deck says that COVER does not beat a tuned FedAvg-n in that world.
+
+**Secondary (reported with n, mean, median, wins, CI; no claim on failure):** COVER vs FedAvg-n untuned and vs FedNova-clip in X and QX
+(replicates LM9/LM10 on fresh seeds); +PP2 rows; worst-client CE; D1 (blow-up) and D2 (F > arm/world median + 0.08) flags
+and counts per arm (as LM10); client-0 influence rho_0 and share G_0 in QX (as LM10, from the `inf` ledger); the C0 grid table;
+tuned vs untuned FedAvg-n (how much tuning recovers); NoWeak vs FedNova-clip; weak-client CE in X for COVER vs NoWeak.
+**C4 noise floor:** COVER and FedNova-clip, X, seeds 238-240, re-executed once on the same T4 class: report max and mean |F_rerun - F_first|;
+not a pass/fail rule. (The bf16-device half is not run here.) **C3 (exploratory, no rule):** retrained leave-one-out in QX on seeds 238-242 (the first five C1 seeds, so each run pairs with the same-seed
+full run from C1), arms COVER / FedNova-clip / FedAvg-n (1.0, 0.0), each client excluded once (75 runs). Report dF_k = F(without k) - F(with k)
+per arm and client, paired by seed.
+
+**Not in this prereg (deferred, stated gaps):** WAIT-E (`full-same`: every device runs all its steps, round waits for the slowest)
+cannot be parsed by the frozen `dc_arms.py` (its `-s<c>` knob swallows the "-same" in the arm name), and changing that file would
+break the md5 gates of earlier campaigns; N = 20 clients with K = 5 sampled (C5); TinyLlama fp16 timing (C6); dense per-round eval,
+saved weights and generated text (not instrumented in the frozen runner); the bf16-device half of C4.
+
+**Compute.** About 285 runs (C0 24, C1 120 + tuned 40, C2 20, C4 6, C3 75) at about 0.1 T4-h each = about 29 T4-h, over four kernels on
+three Kaggle accounts: lm11a (pandeyysurabhi: C0 then tuned FedAvg-n), lm11b (alibabawan: C1 world X), lm11c (alibabawan: C1 world QX),
+lm11d (iiitpune: C2, C4, C3). Kernel scripts: `code/lm/kaggle_lm11{a,b,c,d}/`, generated by `code/lm/make_lm11.py`.
+Analysis script `code/lm/analyze_lm11.py` is written before any row is read.

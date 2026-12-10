@@ -1,0 +1,197 @@
+[{"stream_name":"stdout","time":4.411448708,"data":"fedlora.py md5 e5e4be071253ae2d732dcbc2b375e8f0\n"}
+,{"stream_name":"stdout","time":4.411493537,"data":"fedlora_dc.py md5 58f75c3274d1f036b9f8a2ad42fd00bc\n"}
+,{"stream_name":"stdout","time":4.411638311,"data":"dc_arms.py md5 047ac69c5048b6fe4c697c5f7d18bc07\n"}
+,{"stream_name":"stdout","time":4.411665887,"data":"fedlora_inf.py md5 7399a13355c8d203fc4800660b636eda\n"}
+,{"stream_name":"stdout","time":4.411793262,"data":"check_inf.py md5 f311995201fb64e13fb138d278532367\n"}
+,{"stream_name":"stdout","time":4.441507257,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":4.441536131,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":4.441541779,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":15.566924028,"data":"{\"check\": \"e_hand_cover_clip\", \"ok\": true, \"s\": [0.28796289737500425, 0.4555547685000503, 0.2564823341249454, null, null], \"c\": [1.0, 1.0, 0.2, null, null], \"w\": [0.48571428571428577, 0.3642857142857143, 0.3, null, null], \"dnorm\": 1.4797379801153712}\n"}
+,{"stream_name":"stdout","time":15.567712602,"data":"{\"check\": \"e_hand_fedavg_n\", \"ok\": true, \"s\": [0.21064486775959537, 0.0900398287512866, 0.6993153034891179, null, null], \"c\": [1.0, 1.0, 1.0, null, null], \"w\": [0.6749999999999999, 0.225, 0.2, null, null], \"dnorm\": 2.5891504398161187}\n"}
+,{"stream_name":"stdout","time":15.568278848,"data":"{\"check\": \"e_hand_unclipped\", \"ok\": true}\n"}
+,{"stream_name":"stdout","time":15.603738368,"data":"{\"check\": \"d_exclusion_rng_draws\", \"ok\": true, \"detail\": [{\"seed\": 100, \"cols_1_4_equal\": true, \"client0_never_present\": true}, {\"seed\": 101, \"cols_1_4_equal\": true, \"client0_never_present\": true}, {\"seed\": 102, \"cols_1_4_equal\": true, \"client0_never_present\": true}]}\n"}
+,{"stream_name":"stderr","time":39.724288046,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":44.359904469,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2580.86it/s]\n"}
+,{"stream_name":"stdout","time":314.70931583,"data":"{\"check\": \"a_bitwise_Q_COVER-rtr2-r0-clip\", \"ok\": true, \"xent_unwrapped\": 2.8415676961583416, \"xent_wrapped\": 2.8415676961583416, \"xent_pp2_unwrapped\": 2.82648274291031, \"xent_pp2_wrapped\": 2.82648274291031, \"rounds_logged\": 10, \"unwrapped_reproducible\": null}\n"}
+,{"stream_name":"stdout","time":314.70952388,"data":"{\"check\": \"b_shares_sum_Q_COVER-rtr2-r0-clip\", \"ok\": true, \"max_abs_err\": 3.3306690738754696e-16, \"rounds\": 10, \"mean_s\": [0.12265006339349374, 0.3076387103713474, 0.24722774063480796, 0.48801240989037253, 0.4736264271409897]}\n"}
+,{"stream_name":"stdout","time":585.00681913,"data":"{\"check\": \"a_bitwise_QX_FedAvg-n\", \"ok\": true, \"xent_unwrapped\": 3.2078525832769436, \"xent_wrapped\": 3.2078525832769436, \"xent_pp2_unwrapped\": 3.1669209013210504, \"xent_pp2_wrapped\": 3.1669209013210504, \"rounds_logged\": 10, \"unwrapped_reproducible\": null}\n"}
+,{"stream_name":"stdout","time":585.00697241,"data":"{\"check\": \"b_shares_sum_QX_FedAvg-n\", \"ok\": true, \"max_abs_err\": 2.220446049250313e-16, \"rounds\": 10, \"mean_s\": [0.9431637151933279, 0.04540971024573126, 0.022190830803447456, 0.004538413018459499, 0.0023512168998634695]}\n"}
+,{"stream_name":"stdout","time":856.214706386,"data":"{\"check\": \"a_bitwise_QX_FedNova-clip\", \"ok\": true, \"xent_unwrapped\": 3.029344379575234, \"xent_wrapped\": 3.029344379575234, \"xent_pp2_unwrapped\": 3.048363733967458, \"xent_pp2_wrapped\": 3.048363733967458, \"rounds_logged\": 10, \"unwrapped_reproducible\": null}\n"}
+,{"stream_name":"stdout","time":856.214754639,"data":"{\"check\": \"b_shares_sum_QX_FedNova-clip\", \"ok\": true, \"max_abs_err\": 2.220446049250313e-16, \"rounds\": 10, \"mean_s\": [0.10768502300900892, 0.4673090058341418, 0.5085689591779301, 0.10884311368623803, 0.11438209627642895]}\n"}
+,{"stream_name":"stdout","time":976.248087262,"data":"{\"check\": \"c_delta_matches_update_FedNova-clip\", \"ok\": true, \"max_rel_err\": 1.136996676844437e-07, \"layer_updates_checked\": 36, \"rounds\": 3, \"min_clip_factor_seen\": 0.3340003346848728, \"tau_eff\": 15.200000000000001}\n"}
+,{"stream_name":"stdout","time":1096.395368735,"data":"{\"check\": \"c_delta_matches_update_COVER-clip\", \"ok\": true, \"max_rel_err\": 1.2375026109654519e-07, \"layer_updates_checked\": 36, \"rounds\": 3, \"min_clip_factor_seen\": 0.05619353718431852, \"tau_eff\": 15.200000000000001}\n"}
+,{"stream_name":"stdout","time":1216.80210204,"data":"{\"check\": \"c_delta_matches_update_FedAvg-n\", \"ok\": true, \"max_rel_err\": 1.00369371796574e-07, \"layer_updates_checked\": 36, \"rounds\": 3, \"min_clip_factor_seen\": 1.0, \"tau_eff\": 15.200000000000001}\n"}
+,{"stream_name":"stdout","time":1409.446885839,"data":"{\"check\": \"d_exclusion_run\", \"ok\": true, \"steps_full\": [240, 80, 46, 16, 4], \"steps_excluded\": [0, 80, 46, 16, 4], \"avail_restored\": true, \"s0_always_null\": true}\n"}
+,{"stream_name":"stdout","time":1409.446953092,"data":"{\"check\": \"all\", \"ok\": true, \"scope\": \"full\", \"n_checks\": 14, \"device\": \"cuda\", \"T_a\": 10}\n"}
+,{"stream_name":"stdout","time":1413.095727827,"data":"check_inf exit 0 last row {'check': 'all', 'ok': True, 'scope': 'full', 'n_checks': 14, 'device': 'cuda', 'T_a': 10}\n"}
+,{"stream_name":"stdout","time":1413.19499917,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11r', '--worlds', 'X', '--node', 'd1', '--hps', '1.0,0.5', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '238', '239', '240']\n"}
+,{"stream_name":"stdout","time":1413.19667328,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11d', '--worlds', 'X', '--node', 'd0', '--hps', '1.0,0.5', '--arms', 'NoWeak-rtr2-r0-clip', '--seeds', '238', '239']\n"}
+,{"stream_name":"stderr","time":1422.024156817,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2902.02it/s]\n"}
+,{"stream_name":"stderr","time":1422.180927554,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2507.60it/s]\n"}
+,{"stream_name":"stdout","time":1824.002605604,"data":"[w0] X COVER-rtr2-r0-clip seed 238 hp (1.0, 0.5): plain 2.8342 PP2 2.8100  401s\n"}
+,{"stream_name":"stdout","time":1841.454991518,"data":"[w0] X NoWeak-rtr2-r0-clip seed 238 hp (1.0, 0.5): plain 3.1549 PP2 3.1027  419s\n"}
+,{"stream_name":"stdout","time":2232.789158775,"data":"[w0] X COVER-rtr2-r0-clip seed 239 hp (1.0, 0.5): plain 2.8222 PP2 2.8042  409s\n"}
+,{"stream_name":"stdout","time":2246.258543216,"data":"[w0] X NoWeak-rtr2-r0-clip seed 239 hp (1.0, 0.5): plain 3.1489 PP2 3.1044  405s\n"}
+,{"stream_name":"stdout","time":2247.462624712,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11d', '--worlds', 'X', '--node', 'd0', '--hps', '1.0,0.5', '--arms', 'NoWeak-rtr2-r0-clip', '--seeds', '240', '241']\n"}
+,{"stream_name":"stderr","time":2256.462969319,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2678.15it/s]\n"}
+,{"stream_name":"stdout","time":2647.671177503,"data":"[w0] X COVER-rtr2-r0-clip seed 240 hp (1.0, 0.5): plain 2.8242 PP2 2.7992  415s\n"}
+,{"stream_name":"stdout","time":2648.883372565,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11r', '--worlds', 'X', '--node', 'd1', '--hps', '0.3,0.5', '--arms', 'FedNova-clip', '--seeds', '238', '239', '240']\n"}
+,{"stream_name":"stderr","time":2657.57684052,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2738.91it/s]\n"}
+,{"stream_name":"stdout","time":2664.857870504,"data":"[w0] X NoWeak-rtr2-r0-clip seed 240 hp (1.0, 0.5): plain 3.1642 PP2 3.1086  408s\n"}
+,{"stream_name":"stdout","time":3079.168977575,"data":"[w0] X FedNova-clip seed 238 hp (0.3, 0.5): plain 2.9917 PP2 2.9888  421s\n"}
+,{"stream_name":"stdout","time":3081.967509302,"data":"[w0] X NoWeak-rtr2-r0-clip seed 241 hp (1.0, 0.5): plain 3.0880 PP2 3.0596  417s\n"}
+,{"stream_name":"stdout","time":3083.141625896,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11d', '--worlds', 'X', '--node', 'd0', '--hps', '1.0,0.5', '--arms', 'NoWeak-rtr2-r0-clip', '--seeds', '242', '243']\n"}
+,{"stream_name":"stderr","time":3091.694273519,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2893.80it/s]\n"}
+,{"stream_name":"stdout","time":3489.331196927,"data":"[w0] X FedNova-clip seed 239 hp (0.3, 0.5): plain 2.9830 PP2 2.9834  410s\n"}
+,{"stream_name":"stdout","time":3507.299300121,"data":"[w0] X NoWeak-rtr2-r0-clip seed 242 hp (1.0, 0.5): plain 3.1136 PP2 3.0727  415s\n"}
+,{"stream_name":"stdout","time":3902.595231612,"data":"[w0] X FedNova-clip seed 240 hp (0.3, 0.5): plain 2.9771 PP2 2.9784  413s\n"}
+,{"stream_name":"stdout","time":3903.810052893,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd1l0', '--hps', '1.0,0.5', '--arms', 'COVER-rtr2-r0-clip', '--exclude', '0', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":3912.406820855,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2866.13it/s]\n"}
+,{"stream_name":"stdout","time":3920.895542171,"data":"[w0] X NoWeak-rtr2-r0-clip seed 243 hp (1.0, 0.5): plain 3.1414 PP2 3.0862  414s\n"}
+,{"stream_name":"stdout","time":3922.122356576,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11d', '--worlds', 'X', '--node', 'd0', '--hps', '1.0,0.5', '--arms', 'NoWeak-rtr2-r0-clip', '--seeds', '244', '245']\n"}
+,{"stream_name":"stderr","time":3930.508212132,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2681.61it/s]\n"}
+,{"stream_name":"stdout","time":4182.145451603,"data":"[w0] QX COVER-rtr2-r0-clip seed 238 hp (1.0, 0.5) exclude 0: plain 2.8834 PP2 2.8286  269s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":4349.144320937,"data":"[w0] X NoWeak-rtr2-r0-clip seed 244 hp (1.0, 0.5): plain 3.1436 PP2 3.0985  418s\n"}
+,{"stream_name":"stdout","time":4435.882732196,"data":"[w0] QX COVER-rtr2-r0-clip seed 239 hp (1.0, 0.5) exclude 0: plain 2.8946 PP2 2.8359  254s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":4694.579900069,"data":"[w0] QX COVER-rtr2-r0-clip seed 240 hp (1.0, 0.5) exclude 0: plain 2.9059 PP2 2.8417  259s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":4766.356592726,"data":"[w0] X NoWeak-rtr2-r0-clip seed 245 hp (1.0, 0.5): plain 3.1370 PP2 3.0971  417s\n"}
+,{"stream_name":"stdout","time":4767.593372755,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11d', '--worlds', 'X', '--node', 'd0', '--hps', '1.0,0.5', '--arms', 'NoWeak-rtr2-r0-clip', '--seeds', '246', '247']\n"}
+,{"stream_name":"stderr","time":4776.344581254,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2769.88it/s]\n"}
+,{"stream_name":"stdout","time":4965.119686071,"data":"[w0] QX COVER-rtr2-r0-clip seed 241 hp (1.0, 0.5) exclude 0: plain 2.8202 PP2 2.8024  271s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":5180.104958316,"data":"[w0] X NoWeak-rtr2-r0-clip seed 246 hp (1.0, 0.5): plain 3.2183 PP2 3.1364  403s\n"}
+,{"stream_name":"stdout","time":5226.836431671,"data":"[w0] QX COVER-rtr2-r0-clip seed 242 hp (1.0, 0.5) exclude 0: plain 2.9195 PP2 2.8314  262s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":5228.099063077,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd1l0', '--hps', '1.0,0.5', '--arms', 'FedNova-clip', '--exclude', '0', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":5236.987257539,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2683.23it/s]\n"}
+,{"stream_name":"stdout","time":5502.123927482,"data":"[w0] QX FedNova-clip seed 238 hp (1.0, 0.5) exclude 0: plain 3.1191 PP2 3.0534  265s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":5589.174584552,"data":"[w0] X NoWeak-rtr2-r0-clip seed 247 hp (1.0, 0.5): plain 3.1914 PP2 3.1333  409s\n"}
+,{"stream_name":"stdout","time":5590.415764407,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11d', '--worlds', 'X', '--node', 'd0', '--hps', '1.0,0.5', '--arms', 'NoWeak-rtr2-r0-clip', '--seeds', '248', '249']\n"}
+,{"stream_name":"stderr","time":5599.506449223,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2620.42it/s]\n"}
+,{"stream_name":"stdout","time":5756.460099618,"data":"[w0] QX FedNova-clip seed 239 hp (1.0, 0.5) exclude 0: plain 3.1974 PP2 3.1633  254s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":6012.06176001,"data":"[w0] X NoWeak-rtr2-r0-clip seed 248 hp (1.0, 0.5): plain 3.1363 PP2 3.1048  412s\n"}
+,{"stream_name":"stdout","time":6014.543142207,"data":"[w0] QX FedNova-clip seed 240 hp (1.0, 0.5) exclude 0: plain 3.0699 PP2 3.0256  258s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":6282.330314255,"data":"[w0] QX FedNova-clip seed 241 hp (1.0, 0.5) exclude 0: plain 3.0925 PP2 3.0363  268s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":6418.733589014,"data":"[w0] X NoWeak-rtr2-r0-clip seed 249 hp (1.0, 0.5): plain 3.1452 PP2 3.0987  407s\n"}
+,{"stream_name":"stdout","time":6419.973749642,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11d', '--worlds', 'X', '--node', 'd0', '--hps', '1.0,0.5', '--arms', 'NoWeak-rtr2-r0-clip', '--seeds', '250', '251']\n"}
+,{"stream_name":"stderr","time":6428.807873666,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2512.61it/s]\n"}
+,{"stream_name":"stdout","time":6545.340396859,"data":"[w0] QX FedNova-clip seed 242 hp (1.0, 0.5) exclude 0: plain 3.1093 PP2 3.0293  263s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":6546.584774692,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd1l0', '--hps', '1.0,0.0', '--arms', 'FedAvg-n', '--exclude', '0', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":6555.46299017,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2249.75it/s]\n"}
+,{"stream_name":"stdout","time":6816.973877008,"data":"[w0] QX FedAvg-n seed 238 hp (1.0, 0.0) exclude 0: plain 3.1795 PP2 3.1324  261s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":6836.81207672,"data":"[w0] X NoWeak-rtr2-r0-clip seed 250 hp (1.0, 0.5): plain 3.1864 PP2 3.1159  407s\n"}
+,{"stream_name":"stdout","time":7065.982336449,"data":"[w0] QX FedAvg-n seed 239 hp (1.0, 0.0) exclude 0: plain 3.1488 PP2 3.0992  249s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":7244.661391637,"data":"[w0] X NoWeak-rtr2-r0-clip seed 251 hp (1.0, 0.5): plain 3.1441 PP2 3.1125  408s\n"}
+,{"stream_name":"stdout","time":7245.951981814,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11d', '--worlds', 'X', '--node', 'd0', '--hps', '1.0,0.5', '--arms', 'NoWeak-rtr2-r0-clip', '--seeds', '252', '253']\n"}
+,{"stream_name":"stderr","time":7254.732322168,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2913.30it/s]\n"}
+,{"stream_name":"stdout","time":7316.431263168,"data":"[w0] QX FedAvg-n seed 240 hp (1.0, 0.0) exclude 0: plain 3.1406 PP2 3.0933  250s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":7579.021419335,"data":"[w0] QX FedAvg-n seed 241 hp (1.0, 0.0) exclude 0: plain 3.1041 PP2 3.0976  263s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":7658.344874657,"data":"[w0] X NoWeak-rtr2-r0-clip seed 252 hp (1.0, 0.5): plain 3.1919 PP2 3.1521  403s\n"}
+,{"stream_name":"stdout","time":7833.75712545,"data":"[w0] QX FedAvg-n seed 242 hp (1.0, 0.0) exclude 0: plain 3.1281 PP2 3.0989  255s  mean s0 nan\n"}
+,{"stream_name":"stdout","time":7835.007555233,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd1l1', '--hps', '1.0,0.5', '--arms', 'COVER-rtr2-r0-clip', '--exclude', '1', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":7843.887628002,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2523.76it/s]\n"}
+,{"stream_name":"stdout","time":8072.188127162,"data":"[w0] X NoWeak-rtr2-r0-clip seed 253 hp (1.0, 0.5): plain 3.1680 PP2 3.1046  414s\n"}
+,{"stream_name":"stdout","time":8073.374315037,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11d', '--worlds', 'X', '--node', 'd0', '--hps', '1.0,0.5', '--arms', 'NoWeak-rtr2-r0-clip', '--seeds', '254', '255']\n"}
+,{"stream_name":"stderr","time":8082.430800102,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2716.02it/s]\n"}
+,{"stream_name":"stdout","time":8193.592202371,"data":"[w0] QX COVER-rtr2-r0-clip seed 238 hp (1.0, 0.5) exclude 1: plain 2.9187 PP2 2.8720  349s  mean s0 0.152\n"}
+,{"stream_name":"stdout","time":8500.913745043,"data":"[w0] X NoWeak-rtr2-r0-clip seed 254 hp (1.0, 0.5): plain 3.1393 PP2 3.0889  418s\n"}
+,{"stream_name":"stdout","time":8542.134445388,"data":"[w0] QX COVER-rtr2-r0-clip seed 239 hp (1.0, 0.5) exclude 1: plain 2.9239 PP2 2.8795  349s  mean s0 0.157\n"}
+,{"stream_name":"stdout","time":8887.121370319,"data":"[w0] QX COVER-rtr2-r0-clip seed 240 hp (1.0, 0.5) exclude 1: plain 2.9335 PP2 2.8752  345s  mean s0 0.188\n"}
+,{"stream_name":"stdout","time":8923.283797799,"data":"[w0] X NoWeak-rtr2-r0-clip seed 255 hp (1.0, 0.5): plain 3.1523 PP2 3.1266  422s\n"}
+,{"stream_name":"stdout","time":8924.534076863,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_dc.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11d', '--worlds', 'X', '--node', 'd0', '--hps', '1.0,0.5', '--arms', 'NoWeak-rtr2-r0-clip', '--seeds', '256', '257']\n"}
+,{"stream_name":"stderr","time":8933.323998241,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2444.91it/s]\n"}
+,{"stream_name":"stdout","time":9240.926049105,"data":"[w0] QX COVER-rtr2-r0-clip seed 241 hp (1.0, 0.5) exclude 1: plain 2.8914 PP2 2.8480  354s  mean s0 0.133\n"}
+,{"stream_name":"stdout","time":9337.579571907,"data":"[w0] X NoWeak-rtr2-r0-clip seed 256 hp (1.0, 0.5): plain 3.1469 PP2 3.0970  404s\n"}
+,{"stream_name":"stdout","time":9588.78927274,"data":"[w0] QX COVER-rtr2-r0-clip seed 242 hp (1.0, 0.5) exclude 1: plain 2.9432 PP2 2.8902  348s  mean s0 0.144\n"}
+,{"stream_name":"stdout","time":9590.056028462,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd1l1', '--hps', '1.0,0.5', '--arms', 'FedNova-clip', '--exclude', '1', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":9598.936798598,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2159.12it/s]\n"}
+,{"stream_name":"stdout","time":9751.181452691,"data":"[w0] X NoWeak-rtr2-r0-clip seed 257 hp (1.0, 0.5): plain 3.1524 PP2 3.1041  414s\n"}
+,{"stream_name":"stdout","time":9752.402970731,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd0l3', '--hps', '1.0,0.5', '--arms', 'COVER-rtr2-r0-clip', '--exclude', '3', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":9761.239040799,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2823.32it/s]\n"}
+,{"stream_name":"stdout","time":9948.779598081,"data":"[w0] QX FedNova-clip seed 238 hp (1.0, 0.5) exclude 1: plain 3.0672 PP2 3.0339  349s  mean s0 0.245\n"}
+,{"stream_name":"stdout","time":10184.178095851,"data":"[w0] QX COVER-rtr2-r0-clip seed 238 hp (1.0, 0.5) exclude 3: plain 2.9119 PP2 2.8849  422s  mean s0 0.110\n"}
+,{"stream_name":"stdout","time":10296.457345551,"data":"[w0] QX FedNova-clip seed 239 hp (1.0, 0.5) exclude 1: plain 3.0875 PP2 3.0779  348s  mean s0 0.280\n"}
+,{"stream_name":"stdout","time":10593.195180588,"data":"[w0] QX COVER-rtr2-r0-clip seed 239 hp (1.0, 0.5) exclude 3: plain 2.9180 PP2 2.8827  409s  mean s0 0.124\n"}
+,{"stream_name":"stdout","time":10641.1351086,"data":"[w0] QX FedNova-clip seed 240 hp (1.0, 0.5) exclude 1: plain 3.0705 PP2 3.0217  345s  mean s0 0.322\n"}
+,{"stream_name":"stdout","time":10991.804630905,"data":"[w0] QX FedNova-clip seed 241 hp (1.0, 0.5) exclude 1: plain 3.0521 PP2 3.0175  351s  mean s0 0.247\n"}
+,{"stream_name":"stdout","time":11005.192650409,"data":"[w0] QX COVER-rtr2-r0-clip seed 240 hp (1.0, 0.5) exclude 3: plain 2.9456 PP2 2.8963  412s  mean s0 0.129\n"}
+,{"stream_name":"stdout","time":11340.447848016,"data":"[w0] QX FedNova-clip seed 242 hp (1.0, 0.5) exclude 1: plain 3.0610 PP2 3.0329  349s  mean s0 0.225\n"}
+,{"stream_name":"stdout","time":11341.714574766,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd1l1', '--hps', '1.0,0.0', '--arms', 'FedAvg-n', '--exclude', '1', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":11350.292075541,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2835.57it/s]\n"}
+,{"stream_name":"stdout","time":11426.436385971,"data":"[w0] QX COVER-rtr2-r0-clip seed 241 hp (1.0, 0.5) exclude 3: plain 2.9194 PP2 2.9063  421s  mean s0 0.146\n"}
+,{"stream_name":"stdout","time":11695.512028521,"data":"[w0] QX FedAvg-n seed 238 hp (1.0, 0.0) exclude 1: plain 3.3883 PP2 3.2721  345s  mean s0 0.976\n"}
+,{"stream_name":"stdout","time":11845.515652359,"data":"[w0] QX COVER-rtr2-r0-clip seed 242 hp (1.0, 0.5) exclude 3: plain 2.9319 PP2 2.9075  419s  mean s0 0.121\n"}
+,{"stream_name":"stdout","time":11846.740880142,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd0l3', '--hps', '1.0,0.5', '--arms', 'FedNova-clip', '--exclude', '3', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":11855.601392104,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2554.65it/s]\n"}
+,{"stream_name":"stdout","time":12041.683516149,"data":"[w0] QX FedAvg-n seed 239 hp (1.0, 0.0) exclude 1: plain 3.4828 PP2 3.3237  346s  mean s0 0.978\n"}
+,{"stream_name":"stdout","time":12277.09717699,"data":"[w0] QX FedNova-clip seed 238 hp (1.0, 0.5) exclude 3: plain 3.0658 PP2 3.0388  421s  mean s0 0.152\n"}
+,{"stream_name":"stdout","time":12384.811818608,"data":"[w0] QX FedAvg-n seed 240 hp (1.0, 0.0) exclude 1: plain 3.3351 PP2 3.2586  343s  mean s0 0.979\n"}
+,{"stream_name":"stdout","time":12685.353914115,"data":"[w0] QX FedNova-clip seed 239 hp (1.0, 0.5) exclude 3: plain 3.0488 PP2 3.0168  408s  mean s0 0.164\n"}
+,{"stream_name":"stdout","time":12734.367547809,"data":"[w0] QX FedAvg-n seed 241 hp (1.0, 0.0) exclude 1: plain 3.3235 PP2 3.2491  350s  mean s0 0.975\n"}
+,{"stream_name":"stdout","time":13080.441558689,"data":"[w0] QX FedAvg-n seed 242 hp (1.0, 0.0) exclude 1: plain 3.3892 PP2 3.2925  346s  mean s0 0.980\n"}
+,{"stream_name":"stdout","time":13081.696986039,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd1l2', '--hps', '1.0,0.5', '--arms', 'COVER-rtr2-r0-clip', '--exclude', '2', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":13090.448423245,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2679.80it/s]\n"}
+,{"stream_name":"stdout","time":13097.134948997,"data":"[w0] QX FedNova-clip seed 240 hp (1.0, 0.5) exclude 3: plain 3.0465 PP2 3.0031  412s  mean s0 0.159\n"}
+,{"stream_name":"stdout","time":13482.900501783,"data":"[w0] QX COVER-rtr2-r0-clip seed 238 hp (1.0, 0.5) exclude 2: plain 2.8915 PP2 2.8631  392s  mean s0 0.127\n"}
+,{"stream_name":"stdout","time":13517.703766452,"data":"[w0] QX FedNova-clip seed 241 hp (1.0, 0.5) exclude 3: plain 3.0817 PP2 3.0388  421s  mean s0 0.179\n"}
+,{"stream_name":"stdout","time":13863.348807382,"data":"[w0] QX COVER-rtr2-r0-clip seed 239 hp (1.0, 0.5) exclude 2: plain 2.9034 PP2 2.8753  380s  mean s0 0.142\n"}
+,{"stream_name":"stdout","time":13936.413564418,"data":"[w0] QX FedNova-clip seed 242 hp (1.0, 0.5) exclude 3: plain 3.0508 PP2 3.0203  419s  mean s0 0.159\n"}
+,{"stream_name":"stdout","time":13937.678924499,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd0l3', '--hps', '1.0,0.0', '--arms', 'FedAvg-n', '--exclude', '3', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":13946.422468774,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2754.71it/s]\n"}
+,{"stream_name":"stdout","time":14254.291734662,"data":"[w0] QX COVER-rtr2-r0-clip seed 240 hp (1.0, 0.5) exclude 2: plain 2.8905 PP2 2.8709  391s  mean s0 0.109\n"}
+,{"stream_name":"stdout","time":14364.021779343,"data":"[w0] QX FedAvg-n seed 238 hp (1.0, 0.0) exclude 3: plain 3.3671 PP2 3.2598  417s  mean s0 0.946\n"}
+,{"stream_name":"stdout","time":14648.034975561,"data":"[w0] QX COVER-rtr2-r0-clip seed 241 hp (1.0, 0.5) exclude 2: plain 2.8694 PP2 2.8391  394s  mean s0 0.123\n"}
+,{"stream_name":"stdout","time":14767.822603199,"data":"[w0] QX FedAvg-n seed 239 hp (1.0, 0.0) exclude 3: plain 3.4759 PP2 3.3203  404s  mean s0 0.947\n"}
+,{"stream_name":"stdout","time":15034.422132438,"data":"[w0] QX COVER-rtr2-r0-clip seed 242 hp (1.0, 0.5) exclude 2: plain 2.9537 PP2 2.8915  386s  mean s0 0.160\n"}
+,{"stream_name":"stdout","time":15035.613506358,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd1l2', '--hps', '1.0,0.5', '--arms', 'FedNova-clip', '--exclude', '2', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":15044.44691198,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2788.24it/s]\n"}
+,{"stream_name":"stdout","time":15171.609283677,"data":"[w0] QX FedAvg-n seed 240 hp (1.0, 0.0) exclude 3: plain 3.3534 PP2 3.2559  404s  mean s0 0.947\n"}
+,{"stream_name":"stdout","time":15436.750269571,"data":"[w0] QX FedNova-clip seed 238 hp (1.0, 0.5) exclude 2: plain 3.1101 PP2 3.0798  392s  mean s0 0.216\n"}
+,{"stream_name":"stdout","time":15586.442006941,"data":"[w0] QX FedAvg-n seed 241 hp (1.0, 0.0) exclude 3: plain 3.3521 PP2 3.2513  415s  mean s0 0.945\n"}
+,{"stream_name":"stdout","time":15817.851062393,"data":"[w0] QX FedNova-clip seed 239 hp (1.0, 0.5) exclude 2: plain 3.1294 PP2 3.0775  381s  mean s0 0.233\n"}
+,{"stream_name":"stdout","time":15997.726735448,"data":"[w0] QX FedAvg-n seed 242 hp (1.0, 0.0) exclude 3: plain 3.4281 PP2 3.2815  411s  mean s0 0.948\n"}
+,{"stream_name":"stdout","time":15998.958865927,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd0l4', '--hps', '1.0,0.5', '--arms', 'COVER-rtr2-r0-clip', '--exclude', '4', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":16007.569520364,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2575.87it/s]\n"}
+,{"stream_name":"stdout","time":16207.873126344,"data":"[w0] QX FedNova-clip seed 240 hp (1.0, 0.5) exclude 2: plain 3.1368 PP2 3.0721  390s  mean s0 0.196\n"}
+,{"stream_name":"stdout","time":16433.167394093,"data":"[w0] QX COVER-rtr2-r0-clip seed 238 hp (1.0, 0.5) exclude 4: plain 2.9027 PP2 2.8813  425s  mean s0 0.108\n"}
+,{"stream_name":"stdout","time":16601.578069653,"data":"[w0] QX FedNova-clip seed 241 hp (1.0, 0.5) exclude 2: plain 3.1125 PP2 3.0596  394s  mean s0 0.220\n"}
+,{"stream_name":"stdout","time":16844.490379484,"data":"[w0] QX COVER-rtr2-r0-clip seed 239 hp (1.0, 0.5) exclude 4: plain 2.8819 PP2 2.8637  411s  mean s0 0.109\n"}
+,{"stream_name":"stdout","time":16987.809914258,"data":"[w0] QX FedNova-clip seed 242 hp (1.0, 0.5) exclude 2: plain 3.1231 PP2 3.0916  386s  mean s0 0.251\n"}
+,{"stream_name":"stdout","time":16989.050173318,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd1l2', '--hps', '1.0,0.0', '--arms', 'FedAvg-n', '--exclude', '2', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":16997.815087644,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2605.21it/s]\n"}
+,{"stream_name":"stdout","time":17260.670742836,"data":"[w0] QX COVER-rtr2-r0-clip seed 240 hp (1.0, 0.5) exclude 4: plain 2.8966 PP2 2.8601  416s  mean s0 0.106\n"}
+,{"stream_name":"stdout","time":17387.951056776,"data":"[w0] QX FedAvg-n seed 238 hp (1.0, 0.0) exclude 2: plain 3.3502 PP2 3.2523  390s  mean s0 0.957\n"}
+,{"stream_name":"stdout","time":17686.934093052,"data":"[w0] QX COVER-rtr2-r0-clip seed 241 hp (1.0, 0.5) exclude 4: plain 2.8493 PP2 2.8361  426s  mean s0 0.119\n"}
+,{"stream_name":"stdout","time":17766.433823294,"data":"[w0] QX FedAvg-n seed 239 hp (1.0, 0.0) exclude 2: plain 3.4815 PP2 3.3358  378s  mean s0 0.956\n"}
+,{"stream_name":"stdout","time":18106.903563067,"data":"[w0] QX COVER-rtr2-r0-clip seed 242 hp (1.0, 0.5) exclude 4: plain 2.9282 PP2 2.8896  420s  mean s0 0.127\n"}
+,{"stream_name":"stdout","time":18108.156076327,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd0l4', '--hps', '1.0,0.5', '--arms', 'FedNova-clip', '--exclude', '4', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":18116.797093424,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2920.81it/s]\n"}
+,{"stream_name":"stdout","time":18147.319378786,"data":"[w0] QX FedAvg-n seed 240 hp (1.0, 0.0) exclude 2: plain 3.3175 PP2 3.2548  381s  mean s0 0.958\n"}
+,{"stream_name":"stdout","time":18536.250863338,"data":"[w0] QX FedAvg-n seed 241 hp (1.0, 0.0) exclude 2: plain 3.2922 PP2 3.2200  389s  mean s0 0.957\n"}
+,{"stream_name":"stdout","time":18541.840380365,"data":"[w0] QX FedNova-clip seed 238 hp (1.0, 0.5) exclude 4: plain 3.0793 PP2 3.0486  424s  mean s0 0.151\n"}
+,{"stream_name":"stdout","time":18915.879088459,"data":"[w0] QX FedAvg-n seed 242 hp (1.0, 0.0) exclude 2: plain 3.4604 PP2 3.3209  380s  mean s0 0.961\n"}
+,{"stream_name":"stdout","time":18952.758273304,"data":"[w0] QX FedNova-clip seed 239 hp (1.0, 0.5) exclude 4: plain 3.0475 PP2 3.0169  411s  mean s0 0.162\n"}
+,{"stream_name":"stdout","time":19368.031082748,"data":"[w0] QX FedNova-clip seed 240 hp (1.0, 0.5) exclude 4: plain 3.0430 PP2 3.0043  415s  mean s0 0.160\n"}
+,{"stream_name":"stdout","time":19793.3152458,"data":"[w0] QX FedNova-clip seed 241 hp (1.0, 0.5) exclude 4: plain 3.0515 PP2 3.0029  425s  mean s0 0.175\n"}
+,{"stream_name":"stdout","time":20212.928642996,"data":"[w0] QX FedNova-clip seed 242 hp (1.0, 0.5) exclude 4: plain 3.0710 PP2 3.0426  420s  mean s0 0.160\n"}
+,{"stream_name":"stdout","time":20214.156229622,"data":"RUN ['/usr/bin/python3', 'code/lm/fedlora_inf.py', 'run', '--T', '40', '--stage', 'tune', '--tag', 'lm11l', '--worlds', 'QX', '--node', 'd0l4', '--hps', '1.0,0.0', '--arms', 'FedAvg-n', '--exclude', '4', '--seeds', '238', '239', '240', '241', '242']\n"}
+,{"stream_name":"stderr","time":20222.778306527,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2637.34it/s]\n"}
+,{"stream_name":"stdout","time":20643.68341099,"data":"[w0] QX FedAvg-n seed 238 hp (1.0, 0.0) exclude 4: plain 3.3303 PP2 3.2377  420s  mean s0 0.944\n"}
+,{"stream_name":"stdout","time":21050.029789637,"data":"[w0] QX FedAvg-n seed 239 hp (1.0, 0.0) exclude 4: plain 3.4545 PP2 3.3056  406s  mean s0 0.944\n"}
+,{"stream_name":"stdout","time":21456.854938864,"data":"[w0] QX FedAvg-n seed 240 hp (1.0, 0.0) exclude 4: plain 3.3062 PP2 3.2270  407s  mean s0 0.944\n"}
+,{"stream_name":"stdout","time":21876.056526944,"data":"[w0] QX FedAvg-n seed 241 hp (1.0, 0.0) exclude 4: plain 3.3040 PP2 3.2109  419s  mean s0 0.943\n"}
+,{"stream_name":"stdout","time":22287.66514263,"data":"[w0] QX FedAvg-n seed 242 hp (1.0, 0.0) exclude 4: plain 3.4020 PP2 3.2680  412s  mean s0 0.947\n"}
+,{"stream_name":"stdout","time":22288.904859868,"data":"exit codes [0, 0]\n"}
+,{"stream_name":"stdout","time":22288.914465133,"data":"     40 /kaggle/working/lm11d_wd00.jsonl\n"}
+,{"stream_name":"stdout","time":22288.91452882,"data":"     30 /kaggle/working/lm11l_wd0l30.jsonl\n"}
+,{"stream_name":"stdout","time":22288.915107539,"data":"     30 /kaggle/working/lm11l_wd0l40.jsonl\n"}
+,{"stream_name":"stdout","time":22288.915122027,"data":"     30 /kaggle/working/lm11l_wd1l00.jsonl\n"}
+,{"stream_name":"stdout","time":22288.915125666,"data":"     30 /kaggle/working/lm11l_wd1l10.jsonl\n"}
+,{"stream_name":"stdout","time":22288.915128639,"data":"     30 /kaggle/working/lm11l_wd1l20.jsonl\n"}
+,{"stream_name":"stdout","time":22288.91513145,"data":"     12 /kaggle/working/lm11r_wd10.jsonl\n"}
+,{"stream_name":"stdout","time":22288.915151572,"data":"    202 total\n"}
+,{"stream_name":"stderr","time":22291.176168031,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":22291.176200419,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":22291.421309819,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":22291.421338764,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22292.232443619,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":22293.300909451,"data":"[NbConvertApp] Writing 299089 bytes to __results__.html\n"}
+]

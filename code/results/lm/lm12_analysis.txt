@@ -1,0 +1,46 @@
+LM12 analysis (prereg_lm12.md). F = plain-deploy xent at T = 40, lower is better; COVER = COVER-rtr2-r0-clip.
+rows: lm12c0a/QX/FedAvg-n: 2; lm12c0a/X/FedAvg-n: 2; lm12c0b/QX/FedAvg-n: 2; lm12c0b/X/FedAvg-n: 2; lm12c0c/QX/FedAvg-n: 2; lm12c0c/X/FedAvg-n: 2; lm12d/X/COVER-rtr2-r0-clip: 3; lm12d/X/FedAvg-n: 6; lm12d/X/FedNova-clip: 3; lm12t/QX/FedAvg-n: 20; lm12t/X/FedAvg-n: 20; lm12w/X/full-same-rtr2-r0-clip: 20
+
+== LM12-A: FedAvg-n grid (seeds 236-237), mean F over the two seeds, non-finite = 10 (LM11 rows: lr0 0.0632; LM12 rows: the other lr0)
+  X: lr0 0.0200 eta_s 1.0000  n=2  mean F 3.0821
+  X: lr0 0.0200 eta_s 3.1623  n=2  mean F 3.1110
+  X: lr0 0.0632 eta_s 1.0000  n=2  mean F 3.1393
+  X: lr0 0.0632 eta_s 3.1623  n=2  mean F 3.1684
+  X: lr0 0.2000 eta_s 1.0000  n=2  mean F 3.2973
+  X: lr0 0.2000 eta_s 3.1623  n=2  mean F 3.3557
+  X: lr0 0.6325 eta_s 1.0000  n=2  mean F 3.3951
+  X: lr0 0.6325 eta_s 3.1623  n=2  mean F 4.7357
+  -> X winner lr0 0.02 eta_s 1.0 F 3.0821; DIFFERENT from the LM11 tuned config (new lower edge: optimum not established)
+  QX: lr0 0.0200 eta_s 1.0000  n=2  mean F 3.1053
+  QX: lr0 0.0200 eta_s 3.1623  n=2  mean F 3.1334
+  QX: lr0 0.0632 eta_s 1.0000  n=2  mean F 3.1564
+  QX: lr0 0.0632 eta_s 3.1623  n=2  mean F 3.1707
+  QX: lr0 0.2000 eta_s 1.0000  n=2  mean F 3.3507
+  QX: lr0 0.2000 eta_s 3.1623  n=2  mean F 3.4463
+  QX: lr0 0.6325 eta_s 1.0000  n=2  mean F 3.5635
+  QX: lr0 0.6325 eta_s 3.1623  n=2  mean F 5.2839
+  -> QX winner lr0 0.02 eta_s 1.0 F 3.1053; DIFFERENT from the LM11 tuned config (new lower edge: optimum not established)
+  kernel's own selection: {'X': {'F': 3.0820894157830185, 'lr0': 0.02, 'eta_s': 1.0}, 'QX': {'F': 3.1052732190710355, 'lr0': 0.02, 'eta_s': 1.0}}  (agrees with this script: True)
+
+== LM12-A2 rules (tuned rerun; one-sided exact Wilcoxon, d = F(COVER) - F(FedAvg-n re-tuned) < 0, Holm over the reran worlds, alpha .05, n = 20)
+  B1p [X: COVER vs FedAvg-n lr0 0.02 eta_s 1.0] n=20 mean -0.2673 median -0.2700 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 Holm-adjusted p 1.91e-06 95%CI [-0.2728, -0.2619] -> PASS
+  B2p [QX: COVER vs FedAvg-n lr0 0.02 eta_s 1.0] n=20 mean -0.2876 median -0.2902 wins 20/20 p(one-sided exact Wilcoxon, <0) 9.54e-07 Holm-adjusted p 1.91e-06 95%CI [-0.2941, -0.2810] -> PASS
+
+== LM12-B: WAIT-E (full-same-rtr2-r0-clip, X, seeds 238-257) vs COVER (LM11 rows)
+  B4 [non-inferiority: upper 95% CI end of d < +0.02] n=20 mean +0.0169 median +0.0183 wins 0/20 p(one-sided exact Wilcoxon, <0) 1.00e+00 95%CI [+0.0130, +0.0208] -> FAIL
+  median F: COVER 2.8192, WAIT-E 2.8039; D1 blow-ups WAIT-E 0
+  worst-client CE: COVER 3.7426, WAIT-E 3.7441; steps executed per run (mean): COVER 2675, WAIT-E 2710
+
+== LM12-C5: N = 20, 5 sampled per round (X20), seeds 261-270
+  no rows yet
+
+== LM12-D: dense per-round curves (X, seeds 258-260; descriptive): median over seeds of mean-over-clients CE at rounds 1, 5, 10, 20, 30, 40
+  COVER-rtr2-r0-clip lr0 0.2: n=3 points/run 40  r1 3.367  r5 2.994  r10 2.937  r20 2.826  r30 2.818  r40 2.797  final F 2.7889
+  FedAvg-n lr0 0.0632: n=3 points/run 40  r1 3.142  r5 3.090  r10 3.092  r20 3.104  r30 3.145  r40 3.132  final F 3.1261
+  FedAvg-n lr0 0.2: n=3 points/run 40  r1 3.121  r5 3.138  r10 3.152  r20 3.180  r30 3.285  r40 3.388  final F 3.3345
+  FedNova-clip lr0 0.2: n=3 points/run 40  r1 3.225  r5 3.039  r10 2.995  r20 2.978  r30 2.977  r40 2.966  final F 2.9649
+  text files: ['text_lm12dd0.jsonl', 'text_lm12dd1.jsonl']; theta files: 0
+
+== LM12-E: bf16 device (d1) vs T4 fp16 first run (LM11), X, seeds 238-240 (descriptive)
+  COVER-rtr2-r0-clip: no rows yet
+  FedNova-clip: no rows yet
