@@ -1,0 +1,10 @@
+rows 480, missing 0
+H1: plain blow-ups at lrx 2-3: SC 11, SAFE2 19
+S2   lrx 1: plain dF median -0.0288 mean -0.0311 wins 31/40 (sign p 3.4e-04) H2 True | PP2 dF mean +0.0348 median +0.0292 wins 1/40 H3 False | osc 0.0083 vs 0.0544 H4 True | blow plain SC 0 SAFE2 0, PP2 SC 0 SAFE2 0 | fires 13.2
+S2   lrx 2: plain dF median -0.1006 mean -0.1114 wins 40/40 (sign p 9.1e-13) H2 True | PP2 dF mean +0.0188 median +0.0127 wins 5/40 H3 True | osc 0.0115 vs 0.0897 H4 True | blow plain SC 1 SAFE2 3, PP2 SC 0 SAFE2 0 | fires 11.3
+S2   lrx 3: plain dF median -0.1420 mean -0.1735 wins 40/40 (sign p 9.1e-13) H2 True | PP2 dF mean +0.0102 median +0.0085 wins 9/40 H3 True | osc 0.0158 vs 0.1164 H4 True | blow plain SC 5 SAFE2 10, PP2 SC 1 SAFE2 0 | fires 10.0
+REV  lrx 1: plain dF median -0.0469 mean -0.0609 wins 36/40 (sign p 9.3e-08) H2 True | PP2 dF mean +0.0131 median +0.0132 wins 10/40 H3 True | osc 0.0072 vs 0.0558 H4 True | blow plain SC 0 SAFE2 0, PP2 SC 0 SAFE2 0 | fires 11.2
+REV  lrx 2: plain dF median -0.1252 mean -0.1471 wins 40/40 (sign p 9.1e-13) H2 True | PP2 dF mean -0.0043 median -0.0055 wins 23/40 H3 True | osc 0.0116 vs 0.0988 H4 True | blow plain SC 2 SAFE2 2, PP2 SC 0 SAFE2 0 | fires 9.4
+REV  lrx 3: plain dF median -0.1812 mean -0.2133 wins 40/40 (sign p 9.1e-13) H2 True | PP2 dF mean -0.0124 median -0.0116 wins 29/40 H3 True | osc 0.0142 vs 0.1551 H4 True | blow plain SC 3 SAFE2 4, PP2 SC 0 SAFE2 0 | fires 8.1
+RULES: {'H1': False, 'H2': True, 'H3': False, 'H4': True}
+VERDICT: NOT ALL PASS

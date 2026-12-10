@@ -1,5 +1,40 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-11 - D1 stability (part 2): COVER+SC bounce-back step control; Lean PASS (11 theorems), small-net prereg NOT ALL PASS
+- **Repo:** fast-forwarded main to origin (67bdbda) and merged `research/owner-a-deliverables` (Owner A D2/D6/D10 docs, additive,
+  clean). The `flower/*` branches (27-28 Nov upstream PR branches) were left as they are.
+- **Research:** repo stability knowledge plus a web pass (adaptive/ARC/centered clipping, FedExP, FedHyper, SPAM, LLM spike
+  rollback, SlowFed, federated-LoRA instability). Raw notes and compiled file in `research/d1/2026-12-11_stability/`
+  (`raw_notes.md`, `KNOWLEDGE.md`). 11 candidates ranked in `IDEAS.md`. Picked: **COVER+SC** (p x effect 1.20). Runner-up:
+  leave-one-out influence cap (0.60).
+- **COVER+SC:** the server multiplies its step by m. m drops by gamma when the next round's aggregated report has
+  cos > c0 with the last server step (an overshoot signature). Decrease-only, one scalar, no extra upload, aggregate-only
+  (SecAgg-compatible). Doc: `COVER_SC.md`.
+- **Lean, tried:** `lean/Audit/D1Bounce.lean`. SC1 bounce identity, SC2 no false alarm, SC3 detection, SC4 decrease-only
+  controller bounded in 1-D for any initial step, SC5 divergence without it.
+- **Lean, numbers:** two compile rounds (fixes were missing imports and lemma names only, not the maths). `lake build Audit`
+  exit 0, 5790 jobs. 375 theorems, all on standard axioms (log `lean/axioms_2026-12-11.log`). STATUS rows added. Hypotheses
+  added: exact gradients, 1-D for SC4, no floor m_min, c0 = 0. No doc error found.
+- **Small net, tried:** `sc_smallnet.py` on d1, under memguard, 16 procs, ~1 min per 480 runs. It uses the repo small net,
+  worlds S2/REV and lr0 x {1,2,3}, and compares SAFE2 vs SAFE2+SC.
+  - Dev seeds 3000-3009: 8 (gamma, c0) configs, with and without recovery. Mechanism-off c0 = 1.01 is bitwise equal to SAFE2.
+    Picked gamma 0.7, c0 0.5, m_min 0.1.
+  - Prereg `prereg_sc_smallnet.md`, md5 3d079d89c189692e5497ca951efe7be8, frozen before seeds 3100-3139. `sc_smallnet.py`
+    a136e4a8. `rules_sc.py` 5a45bd38: a numpy-bool fix was made after freezing the prereg but before the run, tested on
+    remapped dev rows.
+- **Small net, numbers** (`conf_sc_rules.txt`, 480 runs):
+  - H2 PASS: plain dF median from -0.029 (S2, lrx 1, 31/40) to -0.181 (REV, lrx 3, 40/40).
+  - H4 PASS: oscillation 6-11x lower.
+  - **H1 FAIL:** plain blow-ups at lrx 2-3 were 11 vs 19 (rule <= 1). SC had 1 PP2 blow-up, SAFE2 had 0.
+  - **H3 FAIL:** PP2 dF in S2 was +0.035 / +0.019 / +0.010 (lrx 1/2/3). In REV it was +0.013 / -0.004 / -0.012.
+- **Verdict: NOT ALL PASS.** SC is a last-iterate stabiliser that acts like automatic step decay. It makes the plain iterate
+  about as good as SAFE2's PP2 average, but it does not improve the deployed PP2 model at the default lr and does not remove
+  blow-ups. The 1-D guarantee does not carry over to the noisy, partial-participation network.
+- **Consequence:** no GPT-2 prereg written (step 5b is conditional on a small-net pass). The deployed configuration stays
+  SAFE2 + PP2. COVER+SC is kept as a Lean-checked option for last-iterate deployments. Seeds 3000-3009 (dev) and 3100-3139
+  (confirmatory) are used (NEXT_STEPS). On d1, `code/kill/dfc_smallnet.py` was replaced by the repo version (old copy
+  `dfc_smallnet.py.d1bak_2026-12-11`).
+
 ## 2026-12-10 (later) - Lean: 3 pending items proved (`Dec10`), full build on Kaggle CPU; SCALE3 launched; LM12-E stopped
 - **Lean, tried:** after merging gap-audit, failure-regimes and dashboard into main, grepped every `[derived, Lean pending]`
   tag. Re-tagged items already covered by the 9 Dec build (amplification identity, shared-Σ floor, L1-L6, J01 equal-norm

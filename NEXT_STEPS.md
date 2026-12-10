@@ -129,3 +129,11 @@ Toy seeds (numpy-only): **2400-2499** (scenario probe `p_scen.py`), **2500-2549*
 
 ## SCALE3 seed note (2026-12-10)
 TinyLlama SCALE3 (`code/results/lm/prereg_scale3.md`) uses fresh seeds **271-280** (claimed and launched 2026-12-10). Next fresh GPT-2/TinyLlama seed: **281**.
+
+## D1 stability part 2 seed note (2026-12-11)
+Small-net seeds (numpy, `research/d1/2026-12-11_stability/sc_smallnet.py`): **3000-3009 dev** and **3100-3139 confirmatory**
+are now used (COVER+SC prereg, NOT ALL PASS). Small-net block 3000-3999 is proposed for D1 follow-ups. No GPT-2 seeds used;
+next fresh GPT-2/TinyLlama seed is still **281**.
+Open choice for the user: (a) stop COVER+SC here (deployed config stays SAFE2+PP2), or (b) small-net test of the runner-up
+(leave-one-out influence cap, `IDEAS.md` #2) after Lean, or (c) a GPT-2 plain-iterate-only test of COVER+SC (needs a
+new prereg; the small net predicts PP2 cost about +0.01 to +0.035).

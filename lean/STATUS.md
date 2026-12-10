@@ -1,7 +1,7 @@
 # Lean 4 formalisation — status and faithfulness record
 
 Toolchain: Lean 4.36.0, Mathlib `v4.36.0` (commit fc4f59e5…), project `lean/` (`lake build Audit`).
-`lean/Audit/Axioms.lean` prints `#print axioms` for every main theorem of every Audit file (364 on 2026-12-10 = 356 + 8 in `Dec10`, log `lean/axioms_2026-12-10.log`; 356 on 2026-12-09 = 290 after merging the independent review + 66 in `Dec09`, log `lean/axioms_2026-12-09.log`; earlier tallies: 145 at 2026-11-25 = 51 + 29 (Fixes1–3) + 30 (DriftMemory) + 8 (MultiModel) + 27 (DataQuantity), then +21 Async, +23 Strategic, +26 Privacy and the TrustRegion/RobustTR/D1Trc/D4/D4B rows below) (helpers are used transitively): **every one uses only `propext`,
+`lean/Audit/Axioms.lean` prints `#print axioms` for every main theorem of every Audit file (375 on 2026-12-11 = 364 + 11 in `D1Bounce`, log `lean/axioms_2026-12-11.log`; 364 on 2026-12-10 = 356 + 8 in `Dec10`, log `lean/axioms_2026-12-10.log`; 356 on 2026-12-09 = 290 after merging the independent review + 66 in `Dec09`, log `lean/axioms_2026-12-09.log`; earlier tallies: 145 at 2026-11-25 = 51 + 29 (Fixes1–3) + 30 (DriftMemory) + 8 (MultiModel) + 27 (DataQuantity), then +21 Async, +23 Strategic, +26 Privacy and the TrustRegion/RobustTR/D1Trc/D4/D4B rows below) (helpers are used transitively): **every one uses only `propext`,
 `Classical.choice`, `Quot.sound`**. No `sorry`, `admit`, `axiom`, `native_decide` anywhere (`grep` in `lean/Audit/`).
 Memory-guarded builds only (`lean/chk.sh` wraps `tools/memguard.sh`). Final unfiltered `lake build Audit`: exit 0, 3526 jobs at the first pass, 5754 after the fix pass, 5760 at the 2026-11-25 independent rebuild (fresh Lean 4.36.0 + Mathlib cache).
 
@@ -279,6 +279,19 @@ Built on a Kaggle CPU kernel (`pandeyysurabhi/iitb-lean-build`, kernel `code/lea
 | gap audit theory.md T-F5 (A): `max(err(S), err(−S)) ≥ ½(err(S)+err(−S)) = ‖ĝ−A‖² + ‖S‖² ≥ ‖S‖²`, `err(±S) = ‖ĝ−(A±S)‖²` | `Dec10.two_world_sum`, `two_world_avg`, `two_world_max`, `two_world_floor` | none for the algebra (real inner-product space); "flipping the Out offsets leaves every report unchanged" is the doc's modelling step, so ĝ is the same vector in both worlds |
 | 12 Thm S4(c): composed floor `τ̂² ≥ [Σ_{j≠a}p_j(δ̂_j − m₋ₐ)² − N_h − p_a(1−p_a)V_med]/(1−Σp²)` | `Dec10.tau_floor_composed` (from `Strategic.spread_lower`) | `D = 1−Σp² > 0`; `Σp = 1`, `0 ≤ p_a < 1`; the winsorised attacker noise term `N_a ≤ p_a(1−p_a)V_med` is a hypothesis (what winsorising at the median gives) |
 | 13 P7c: record-level ρ × 0.70; ε ≈ × 0.84 in the regime ε = 2√(ρ L) | `Dec10.p7c_rho_ratio`, `p7c_eps_ratio`, `sqrt07_bounds` (√0.70 ∈ (0.836, 0.837)) | zCDP linear in the number of accesses is taken as the per-access model (the composition theorem is cited); the randomised rounding ⌊ρs+u⌋ (mean ρs) is not formalised; `p7c_eps_ratio` carries two unused nonnegativity hypotheses |
+
+## 2026-12-11 D1Bounce: COVER+SC bounce-back step control (`research/d1/2026-12-11_stability/COVER_SC.md`, `lean/Audit/D1Bounce.lean`)
+Built on the laptop (Lean 4.36.0, local Mathlib cache): `lake build Audit` exit 0, 5790 jobs; `Audit/Axioms.lean` 375 theorems
+(364 + 11), all on a subset of `[propext, Classical.choice, Quot.sound]`; no `sorry`/`admit`/`axiom`/`native_decide` (log `axioms_2026-12-11.log`).
+
+| Doc item | Lean theorem | Hypotheses added beyond the doc |
+|---|---|---|
+| SC1: B = ⟪∇f(x'), u⟫ = −α Σ hᵢ²(1 − αhᵢ)xᵢ² | `D1Bounce.bounce_identity` | none (separable quadratic over `Fin n`, minimiser at 0, as in the doc) |
+| SC1 (1-D): B > 0 ⇔ αh > 1; B > 0 ⇒ αh > 1 | `D1Bounce.bounce_iff_1d`, `bounce_imp` | α, h > 0, x ≠ 0 (iff); α ≥ 0 (imp) |
+| SC2: all αhᵢ ≤ 1 ⇒ B ≤ 0 (no false alarm) | `D1Bounce.no_false_alarm` | α ≥ 0 |
+| SC3: all αhᵢ ≥ 1 ⇒ B ≥ 0; strict with one αhⱼ > 1, hⱼxⱼ ≠ 0 | `D1Bounce.detects_overshoot`, `detects_overshoot_strict` | α ≥ 0 (α > 0 strict) |
+| SC4: decrease-only controller, 1-D: α_t = γ^{b_t}α₀, b_t ≤ N when γ^N α₀h ≤ 1 (N exists), \|x_t\| ≤ max(1, α₀h − 1)^N \|x₀\| | `D1Bounce.sc_invariant`, `sc_bounces_le`, `sc_bounded`, `sc_N_exists` | h > 0, 0 < γ < 1, α₀ > 0, exact gradients, no floor m_min, threshold c0 = 0 (doc states these as the model) |
+| SC5: no controller ⇒ \|x_t\| = \|αh − 1\|^t \|x₀\| | `D1Bounce.no_control_diverges` | none |
 
 ## Counterexamples / discrepancies witnessed by Lean `example`s
 - A01: `Optim2` (first `example`): K=2 numbers where 08 §4's un-centred fixed-point formula gives −7/2, the true

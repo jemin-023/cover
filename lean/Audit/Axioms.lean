@@ -382,3 +382,14 @@ open Audit
 #print axioms Audit.Dec10.p7c_rho_ratio
 #print axioms Audit.Dec10.p7c_eps_ratio
 #print axioms Audit.Dec10.sqrt07_bounds
+#print axioms Audit.D1Bounce.bounce_identity
+#print axioms Audit.D1Bounce.no_false_alarm
+#print axioms Audit.D1Bounce.detects_overshoot
+#print axioms Audit.D1Bounce.detects_overshoot_strict
+#print axioms Audit.D1Bounce.bounce_iff_1d
+#print axioms Audit.D1Bounce.bounce_imp
+#print axioms Audit.D1Bounce.sc_invariant
+#print axioms Audit.D1Bounce.sc_bounces_le
+#print axioms Audit.D1Bounce.sc_bounded
+#print axioms Audit.D1Bounce.sc_N_exists
+#print axioms Audit.D1Bounce.no_control_diverges
