@@ -338,3 +338,11 @@ First compile: two proof-script fixes (IPM case, aggregate identity via `module`
 | AG6: ⟨w·guard(y,r) + (1−w)r, r⟩ ≥ (1−w)‖r‖² | `D3Guard.consensus_floor` | w ≥ 0 |
 | AG7: r_k = D − w_k y_k; client scalars; D′ = (1 − Σw_kα_k)D + Σw_k²α_k y_k; guard = y − αr | `D3Guard.loo_sum`, `secagg_inner`, `secagg_normsq`, `secagg_aggregate`, `guard_eq_alpha` | k ∈ S |
 Not formalised: multi-round dynamics, the effect on loss, attack outcomes (small-net test).
+
+### 2026-12-11 D3Cert: influence certificate, D3 runner-up (`research/d3/2026-12-11_influence/COVER_CERT.md`, `lean/Audit/D3Cert.lean`)
+Full rebuild after adding it: `lake build Audit` exit 0, 5796 jobs; **404 theorems** (401 + 3), standard axioms only (log `axioms_2026-12-11_d3.log`, overwritten with the 404-theorem run). Compiled first try after one import-path fix.
+
+| Doc item | Lean theorem | Hypotheses added beyond the doc |
+|---|---|---|
+| CERT1: buffers agree before s, differ by β^j c δ at s+1+j | `D3Cert.hb_eq_before`, `hb_single` | aggregates equal at every round ≠ s (open loop, doc states it) |
+| CERT2: Σ_{j<N} ‖Δb_{s+1+j}‖ ≤ c‖δ‖/(1−β) | `D3Cert.cert_path` | 0 ≤ β < 1, c ≥ 0 |

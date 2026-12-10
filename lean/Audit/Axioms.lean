@@ -419,3 +419,6 @@ open Audit
 #print axioms Audit.D3Guard.secagg_normsq
 #print axioms Audit.D3Guard.secagg_aggregate
 #print axioms Audit.D3Guard.guard_eq_alpha
+#print axioms Audit.D3Cert.hb_eq_before
+#print axioms Audit.D3Cert.hb_single
+#print axioms Audit.D3Cert.cert_path

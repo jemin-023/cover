@@ -1,0 +1,10 @@
+H1 S2: damage SAFE2 +0.0167 AG +0.0052 (ratio 0.310); paired dH -0.0143, 35/40 < 0; testable False; ok None
+H1 REV: damage SAFE2 +0.8892 AG +0.5036 (ratio 0.566); paired dH -0.3767, 36/40 < 0; testable True; ok False
+H2 S2: paired dH -0.1634, 33/40 < 0; plain blow-ups AG 5 SAFE2 6; ok True
+H2 REV: paired dH -0.4515, 38/40 < 0; plain blow-ups AG 40 SAFE2 40; ok True
+H3 S2: dF_PP2 -0.0014 dH_PP2 -0.0028; plain blow-ups AG 0 SAFE2 0; ok True
+H3 REV: dF_PP2 +0.0062 dH_PP2 +0.0089; plain blow-ups AG 0 SAFE2 0; ok True
+H4 S2: paired dH +0.0463 (median +0.0307); ok True
+H4 REV: paired dH -0.0911 (median -0.0397); ok True
+seeds 40 (5100-5139); rows 640
+RESULT: {'H1': False, 'H2': True, 'H3': True, 'H4': True} -> NOT ALL PASS

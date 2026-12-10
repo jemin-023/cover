@@ -417,3 +417,6 @@ warning: Cli: repository has local changes:
 'Audit.D3Guard.secagg_normsq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.D3Guard.secagg_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.D3Guard.guard_eq_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D3Cert.hb_eq_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D3Cert.hb_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D3Cert.cert_path' depends on axioms: [propext, Classical.choice, Quot.sound]

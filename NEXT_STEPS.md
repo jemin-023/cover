@@ -146,3 +146,12 @@ Open choice for the user: (a) stop here (SAFE2 + PP2 stays deployed; churn discl
 COVER+PW in DR1's CH and X (arm suffix `~pw` in `code/lm/fedlora_dropout.py`: scale a cut-short report by steps/planned;
 4 seeds 604-607 x 2 scenarios x 2 arms = 16 runs, about 2 T4-h; needs its own prereg). The small net's lr h is far below
 GPT-2's, where the Lean overshoot bound (PW3b) predicts a larger effect.
+
+## D3 influence control seed note (2026-12-11)
+Small-net seeds (numpy, `research/d3/2026-12-11_influence/d3_smallnet.py`): **5000-5009 dev** and **5100-5139 confirmatory**
+are used (COVER+AG prereg, NOT ALL PASS: H1 REV IPM damage ratio 0.566 vs <= 0.5 needed; H2-H4 pass). Small-net block
+5000-5999 is claimed for D3. No GPT-2 seeds used; next fresh GPT-2/TinyLlama seed is still **281**.
+Open choices for the user: (a) keep COVER+AG as an opt-in guard (honest cost <= +0.009, IPM damage -43 % mean / -73 % median,
+flip helped) without a GPT-2 claim; (b) a GPT-2 exploratory attack probe (G4-style, needs its own prereg); (c) put the
+Lean-checked influence certificate (`COVER_CERT.md`) on the dashboard as "max pull per device" (open-loop bound);
+(d) verify B's citation Sendros et al. arXiv 2611.16065 (not found by search) before it goes on a slide.

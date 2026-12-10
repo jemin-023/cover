@@ -1,5 +1,39 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-11 - D3 influence control: COVER+AG anti-consensus guard; Lean PASS (15 + 3 theorems), small-net prereg NOT ALL PASS (H1)
+- **Repo:** `git fetch --all`; no new A/B commits (only the 27-28 Nov `flower/*` PR branches are ahead of main, left alone). Tree clean.
+- **Research:** three Haiku web jobs (raw notes `research/d3/2026-12-11_influence/raw_notes_{a,b,c}.md`), compiled into
+  `KNOWLEDGE.md` and checked: DP clipping, centred clipping, Krum/median/RFA/NNM, FedSV/GTG/CGSV/Fed-Influence, RoFL/EIFFeL
+  (SecAgg reveals only pass/fail), FLTrust/FoolsGold/FLAME, IPM attack (1903.03936), q-FFL/AFL. **Citation flag:** Sendros
+  et al. arXiv 2611.16065 (self-inclusion bias, cited in B's D3 report) was not found by two searches: verify before citing.
+  10 ideas ranked in `IDEAS.md`.
+- **Picked: COVER+AG** (`COVER_AG.md`): after the clip, a report with <y_k, r_k> < 0 (r_k = sum of the other clipped reports)
+  has its component along r_k removed. Parameter-free, identity when reports cooperate, SecAgg form with one scalar per
+  client and a second masked sum. Runner-up: public influence certificate (`COVER_CERT.md`).
+- **Lean:** `lean/Audit/D3Guard.lean`, 15 theorems (AG1 `guard_inner_nonneg`, `guard_fire_orth`; AG2 `guard_norm_sq_le`,
+  `guard_norm_le`; AG3 `guard_of_nonneg`, `coop_nonneg`, `guard_round_coop`; AG4 `guard_ipm`; AG5 `guard_smul`; AG6
+  `consensus_floor`; AG7 `loo_sum`, `secagg_inner`, `secagg_normsq`, `secagg_aggregate`, `guard_eq_alpha`). Added hypotheses:
+  w >= 0 (AG3 sum form, AG6), k in S (AG7). First compile: two proof-script fixes, no maths or doc error. Runner-up
+  `lean/Audit/D3Cert.lean`, 3 theorems (`hb_eq_before`, `hb_single`, `cert_path`: open-loop max pull <= c||delta||/(1-beta);
+  0 <= beta < 1, c >= 0). `lake build Audit` exit 0, 5796 jobs, **404 theorems**, standard axioms (`lean/axioms_2026-12-11_d3.log`).
+- **Dev** (d1, seeds 5000-5009, `dev1/dev2.jsonl`): SAFE2 in `d3_smallnet.py` reproduces `sc_smallnet.py` bitwise (seed 5000).
+  REV IPM damage 0.447 -> 0.071; flip -0.16 (S2) / -0.47 (REV); no-attack cost REV +0.010 (guard fires on ~47 % of honest
+  reports: non-IID conflict); tolerant AG0.1/AG0.3 cut that cost only to +0.009/+0.007 and weaken flip -> not taken.
+- **Prereg** `prereg_ag_smallnet.md` md5 29478d33069419572146d507a2f15cf5, `d3_smallnet.py` c630c300, `rules_ag.py` e1336179
+  (committed in fcc5771 before the run). Fresh seeds **5100-5139**, 640 runs, d1, memguard, 24 procs, ~4 min.
+- **Numbers** (`conf_ag_rules.txt`):
+  - **H1 FAIL (IPM, primary):** REV damage SAFE2 +0.889 vs AG +0.504, ratio 0.566 (needed <= 0.5); paired 36/40 better
+    (needed 75 %, met); medians 0.667 vs 0.183; plain blow-ups 11 vs 2. S2 not testable (SAFE2 damage 0.017).
+  - H2 PASS (flip): paired dH -0.163 (S2, 33/40), -0.452 (REV, 38/40); REV flip blows up 40/40 in **both** arms.
+  - H3 PASS (no-attack cost): dF_PP2 -0.001 (S2) / +0.006 (REV); dH_PP2 -0.003 / +0.009.
+  - H4 PASS (target no-harm): +0.046 (S2) / -0.091 (REV). AG does not help against an orthogonal push (REV target 40/40 blow-ups both arms).
+- **Verdict: NOT ALL PASS.** AG cuts IPM damage by 43 % in mean (73 % in median) and helps against sign flips at <= +0.009
+  honest cost, but misses the preregistered 50 % mean cut. Runner-up per prereg is Lean-only (certificate: no training
+  effect to test); done.
+- **Consequence:** no GPT-2 prereg (step 5b needs a pass). Deck: COVER assumes honest-but-weak devices; on the small net a
+  flipping or pushing weak client blows SAFE2 up in REV 40/40 (larger than R4's toy). The certificate gives the dashboard a
+  Lean-checked per-device max pull (open loop). Seeds 5000-5009 (dev), 5100-5139 (confirmatory) used; block 5000-5999 claimed for D3.
+
 ## 2026-12-11 - D2 dropout and churn: COVER+PW plan-normalised partial work; Lean PASS (11 theorems), small-net prereg NOT ALL PASS (H1)
 - **Repo:** `git fetch --all`; nothing new from A/B (owner-a-deliverables, b-workstream already merged). Local `flower/dropout-rejoin`
   (6 commits) and `origin/flower/demo-profile` (1) are the 28 Nov upstream Flower PR branches, left as they are. Tree clean.
