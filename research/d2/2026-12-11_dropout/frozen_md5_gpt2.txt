@@ -1,0 +1,6 @@
+49491ee7a5eb4c1b9b34d97c2d8b1d27  research/d2/2026-12-11_dropout/prereg_pw_gpt2.md
+895ec0fb8161fd3da3fa517412074947  code/lm/fedlora_dropout.py
+d6895ca5f50c3429d2764978e6444c5f  code/lm/analyze_pw_gpt2.py
+df6e648a98b9df1d4ee3257c039b43b9  code/lm/d1queue/jobs.py
+3d1e3ea2cf4afd82b0d0a0f74b999ebc  code/lm/d1queue/queue.sh
+783625e8aabbe0dbb3dd31d9a9a2bdba  code/lm/d1queue/qrun.py

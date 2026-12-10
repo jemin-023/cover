@@ -80,3 +80,13 @@ seeds 238-240 and FedNova-clip seed 238 done; FedNova-clip 239-240 not run). Kag
 measure the bf16-device noise floor LM12-E is about. LM12-E is therefore **not run** while d1 is offline. The 4 partial
 runs stay in `code/results/lm/lm12e_wL0.jsonl` (log `lm12e_laptop.log`). They are not moved to `lm12/` and not analysed;
 `analyze_lm12.py` keeps printing "no rows yet" for E.
+
+## Amendment 2026-12-11: LM12-E runs on d1 as originally preregistered, written before any d1 LM12-E row exists
+d1 (RTX A400) is back online. LM12-E now runs exactly as in the original LM12-E section: d1 A400, `FEDLORA_AMP=bf16`,
+seeds 238-240, COVER-rtr2-r0-clip (1.0, 0.5) and FedNova-clip (0.3, 0.5), world X, T = 40, all 6 runs (the 4 laptop rows
+were on a different device class and stay unanalysed in `lm12e_wL0.jsonl`). Command per (arm, seed), through the d1 queue
+(`code/lm/d1queue/`, which only redirects `fedlora.RES`): `fedlora_inf.py run --T 40 --stage tune --tag lm12e --worlds X
+--node D --hps <hp> --arms <arm> --seeds <seed>`; frozen files unchanged (`fedlora_inf.py` 7399a133, `fedlora.py` e5e4be07,
+`fedlora_dc.py` 58f75c32, `dc_arms.py` 047ac69c); torch 2.14.1+cu130, default compile. Rows land in
+`code/results/lm/d1queue_2026-12-11/lm12e_wD0.jsonl`; to analyse, copy that file into `code/results/lm/lm12/` and run
+`code/lm/analyze_lm12.py` (unchanged; its E block reads `lm12e` rows). Still descriptive, not pass/fail.

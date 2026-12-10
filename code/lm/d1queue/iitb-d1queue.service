@@ -1,0 +1,14 @@
+# systemd USER unit for the d1 GPT-2 queue (copy to ~/.config/systemd/user/ on d1; linger is on, so it starts at boot).
+[Unit]
+Description=iitb d1 GPT-2 run queue 2026-12-11 (resumable; touch ~/iitb/queue_d1/STOP to cancel between jobs)
+
+[Service]
+Type=simple
+ExecStart=/bin/bash %h/iitb/code/lm/d1queue/queue.sh
+Restart=on-failure
+RestartSec=120
+KillMode=mixed
+TimeoutStopSec=90
+
+[Install]
+WantedBy=default.target

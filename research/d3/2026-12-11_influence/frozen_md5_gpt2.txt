@@ -1,0 +1,6 @@
+005d842a55915c6e816d667dae215829  research/d3/2026-12-11_influence/prereg_ag_gpt2.md
+bba5c10351a11d18377a15fa0348c109  code/lm/fedlora_attack.py
+0ac3546ce5c7a7c12abff2f34d0cb77b  code/lm/analyze_ag_gpt2.py
+df6e648a98b9df1d4ee3257c039b43b9  code/lm/d1queue/jobs.py
+3d1e3ea2cf4afd82b0d0a0f74b999ebc  code/lm/d1queue/queue.sh
+783625e8aabbe0dbb3dd31d9a9a2bdba  code/lm/d1queue/qrun.py
