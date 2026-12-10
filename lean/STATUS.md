@@ -322,3 +322,19 @@ First compile passed (one import path fix, one unused hypothesis dropped from `o
 | PW3c: 0 ≤ 1 − ρ^a ≤ 1 − ρ^τ; separable ‖Δ(a)‖² ≤ ‖Δ(τ)‖² | `D2PartialWork.pw_no_overshoot`, `pw_no_overshoot_sep` | every ρᵢ ∈ [0,1], a ≤ τ, same start point (doc model) |
 | PW4: ‖Σ w_k(1 − r_k)g_k‖ ≤ Σ w_k(1 − r_k)‖g_k‖ | `D2PartialWork.pw_bias_bound` | w_k ≥ 0, r_k = a_k/τ_k ≤ 1, any real normed space |
 Not formalised (stated in the doc): stochastic gradients, the oscillating regime lr·h ∈ (1,2), nonconvex dynamics (small-net test).
+
+## 2026-12-11 D3Guard: COVER+AG anti-consensus guard (`research/d3/2026-12-11_influence/COVER_AG.md`, `lean/Audit/D3Guard.lean`)
+Built on the laptop (Lean 4.36.0, local Mathlib cache): `lake build Audit` exit 0, 5794 jobs; `Audit/Axioms.lean` 401 theorems
+(386 + 15), all on a subset of `[propext, Classical.choice, Quot.sound]`; no `sorry`/`admit`/`axiom`/`native_decide` (log `axioms_2026-12-11_d3.log`).
+First compile: two proof-script fixes (IPM case, aggregate identity via `module`); no maths or doc error found.
+
+| Doc item | Lean theorem | Hypotheses added beyond the doc |
+|---|---|---|
+| AG1: ⟨guard(y,r), r⟩ ≥ 0; = 0 when it fires | `D3Guard.guard_inner_nonneg`, `guard_fire_orth` | none (any real inner-product space) |
+| AG2: ‖guard(y,r)‖ ≤ ‖y‖ | `D3Guard.guard_norm_sq_le`, `guard_norm_le` | none |
+| AG3: ⟨y,r⟩ ≥ 0 ⇒ guard = y; pairwise cooperative reports ⇒ D′ = D | `D3Guard.guard_of_nonneg`, `coop_nonneg`, `guard_round_coop` | w_j ≥ 0 |
+| AG4: guard(−εr, r) = 0 | `D3Guard.guard_ipm` | ε > 0 (doc states it) |
+| AG5: guard(y, cr) = guard(y, r), c > 0 | `D3Guard.guard_smul` | none |
+| AG6: ⟨w·guard(y,r) + (1−w)r, r⟩ ≥ (1−w)‖r‖² | `D3Guard.consensus_floor` | w ≥ 0 |
+| AG7: r_k = D − w_k y_k; client scalars; D′ = (1 − Σw_kα_k)D + Σw_k²α_k y_k; guard = y − αr | `D3Guard.loo_sum`, `secagg_inner`, `secagg_normsq`, `secagg_aggregate`, `guard_eq_alpha` | k ∈ S |
+Not formalised: multi-round dynamics, the effect on loss, attack outcomes (small-net test).
