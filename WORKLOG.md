@@ -1,5 +1,19 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-09 - LM12 fetched and read; C5 relaunched (amended); LM13-A and LM13-P2 launched; Lean caught up (356 theorems); A/B research compiled
+- **LM12 fetched** (a pandeyysurabhi, b alibabawan, cdev iiitpune; frozen md5s of every fetched code copy matched; rows in `code/results/lm/lm12/`, dev rows `lm12dev/`; analysis `code/results/lm/lm12_analysis.txt`, run unchanged).
+  - **A (C0 repair, grid now 8 cells):** FedAvg-n best at lr0 0.02, eta_s 1.0 (X F 3.0821, QX 3.1053): the LOWER EDGE again (0.0632 -> 0.02). Tuned rerun on seeds 238-257: **B1p X COVER -0.2673 (20/20, Holm 1.9e-06) PASS; B2p QX -0.2876 (20/20) PASS.**
+  - **B (WAIT-E, X, 238-257) vs COVER: B4 FAIL** (mean +0.0169, 0/20 wins, upper 95% CI +0.0208 vs bound +0.02; median F COVER 2.8192, WAIT-E 2.8039; worst-client 3.7426 vs 3.7441). Waiting for the weak devices is marginally better in quality than COVER; COVER's case vs waiting is round time, not F.
+  - **D (dense, X 258-260):** median per-round mean CE at r40: COVER 2.797, FedNova-clip 2.966, FedAvg-n lr0 0.0632 3.132, lr0 0.2 3.388 (rising after round 10). Text and theta files fetched (descriptive).
+  - **E (bf16, d1): no rows; d1 offline** (Tailscale last seen ~5 h before this session start; first fix = power-cycle). **C5: no rows** (see below).
+- **lm12c (C5) error was my smoke gate, not the method.** Dev diagnostic (`iitb-lm12cdev`, dev seeds 100/101, T = 40, X20): COVER F 2.9037 / 2.8609, FedNova-clip 2.9701 (s100), NoWeak 3.1900 (s100), base ~3.29. Amended the C5 addendum BEFORE any C5 seed (prereg_lm12.md, "Amendment 2026-12-09"): gate = finite + 20 per-client CE + steps > 0 + not > base + 0.5; tuned FedAvg-n arm lr0 0.0632 -> 0.02. `make_lm12.py` md5 88fa8c94, kernel c md5 e14fac6f, `analyze_lm12.py` line 133 key 0.0632 -> 0.02. Relaunched `iiitpune/iitb-lm12c` (version 2). Seeds 261-270 still unspent.
+- **LM13-A launched** (`pandeyysurabhi/iitb-lm13a`, prereg `code/results/lm/prereg_lm13.md` md5 b3f0055e, kernel md5 e9bd7fec, analyzer `analyze_lm13.py` 74fa500f): FedAvg-n lr0 {0.00632, 0.002} x eta_s {1, 3.1623} on seeds 236-237, X and QX; tuned rerun on 238-257 only for a world whose winner is not (0.02, 1.0).
+- **LM13-P2 launched** (`alibabawan/iitb-lm13p2`; prereg `prereg_lm13_p2.md` FROZEN today, md5 in the file; code `lm13_run.py` b37c9250, `analyze_lm13p2.py` 1b32c01a, generator `make_lm13p2.py` 480c1849, kernel 526cb22f; dataset alibabawan/iitb-lm13-code): FedProx, FedAdam, MIFA, TrimMean at lr0 0.02, tuning 24 runs (seeds 236-237, X), final X 80 runs (238-257, the only confirmatory stage, Holm over 4) and QX 20 runs (238-242, descriptive). 124 runs, ~12 T4-h. Implemented by a sonnet agent; its CPU selftest (bitwise limits: FedProx mu0 = FedAvg-n, FedAdam identity limit, MIFA full participation, TrimMean <= 2 reporters; frozen server step unchanged for 5 arms, 22 arm names parse identically) passed; GPU and fp16 behaviour not verified until the kernel's smoke gate. Local lr0 is inherited, not co-tuned (stated limit).
+- **Lean caught up (agent, re-verified by me):** merged the 25 Nov independent review (7fe063c, ReviewDrift/ReviewOptim, doc fixes), added `lean/Audit/Dec09.lean` (66 theorems: influence/Shapley, cost, wall-clock, FedProx/FedAdam/MIFA algebra, failure-regime L1-L6, C5 sampling) (7c53b89). `lake build Audit` exit 0 (5784 jobs), 356 theorems, no sorry/admit/axiom/native_decide, 355 on the three standard axioms, `lora_b_memory` on `propext` only. Doc errors found: clip envelope valid only for equal norms (J01), FLOP note (J03); see AUDIT_DISCREPANCIES section J.
+- **A/B research compiled:** `research/COMPILED_AB_RESEARCH_2026-12-09.md` (A: origin/research/owner-a-deliverables, PR #18 draft; B: merged report + origin/research/failure-regimes-2026-12-06 + gap-audit). Contradictions: "never tuned" now out of date; B's upload accounting leaves out `raw` and the 226 MB `client_sketch` (A's D10 probe: update-alignment AUC 1.000); seed table clash (next fresh seed 271); M4, own-shard mounts and demo.sh still missing on 9 Dec.
+- **Seeds:** unchanged (used through 260; 261-270 reserved for C5; next fresh 271). **Checklist for the three of us:** `FINALS_CHECKLIST.md` (work runs to Sat 13).
+- **Fetch (next):** `kaggle-iiitp kernels output iiitpune/iitb-lm12c -p <NEW dir>` -> `code/results/lm/lm12/`, `analyze_lm12.py`; `kaggle-surabhi kernels output pandeyysurabhi/iitb-lm13a -p <NEW dir>` -> `code/results/lm/lm13/`, `analyze_lm13.py`; `kaggle-acct3 kernels output alibabawan/iitb-lm13p2 -p <NEW dir>` -> `code/results/lm/lm13p2/`, `analyze_lm13p2.py`.
+
 ## 2026-12-09 - Lean catch-up: merged the unmerged independent review (2026-11-25) and checked the derivations of 2026-12-05..07 (`lean/Audit/Dec09.lean`)
 - **Tried:**
   - Merged `origin/ccr-81a86372-vnmq3x` (independent Lean review: `ReviewDrift`, `ReviewOptim`, extended `DataQuantity`/`DriftMemory`/`Chorus2`/`Misc`, corrected 02_math docs, `AUDIT_DISCREPANCIES` §H, `check_review_2026_11_25.py`). Conflicts only in `AUDIT_DISCREPANCIES.md`, `WORKLOG.md`, `Audit.lean`, `Axioms.lean`, `STATUS.md`: kept both sides everywhere (the review's §H stays §H; main's strategic-clients §H became §H2; WORKLOG entries interleave by date). Local uncommitted session logs (WORKLOG, NEXT_STEPS, lm9_analysis) were stashed, re-applied and verified unchanged.
@@ -10,6 +24,86 @@
   - Proved: Σ s_k = 1 and the share decomposition, exact orthogonal case; quadratic-game LOO, Shapley (subset-weight form, via a complement-symmetry proof of the weight 1/2), efficiency, LOO overshoot; renormalised LOO and its sign flip; GPT-2 FLOP decomposition (520.5/367.5/699 GFLOP) and Kaplan cancellation; WAIT-E / DROP-E round-time and reporter facts; FedProx contraction/saturation/cap; FedAdam single-step regimes; MIFA ratio; LoRA-B memory; ppl identities; sign-test, order-statistic, FWER and Clopper-Pearson checks; weak-only share table; clip contribution bound; update amplification; clip envelope (equal-norm); C5 sampling probability; Thm 7.1(a) orthogonality core and the Schur-complement floor of Thm 7.1′.
 - **Verdict:** Lean found real doc errors, now fixed or logged (`AUDIT_DISCREPANCIES.md` §J): (1) the clip envelope `nκ²/(κ²+n−1)` (B report D3, gap audit M3, wishlist L6) is only valid for equal norms; with a plain median clip, norms (κc,c,c,0,0) give pull 10/3 > 5/2; (2) B's FLOP note said "one recomputed block" where all 12 blocks (173.9 GFLOP) are recomputed; (3) minor rounding / wording items J02-J11. Labels in the B workstream docs changed from [derived, Lean pending] to [Lean-checked: theorem] only where the theorem builds.
 - **Consequence:** still [derived, Lean pending] or numeric (see STATUS "Not formalised"): Taylor remainder and `s_k ≈ q_k`, FedAdam multi-round β2 argument, Gaussian minimax of Thm 7.1(b), conditioning/through-training arguments, bandwidth Monte Carlo, all measured tables. The gap-audit, failure-regimes and owner-a branches still carry the old [derived, Lean pending] tags and the "median clip" wording; update them when those branches merge (list in `lean_wishlist.md`: L1, L2, L3, L4, L5, L6 are now Lean-checked). Not pushed.
+
+## 2026-12-07 ~19:20 - LM12 status at session end: lm12a RUNNING, lm12b QUEUED, lm12c STOPPED BY ITS SMOKE GATE (no C5 seed run), d1 offline
+- **lm12c (C5, iiitpune): ERROR = my own smoke assertion, no C5 seed 261-270 ran.** Selftests and `check_inf` passed; the T = 5 COVER smoke (seed 100, X20) ran (finite, 20 per-client CE, 96 s) but plain F 3.3755 was above the base model 3.2896
+  (PP2 3.4486), so the gate `xent < mean(base_pc)` stopped the kernel. Weak tiers got worse by round 5 (tier 3 CE 2.65 -> 3.32, tier 4 3.31 -> 3.68; tier 2 improved 2.76 -> 2.48). Only about 4 of 20 clients report per round, so this may be early-phase behaviour
+  (the 5-client COVER first mark is round 10: 3.00 vs base 3.32), or a defect of the X20 patch. NOT decided. Log fetched: `code/results/lm/lm12_fetch/c/`.
+  **Dev diagnostic pushed (kernel `iiitpune/iitb-lm12cdev`, no assertion, dev seeds 100/101, T = 40):** COVER s100, FedNova-clip s100, NoWeak s100, COVER s101 on X20; rows `lm12dev5_w*.jsonl`. NEXT SESSION: fetch it
+  (`kaggle-iiitp kernels output iiitpune/iitb-lm12cdev -p <NEW dir>`), look at the curves (hist) and per-tier CE; if COVER learns by round 40 (F well below base 3.29) the gate was just too strict at T = 5: relax it to T = 10/40 and relaunch `iitb-lm12c`
+  (regenerate with make_lm12.py after editing the gate; record the new kernel md5); if not, debug `lm12_c5.py` (sampling vs heavy ball / trust-region reference with 4 reporters) BEFORE spending C5 seeds. Seeds 261-270 are still unspent.
+- **lm12a (pandeyysurabhi, C0 repair + A2) RUNNING; lm12b (alibabawan, WAIT-E then dense + text) QUEUED for > 1 h** (check the account's queue/quota; if it stays queued, push the same kernel to another account: needs `iitb-lm12-code` dataset there).
+- **LM12-E (bf16, d1): 1 of 6 runs finished, then d1 dropped off Tailscale (~19:00, offline at 19:13, cause unknown: crash/hang/reboot/power).** The job (`~/iitb/research/run_lm12e.sh`, detached) is resumable: when d1 is back run `ssh d1 'cd ~/iitb && pgrep -af lm12_run; tail research/lm12e.log'`;
+  if dead, `setsid nohup research/run_lm12e.sh > research/lm12e.log 2>&1 &` (done-keys skip finished runs). Consider `systemctl --user stop xmrig.service` first (miner ran at ~2000% CPU next to the GPU job). d1 rows: `~/iitb/code/results/lm/lm12e_w*.jsonl`.
+- **Fetch when done:** a (`kaggle-surabhi kernels output pandeyysurabhi/iitb-lm12a`), b (`kaggle-acct3 kernels output alibabawan/iitb-lm12b`), c (after relaunch); NEW empty dir each; rows/text/theta into `code/results/lm/lm12/`;
+  `.venv-lm/bin/python code/lm/analyze_lm12.py`; log verdicts here. Nothing is committed (git status shows all LM11/LM12 files untracked).
+
+## 2026-12-07 ~18:50 - LM12 launched (finishing the GPT-2 list): C0 repair, WAIT-E, dense curves + text, bf16 noise floor, C5 (N = 20, K = 5)
+- **Why:** LM11 left C0 half-run (resume key ignores lr0), WAIT-E unparsable, no dense curves/text, no bf16 device, no N = 20 run. Prereg `code/results/lm/prereg_lm12.md` (md5 1471499d at launch of A/B/E; the C5 addendum was
+  appended before kernel c was pushed, file md5 now a287262f). Frozen LM10 set unchanged; two NEW launchers, no frozen file edited: `lm12_run.py` (579d46f0: WAIT-E arm-name patch proven identical on 19 other arm names by `selftest`; `dense` command = eval every round,
+  weights saved, greedy text) and `lm12_c5.py` (a8235c95: world X20 = 4 replicas of each tier, 5 of 20 sampled per round, empty-round guard; CPU `selftest` passed). `analyze_lm12.py` (68740cd2) and `make_lm12.py` (06fccd2f) written before any LM12 row.
+- **Launched:** lm12a pandeyysurabhi (94f1bafe: 24 C0 runs = lr0 {0.02, 0.2, 0.6325} x eta_s {1, 3.1623} x seeds 236-237 x X, QX; in-kernel selection rule over the 8-config grid; tuned rerun on seeds 238-257 only for a world whose winner is not (0.0632, 1.0));
+  lm12b alibabawan (d8b0c349: WAIT-E X seeds 238-257 = 20 runs, then dense X seeds 258-260 x 4 arms = 12 runs); lm12c iiitpune (5bee9f34: selftest + GPU smoke gate, then C5 seeds 261-270 x 5 arms = 50 runs);
+  LM12-E on d1 (RTX A400, bf16, `research/run_lm12e.sh`, log `research/lm12e.log`, d1 xmrig restarted at the 18:18 reboot and was left running): COVER and FedNova-clip X seeds 238-240.
+- **Smoke (dev, not used):** d1 T = 2 dense+text ran (123 s); WAIT-E vs NoWeak T = 5 seed 100: steps [200, 60, 40, 12, 2] vs [200, 60, 40, 0, 0]. Found and fixed before launch: `analyze_lm12` grid loader keyed rows without eta_s (same bug class as the kernel one).
+- **Seeds now used:** 258-260 (dense), 261-270 (C5); next fresh seed 271. **Not run, stated:** FedProx / FedAdam / MIFA / trimmed mean (P2, after finals), exact Shapley, TinyLlama fp16 timing (C6, not GPT-2).
+- **Fetch:** `kaggle-<acct> kernels output <user>/iitb-lm12<k> -p <NEW empty dir>` (a surabhi, b acct3, c iiitp); rows/text/theta to `code/results/lm/lm12/`; d1 rows from `~/iitb/code/results/lm/lm12e_w*.jsonl`; then `.venv-lm/bin/python code/lm/analyze_lm12.py`.
+
+## 2026-12-07 ~18:20 - LM11 fetched (4 kernels, 3 accounts) and read: B1, B2, B3 PASS; C0 grid was only 2 of 6 configs (resume-key defect)
+- **Tried:** all four kernels (pandeyysurabhi/iitb-lm11a, alibabawan/iitb-lm11b + lm11c, iiitpune/iitb-lm11d) were COMPLETE; fetched into `code/results/lm/lm11_fetch/{a,b,c,d}/`
+  (rows + kernel logs; the copies of code/data inside the outputs were deleted after checking the frozen md5s: fedlora e5e4be07, fedlora_dc 58f75c32, dc_arms 047ac69c, fedlora_inf 7399a133, check_inf f3119952, all four kernels;
+  every `check_inf` gate ok). Rows copied to `code/results/lm/lm11/`; `.venv-lm/bin/python code/lm/analyze_lm11.py` run unchanged; output `code/results/lm/lm11_analysis.txt`.
+- **Numbers (F = plain-deploy xent at T = 40, n = 20 paired seeds 238-257, one-sided exact Wilcoxon, Holm):**
+  - B1 [X] COVER vs FedAvg-n tuned: mean -0.3161, 20/20, Holm p 2.9e-06 PASS. B2 [QX]: -0.3389, 20/20 PASS. B3 [X] COVER vs NoWeak (drop weak devices): -0.3329, 20/20 PASS.
+  - Secondary: COVER vs FedNova-clip -0.168 (X) / -0.195 (QX), 20/20 both; COVER vs untuned FedAvg-n -0.468 / -0.533. NoWeak is WORSE than FedNova-clip in X (+0.165, 0/20), i.e. dropping the weak devices loses more than FedNova gives up.
+    Weak-client CE in X, COVER vs NoWeak: -0.873, 20/20.
+  - Untuned FedAvg-n (lr0 0.2): blow-up (D1) in 13/20 X and 20/20 QX seeds; tuned (lr0 0.0632, eta_s 1.0): 0 blow-ups, median F X 3.135 / QX 3.164 vs COVER 2.819 / 2.824.
+  - Influence in QX: client-0 rho_0 COVER 0.30, FedNova-clip 0.51, FedAvg-n 2.9 (tuned 2.87).
+  - C4 noise floor: re-execution on the same T4 class is bit-identical (max |dF| 0.00000 for COVER and FedNova-clip, 3 seeds). Only the bf16-device half could show a difference.
+  - C3 retrained LOO (QX, seeds 238-242, exploratory): dF_k for COVER +0.059 to +0.100 (every client helps), FedNova-clip +0.040 to +0.104, FedAvg-n: client 0 is -0.181 (removing client 0 HELPS FedAvg-n), others +0.04 to +0.07.
+- **DEFECT (C0, found while reading the grid table):** the C0 grid ran only lr0 = 0.0632 x eta_s {1.0, 3.1623} (8 runs, both worlds' files hold 8 rows incl. PP2 rows, 4 distinct runs each). The kernel launched all 6 configs per world,
+  but `fedlora_inf.done_keys` / `fedlora.key` = world|arm|seed|hp0|hp1 has NO lr0, so the lr0 = 0.2 and 0.6325 runs were skipped as already done (log shows 6 RUN lines, 8 result lines).
+  So "FedAvg-n tuned" was chosen from 2 configs per world, not the preregistered 6, and the chosen lr0 = 0.0632 is the LOWER EDGE of the grid. The kernel's selection rule ran as written on what existed (selection json: X F 3.1393, QX 3.1564, both lr0 0.0632 eta_s 1.0).
+  Nothing frozen was changed. 16 C0 runs are missing (lr0 {0.2, 0.6325} x eta_s {1.0, 3.1623} x seeds 236-237 x X, QX); they need a runner whose done-key includes lr0 (new file, new md5, new gate) or a separate tag per lr0.
+- **Verdict:** B1, B2, B3 PASS as written. The claim "beats a tuned FedAvg-n" must be stated as "beats FedAvg-n tuned over a 2-config grid at its lower-lr edge": untuned lr0 = 0.2 is known to blow up, so the missing 0.2/0.6325 cells are unlikely to win, but a lower lr0 (edge) was never tried, so tuned-FedAvg-n strength is NOT established. A -0.32 gap is large but the tuning is incomplete.
+- **Consequence:** the deck/midway wording on B1/B2 needs the caveat above; the 16 missing C0 runs plus a lower-lr0 extension decide whether the 40 tuned C1 runs must be redone. Next fresh seed is still 258 (no new seeds used).
+
+## 2026-12-07 - d1 queue fetched (D4 confirmatory, SAFE2+PP2, LM9 L 189): all preregistered rules read as written
+- **Tried:** fetched the finished d1 queue (summary: `research/queue_d1_2026-12-04.summary`; QUEUE DONE 5 Dec 13:16, one pause for chem GPU use).
+  Files: `research/d4/results/` (smoke + conf_d4), `research/d1/safe2_rows.jsonl` + `safe2_analysis.txt`, `code/results/lm/safe2_wd0.jsonl`,
+  `research/d1/lm9_res/lm9_wd0_full576.jsonl` (574 + the L 189 FedAvg-n pair). `code/results/lm/lm9_wd0.jsonl` (160 S1 rows) left untouched.
+- **Numbers:**
+  - **SAFE2+PP2 (seeds 216-235, X/H/L, 20 each): PREREG PASS.** 0 blow-ups in 60 plain rows, 0 degraded in 60 PP2 rows. PP2 median F: X 2.8195, H 2.7657, L 2.8429;
+    tail (max - median) 0.045 / 0.027 / 0.030; worst-client mean 3.749 / 3.242 / 3.737.
+  - **D4 (rank 4 vs 8 for weak devices, seeds 410-429): PREREG PASS** (gate passed first). X weak r4 - r8 +0.0296 (UB +0.0465, rule bound met); F_pi r4 - r8:
+    X +0.0088 (UB +0.0160 < +0.02), H -0.0025 (13/20), S1 -0.0026 (19/20). So rank 4 costs the weak devices ~0.03 nats in X and is neutral to slightly better elsewhere.
+  - **LM9 P4-L now complete:** SAFE2 - FedAvg-n -0.4577, 20/20, PASS. LM9 verdict is still "NOT ALL PRIMARY PASS" because **P1-X stays FAIL** (X 175, as before).
+- **Verdict:** the deployed configuration (SAFE2 + PP2) meets its stability rule; the LM9 P1-X failure stays in the record, and the SAFE2+PP2 pass is a separate preregistered test on fresh seeds.
+- **Consequence:** the midway/deck claim "0 blow-ups, 0 degraded runs" can cite SAFE2+PP2 (60 runs) with the LM9 failure stated next to it.
+
+## 2026-12-07 ~02:35 - LM11 launched on three Kaggle accounts (prereg_lm11.md FROZEN; baseline strength + straggler baseline)
+- **Frozen before launch (md5):** `code/results/lm/prereg_lm11.md` ae42a0d94d629f9ff8f89544964cc9bc (C3 seeds corrected to 238-242 before any push; the file md5 shown by `md5sum` now is the frozen one);
+  `code/lm/make_lm11.py` 4c087a9b; `code/lm/analyze_lm11.py` a0473726 (written before any row); kernels a c67dde5d, b 2c2b95a6, c 57ad520f, d b42c9d58. Frozen runner files = the LM10 set
+  (fedlora e5e4be07, fedlora_dc 58f75c32, dc_arms 047ac69c, fedlora_inf 7399a133, check_inf f3119952), asserted by every kernel after a `check_inf` gate.
+- **Accounts:** user supplied key files for `alibabawan`, `pandeyysurabhi`, `iiitpune` (Desktop). Wrappers `kaggle-acct3`, `kaggle-surabhi`, `kaggle-iiitp` now read `~/.kaggle-*/kaggle.json` (mode 600, outside the repo);
+  the old alibabawan access_token no longer authenticated and was moved aside. `alibabawan` and `iiitpune` also hold other projects' kernels (casmi26, anveshak): do not delete them. Private dataset `iitb-lm11-code` on each account.
+- **Kernels:** lm11a pandeyysurabhi (C0 FedAvg-n grid 24 runs, then the kernel's own selection rule, then tuned FedAvg-n X/QX x seeds 238-257); lm11b alibabawan (C1 world X: COVER, FedNova-clip, FedAvg-n untuned x 238-257);
+  lm11c alibabawan (C1 world QX, same); lm11d iiitpune (C2 NoWeak X x 238-257, C4 re-execution 238-240, C3 retrained LOO QX 238-242). About 285 runs, ~29 T4-h.
+- **Seeds now used:** 236-237 (C0 tuning), 238-257 (C1/C2/C3/C4). **Not launched (gaps):** WAIT-E `full-same` (frozen dc_arms.py cannot parse the name: its `-s<c>` knob swallows "-same"), C5 (N = 20), C6 (TinyLlama timing),
+  dense eval / saved weights / generated text (runner not instrumented), the bf16-device half of C4. d1 smoke (T = 5, seed 100, dev): NoWeak and FedAvg-n --lr0 paths run; no HF cache on d1 any more (it downloaded GPT-2).
+- **Status at launch:** lm11a RUNNING, lm11b RUNNING, lm11c QUEUED, lm11d QUEUED. Fetch: `kaggle-<acct> kernels output <user>/iitb-lm11<k> -p <NEW empty dir>`; put rows in `code/results/lm/lm11/`; then `.venv-lm/bin/python code/lm/analyze_lm11.py`.
+
+## 2026-12-07 - SCALE2 (TinyLlama-1.1B, prereg_scale2.md, seeds 210-215) fetched and read: PRIMARY RULES NOT MET
+- **Tried:** `alibabawan/iitb-lm-scale2` had finished (log: `code/results/lm/scale2/iitb-lm-scale2.log`); 36 rows (6 seeds x 3 arms x plain/PP2) fetched to
+  `code/results/lm/scale2/`. `code/lm/analyze_scale2.py` was written from the prereg rules and run; output `code/results/lm/scale2_analysis.txt`.
+  (Disclosure: `head` of the first row file showed seed 210's COVER `xent` before the script existed; the rules are mechanical and fixed in the prereg.)
+- **Numbers (F_pi, base 2.340):** COVER-rtr2-r0-clip seeds 210-215: 3.692 2.118 2.078 2.094 2.099 2.118 (median 2.106, mean 2.367);
+  FedNova-clip 2.158 2.491 2.227 2.157 2.446 2.158 (mean 2.273); FedAvg-n 2.189 2.181 2.193 2.177 6.931 2.183.
+  S-A (vs FedAvg-n) wins 5/6, Holm p 0.31 FAIL; S-B (vs FedNova-clip) wins 5/6, Holm p 0.31 FAIL; S-C FAIL (seed 210 above base: 3.692).
+- **Verdict:** NOT ALL PRIMARY RULES PASS. COVER is the best arm on 5 of 6 seeds (typical F ~2.10 vs FedNova-clip ~2.16) but one seed diverged (one-in-six, a heavier
+  rate than GPT-2's 0 in 80), FedAvg-n diverged on seed 214 (6.93) and FedNova-clip was above base on 2 seeds. n = 6 cannot reach p < .05 with a single loss.
+- **Consequence:** the scale claim is limited to "COVER-rtr2-r0-clip is best on typical TinyLlama seeds, with a divergence on 1/6; the preregistered rules were not met".
+  Midway report corrected. Open: whether TinyLlama needs a different trust region or smaller lr0 (P2 extension is not authorised by this result).
 
 ## 2026-12-05 - Workstream B research (D3, D5, D6, D7, D9, D11, D13): literature + CPU re-analysis (`research/2026-12-05_b_workstream/`)
 - **Tried:**
@@ -51,6 +145,17 @@
   [derived, Lean pending] (no Lean toolchain on this machine).
 - **Consequence:** P0 CPU and P1 GPU proposals are in the report. None was launched; GPU items need the team's go-ahead,
   preregistration and fresh seeds from 216 up. Dashboard: switch the flag to the analysis definition, or label both.
+
+## 2026-12-04 ~02:50 - d1 sequential queue launched (user: "finish them all one after another"); two preregs FROZEN
+- **Frozen before launch (md5):** `research/d4/prereg_d4.md` f9524dfd3a6b334491ef974965f141c6 (written after 4 dev smoke rows of
+  seed 400 were seen; no confirmatory seed touched); `research/d1/prereg_safe2pp2.md` 82eaee59be64da967298015e26aad247;
+  `research/d4/fedlora_d4.py` 6253abf89c67b30a3724e94da22a289e. Analysis scripts `research/d4/analyze_d4.py`, `research/d1/analyze_safe2.py`.
+- **Queue** `research/queue_d1_2026-12-04.sh`, tmux `queue` on d1, waits for tmux `d4smoke`, then: (1) LM9 FedAvg-n L seed 189;
+  (2) D4 stage-1 gate → if PASS, confirmatory 120 runs (X/H/S1 × r8/r4 × seeds 410-429); (3) SAFE2+PP2 60 runs (X/H/L, seeds
+  216-235). Estimated ~27 h after the smoke (A400 ≈ 8-9 min per run). Summary: `~/iitb/research/queue_d1_2026-12-04.summary` on d1.
+- Smoke so far (dev, seed 400, n = 1, no claim): X weak r4 − r8 +0.016, r2 − r8 +0.054; X F r4 − r8 −0.002. Gate dry run passes.
+- Seed-401 column diagnostic (CPU, d1): lower-layer cumulative heterogeneity | noise share in X and H in
+  `research/d4/gpt2_column_diag401.out` (repeat of seed 400's 93 % / 89 % check).
 
 ## 2026-12-04 - D1 (stability): LM9 fetched + read; temporal reference clip (TRC) explored (toy prereg FAIL on T3; GPT-2 smoke: tiny plain gain, none after PP2)
 - **LM9 fetched from d1** into `research/d1/lm9_res/` (not yet copied to `code/results/lm/`). The analysis was rerun as

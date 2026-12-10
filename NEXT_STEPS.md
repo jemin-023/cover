@@ -101,3 +101,11 @@ Seeds **400-499 are reserved for D4** (weak-device compute allocation; the D1 ag
 D1 used **no new GPT-2 seeds**. Its smoke runs reused LM7/LM8/LM9 seeds X 148, 168, 170, 175, 179 (dev, laptop bf16).
 Toy-model seeds 0-199 (dev) and 1000-1999 (toy prereg) are numpy-only and not part of the GPT-2 registry. A D1
 confirmatory GPT-2 run, if approved, takes 216-235 (still unused).
+Update 2026-12-04 ~02:50: D4 confirmatory seeds 410-429 and D1 SAFE2+PP2 seeds 216-235 are now in use (d1 queue).
+Update 2026-12-07: SCALE2 210-215 read (rules not met); LM11 uses 236-237 (C0 tuning) and 238-257 (C1/C2/C3/C4). Next fresh seed: 258.
+
+## 2026-12-07 LM12 follow-ups (details in WORKLOG top entry)
+1. Fetch/analyse lm12a (C0 repair), lm12b (WAIT-E + dense/text) when COMPLETE; d1 bf16 (LM12-E) needs d1 back online (5 runs left).
+2. C5 (N = 20, K = 5): read the `iitb-lm12cdev` dev diagnostic first, fix the smoke gate or `lm12_c5.py`, then relaunch kernel c (seeds 261-270 unspent).
+3. LM11 caveat for the deck: B1/B2 "tuned FedAvg-n" came from a 2-config grid at the lower-lr edge until lm12a says otherwise.
+4. Not scheduled: FedProx/FedAdam/MIFA/trimmed mean (~88 runs), TinyLlama fp16 timing (C6). Next fresh seed 271.
