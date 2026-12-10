@@ -110,6 +110,8 @@ Update 2026-12-07: SCALE2 210-215 read (rules not met); LM11 uses 236-237 (C0 tu
 3. LM11 caveat for the deck: B1/B2 "tuned FedAvg-n" came from a 2-config grid at the lower-lr edge until lm12a says otherwise.
 4. Not scheduled: FedProx/FedAdam/MIFA/trimmed mean (~88 runs), TinyLlama fp16 timing (C6). Next fresh seed 271.
 
+**Update 2026-12-11 (supersedes 1-4 above):** lm12a/b, C5, LM13-A and LM13-P2 (FedProx/FedAdam/MIFA/trimmed mean) are all done and pass (FINALS_CHECKLIST C). LM12-E is not run (no laptop GPU; T4 lacks bf16). SCALE3 TinyLlama is running (seeds 271-280, claimed). Next fresh seed **281**.
+
 ## Failure-regime seed note (2026-12-06)
 Toy seeds **2000-2359** are used (dev, numpy-only `research/2026-12-06_failure_regimes/scripts/ftoy.py`: tuning 2000-2009 /
 2300-2305, evaluation 2010-2059, 2100-2199, 2200-2299, 2310-2359). Toy block 2000-2999 is proposed for this work.
