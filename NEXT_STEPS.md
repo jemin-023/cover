@@ -124,3 +124,6 @@ exploratory, prereg `research/2026-12-09_dropout/prereg_dr1.md`) **used 600-603*
 untouched, kept for a confirmatory follow-up. The acceptance gate and the laptop smoke test reuse used seed 100 (T = 5).
 Toy seeds (numpy-only): **2400-2499** (scenario probe `p_scen.py`), **2500-2549** (fix-candidate dev `p_fix.py`);
 **2600-2699** (held-out toy-fix check `p_fix_confirm.out`, used).
+
+## SCALE3 seed note (2026-12-10)
+TinyLlama SCALE3 (`code/results/lm/prereg_scale3.md`) uses fresh seeds **271-280** (claimed and launched 2026-12-10). Next fresh GPT-2/TinyLlama seed: **281**.

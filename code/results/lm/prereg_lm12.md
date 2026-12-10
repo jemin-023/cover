@@ -64,3 +64,12 @@ reporters per round (mean, min) and the number of rounds with no reporter per ar
   (2) the tuned FedAvg-n arm uses the LM12-A selection (lr0 0.02, eta_s 1.0, X and QX agree) instead of LM11's 0.0632, because LM12-A found 0.02 better (the addendum said "whatever LM12-A finds"). The untuned arm (lr0 0.2) is unchanged.
   C5b is therefore COVER vs FedAvg-n at lr0 0.02 (still not re-tuned for N = 20; lr0 0.02 is the lower edge of the grid tried so far: see LM13-A).
 - Dev rows used for this decision are on used dev seeds 100/101 only. Rules C5a-c, seeds, worlds, hyper-parameters of the other four arms, and the analysis are unchanged. `analyze_lm12.py` C5 section must read the FedAvg-n tuned rows at lr0 0.02 (check before running; edit only the lr0 key, log it).
+
+## Amendment 2026-12-10 (LM12-E device), written before any LM12-E row exists
+d1 (RTX A400) has been offline since 7 Dec, so LM12-E runs on the laptop instead: NVIDIA RTX 4050 Laptop GPU, `FEDLORA_AMP=bf16`,
+`FEDLORA_COMPILE=0` (no Triton on Windows), same seeds (238-240), arms, hps (COVER-rtr2-r0-clip 1.0,0.5; FedNova-clip 0.3,0.5),
+T = 40 and frozen code (md5s as in the kernels). Command per arm:
+`fedlora_inf.py run --T 40 --stage tune --tag lm12e --worlds X --node L --hps <hp> --arms <arm> --seeds 238 239 240`.
+Rows move to `code/results/lm/lm12/` so `analyze_lm12.py` (unchanged) reads them. The number now states the cost of crossing
+from T4 fp16 to a consumer Ada GPU in bf16, not to the A400. Still descriptive, not pass/fail. memguard is not available on
+Windows; the run is watched by hand (6 GB GPU).
