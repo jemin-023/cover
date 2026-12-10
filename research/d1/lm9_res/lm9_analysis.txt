@@ -1,4 +1,4 @@
-LM9 analysis (prereg_lm9.md); 638 rows (plain + PP2), seeds 170-189.
+LM9 analysis (prereg_lm9.md); 640 rows (plain + PP2), seeds 170-189.
 SAFE2 = COVER-rtr2-r0-clip; D1 = blow-up (an eval mark above the untrained loss, or non-finite); D2 = F_pi > arm/world median + 0.08.
 
 == world X (primary)
@@ -43,16 +43,16 @@ SAFE2 = COVER-rtr2-r0-clip; D1 = blow-up (an eval mark above the untrained loss,
   COVER-rtr2-r0-clip n=20 median F 2.8530  D1 0 []  D2 0 []
   COVER-tr2-clip     n=20 median F 2.8518  D1 1 [179]  D2 1 [179]
   FedNova-clip       n=20 median F 3.0247  D1 0 []  D2 0 []
-  FedAvg-n           n=19 median F 3.3188  D1 15 [171, 172, 173, 174, 175, 176, 178, 179, 180, 181, 182, 183, 186, 187, 188]  D2 0 []
-  complete (20 seeds x 4 arms): False
-  [secondary] P1-L (SAFE2: 0 blow-ups and 0 degraded runs of 20): FAIL
-  [secondary] P3-L (SAFE2 - COVER-tr2-clip on its 19 non-flagged seeds, mean <= +0.01): n=19 mean -0.0070 median -0.0011 wins 10/19 p(one-sided Wilcoxon, <0) 6.01e-02 95%CI [-0.0177, +0.0036] -> FAIL
+  FedAvg-n           n=20 median F 3.3179  D1 16 [171, 172, 173, 174, 175, 176, 178, 179, 180, 181, 182, 183, 186, 187, 188, 189]  D2 0 []
+  complete (20 seeds x 4 arms): True
+  [secondary] P1-L (SAFE2: 0 blow-ups and 0 degraded runs of 20): PASS
+  [secondary] P3-L (SAFE2 - COVER-tr2-clip on its 19 non-flagged seeds, mean <= +0.01): n=19 mean -0.0070 median -0.0011 wins 10/19 p(one-sided Wilcoxon, <0) 6.01e-02 95%CI [-0.0177, +0.0036] -> PASS
   [secondary] SAFE2 - FedNova-clip: n=20 mean -0.1750 median -0.1788 wins 20/20 p(one-sided Wilcoxon, <0) 9.54e-07 95%CI [-0.1824, -0.1676]
-  P4-L (SAFE2 - FedAvg-n, mean < 0, p < .05): n=19 mean -0.4594 median -0.4613 wins 19/19 p(one-sided Wilcoxon, <0) 1.91e-06 95%CI [-0.4749, -0.4439] -> FAIL
+  P4-L (SAFE2 - FedAvg-n, mean < 0, p < .05): n=20 mean -0.4577 median -0.4579 wins 20/20 p(one-sided Wilcoxon, <0) 9.54e-07 95%CI [-0.4728, -0.4426] -> PASS
   [secondary] SAFE2 - COVER-tr2-clip, all seeds: n=20 mean -0.0593 median -0.0022 wins 11/20 p(one-sided Wilcoxon, <0) 3.33e-02 95%CI [-0.1693, +0.0506]
   [secondary] COVER-tr2-clip - FedNova-clip, all seeds: n=20 mean -0.1157 median -0.1791 wins 19/20 p(one-sided Wilcoxon, <0) 3.54e-04 95%CI [-0.2256, -0.0058]
   [secondary] PP2 rows, SAFE2+PP2 - COVER-tr2-clip+PP2: n=20 mean -0.1515 median -0.0019 wins 13/20 p(one-sided Wilcoxon, <0) 7.97e-03 95%CI [-0.4425, +0.1394]
-  [secondary] PP2 rows, SAFE2+PP2 - FedAvg-n+PP2: n=19 mean -0.3818 median -0.3783 wins 19/19 p(one-sided Wilcoxon, <0) 1.91e-06 95%CI [-0.3890, -0.3745]
+  [secondary] PP2 rows, SAFE2+PP2 - FedAvg-n+PP2: n=20 mean -0.3818 median -0.3789 wins 20/20 p(one-sided Wilcoxon, <0) 9.54e-07 95%CI [-0.3887, -0.3749]
   [secondary] PP2 gain, SAFE2+PP2 - SAFE2: n=20 mean -0.0203 median -0.0187 wins 19/20 p(one-sided Wilcoxon, <0) 1.91e-06 95%CI [-0.0253, -0.0152]
   [secondary] COVER-rtr2-r0-clip: trust region binds in 1.6 of 40 rounds per run (min 0, max 5)
   [secondary] COVER-tr2-clip: trust region binds in 1.3 of 40 rounds per run (min 0, max 3)
@@ -86,5 +86,5 @@ Primary rules: P1-X, P1-H (stability), P2-X (gain over FedNova-clip), P3-X, P3-H
   P3-X: PASS
   P3-H: PASS
   P4-X: PASS
-  P4-L: FAIL
+  P4-L: PASS
 VERDICT: NOT ALL PRIMARY RULES PASS (reported as written)

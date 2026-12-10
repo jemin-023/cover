@@ -1,0 +1,4 @@
+X: plain n=20 blow-ups 0 | PP2 n=20 median F 2.8195 degraded 0 tail 0.0449 IQR 0.0155 worst-client mean 3.749 | missing [] -> PASS
+H: plain n=20 blow-ups 0 | PP2 n=20 median F 2.7657 degraded 0 tail 0.0272 IQR 0.0236 worst-client mean 3.242 | missing [] -> PASS
+L: plain n=20 blow-ups 0 | PP2 n=20 median F 2.8429 degraded 0 tail 0.0299 IQR 0.0199 worst-client mean 3.737 | missing [] -> PASS
+PREREG SAFE2+PP2: PASS

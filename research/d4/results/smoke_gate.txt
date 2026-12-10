@@ -1,0 +1,10 @@
+gate (a) X COVER-clip mean F 2.8465 in [2.78, 2.95]: True; (b) r4 all finite: True; (c) X weak(r4-r8) mean +0.0175 <= 0.05: True
+  dev X xent COVER-clip-r4-r8: n=3 mean +0.0007 median -0.0005 wins(<0) 2/3 one-sided 95% UB +0.0029
+  dev X weak COVER-clip-r4-r8: n=3 mean +0.0175 median +0.0157 wins(<0) 0/3 one-sided 95% UB +0.0226
+  dev X xent COVER-clip-r2-r8: n=3 mean +0.0120 median +0.0119 wins(<0) 0/3 one-sided 95% UB +0.0174
+  dev X weak COVER-clip-r2-r8: n=3 mean +0.0489 median +0.0536 wins(<0) 0/3 one-sided 95% UB +0.0638
+  dev S1 xent COVER-clip-r4-r8: n=3 mean -0.0012 median -0.0024 wins(<0) 2/3 one-sided 95% UB +0.0001
+  dev S1 weak COVER-clip-r4-r8: n=3 mean -0.0009 median -0.0019 wins(<0) 2/3 one-sided 95% UB +0.0003
+  dev S1 xent COVER-clip-r2-r8: n=3 mean -0.0044 median -0.0028 wins(<0) 3/3 one-sided 95% UB -0.0021
+  dev S1 weak COVER-clip-r2-r8: n=3 mean -0.0041 median -0.0024 wins(<0) 3/3 one-sided 95% UB -0.0018
+GATE PASS

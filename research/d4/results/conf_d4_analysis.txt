@@ -1,0 +1,6 @@
+P1 X weak r4-r8: n=20 mean +0.0296 median +0.0229 wins(<0) 3/20 one-sided 95% UB +0.0465  (non-finite r4 0, dropped pairs 0) -> MET
+P2 X F r4-r8: n=20 mean +0.0088 median +0.0075 wins(<0) 5/20 one-sided 95% UB +0.0160  (non-finite r4 0, dropped 0) -> MET
+P2 H F r4-r8: n=20 mean -0.0025 median -0.0027 wins(<0) 13/20 one-sided 95% UB -0.0005  (non-finite r4 0, dropped 0) -> MET
+P2 S1 F r4-r8: n=20 mean -0.0026 median -0.0024 wins(<0) 19/20 one-sided 95% UB -0.0018  (non-finite r4 0, dropped 0) -> MET
+P3 (exploratory) S1 F r4-r8: n=20 mean -0.0026 median -0.0024 wins(<0) 19/20 one-sided 95% UB -0.0018 -> mean < 0
+PREREG D4: PASS
