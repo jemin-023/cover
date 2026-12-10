@@ -1,0 +1,198 @@
+{
+  "experiment_id": "a3_sample_smoke",
+  "mode": "offline_events_parse",
+  "timestamp_utc": "2026-12-08T17:25:53.663708+00:00",
+  "source_events": "D:\\iitb_perceptron\\research\\d6\\out\\sample_inprocess.jsonl",
+  "containers_peak_ram_mib": {},
+  "event_analysis": {
+    "run_start": {
+      "run_id": "5684b9f50b10",
+      "config": {
+        "world": "X",
+        "arm": "COVER-clip",
+        "seed": 100,
+        "T": 2,
+        "lr0": 0.2,
+        "decay": 20.0,
+        "eval_every": 1,
+        "hp": [
+          1.0,
+          0.5
+        ],
+        "profile": "tiny",
+        "device": "cpu",
+        "engine": "inprocess"
+      }
+    },
+    "run_end": {
+      "ok": true,
+      "summary": {
+        "world": "X",
+        "arm": "COVER-clip",
+        "seed": 100,
+        "hp": [
+          1.0,
+          0.5
+        ],
+        "T": 2,
+        "lr0": 0.2,
+        "decay": 20.0,
+        "sketch": "all",
+        "pc": [
+          3.88276856945407,
+          4.993344460764239,
+          3.527074629260648,
+          2.7449515558058217,
+          4.167892086890436
+        ],
+        "pacc": [
+          0.29435483870967744,
+          0.2217741935483871,
+          0.3629032258064516,
+          0.564516129032258,
+          0.36693548387096775
+        ],
+        "xent": 3.8632062604350432,
+        "worst": 4.993344460764239,
+        "weak": 3.456421821348129,
+        "mixt": 3.952004131194084,
+        "acc": 0.36209677419354835,
+        "worst_acc": 0.2217741935483871,
+        "jitter": 0.019997455227759087,
+        "base_pc": [
+          3.6914234776650705,
+          5.118757678616431,
+          3.6678629229145665,
+          3.179103728263609,
+          4.3186433853641635
+        ],
+        "base_acc": [
+          0.31451612903225806,
+          0.20967741935483872,
+          0.3629032258064516,
+          0.5887096774193549,
+          0.3709677419354839
+        ],
+        "steps": [
+          8,
+          4,
+          2,
+          2,
+          1
+        ],
+        "hist": [
+          [
+            0,
+            [
+              3.8229793425529235,
+              5.040904383505544,
+              3.43372320359753,
+              2.7073214131016887,
+              4.21111568327873
+            ]
+          ],
+          [
+            1,
+            [
+              3.9425577963552167,
+              4.9457845380229335,
+              3.6204260549237652,
+              2.7825816985099547,
+              4.124668490502142
+            ]
+          ]
+        ],
+        "secs": 25.351916313171387
+      }
+    },
+    "n_rounds_observed": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "server_wall_s": 1.7038686275482178,
+        "host_round_wall_s": null,
+        "train_s_min": 0.8129005432128906,
+        "train_s_max": 1.6458892822265625,
+        "straggler_gap_s": 0.8329887390136719,
+        "n_train_s_present": 4,
+        "n_failed": 0,
+        "app_up_bytes_sum": 5898240,
+        "wire_up_bytes_est": 11796480,
+        "app_down_bytes_per_client": 1474560,
+        "wire_down_bytes_est_total": 12976128,
+        "xent": 3.8432088052072837
+      },
+      {
+        "round": 2,
+        "server_wall_s": 1.7530813217163086,
+        "host_round_wall_s": null,
+        "train_s_min": 0.39787936210632324,
+        "train_s_max": 1.6208226680755615,
+        "straggler_gap_s": 1.2229433059692383,
+        "n_train_s_present": 3,
+        "n_failed": 0,
+        "app_up_bytes_sum": 4423680,
+        "wire_up_bytes_est": 8847360,
+        "app_down_bytes_per_client": 1474560,
+        "wire_down_bytes_est_total": 9732096,
+        "xent": 3.883203715662802
+      }
+    ],
+    "per_client_summary": {
+      "0": {
+        "statuses": {
+          "ok": 2
+        },
+        "train_s_count": 2,
+        "train_s_mean": 1.633355975151062,
+        "train_s_max": 1.6458892822265625
+      },
+      "1": {
+        "statuses": {
+          "ok": 2
+        },
+        "train_s_count": 2,
+        "train_s_mean": 0.8721417188644409,
+        "train_s_max": 0.8737637996673584
+      },
+      "2": {
+        "statuses": {
+          "ok": 1,
+          "absent": 1
+        },
+        "train_s_count": 1,
+        "train_s_mean": 0.8129005432128906,
+        "train_s_max": 0.8129005432128906
+      },
+      "3": {
+        "statuses": {
+          "ok": 1,
+          "absent": 1
+        },
+        "train_s_count": 1,
+        "train_s_mean": 0.9315428733825684,
+        "train_s_max": 0.9315428733825684
+      },
+      "4": {
+        "statuses": {
+          "absent": 1,
+          "ok": 1
+        },
+        "train_s_count": 1,
+        "train_s_mean": 0.39787936210632324,
+        "train_s_max": 0.39787936210632324
+      }
+    },
+    "communication_totals": {
+      "app_up_bytes_total": 10321920,
+      "wire_fit_up_bytes_est_total": 20643840,
+      "wire_sketch_up_bytes_est": 1132462080,
+      "wire_fit_down_bytes_est_total": 22708224
+    },
+    "missing_data_notes": [
+      "train_s omitted in events.jsonl if image predates PR #15 (flower_apps.py meta.train_s).",
+      "up_bytes/down_bytes omitted if image predates PR #17 (M6).",
+      "wire_* estimates reflect A1 raw float32 tensor sizes (excluding gRPC/protobuf headers)."
+    ]
+  }
+}
