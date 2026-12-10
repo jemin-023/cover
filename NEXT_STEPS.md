@@ -137,3 +137,12 @@ next fresh GPT-2/TinyLlama seed is still **281**.
 Open choice for the user: (a) stop COVER+SC here (deployed config stays SAFE2+PP2), or (b) small-net test of the runner-up
 (leave-one-out influence cap, `IDEAS.md` #2) after Lean, or (c) a GPT-2 plain-iterate-only test of COVER+SC (needs a
 new prereg; the small net predicts PP2 cost about +0.01 to +0.035).
+
+## D2 dropout and churn seed note (2026-12-11)
+Small-net seeds (numpy, `research/d2/2026-12-11_dropout/d2_smallnet.py`): **4000-4009 dev** and **4100-4139 confirmatory**
+are used (COVER+PW prereg, NOT ALL PASS: H1 23 vs 40 CH blow-ups, needed <= 20; H2-H4 pass). Small-net block 4000-4999 is
+claimed for D2. No GPT-2 seeds used; next fresh GPT-2/TinyLlama seed is still **281** (dropout GPT-2 block 604-649 untouched).
+Open choice for the user: (a) stop here (SAFE2 + PP2 stays deployed; churn disclosed), or (b) a GPT-2 exploratory test of
+COVER+PW in DR1's CH and X (arm suffix `~pw` in `code/lm/fedlora_dropout.py`: scale a cut-short report by steps/planned;
+4 seeds 604-607 x 2 scenarios x 2 arms = 16 runs, about 2 T4-h; needs its own prereg). The small net's lr h is far below
+GPT-2's, where the Lean overshoot bound (PW3b) predicts a larger effect.

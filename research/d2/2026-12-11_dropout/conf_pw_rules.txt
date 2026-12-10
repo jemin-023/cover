@@ -1,0 +1,17 @@
+rows 960, missing 0
+S2   X  : PP2 dF mean +0.0030 med +0.0025 wins 9/40 | plain dF med -0.0009 wins 22/40 | blow plain PW 0 SAFE2 1 | PP2 PW 0 SAFE2 0
+S2   CH : PP2 dF mean -0.0150 med -0.0022 wins 21/40 | plain dF med -0.0158 wins 27/40 | blow plain PW 9 SAFE2 18 | PP2 PW 0 SAFE2 3
+S2   DM : PP2 dF mean +0.0025 med -0.0039 wins 23/40 | plain dF med +0.0227 wins 18/40 | blow plain PW 3 SAFE2 3 | PP2 PW 0 SAFE2 0
+S2   S8 : PP2 dF mean +0.0018 med +0.0010 wins 14/40 | plain dF med -0.0025 wins 26/40 | blow plain PW 0 SAFE2 1 | PP2 PW 0 SAFE2 0
+S2   D0 : PP2 dF mean +0.0011 med +0.0016 wins 15/40 | plain dF med -0.0026 wins 21/40 | blow plain PW 0 SAFE2 1 | PP2 PW 0 SAFE2 0
+S2   RJ : PP2 dF mean +0.0008 med -0.0001 wins 20/40 | plain dF med +0.0012 wins 19/40 | blow plain PW 0 SAFE2 1 | PP2 PW 0 SAFE2 0
+REV  X  : PP2 dF mean +0.0075 med +0.0062 wins 6/40 | plain dF med +0.0040 wins 13/40 | blow plain PW 0 SAFE2 0 | PP2 PW 0 SAFE2 0
+REV  CH : PP2 dF mean -0.0152 med +0.0034 wins 15/40 | plain dF med -0.0125 wins 24/40 | blow plain PW 14 SAFE2 22 | PP2 PW 6 SAFE2 5
+REV  DM : PP2 dF mean +0.0056 med +0.0061 wins 10/40 | plain dF med +0.0038 wins 14/40 | blow plain PW 0 SAFE2 0 | PP2 PW 0 SAFE2 0
+REV  S8 : PP2 dF mean +0.0054 med +0.0062 wins 14/40 | plain dF med -0.0028 wins 22/40 | blow plain PW 0 SAFE2 0 | PP2 PW 0 SAFE2 0
+REV  D0 : PP2 dF mean +0.0067 med +0.0059 wins 8/40 | plain dF med +0.0022 wins 16/40 | blow plain PW 0 SAFE2 0 | PP2 PW 0 SAFE2 0
+REV  RJ : PP2 dF mean +0.0071 med +0.0059 wins 5/40 | plain dF med +0.0010 wins 17/40 | blow plain PW 0 SAFE2 0 | PP2 PW 0 SAFE2 0
+H1: CH plain blow-ups PW 23, SAFE2 40
+H4: CH PP2 blow-ups PW 6, SAFE2 8
+RULES: {'H1': False, 'H2': True, 'H3': True, 'H4': True}
+VERDICT: NOT ALL PASS

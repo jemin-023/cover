@@ -1,5 +1,43 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-11 - D2 dropout and churn: COVER+PW plan-normalised partial work; Lean PASS (11 theorems), small-net prereg NOT ALL PASS (H1)
+- **Repo:** `git fetch --all`; nothing new from A/B (owner-a-deliverables, b-workstream already merged). Local `flower/dropout-rejoin`
+  (6 commits) and `origin/flower/demo-profile` (1) are the 28 Nov upstream Flower PR branches, left as they are. Tree clean.
+- **Research:** web pass by two Haiku jobs (raw notes `research/d2/2026-12-11_dropout/raw_notes_{a,b}.md`, compiled
+  `KNOWLEDGE.md`): MIFA, FedAU, FedVARP, CA-Fed, FedAsync/FedBuff/DC-ASGD, FedNova, FedExP, SecAgg (Bonawitz, SecAgg+,
+  LightSecAgg), HetLoRA/FLoRA/FlexLoRA. Gap found: no paper analyses the amplification of a cut-short report rescaled to
+  tau_eff. 11 candidates ranked in `IDEAS.md`.
+- **Dev probe, tried** (small net on d1, `d2_smallnet.py`, seeds 4000-4009, scenarios X/CH/DM/S8/D0/RJ as DR1, event at
+  round 75 of 200): the small net reproduces DR1's churn failure (SAFE2 plain blow-ups 6/10 in CH, S2 and REV).
+  Server-side noise shrinkage (noise floor, Wiener ratio, noise budget) did not cut CH blow-ups (5-7 vs 6) or cost
+  +0.15 PP2 in X; finite-population sampling-variance shrink cut plain spikes but cost +0.015 PP2 in X; `~pm` fixed CH
+  (0 vs 6) but is already dropped on GPT-2 (DR1 R5); hold1 costs +0.156 in S8; dropping crashed reports is worse.
+- **Picked: COVER+PW** (`COVER_PW.md`). Each client normalises its displacement by its allocated step count tau_k, not
+  the completed a_k, so a crashed report is not extrapolated linearly to tau_eff. Client-side, no parameter, no extra
+  upload, SecAgg-neutral, bitwise SAFE2 in rounds without a cut-short report. Runner-up: quorum-aware trust region (QT).
+- **Lean:** `lean/Audit/D2PartialWork.lean`, 11 theorems: PW1 `pw_at_plan`, PW2 `pw_factor`, `geom_s_mul`, `disp_eq`,
+  `s_mono`, `avg_anti` (s(a)/a nonincreasing), PW3a `fednova_overshoot` ((b/a)(1-rho^a) >= 1-rho^b), PW3b `overshoot_one`
+  (ratio >= tau lr h), PW3c `pw_no_overshoot`, `pw_no_overshoot_sep`, PW4 `pw_bias_bound`. Hypotheses added: local
+  quadratic, 0 <= rho <= 1 (lr h <= 1; oscillating regime not covered), same start, separable for the vector form.
+  First compile: one import path fixed, one unused hypothesis removed; no maths error, no doc error. `lake build Audit`
+  exit 0, 5792 jobs, **386 theorems** on standard axioms (`lean/axioms_2026-12-11_d2.log`); STATUS rows added.
+- **Prereg** `prereg_pw_smallnet.md` md5 82642435610c05da7afff9819d7db8ed, `d2_smallnet.py` 79117cae, `rules_pw.py` ba02f216
+  (frozen and committed in cbb862d before the run; rules tested on dev rows). Fresh seeds **4100-4139**, 960 runs, d1, memguard,
+  24 procs, ~6 min.
+- **Numbers** (`conf_pw_rules.txt`):
+  - **H1 FAIL:** CH plain blow-ups PW 23 vs SAFE2 40 (S2 9 vs 18, REV 14 vs 22): a 42 % cut, rule needed <= 20.
+  - H2 PASS: X PP2 dF +0.0030 (S2), +0.0075 (REV).
+  - H3 PASS: DM/S8/D0/RJ PP2 dF -0.004 to +0.0071 (max REV RJ), plain blow-ups never above SAFE2's.
+  - H4 PASS: CH PP2 dF mean -0.015 (S2) / -0.015 (REV); PP2 blow-ups 6 vs 8.
+- **Runner-up QT** dev-probed before spending the retry (seeds 4000-4009, `dev8_*.jsonl`): no DM or CH effect (DM PP2
+  +0.004/+0.007, CH blow-ups 6 vs 6, 5 vs 6). Lean + confirmatory not run: a predicted fail.
+- **Verdict: NOT ALL PASS.** PW is a cheap partial churn stabiliser (blow-ups -42 %, deployed CH model -0.015, no-event cost
+  <= +0.0075), not a full fix. The small net's lr h is far smaller than GPT-2's (2-55), where Lean PW3b says the
+  crashed-report overshoot is larger, so GPT-2 could show a bigger effect; untested.
+- **Consequence:** no GPT-2 prereg written (step 5b is conditional on a pass). Deployed config stays SAFE2 + PP2; churn and
+  mass departure stay disclosed risks (H5 PARTIAL). Seeds 4000-4009 (dev) and 4100-4139 (confirmatory) used; small-net
+  block 4000-4999 claimed for D2 (NEXT_STEPS). Decision for the user: GPT-2 exploratory CH/X test of PW (DR1 seeds 604+).
+
 ## 2026-12-11 - D1 stability (part 2): COVER+SC bounce-back step control; Lean PASS (11 theorems), small-net prereg NOT ALL PASS
 - **Repo:** fast-forwarded main to origin (67bdbda) and merged `research/owner-a-deliverables` (Owner A D2/D6/D10 docs, additive,
   clean). The `flower/*` branches (27-28 Nov upstream PR branches) were left as they are.

@@ -23,3 +23,9 @@ pick between close candidates.
 
 **Pick: #1 COVER+PW** (Lean-checked, `COVER_PW.md`). **Runner-up: #2 COVER+QT** (different scenario, DM), used
 only if PW fails its small-net prereg (one retry allowed).
+
+**Outcome (2026-12-11):** PW prereg NOT ALL PASS (H1 23 vs 40 blow-ups, needed ≤ 20; H2-H4 pass). Runner-up QT was
+dev-probed first (seeds 4000-4009, S2 + REV, X/CH/DM/S8; one-line patch: skip `hist_u.append` when reporter π-mass
+< 0.5; rows `dev8_*.jsonl`): no effect on DM (S2 PP2 +0.004, REV +0.007, REV plain DM blow-ups 1 vs 0) or CH (6 vs 6,
+5 vs 6). Its Lean + confirmatory retry was therefore not spent (a predicted fail); the patch is not in the frozen
+`d2_smallnet.py`.

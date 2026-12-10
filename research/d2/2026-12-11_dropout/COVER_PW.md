@@ -1,7 +1,10 @@
 # COVER+PW: plan-normalised partial work (D2 dropout and churn, 2026-12-11)
 
 Status: maths **Lean-checked** (`lean/Audit/D2PartialWork.lean`, 11 theorems, standard axioms, full build 2026-12-11).
-Small-net validation: see `prereg_pw_smallnet.md` and WORKLOG.
+Small-net prereg (`prereg_pw_smallnet.md`, seeds 4100-4139, `conf_pw_rules.txt`): **NOT ALL PASS**. H1 failed
+(CH plain blow-ups 23 vs SAFE2 40, a 42 % cut; the rule needed ≤ 20). H2-H4 passed: X PP2 cost +0.003 (S2) / +0.0075
+(REV); DM/S8/D0/RJ PP2 dF ≤ +0.0071 with no extra blow-ups; CH PP2 mean dF −0.015 in both worlds, PP2 blow-ups 6 vs 8.
+So no GPT-2 prereg (step 5b). PW is a partial churn stabiliser with near-zero cost elsewhere.
 
 ## 1. Problem (from DR1, `research/2026-12-09_dropout/REPORT.md`)
 Under high churn (every device 50 % available, 30 % mid-round crashes) SAFE2's raw iterate went above the untrained
