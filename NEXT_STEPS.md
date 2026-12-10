@@ -155,3 +155,10 @@ Open choices for the user: (a) keep COVER+AG as an opt-in guard (honest cost <= 
 flip helped) without a GPT-2 claim; (b) a GPT-2 exploratory attack probe (G4-style, needs its own prereg); (c) put the
 Lean-checked influence certificate (`COVER_CERT.md`) on the dashboard as "max pull per device" (open-loop bound);
 (d) verify B's citation Sendros et al. arXiv 2611.16065 (not found by search) before it goes on a slide.
+
+## d1 GPT-2 queue seed note (2026-12-11)
+Claimed and queued on d1 (`code/lm/d1queue/`, launched 03:46 IST 11 Dec): **604-623** (COVER+PW GPT-2 block A, prereg
+`research/d2/2026-12-11_dropout/prereg_pw_gpt2.md`), **624-649** (block B, same prereg, filler, run last), **281-284**
+(COVER+AG attack probe, exploratory; block **281-300 claimed for D3 GPT-2**, 285-300 unused). LM12-E reuses 238-240 as
+preregistered. Seed 100 used for smoke (T = 5). Seeds the queue had not reached when it was stopped remain unused (check
+`jobs.py status`). Next fresh GPT-2/TinyLlama seed outside these blocks: **301**.

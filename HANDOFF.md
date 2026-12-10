@@ -16,6 +16,33 @@ Three Opus-medium agents ran the research pipeline (repo knowledge -> Haiku web 
 - Seeds: next fresh GPT-2/TinyLlama seed 281 (SCALE3 uses 271-280). Dropout GPT-2 block 604-649 is the D2 PW test block. Small-net blocks 3000-3999 (D1), 4000-4999 (D2), 5000-5999 (D3).
 - d1: back online 11 Dec (RTX A400 4 GB, 87 % disk). Details of what was queued, how to fetch and how to cancel: section "D1 GPT-2 queue" in this file once the launching agent has written it, else WORKLOG top entry.
 
+## D1 GPT-2 queue (launched 2026-12-11 03:46 IST)
+Systemd user service `iitb-d1queue.service` on d1 (enabled, linger on: starts at boot and resumes after a power cut; no laptop
+or ssh needed). Code `code/lm/d1queue/` (`queue.sh`, `jobs.py`, `qrun.py`, unit file); commit bafebb2 froze everything before
+the first run. One job = one seed (all arms x scenarios of the seed), seed-major, so a stop leaves complete paired seeds.
+Each job runs under `tools/memguard.sh -m 12G` with a timeout; rows are fsynced after every run; a crashed job is logged and
+retried once at the end; restart resumes from the rows (resume tested: killed mid-job, restarted, no duplicate rows).
+| # | Item | Seeds | Runs | Est. hours (cumulative) | Status of the claim |
+|---|---|---|---|---|---|
+| 1 | LM12-E bf16 device check (`prereg_lm12.md` + 2026-12-11 amendment) | 238-240 | 6 | ~1 (1) | descriptive, preregistered |
+| 2 | COVER+PW on GPT-2, block A (`research/d2/2026-12-11_dropout/prereg_pw_gpt2.md`), X~CH + X, SAFE2 vs SAFE2~pw | 604-623 | 80 | ~12.5 (13.5) | **preregistered** H1-H4; verdict only if all 20 seeds done |
+| 3 | COVER+AG attack probe (`research/d3/2026-12-11_influence/prereg_ag_gpt2.md`), X / X~ipm / X~flip, client 4 attacks | 281-284 | 24 | ~4 (17.5) | **exploratory** (E1-E3 MET/NOT MET) |
+| 4 | Filler: COVER+PW block B (same prereg) | 624-649 | 104 | ~16.5 (34) | descriptive, pooled with A |
+Timing from the d1 smoke (T = 5): ~9 s/round, 12.7 s/eval; X run ~680 s, CH ~450 s at T = 40 (estimate, check `secs_job` in rows).
+If stopped in the morning (~8 h), expect LM12-E done and ~7 PW seeds (exploratory only). G1/G2: no frozen confirmatory prereg exists, not queued.
+- **Results/logs:** d1 `~/iitb/code/results/lm/d1queue_2026-12-11/` (`lm12e_wD0.jsonl`, `pwg_wD.jsonl`, `agg_wD.jsonl`, `queue.log`, `gpu.log`, `logs/<job>.log`, `failures.json`).
+- **Progress:** `ssh d1 'tail -5 ~/iitb/code/results/lm/d1queue_2026-12-11/queue.log; ~/iitb/.venv-lm/bin/python ~/iitb/code/lm/d1queue/jobs.py status | tail -1'`
+- **Fetch (into a NEW empty dir):** `D=~/scratch_lm/d1q_$(date +%m%d_%H%M) && mkdir -p $D && ssh d1 'cd ~/iitb/code/results/lm && tar czf - d1queue_2026-12-11' | tar xzf - -C $D`
+- **Analysis:** `python -I code/lm/analyze_pw_gpt2.py $D/d1queue_2026-12-11`; `python -I code/lm/analyze_ag_gpt2.py $D/d1queue_2026-12-11`;
+  LM12-E: `cp $D/d1queue_2026-12-11/lm12e_wD0.jsonl code/results/lm/lm12/ && .venv-lm/bin/python code/lm/analyze_lm12.py`.
+- **Cancel:** clean, between jobs: `ssh d1 'touch ~/iitb/queue_d1/STOP'`; at once (kills the running job, its partial seed
+  is redone on resume): `ssh d1 'systemctl --user stop iitb-d1queue'`; so it does not come back at boot:
+  `ssh d1 'systemctl --user disable iitb-d1queue'`. Resume: `rm ~/iitb/queue_d1/STOP; systemctl --user start iitb-d1queue`.
+- **What results mean:** PW block A ALL PASS = preregistered GPT-2 result for COVER+PW (churn stabiliser at no deployed cost);
+  H1 fail = PW stays opt-in, churn disclosed. AG = exploratory only (guard off in round 0 on GPT-2, a stated deviation).
+  `fedlora_dropout.py` md5 changed (DR1 56d631be -> 895ec0fb) by adding `~pw` + fsync; `check --run` on d1 re-verified the DR1
+  paths bitwise (ALL OK, incl. `~pw` == SAFE2 at full participation). Note: the A400 ran at 80 C in the smoke test.
+
 ## 00000000000. UPDATE 2026-11-30 ~21:45 IST (read first): LM10 PASSED; LM9 + TinyLlama SCALE2 queued (d1 allowed again 22:10: jeminm quota ~4 h left)
 Fetched 30 Nov: LM10 both legs (ALL PRIMARY PASS, `code/results/lm/lm10_analysis.txt`), LM9 S1 (d1, complete), LM9 X 8/20 seeds (kernel
 cancelled), LM9 L/Q 0 rows (died: missing data), TinyLlama scale check (2 dev seeds). WORKLOG 2026-11-30. Fetch into a NEW empty dir.

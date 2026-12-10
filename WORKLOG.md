@@ -1,5 +1,19 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-11 03:46 IST - d1 GPT-2 queue launched (LM12-E, COVER+PW GPT-2 prereg, COVER+AG probe, PW block B)
+- **Tried:** built `~pw` arm in `code/lm/fedlora_dropout.py` (cut-short report x done/planned steps; md5 56d631be -> 895ec0fb),
+  `code/lm/fedlora_attack.py` (IPM / flip by client 4, COVER+AG guard, guard off in round 0), analysis scripts
+  `analyze_pw_gpt2.py`, `analyze_ag_gpt2.py`, and a systemd-run queue `code/lm/d1queue/`. Preregs frozen in bafebb2 before
+  any run: `research/d2/2026-12-11_dropout/prereg_pw_gpt2.md` (seeds 604-623 block A, 624-649 block B),
+  `research/d3/2026-12-11_influence/prereg_ag_gpt2.md` (281-284, exploratory), LM12-E d1 amendment in `prereg_lm12.md`.
+- **Numbers (smoke, seed 100, T = 5, d1 A400 bf16):** `fedlora_dropout.py check --run` ALL OK (masks, trace on/off bitwise
+  x3, `~pw` and `~pm` bitwise SAFE2 at full participation). Queue smoke: E, PW, AG jobs wrote rows; kill mid-PW + restart
+  resumed with no duplicate rows (8 rows each); T = 3 smoke failed (no eval mark at T < 5; harmless, used T = 5).
+  Dev-only look: CH SAFE2 plain 4.83 vs PW 4.14 (1 rescaled report); X identical (3.0131); AG fired on the IPM attacker.
+  ~9 s/round, 12.7 s/eval -> X ~680 s, CH ~450 s per T = 40 run (estimates).
+- **Verdict:** queue running as `iitb-d1queue.service` (enabled), first job E_COVER-rtr2-r0-clip_238 started 03:46.
+- **Consequence:** fetch and read with the commands in HANDOFF "D1 GPT-2 queue"; PW verdict only if block A (20 seeds) completes.
+
 ## 2026-12-11 - D3 influence control: COVER+AG anti-consensus guard; Lean PASS (15 + 3 theorems), small-net prereg NOT ALL PASS (H1)
 - **Repo:** `git fetch --all`; no new A/B commits (only the 27-28 Nov `flower/*` PR branches are ahead of main, left alone). Tree clean.
 - **Research:** three Haiku web jobs (raw notes `research/d3/2026-12-11_influence/raw_notes_{a,b,c}.md`), compiled into
