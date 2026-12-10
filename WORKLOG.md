@@ -1,5 +1,28 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-10 (later) - Lean: 3 pending items proved (`Dec10`), full build on Kaggle CPU; SCALE3 launched; LM12-E stopped
+- **Lean, tried:** after merging gap-audit, failure-regimes and dashboard into main, grepped every `[derived, Lean pending]`
+  tag. Re-tagged items already covered by the 9 Dec build (amplification identity, shared-Σ floor, L1-L6, J01 equal-norm
+  envelope wording). Wrote `lean/Audit/Dec10.lean` for the 3 remaining algebraic items: gap-audit T-F5 (A) two-world
+  bound; 12 Thm S4(c) composed τ̂² floor; 13 P7c privacy arithmetic. There is no toolchain on the laptop, so the build
+  ran on a Kaggle CPU kernel (`pandeyysurabhi/iitb-lean-build`, `code/lean_kaggle/kernel.py`: elan, `lake exe cache get`,
+  `lake build Audit`, `lake env lean Audit/Axioms.lean`, grep scan).
+- **Lean, numbers:** build exit 0, 5786 jobs; 364 `#print axioms` lines (356 + 8), all on standard axioms; scan clean.
+  Log `lean/axioms_2026-12-10.log`; STATUS rows under "2026-12-10 Dec10". First compile passed, so no doc error found.
+  Two unused hypotheses in `p7c_eps_ratio` (harmless).
+- **Lean, still pending (unchanged):** conditional symmetry (T-F5 B), Gaussian minimax / conditioning, Taylor remainder,
+  FedAdam β2 argument, randomised rounding, measured tables.
+- **SCALE3 (TinyLlama-1.1B)** prereg `code/results/lm/prereg_scale3.md` frozen and launched after the user's approval:
+  fresh seeds 271-280, 3 kernels `{pandeyysurabhi,alibabawan,iiitpune}/iitb-scale3` (nodes a/b/c), 30 runs,
+  about 28.5 T4-h. Analyser `analyze_scale3.py` written first and tested on renamed SCALE2 rows (reproduces
+  `scale2_analysis.txt`).
+- **LM12-E:** started on the laptop RTX 4050 per the morning amendment. **The user stopped it: no jobs on the laptop GPU.**
+  4 of 6 runs finished. They are kept in `lm12e_wL0.jsonl`, not analysed. A T4 has no native bf16, so E is not run while
+  d1 is offline (prereg_lm12 amendment).
+- **Ops note:** `kaggle kernels output` downloads all of `/kaggle/working`. For the Lean kernel that includes the Mathlib
+  `.lake` cache, 9117 files, which took C: from 5.2 GB to 3.1 GB free. I stopped the download and deleted the partial zip;
+  C: is back to 4.7 GB. Use `--file-pattern` or the kernel log for big kernels.
+
 ## 2026-12-10 - Fetched C5, LM13-A, LM13-P2 (3 accounts); all primary rules PASS
 - **Tried:** fetched `iiitpune/iitb-lm12c`, `pandeyysurabhi/iitb-lm13a`, `alibabawan/iitb-lm13p2` (all COMPLETE) into new
   dirs outside the repo. In every kernel: frozen md5s equal to the repo files (fedlora e5e4be07, fedlora_dc 58f75c32,

@@ -73,3 +73,10 @@ T = 40 and frozen code (md5s as in the kernels). Command per arm:
 Rows move to `code/results/lm/lm12/` so `analyze_lm12.py` (unchanged) reads them. The number now states the cost of crossing
 from T4 fp16 to a consumer Ada GPU in bf16, not to the A400. Still descriptive, not pass/fail. memguard is not available on
 Windows; the run is watched by hand (6 GB GPU).
+
+## Amendment 2026-12-10 (later): LM12-E stopped, not analysed
+The user does not allow jobs on the laptop GPU. The laptop run above was stopped after 4 of 6 runs (COVER-rtr2-r0-clip
+seeds 238-240 and FedNova-clip seed 238 done; FedNova-clip 239-240 not run). Kaggle cannot stand in: a T4 has no native bf16, so a T4 bf16 run would not
+measure the bf16-device noise floor LM12-E is about. LM12-E is therefore **not run** while d1 is offline. The 4 partial
+runs stay in `code/results/lm/lm12e_wL0.jsonl` (log `lm12e_laptop.log`). They are not moved to `lm12/` and not analysed;
+`analyze_lm12.py` keeps printing "no rows yet" for E.

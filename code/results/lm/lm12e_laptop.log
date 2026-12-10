@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  13%|#2        | 19/148 [00:00<00:00, 151.20it/s]Loading weights:  26%|##6       | 39/148 [00:00<00:00, 166.00it/s]Loading weights:  39%|###9      | 58/148 [00:00<00:00, 169.95it/s]Loading weights:  51%|#####1    | 76/148 [00:00<00:00, 96.88it/s] Loading weights: 100%|##########| 148/148 [00:00<00:00, 216.53it/s]
+[w0] X COVER-rtr2-r0-clip seed 238 hp (1.0, 0.5) exclude None: plain 2.8235 PP2 2.8134  312s  mean s0 0.084
+[w0] X COVER-rtr2-r0-clip seed 239 hp (1.0, 0.5) exclude None: plain 2.8280 PP2 2.8135  317s  mean s0 0.091
+[w0] X COVER-rtr2-r0-clip seed 240 hp (1.0, 0.5) exclude None: plain 2.8318 PP2 2.8045  348s  mean s0 0.088
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  16%|#5        | 23/148 [00:00<00:00, 229.97it/s]Loading weights:  31%|###1      | 46/148 [00:00<00:00, 142.99it/s]Loading weights:  43%|####2     | 63/148 [00:00<00:00, 133.56it/s]Loading weights:  53%|#####2    | 78/148 [00:00<00:00, 103.86it/s]Loading weights: 100%|##########| 148/148 [00:00<00:00, 224.97it/s]
+[w0] X FedNova-clip seed 238 hp (0.3, 0.5) exclude None: plain 2.9975 PP2 2.9944  348s  mean s0 0.120

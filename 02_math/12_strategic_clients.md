@@ -128,7 +128,7 @@ neither a mechanism nor an audit can recover a lie about n.
   Q = Σ_{j≠a}p_j(δ̂_j − m₋ₐ)² + p_a(1−p_a)(δ̂_a − m₋ₐ)². So the attacker cannot push Q below the honest part.
   If the noise term uses a server-side ŝ²_k (the innovation variance of z_k, which the server observes) or
   winsorises V_k at the median, then τ̂² ≥ [Σ_{j≠a}p_j(δ̂_j − m₋ₐ)² − Σ_{j≠a}p_j(1−p_j)(V_j+v_j) − p_a(1−p_a)V_med]/(1−Σp²).
-  This is an automatic floor for (b) [derived, Lean pending for the composed inequality; the two pieces are Lean].
+  This is an automatic floor for (b) [Lean: `Dec10.tau_floor_composed`, composed from `spread_lower`; added: 1−Σp² > 0, and the winsorised attacker term ≤ p_a(1−p_a)V_med as a hypothesis].
   The attacker can still add real noise to its own z_a. That inflates ŝ²_a, and with it V_a and v_a together, so it
   lowers its own weight. With n_a also inflated, only the cap (a) remains as a guarantee.
 

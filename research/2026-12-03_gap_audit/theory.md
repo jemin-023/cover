@@ -72,7 +72,7 @@ error was found.** The problems are in how the theory is linked to the GPT-2 evi
   - Remark 7.1b: trajectory leakage can recover the offset exactly.
   - The T-F2 sketch side channel.
   - The floor is a Bayes risk: FedNova's estimate beats it on 3.4 % of draws (`floor_and_crossover.out`).
-- **Strongest true statement, two regimes [derived, Lean pending].**
+- **Strongest true statement, two regimes** [(A) Lean-checked 2026-12-10: `Dec10.two_world_avg`, `two_world_max`, `two_world_floor` (the norm identity and the bounds; "reports unchanged by the flip" is the modelling step); (B) derived, Lean pending (conditional symmetry)].
   - **(A) Two-world bound, any rule, at fixed θ.** Flipping only the Out clients' block-b offsets leaves every report unchanged. So for every rule and every realised S = Σ_Out π_k β_{k,b}: max(err(S), err(−S)) ≥ ½(err(S) + err(−S)) = ‖ĝ − A‖² + ‖S‖² ≥ ‖S‖².
   - **(B) Bayes floor 7.1(a).** It needs β_{Out,b} to be conditionally symmetric given the transcript. That holds for 𝒞_cov rules at fixed θ, or when Σ_bt = 0 together with separability and exogeneity through training.
 - **Proposed wording.** "A per-layer server rule cannot estimate what the weak devices' lower layers would contribute. Its error is at least their share of the lower-layer heterogeneity. Cross-layer rules recover at most a fraction R² (Gaussian model). Through training this needs separable heterogeneity, which deep nets satisfy only approximately; the gap is unmeasured on GPT-2."

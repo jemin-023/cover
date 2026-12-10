@@ -1,0 +1,76 @@
+$ lake build Audit
+⚠ [5782/5786] Built Audit.Dec10 (2.9s)
+warning: Audit/Dec10.lean:96:33: Variable name `hρ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hρ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Audit/Dec10.lean:96:46: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5783/5786] Ran Audit.Dec10:irArts
+✔ [5784/5786] Built Audit (2.6s)
+Build completed successfully (5786 jobs).
+
+rc 0 t=242s
+$ lake env lean Audit/Axioms.lean
+
+'Audit.Dec09.cover_within_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.proxIter_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.prox_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.prox_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.prox_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.adam_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.adam_sgd_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.adam_sign_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.mifa_normalised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.ppl_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.mean_ppl_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.sign_test_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.sign_test_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.order_stat_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.fwer_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.cp_zero_of_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.cp_19_of_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.strat_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.weak_share_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.clip_pull_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.nweight_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.amplification_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.amplification_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.envelope_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.envelope_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.envelope_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.sample_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.sample_inclusion_c5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.x20_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.pythagoras_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.weighted_offset_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.offset_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.schur_error_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.schur_trace_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.sw_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.sw_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec09.envelope_needs_equal_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec10.two_world_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec10.two_world_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec10.two_world_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec10.two_world_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec10.tau_floor_composed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec10.p7c_rho_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec10.p7c_eps_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Dec10.sqrt07_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+rc 0 t=246s
+$ grep -rnwE 'sorry|admit|native_decide' Audit/ || true; grep -rnE '^\s*axiom ' Audit/ || true
+
+rc 0 t=246s
+build rc 0; axioms rc 0; #print axioms lines 364; non-standard 0
+
+scan:
+(none)
+

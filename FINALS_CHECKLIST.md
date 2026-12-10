@@ -44,6 +44,7 @@ It is NOT met: M4, own-shard mounts and `demo.sh` are absent at HEAD. Rule: C pa
 - [ ] Spot-check 3-4 of the new Dec09 theorems against their doc statements (the added premises are logged in `STATUS.md` and `AUDIT_DISCREPANCIES.md` section J, J01-J12).
 - [ ] Doc fix to carry over (J01): the clip envelope n*kappa^2/(kappa^2+n-1) holds only for equal report norms (counterexample: norms (2c, c, c, 0, 0), pull 10/3 > 5/2). Fixed in the B report; the gap-audit and failure-regimes `lean_wishlist.md` wording on B's branches still needs it. Do not put the unqualified envelope on a slide.
 - [ ] Still [derived, Lean pending] (stay labelled on slides): Taylor remainder / s_k ~ q_k approximation, FedAdam multi-round beta2 argument, Gaussian minimax of Thm 7.1(b), bandwidth Monte Carlo, Clopper-Pearson two-sided and Wilson values.
+- [x] 10 Dec (Tarun): 3 more pending items proved in `lean/Audit/Dec10.lean` (gap-audit two-world bound, 12 S4(c) composed tau floor, 13 P7c arithmetic); full build on a Kaggle CPU kernel: exit 0, 5786 jobs, 364 theorems, standard axioms only, no sorry (log `lean/axioms_2026-12-10.log`). Merged docs re-tagged against Dec09 (J01 equal-norm wording applied in gap audit + wishlist).
 - [ ] Final `lean/STATUS.md` check Sat 13 morning (only if new derivations appear, e.g. from P2 or C5 analysis).
 
 **Records**

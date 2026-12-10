@@ -374,3 +374,11 @@ open Audit
 #print axioms Audit.Dec09.sw_total
 #print axioms Audit.Dec09.sw_half
 #print axioms Audit.Dec09.envelope_needs_equal_norm
+#print axioms Audit.Dec10.two_world_sum
+#print axioms Audit.Dec10.two_world_avg
+#print axioms Audit.Dec10.two_world_max
+#print axioms Audit.Dec10.two_world_floor
+#print axioms Audit.Dec10.tau_floor_composed
+#print axioms Audit.Dec10.p7c_rho_ratio
+#print axioms Audit.Dec10.p7c_eps_ratio
+#print axioms Audit.Dec10.sqrt07_bounds

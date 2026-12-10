@@ -192,7 +192,7 @@ model].**
   point, which is what gradient-inversion attacks use (Zhu et al. 2019 [cited]).
 - Server-side DC uploads z_k in the clear. SA-C uploads it only inside a secure sum.
 
-**P7c (COVER's allocation and record-level loss) [derived, Lean pending; arithmetic].** Under DP-SGD at a fixed
+**P7c (COVER's allocation and record-level loss) [Lean: `Dec10.p7c_rho_ratio`, `p7c_eps_ratio`, `sqrt07_bounds` (√0.70 ∈ (0.836, 0.837)); zCDP linear composition cited, randomised rounding not formalised].** Under DP-SGD at a fixed
 noise multiplier, zCDP grows linearly with the number of data accesses (local steps). The weak clients in COVER run
 ⌊ρs_k + u⌋ full-depth steps (E = ρs_k, ρ = 0.70) instead of top-only's s_k steps, which also touch data. Their
 record-level ρ is therefore ×0.70, and in the regime ε ≈ 2√(ρ log 1/δ) their ε is ≈ ×0.84. **COVER's allocation is
