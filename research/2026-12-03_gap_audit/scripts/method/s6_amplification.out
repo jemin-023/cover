@@ -1,0 +1,10 @@
+full profile (tau [np.int64(40), np.int64(20), np.int64(10), np.int64(4), np.int64(2)], tau_eff 15.2):
+  median A_k per client: [0.095, 0.19, 0.38, 1.267, 3.04]  95th pct: [0.19, 0.38, 0.76, 3.8, 5.07]
+  max_k A_k per round by #reporters: {1: 0.38, 2: 0.38, 3: 0.51, 4: 1.9, 5: 3.04}  share of rounds with max A >= 4: 0.05
+  FedAvg-n: A_k = n_k/n(R) <= 1 always (no amplification)
+demo profile (tau [8, 4, 2, 1, 1], tau_eff 3.2):
+  median A_k per client: [0.133, 0.267, 0.533, 0.8, 0.8]  95th pct: [0.2, 0.4, 0.8, 1.07, 1.07]
+  max_k A_k per round by #reporters: {1: 0.4, 2: 0.4, 3: 0.53, 4: 0.8, 5: 0.64}  share of rounds with max A >= 4: 0.0
+  FedAvg-n: A_k = n_k/n(R) <= 1 always (no amplification)
+
+example: round with reporters {0 (40 steps), 4 (1 step)}: A_0 = 0.190, A_4 = 7.60 (ratio 40)

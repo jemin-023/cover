@@ -1,0 +1,20 @@
+X_COVER-clip_s100 | rounds 12
+  share vs norm^2-share: corr 0.965, mean |diff| 0.034, max |diff| 0.212
+  rho_k analyze_lm10 (absent rounds s=0): [0.554 0.68  0.824 0.435 0.276]
+  pull_k dashboard (reported rounds only): [0.554 0.884 1.191 2.264 2.391]  rounds reported [12 10  9  3  2]
+  gains g_k: [-0.071  0.292  0.868  0.153 -0.032]  G_k: [-0.059  0.241  0.718  0.126 -0.027]  steps: [96, 40, 18, 3, 2]
+X_FedAvg-n_s100 | rounds 12
+  share vs norm^2-share: corr 1.000, mean |diff| 0.007, max |diff| 0.047
+  rho_k analyze_lm10 (absent rounds s=0): [3.014e+00 2.790e-01 7.000e-02 1.000e-03 1.000e-03]
+  pull_k dashboard (reported rounds only): [3.014e+00 3.440e-01 1.030e-01 3.000e-03 2.000e-03]  rounds reported [12 10  9  6  6]
+  gains g_k: [0.075 0.206 0.363 0.12  0.087]  G_k: [0.089 0.242 0.427 0.141 0.102]  steps: [96, 40, 18, 6, 6]
+
+Orthogonal-report bound: pull of a clipped report = n k^2/(k^2+n-1)
+  kappa 1.00: n=2 1.00 n=3 1.00 n=4 1.00 n=5 1.00
+  kappa 1.15: n=2 1.14 n=3 1.19 n=4 1.22 n=5 1.24
+  kappa 1.25: n=2 1.22 n=3 1.32 n=4 1.37 n=5 1.40
+  kappa 1.50: n=2 1.38 n=3 1.59 n=4 1.71 n=5 1.80
+  kappa 2.00: n=2 1.60 n=3 2.00 n=4 2.29 n=5 2.50
+  n=3: kappa for pull 1.25 = 1.195
+  n=4: kappa for pull 1.25 = 1.168
+  n=5: kappa for pull 1.25 = 1.155

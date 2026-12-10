@@ -263,6 +263,34 @@
 - **Consequence:** prereg draft `research/d4/prereg_d4_draft.md` (smoke 1.8 T4-h on dev seeds 400-402, then 12 T4-h
   confirmatory on 410-429). Not launched: waiting for the user's GPU go-ahead.
 
+## 2026-12-03 - Gap and flaw audit of the research (4 parallel tracks, read-only; `research/2026-12-03_gap_audit/`)
+- Tried: four audits of main (491a0af): evaluation and statistics, method (dominance, stability, dropout), theory vs GPT-2
+  with Lean bookkeeping, and prior art (web). CPU re-analysis of existing rows plus small numpy (M0) simulations only, no new
+  GPU run and no fresh seed. Every High finding was re-checked against its file lines. LM9, LM10 and TinyLlama were NOT
+  fetched (still on Kaggle and d1), so the audit says nothing about their outcomes.
+- Numbers:
+  - X pooled over LM3/LM7/LM8 (60 fresh seeds): COVER-clip − FedNova-clip mean −0.015, median −0.159, HL −0.149, wins
+    51/60, D1 11/60; under the n-weighted metric mean +0.081, median −0.056.
+  - LM7 Q/L extension (seeds 140–149, `lm7x_wL0.jsonl`, never analysed): Q PP2 − plain +0.0073 (5/10), so the
+    "−0.0098, 10/10" claim does not replicate; L pooled n = 20 −0.107 (15/20), COVER D1 5/20 (bf16).
+  - FedAvg-n was never tuned; FedNova-clip − FedAvg-n is −0.289 against COVER − FedAvg-n −0.438 (lm9dev X).
+  - Update amplification A_k = w_k·τ_eff/i_k [derived, Lean pending]: client 0 gains less than under FedNova on 18/19 X
+    seeds (LM8, about 0.02 nats).
+  - Blow-up predictor "weak clients are at least half of the reporters in some round t < 10": 7/26 vs 1/27 out of sample
+    (p 0.022).
+  - Clip envelope for pull: nκ²/(κ² + n − 1) = 2.29 / 2.5 [derived, Lean pending].
+  - The D2 separability test is reproduced by a separable null, so it has no power.
+  - LM3 used the "all" sketch; LM5 (reach) gives −0.151 (20/20).
+  - T1 premises are violated on GPT-2 (lr·h up to 13.8).
+  - Prior art: "depth as a dominance channel" is FedRA's feature imbalance; FLAME, Li–Ngai–Voigt, LoRA-GA, LEGEND,
+    FedQuad, Fed-HeLLo, FedPart and Charles & Konečný are not cited.
+- Verdict: the X win over tuned FedNova holds in location (median and HL in every campaign; LM5; n-weighted metric for
+  LM3 and LM6). The headline mean, the Q PP2 claim, the R4 influence framing, "beats naive FedAvg", D2 and two novelty
+  claims are overstated or unsupported as written. No algebra error was found in the floor, T1 or Props 7.3/7.5.
+- Consequence: no source doc changed yet (team decision). Before reading LM9/LM10, apply `REPORT.md` §4: the
+  falsifiable D1 seed lists, Clopper-Pearson wording, and the extra LM10 measures. The P0 doc fixes and the P1 GPU list
+  (about 12–15 T4-h) are in `REPORT.md` §5.
+
 ## 2026-11-30 ~21:30 - Fetch of LM9 / LM10 / TinyLlama scale; next queue (Kaggle only from now: user said no d1 compute)
 - **LM10 (prereg_lm10, seeds 190-209): ALL PRIMARY RULES PASS.** check_inf gate ok on both kernels (14 checks, cuda). QX: COVER-rtr2-r0-clip
   vs FedAvg-n F -0.524 (20/20, CI [-0.541, -0.506]); rho_0 -2.62 (20/20); G_0 -0.96 (20/20). Q, QX: COVER rho_0 0.35 / 0.29 <= 1.25 (FedAvg-n

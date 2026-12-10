@@ -1,0 +1,19 @@
+[1] FedNova renorm : mean err 6.665  offset floor 4.000  instances below floor: 0.034
+[1] oracle-mu      : mean err 4.003  offset floor 4.000  instances below floor: 0.573
+[1] sign-flip: min over draws of max(err(S),err(-S)) - |S|^2 = 1.223e+00 (>=0); mean of (e+ + e-)/2 - |a|^2 - |S|^2 = 3.6e-15
+
+[2] Prop 7.3 R* = [D_low v_low + (1-c) D_top v_top] / (c s D_low tau_low^2), c = 0.7035 (D_b equal per layer)
+   X : s=4 (legal) median 0.339 range [0.268, 0.531];  s=2 (code) median 0.678 range [0.535, 1.06]
+   H : s=4 (legal) median 1.61 range [1.13, 2.15];  s=2 (code) median 3.21 range [2.26, 4.3]
+   S1: s=4 (legal) median 28.4 range [8.76, inf];  s=2 (code) median 56.8 range [17.5, inf]
+   (S1: tau_low^2 estimates straddle 0, so R* is infinite or huge: coverage cannot win in the proxy)
+
+[3] R_HB range over measured curvatures h in {h_g, h_sec}: [0.168, 0.232, 0.249, 0.277, 0.39, 0.392, 0.458, 0.472, 0.654, 1.716, 1.846, 2.824, 2.885, 3.462, 4.287, 7.06, 36.417, 38.07, 55.666, 69.081]
+   FedNova-clip tuned X   lr=0.200 phibar=1.0: R_HB min 0.047 max 6.19; unstable directions 7/20
+   FedNova-clip tuned X   lr=0.200 phibar=0.15: R_HB min 0.7 max 43.2; unstable directions 4/20
+   FedNova-clip tuned X   lr=0.067 phibar=1.0: R_HB min 0.13 max 19.2; unstable directions 4/20
+   FedNova-clip tuned X   lr=0.067 phibar=0.15: R_HB min 0.061 max 130; unstable directions 1/20
+   COVER-clip tuned X     lr=0.200 phibar=1.0: R_HB min 0.17 max 1.62; unstable directions 11/20
+   COVER-clip tuned X     lr=0.200 phibar=0.15: R_HB min 0.18 max 12.7; unstable directions 5/20
+   COVER-clip tuned X     lr=0.067 phibar=1.0: R_HB min 0.0087 max 5.54; unstable directions 7/20
+   COVER-clip tuned X     lr=0.067 phibar=0.15: R_HB min 0.6 max 38.8; unstable directions 4/20

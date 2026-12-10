@@ -1,0 +1,5 @@
+out-of-sample (not 130-149): bad (D1 or F>median+0.1): flagged 7/26, unflagged 1/27, Fisher one-sided p 0.022
+out-of-sample (not 130-149): D1 only: flagged 7/26, unflagged 1/27, Fisher one-sided p 0.022
+LM7 seeds 130-149 (in-sample): bad (D1 or F>median+0.1): flagged 5/11, unflagged 1/9, Fisher one-sided p 0.12
+LM7 seeds 130-149 (in-sample): D1 only: flagged 5/11, unflagged 1/9, Fisher one-sided p 0.12
+median F 2.8323 seeds 73

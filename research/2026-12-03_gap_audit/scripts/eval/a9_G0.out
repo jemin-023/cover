@@ -1,0 +1,24 @@
+LM1e X 60-69  FedAvg-n             n=10 sum_g [0.068, -0.081, 0.32, 0.184, 0.075, -0.001, 0.083, 0.332, 0.216, -0.099]
+                                    G_0 per run [0.842, -0.683, 0.16, 0.323, 0.778, -55.198, 0.638, 0.18, 0.254, -0.619]  mean-of-ratios -5.333  ratio-of-means 0.513
+LM1e X 60-69  COVER                n=10 sum_g [2.227, 2.124, 2.217, 2.064, 2.339, 1.879, -0.468, 2.353, 2.197, 1.81]
+                                    G_0 per run [0.013, 0.008, 0.001, 0.002, 0.013, -0.012, 0.761, 0.012, 0.006, -0.016]  mean-of-ratios 0.079  ratio-of-means -0.015
+LM1e X 60-69  FedNova              n=10 sum_g [1.609, 1.593, 1.73, 1.717, 1.696, 1.666, 1.772, 1.643, 1.755, 1.705]
+                                    G_0 per run [0.02, 0.013, 0.015, 0.015, 0.017, 0.014, 0.019, 0.019, 0.019, 0.016]  mean-of-ratios 0.017  ratio-of-means 0.017
+lm9dev X      FedAvg-n             n= 4 sum_g [0.231, 0.191, 0.31, 0.183]
+                                    G_0 per run [0.248, 0.337, 0.182, 0.304]  mean-of-ratios 0.268  ratio-of-means 0.255
+lm9dev X      COVER-rtr2-r0-clip   n= 4 sum_g [2.348, 2.514, 2.467, 2.344]
+                                    G_0 per run [0.003, 0.011, 0.005, 0.005]  mean-of-ratios 0.006  ratio-of-means 0.006
+lm9dev X      FedNova-clip         n= 4 sum_g [1.619, 1.702, 1.701, 1.663]
+                                    G_0 per run [0.021, 0.025, 0.02, 0.022]  mean-of-ratios 0.022  ratio-of-means 0.022
+DC pilot L    FedAvg-n             n= 3 sum_g [-0.061, -0.366, 0.104]
+                                    G_0 per run [-0.854, -0.146, 0.55]  mean-of-ratios -0.150  ratio-of-means -0.502
+DC pilot L    COVER-clip           n= 3 sum_g [2.286, 2.352, 2.344]
+                                    G_0 per run [0.005, 0.005, 0.004]  mean-of-ratios 0.005  ratio-of-means 0.005
+DC pilot L    FedNova-clip         n= 3 sum_g [1.426, 1.494, 1.549]
+                                    G_0 per run [0.011, 0.007, 0.009]  mean-of-ratios 0.009  ratio-of-means 0.009
+DC pilot Q    FedAvg-n             n= 3 sum_g [2.607, 2.703, 2.786]
+                                    G_0 per run [0.108, 0.11, 0.115]  mean-of-ratios 0.111  ratio-of-means 0.111
+DC pilot Q    COVER-clip           n= 3 sum_g [2.636, 2.694, 2.762]
+                                    G_0 per run [0.104, 0.105, 0.109]  mean-of-ratios 0.106  ratio-of-means 0.106
+DC pilot Q    FedNova-clip         n= 3 sum_g [2.653, 2.712, 2.803]
+                                    G_0 per run [0.104, 0.104, 0.108]  mean-of-ratios 0.106  ratio-of-means 0.106

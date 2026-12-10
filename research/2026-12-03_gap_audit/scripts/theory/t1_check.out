@@ -1,0 +1,17 @@
+C_RATIO (analytic MACs) = 0.7035
+
+[COVER] nu = [0.298 0.256 0.217 0.136 0.093]  sum nu = 1.0000   (doc 08: .298 .256 .217 .136 .093)
+  x=eta*h=0.12: phibar = [0.21 0.4  0.62 0.91 0.98]  omega = [0.12 0.2  0.26 0.24 0.18]   (doc: phibar .21 .40 .62 .91 .98; omega .12 .20 .26 .24 .18)
+
+[FedNova(top-only)] nu = [0.293 0.251 0.214 0.139 0.103]  sum nu = 1.0000   (doc 08: .298 .256 .217 .136 .093)
+  x=eta*h=0.12: phibar = [0.21 0.4  0.62 0.86 0.95]  omega = [0.12 0.19 0.26 0.23 0.19]   (doc: phibar .21 .40 .62 .91 .98; omega .12 .20 .26 .24 .18)
+GPT-2 start r0: phi_emp=[0.052 0.114 0.192 0.147 0.243] lr*h_g=[ 0.05  0.86  1.41 13.82 11.13]  ->'phenomenological' omega (FedNova law) = [0.117 0.219 0.314 0.157 0.193]
+GPT-2 start r20: phi_emp=[0.098 0.194 0.299 0.206 0.243] lr*h_g=[0.02 0.43 0.71 6.91 5.57]  ->'phenomenological' omega (FedNova law) = [0.146 0.25  0.327 0.148 0.129]
+GPT-2 mid   r0: phi_emp=[ 0.053  0.151  0.257 -0.008 -0.143] lr*h_g=[0.37 0.56 0.58 7.61 7.28]  ->'phenomenological' omega (FedNova law) = [ 0.168  0.41   0.593 -0.012 -0.16 ]
+GPT-2 mid   r20: phi_emp=[ 0.087  0.223  0.365  0.237 -0.056] lr*h_g=[0.18 0.28 0.29 3.81 3.64]  ->'phenomenological' omega (FedNova law) = [ 0.137  0.3    0.417  0.177 -0.031]
+  (T1 premise 0<eta*h<2 violated wherever lr*h_g > 2; negative phi_emp has no T1 meaning)
+
+[T1 with heterogeneous h_k (A1 violated), noiseless mean recursion, GPT-2 participation/step law, eta=0.02]
+ h_k=[3. 3. 3. 3. 3.]: true weights [0.173 0.233 0.257 0.199 0.139]; T1(common h=mean) [0.173 0.233 0.257 0.199 0.139]; x* true 0.322 vs T1 0.322; argmin F_pi 0.260; eta*h<2: True
+ h_k=[1.5  2.25 3.   4.5  6.  ]: true weights [0.115 0.17  0.223 0.253 0.239]; T1(common h=mean) [0.162 0.227 0.259 0.207 0.146]; x* true 0.244 vs T1 0.321; argmin F_pi 0.074; eta*h<2: True
+ h_k=[ 0.25  4.3   7.1  69.   56.  ]: true weights [0.008 0.06  0.098 0.379 0.455]; T1(common h=mean) [0.053 0.101 0.175 0.347 0.325]; x* true 0.082 vs T1 0.262; argmin F_pi 0.397; eta*h<2: True
