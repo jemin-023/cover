@@ -27,3 +27,6 @@ swarm/gpu.lock/
 
 # dfc_jax world/bases cache
 code/results/dfc/worldcache/
+
+# dropout_check / demo_driver outputs (timelines, raw event dumps)
+code/fl/docker/out/
