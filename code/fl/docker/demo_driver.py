@@ -437,9 +437,12 @@ def main(argv=None):
         keys.close()
 
     # ---- DONE
-    s = end.get("summary", {})
+    # the last evaluation, as the dashboard compares it (run_end's summary averages the last 4 evaluations,
+    # which with eval every 3 reaches back to round 3, just after the kill)
+    ev = next((e for e in reversed(evs) if e.get("type") == "round" and e.get("eval")), {})
+    s, nan = ev.get("eval", {}), float("nan")
     banner("DONE")
-    say(f"{arm}: xent {s.get('xent', float('nan')):.4f}, weak {s.get('weak', float('nan')):.4f}, worst {s.get('worst', float('nan')):.4f}")
+    say(f"{arm}, round {ev.get('round', '?')}: xent {s.get('xent', nan):.4f}, weak {s.get('weak', nan):.4f}, worst {s.get('worst', nan):.4f}")
     if not a.no_kill:
         say(f"client {a.victim}: killed after round {kill_round}, failed in rounds {failed_rounds}, rejoined in round {rejoin_round}"
             + (f", K = {first_ok_at - killed_at:.0f} s" if first_ok_at else ""))

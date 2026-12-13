@@ -1,5 +1,15 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-14 (01:00 local) - Seed 416 on the stage stack: FedAvg-n baseline recorded (OP4), COVER kill and rejoin dry run [demo, single seed, not evidence]
+
+- Tried: OP4 commands from plan §5 (FedAvg-n, X, s416, T 12, eval every 3, timeout 40, stage override); then `demo_driver.py --seed 416 --auto-cue --S 62` (COVER-clip, kill client 2 after r2). Seed rule logged first (entry below).
+- OP4: run ended ok, 12 rounds; round-12 eval xent 3.9088, weak 3.8519, worst 4.3127. Copied to `code/fl/dashboard/stage/` and `recordings/`.
+- Driver: DONE exit 0. S 69.1 s; failed r3, r4; rejoined r5; K 90.7 s; c2 'p' in r9 as the schedule table says. No DEAD, no unplanned exit. Round-12 eval: xent 3.6548, weak 3.3533, worst 4.4604. Per-round xent at r3/6/9/12: 5.455, 4.457, 3.822, 3.655 (FedAvg-n: 4.069, 3.999, 3.980, 3.909).
+- Round 12, COVER - FedAvg-n: mean -0.25, weak -0.50, worst +0.15. Caveat: the baseline has no kill and the live arm has one.
+- Found: the dashboard's "final loss difference" used run_end summary.xent (mean of the last 4 evaluations). With eval every 3 that spans r3-r12, includes the r3 spike just after the kill, and showed COVER +0.36 worse. Fixed: all three loss cards compare the same evaluation round; the driver's DONE line prints the round-12 eval too.
+- Rung 2 (8502, recordings/) plays the s416 kill run beside the s416 FedAvg-n; 0 console errors.
+- Verdict: s416 passes the operational gate (finite losses, arm < 8 min, no false failures). Consequence: stage seed 416, --S 69. G2 still wants 2 more dry runs; G0 (image tar), E2 (Docker memory 12.4 GB < 14 GB) and C: space (2.2 GB) open.
+
 ## 2026-12-14 (00:40 local) - Demo seed rule logged (D11), before any s416 run
 
 - Demo seed rule (D11): under COVER, c3 and c4 each train >= 1 round in r1-3, >= 2 in r1-6 and >= 5 of 12, and c2 trains (o or p) in every round r3-r6; scan 100-999; passes 255,326,331,416,631,702,730,769,940; chosen 416; no losses viewed; demo runs non-evidential.
