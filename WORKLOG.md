@@ -1,5 +1,15 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-14 (02:10 local) - Desktop console (Electron) on the stage dashboard; G2-style run through it at s416 [demo, not evidence]
+
+- Tried: a "central station" restyle (Windows 2000 grey chrome, black monitor strip). The user rejected it ("keep it new", first green design). Reverted the dashboard's static files to f0b1b89. One change only: `--ok`, `--live` and `--focus` now all use `--b`, the COVER green, so green means COVER or good everywhere and red means only failures.
+- Built `code/fl/desktop/` (Electron 45.7.0, portable exe `dist/COVER-Console.exe`, 105 MB, gitignored). Normal Windows frame. The page is the dashboard itself; a console row (Start, seed, Auto cues, Kill/Restart with K/R, Stop stack, Live/Recorded) and a Driver log panel appear only when the app's preload bridge exists, so the browser view is unchanged. `demo_driver.py` got `--cues-stdin`: the app writes k/r to the driver.
+- Live run through the app (test mode presses its own buttons), seed 416, Docker: exit 0, killed after r2, failed r3 and r4, rejoined r5, round-12 xent 3.6548 / weak 3.3533 / worst 4.4604. These are the same values as G2, so the run is deterministic through the app too. The K the app logged was 120 s, against 91-98 s by terminal, because test mode waits about 1.5 s per shot.
+- Simulated runs (`--simulate`, no Docker) at 2.5 s/round: the first try never pressed Kill. The test hook's screenshot threw while the page was reloading onto the live view, and the click never ran. Fixed in the hook only (catch on the shot; click retries up to 20 s). On stage nothing changes: the page reads the cue state again on every load. After the fix: kill r2, fail r3 and r4, rejoin r5. The packaged exe found the repository at D:\iitb by itself and ran the whole cycle.
+- An earlier attempt (01:28, the restyled page while the files were being reverted) stopped with no kill and no log; the cause is unknown. It was not reproduced in 3 later runs.
+- electron-builder failed with EXDEV inside AppData, the app's private copy. It builds with `ELECTRON_BUILDER_CACHE` and `TEMP` on D:.
+- Consequence: STAGE.md now recommends the desktop console and keeps the terminal route; desktop/README.md has the run and build steps. The look still needs one rehearsal by a team member before the Mon 12:00 freeze.
+
 ## 2026-12-14 (01:15 local) - E2 memory, G0 image tar, G2 rehearsals 2 and 3 at s416 [demo, not evidence]
 
 - C: freed 5.9 GB (pip cache 4.7 GB, temp files older than 1 day); C: free 7.95 GB. Not touched: Downloads (7.9 GB), another session's scratchpad (3 GB).
