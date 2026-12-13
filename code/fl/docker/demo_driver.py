@@ -360,11 +360,13 @@ def main(argv=None):
     if not keys.ok and not (a.auto_cue or a.no_kill):
         say("no keyboard here (stdin is not a terminal): use --auto-cue, or kill/start the container by hand")
     killed_at = restarted_at = first_ok_at = None
+    k_known = True                                 # False when --attach found the kill already done
     kill_round = restart_round = rejoin_round = None
     started_at, last_new, n_seen, printed = None, time.time(), 0, 0
     last_kill = last_kill_round(a.world, a.seed, a.victim)
     failed_rounds, cue, gone = [], None, set()
     last_log_check, evs = 0.0, []
+    recovered = not a.attach                       # --attach: work out once what already happened to the victim
 
     def dead(reason):
         banner(f"DEAD: {reason}")
@@ -381,10 +383,26 @@ def main(argv=None):
             starts = [i for i, e in enumerate(evs) if e.get("type") == "run_start" and e["config"]["arm"] == arm]
             if starts and started_at is None:
                 started_at = now
-                say(f"run_start after {now - t_launch:.0f} s (S)  <- note this for --S")
+                if not a.attach:
+                    say(f"run_start after {now - t_launch:.0f} s (S)  <- note this for --S")
             mine = evs[starts[-1]:] if starts else []
             rounds = [e for e in mine if e.get("type") == "round"]
             end = next((e for e in mine if e.get("type") == "run_end"), None)
+
+            if not recovered and starts:
+                # After a driver crash the victim may already be dead, restarted or back: never cue a second kill.
+                # Times are unknown here, so K is not reported for this run.
+                recovered = True
+                vs = [e["clients"][a.victim]["status"] for e in rounds]
+                st_v = stack.state(f"client{a.victim}")
+                running = st_v is None or st_v[0]
+                if "failed" in vs or not running:
+                    killed_at, k_known = now, False
+                    kill_round = vs.index("failed") if "failed" in vs else len(rounds)
+                    if running:
+                        restarted_at, restart_round = now, None
+                    say(f"attach: client {a.victim} was already killed (after round {kill_round}); "
+                        + ("it has been restarted" if running else "it is down: RESTART follows at its first failed round"))
 
             for e in rounds[printed:]:                     # one line per new round
                 c = e["clients"][a.victim]["status"]
@@ -393,9 +411,10 @@ def main(argv=None):
                 say(f"round {e['round']:2d}/{a.T}  [{line}]  client {a.victim}: {c}{xe}")
                 if c == "failed" and killed_at:
                     failed_rounds.append(e["round"])
-                if killed_at and restarted_at and rejoin_round is None and c in ("ok", "crashed"):
+                if killed_at and restarted_at and failed_rounds and rejoin_round is None and c in ("ok", "crashed"):
                     rejoin_round, first_ok_at = e["round"], now
-                    say(f"    client {a.victim} REJOINED in round {e['round']}  (K = {first_ok_at - killed_at:.0f} s kill->rejoin)")
+                    say(f"    client {a.victim} REJOINED in round {e['round']}"
+                        + (f"  (K = {first_ok_at - killed_at:.0f} s kill->rejoin)" if k_known else ""))
                 for k, x in enumerate(e["clients"]):          # unplanned exits of the other clients
                     if k == a.victim:
                         continue
@@ -465,15 +484,15 @@ def main(argv=None):
     say(f"{arm}, round {ev.get('round', '?')}: xent {s.get('xent', nan):.4f}, weak {s.get('weak', nan):.4f}, worst {s.get('worst', nan):.4f}")
     if not a.no_kill:
         say(f"client {a.victim}: killed after round {kill_round}, failed in rounds {failed_rounds}, rejoined in round {rejoin_round}"
-            + (f", K = {first_ok_at - killed_at:.0f} s" if first_ok_at else ""))
+            + (f", K = {first_ok_at - killed_at:.0f} s" if first_ok_at and k_known else ""))
     stack.copy_archives(out)
     with open(os.path.join(out, "events_raw.jsonl"), "w", encoding="utf-8") as f:
         f.writelines(json.dumps(e) + "\n" for e in evs)
     with open(os.path.join(out, "driver.json"), "w", encoding="utf-8") as f:
         json.dump(dict(arm=arm, world=a.world, seed=a.seed, T=a.T, timeout=a.timeout, victim=a.victim,
-                       S=started_at and round(started_at - t_launch, 1), kill_round=kill_round, failed_rounds=failed_rounds,
+                       S=None if a.attach else started_at and round(started_at - t_launch, 1), kill_round=kill_round, failed_rounds=failed_rounds,
                        restart_round=restart_round, rejoin_round=rejoin_round,
-                       K=first_ok_at and killed_at and round(first_ok_at - killed_at, 1)), f, indent=1)
+                       K=first_ok_at and killed_at and k_known and round(first_ok_at - killed_at, 1) or None), f, indent=1)
     say(f"saved to {out}   (the stack stays up; the dashboard keeps showing the run)")
     return 0
 

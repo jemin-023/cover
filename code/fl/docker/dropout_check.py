@@ -29,6 +29,8 @@ import sys
 import tempfile
 import time
 
+import arm_hp  # sys.path[0] is this folder
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FL_DIR = os.path.dirname(HERE)
 COMPOSE = os.path.join(HERE, "docker-compose.yml")
@@ -116,7 +118,8 @@ class Local:
         time.sleep(8)
         c = self.cfg
         run_cfg = (f'world="{c["COMPOSE_WORLD"]}" arm="{c["COMPOSE_ARMS"]}" seed={c["COMPOSE_SEED"]} T={c["COMPOSE_T"]} '
-                   f'eval_every=1 profile="{c["COMPOSE_PROFILE"]}"')
+                   f'eval_every=1 profile="{c["COMPOSE_PROFILE"]}"'
+                   + arm_hp.run_config(c["COMPOSE_WORLD"], c["COMPOSE_ARMS"]))   # same server step as compose_server.py
         subprocess.run(["flwr", "run", os.path.join(FL_DIR, "flwr_app"), "local-deployment", "--run-config", run_cfg],
                        check=True, env=self.env, stdout=self.log, stderr=subprocess.STDOUT)
 
