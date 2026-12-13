@@ -1,0 +1,411 @@
+[{"stream_name":"stdout","time":2.57301679,"data":"fedlora.py md5 e5e4be071253ae2d732dcbc2b375e8f0\n"}
+,{"stream_name":"stdout","time":2.573097533,"data":"fedlora_dc.py md5 58f75c3274d1f036b9f8a2ad42fd00bc\n"}
+,{"stream_name":"stdout","time":2.573212958,"data":"dc_arms.py md5 047ac69c5048b6fe4c697c5f7d18bc07\n"}
+,{"stream_name":"stdout","time":2.573295706,"data":"d8_run.py md5 53d7b9e53695802431e8c74d80b588c4\n"}
+,{"stream_name":"stdout","time":2.603246692,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":2.603269422,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":2.603274331,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":7.419689846,"data":"selftest ok: stats_from_gram == direct fedlora.tau2 formulas (tau2, mu2, weak gap); gate threshold strict at 1.0\n"}
+,{"stream_name":"stderr","time":34.212674973,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":38.505099919,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2516.13it/s]\n"}
+,{"stream_name":"stdout","time":39.185235157,"data":"[d8 probe w0] 1 jobs\n"}
+,{"stream_name":"stdout","time":51.169429259,"data":"[d8 probe] X seed 100: R 2.066 G 4.229 R_top 1.344 -\u003e COVER-rtr2-r0-clip  12s\n"}
+,{"stream_name":"stderr","time":62.792492518,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2676.45it/s]\n"}
+,{"stream_name":"stdout","time":63.361978121,"data":"[d8 run w0] 2 jobs\n"}
+,{"stream_name":"stdout","time":129.745030077,"data":"[d8 run] X COVER-rtr2-r0-clip seed 100: plain 3.0280 PP2 2.9560  66s\n"}
+,{"stream_name":"stdout","time":197.729871595,"data":"[d8 run] X FedAvg-n seed 100: plain 3.1704 PP2 3.1472  68s\n"}
+,{"stream_name":"stdout","time":199.038875731,"data":"SMOKE 0 0 [('PROBE', 2.066070865902623, None), ('COVER-rtr2-r0-clip', None, 3.027973434808686), ('COVER-rtr2-r0-clip+PP2', None, 2.95599254890502), ('FedAvg-n', None, 3.1704489207830955), ('FedAvg-n+PP2', None, 3.1471628071942668)]\n"}
+,{"stream_name":"stdout","time":199.144843206,"data":"RUN ['/usr/bin/python3', 'code/lm/d8_run.py', 'probe', '--tag', 'd8p', '--node', 'p', '--worlds', 'X', 'H', 'S1', 'Q', 'QX', '--seeds', '301..316', '--workers', '2', '--worker', '1']\n"}
+,{"stream_name":"stdout","time":199.151475158,"data":"RUN ['/usr/bin/python3', 'code/lm/d8_run.py', 'probe', '--tag', 'd8p', '--node', 'p', '--worlds', 'X', 'H', 'S1', 'Q', 'QX', '--seeds', '301..316', '--workers', '2', '--worker', '0']\n"}
+,{"stream_name":"stderr","time":207.932014204,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2731.82it/s]\n"}
+,{"stream_name":"stderr","time":208.118849369,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2690.42it/s]\n"}
+,{"stream_name":"stdout","time":208.731514142,"data":"[d8 probe w1] 40 jobs\n"}
+,{"stream_name":"stdout","time":208.793667365,"data":"[d8 probe w0] 40 jobs\n"}
+,{"stream_name":"stdout","time":219.651614927,"data":"[d8 probe] X seed 302: R 2.039 G 4.141 R_top 1.356 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":220.180362989,"data":"[d8 probe] X seed 301: R 2.104 G 4.270 R_top 1.299 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":230.304154789,"data":"[d8 probe] X seed 304: R 2.044 G 4.159 R_top 1.331 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":231.42096327,"data":"[d8 probe] X seed 303: R 1.992 G 4.023 R_top 1.338 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":241.06126181,"data":"[d8 probe] X seed 306: R 1.973 G 4.098 R_top 1.296 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":242.799289714,"data":"[d8 probe] X seed 305: R 2.251 G 4.479 R_top 1.351 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":251.856674566,"data":"[d8 probe] X seed 308: R 2.086 G 4.292 R_top 1.327 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":254.136971988,"data":"[d8 probe] X seed 307: R 2.282 G 4.487 R_top 1.385 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":262.687249517,"data":"[d8 probe] X seed 310: R 2.049 G 4.271 R_top 1.405 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":265.366782579,"data":"[d8 probe] X seed 309: R 2.154 G 4.256 R_top 1.353 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":273.552844283,"data":"[d8 probe] X seed 312: R 1.861 G 3.909 R_top 1.253 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":276.524752615,"data":"[d8 probe] X seed 311: R 2.016 G 4.079 R_top 1.344 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":284.461958611,"data":"[d8 probe] X seed 314: R 2.062 G 4.158 R_top 1.318 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":287.65644846,"data":"[d8 probe] X seed 313: R 2.145 G 4.244 R_top 1.310 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":295.378961603,"data":"[d8 probe] X seed 316: R 1.992 G 4.176 R_top 1.306 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":298.767000351,"data":"[d8 probe] X seed 315: R 2.008 G 4.001 R_top 1.275 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":306.346736946,"data":"[d8 probe] H seed 302: R 0.481 G 0.782 R_top 0.273 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":309.900876827,"data":"[d8 probe] H seed 301: R 0.523 G 1.218 R_top 0.380 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":317.369119973,"data":"[d8 probe] H seed 304: R 0.596 G 1.177 R_top 0.279 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":321.073265952,"data":"[d8 probe] H seed 303: R 0.453 G 0.759 R_top 0.314 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":328.437144698,"data":"[d8 probe] H seed 306: R 0.414 G 0.918 R_top 0.314 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":332.29516837,"data":"[d8 probe] H seed 305: R 0.537 G 1.404 R_top 0.387 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":339.529932511,"data":"[d8 probe] H seed 308: R 0.562 G 1.088 R_top 0.333 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":343.511712965,"data":"[d8 probe] H seed 307: R 0.458 G 0.864 R_top 0.371 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":350.641684638,"data":"[d8 probe] H seed 310: R 0.617 G 1.174 R_top 0.383 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":354.68469163,"data":"[d8 probe] H seed 309: R 0.589 G 1.187 R_top 0.364 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":361.785682964,"data":"[d8 probe] H seed 312: R 0.662 G 1.486 R_top 0.443 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":365.859505313,"data":"[d8 probe] H seed 311: R 0.683 G 1.615 R_top 0.352 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":372.917126654,"data":"[d8 probe] H seed 314: R 0.590 G 1.263 R_top 0.381 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":377.000694029,"data":"[d8 probe] H seed 313: R 0.474 G 0.987 R_top 0.276 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":384.081205585,"data":"[d8 probe] H seed 316: R 0.633 G 1.176 R_top 0.312 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":388.156456224,"data":"[d8 probe] H seed 315: R 0.557 G 1.116 R_top 0.315 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":395.26716721,"data":"[d8 probe] S1 seed 302: R -0.009 G 0.035 R_top -0.005 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":399.295648196,"data":"[d8 probe] S1 seed 301: R 0.008 G -0.013 R_top 0.001 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":406.518013761,"data":"[d8 probe] S1 seed 304: R 0.012 G -0.053 R_top -0.001 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":410.443695679,"data":"[d8 probe] S1 seed 303: R 0.045 G 0.035 R_top 0.010 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":417.769494587,"data":"[d8 probe] S1 seed 306: R 0.007 G -0.006 R_top 0.013 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":421.625992018,"data":"[d8 probe] S1 seed 305: R 0.035 G 0.041 R_top 0.008 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":429.04575957,"data":"[d8 probe] S1 seed 308: R 0.023 G 0.045 R_top -0.004 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":432.797735564,"data":"[d8 probe] S1 seed 307: R 0.017 G -0.006 R_top 0.004 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":440.341739123,"data":"[d8 probe] S1 seed 310: R 0.056 G 0.026 R_top 0.020 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":443.963920251,"data":"[d8 probe] S1 seed 309: R 0.052 G 0.058 R_top 0.020 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":451.643236531,"data":"[d8 probe] S1 seed 312: R 0.022 G 0.040 R_top -0.002 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":455.148817706,"data":"[d8 probe] S1 seed 311: R 0.019 G 0.073 R_top -0.006 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":462.977712704,"data":"[d8 probe] S1 seed 314: R 0.017 G -0.019 R_top 0.009 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":466.325225509,"data":"[d8 probe] S1 seed 313: R 0.043 G 0.006 R_top 0.010 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":474.320064623,"data":"[d8 probe] S1 seed 316: R -0.010 G 0.029 R_top 0.002 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":477.488781693,"data":"[d8 probe] S1 seed 315: R 0.029 G 0.038 R_top 0.003 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":485.696802843,"data":"[d8 probe] Q seed 302: R 0.502 G 1.054 R_top 0.316 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":488.664670955,"data":"[d8 probe] Q seed 301: R 0.768 G 1.867 R_top 0.452 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":497.107490301,"data":"[d8 probe] Q seed 304: R 0.579 G 1.445 R_top 0.287 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":499.869168986,"data":"[d8 probe] Q seed 303: R 0.601 G 1.065 R_top 0.330 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":508.510541489,"data":"[d8 probe] Q seed 306: R 0.529 G 1.042 R_top 0.303 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":511.017768221,"data":"[d8 probe] Q seed 305: R 0.610 G 1.202 R_top 0.336 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":519.90676306,"data":"[d8 probe] Q seed 308: R 0.477 G 0.820 R_top 0.302 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":522.171643774,"data":"[d8 probe] Q seed 307: R 0.401 G 0.680 R_top 0.291 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":531.265401915,"data":"[d8 probe] Q seed 310: R 0.472 G 0.983 R_top 0.344 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":533.326071599,"data":"[d8 probe] Q seed 309: R 0.697 G 1.696 R_top 0.330 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":542.622116092,"data":"[d8 probe] Q seed 312: R 0.569 G 1.272 R_top 0.377 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":544.473901012,"data":"[d8 probe] Q seed 311: R 0.880 G 1.801 R_top 0.420 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":553.981060369,"data":"[d8 probe] Q seed 314: R 0.576 G 1.289 R_top 0.328 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":555.599977863,"data":"[d8 probe] Q seed 313: R 0.433 G 0.795 R_top 0.274 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":565.342005588,"data":"[d8 probe] Q seed 316: R 0.596 G 1.143 R_top 0.332 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":566.706140971,"data":"[d8 probe] Q seed 315: R 0.713 G 1.343 R_top 0.338 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":576.700131279,"data":"[d8 probe] QX seed 302: R 2.011 G 4.115 R_top 1.353 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":577.811670969,"data":"[d8 probe] QX seed 301: R 1.991 G 4.169 R_top 1.331 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":588.065752453,"data":"[d8 probe] QX seed 304: R 2.062 G 4.213 R_top 1.358 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":588.915677337,"data":"[d8 probe] QX seed 303: R 2.077 G 4.282 R_top 1.336 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":599.442128348,"data":"[d8 probe] QX seed 306: R 1.962 G 4.081 R_top 1.308 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":600.00757053,"data":"[d8 probe] QX seed 305: R 2.184 G 4.352 R_top 1.324 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":610.795647018,"data":"[d8 probe] QX seed 308: R 2.066 G 4.088 R_top 1.322 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":611.107149614,"data":"[d8 probe] QX seed 307: R 2.074 G 4.150 R_top 1.361 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":622.158193054,"data":"[d8 probe] QX seed 310: R 2.050 G 4.218 R_top 1.367 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":622.211830901,"data":"[d8 probe] QX seed 309: R 2.143 G 4.169 R_top 1.338 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":633.33497253,"data":"[d8 probe] QX seed 311: R 1.932 G 3.997 R_top 1.304 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":633.513766208,"data":"[d8 probe] QX seed 312: R 1.918 G 4.130 R_top 1.311 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":644.425846743,"data":"[d8 probe] QX seed 313: R 2.085 G 4.228 R_top 1.293 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":644.871650384,"data":"[d8 probe] QX seed 314: R 2.075 G 4.166 R_top 1.320 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":655.503514045,"data":"[d8 probe] QX seed 315: R 2.056 G 4.080 R_top 1.334 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":656.246541165,"data":"[d8 probe] QX seed 316: R 2.030 G 4.130 R_top 1.313 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":657.55146332,"data":"exit codes [0, 0]\n"}
+,{"stream_name":"stdout","time":657.681122129,"data":"RUN ['/usr/bin/python3', 'code/lm/d8_run.py', 'run', '--tag', 'd8f', '--node', 'f', '--worlds', 'H', 'S1', '--arms', 'COVER-rtr2-r0-clip', 'FedNova-clip', 'FedAvg-n', '--seeds', '301..316', '--workers', '2', '--worker', '1']\n"}
+,{"stream_name":"stdout","time":657.682226749,"data":"RUN ['/usr/bin/python3', 'code/lm/d8_run.py', 'run', '--tag', 'd8f', '--node', 'f', '--worlds', 'H', 'S1', '--arms', 'COVER-rtr2-r0-clip', 'FedNova-clip', 'FedAvg-n', '--seeds', '301..316', '--workers', '2', '--worker', '0']\n"}
+,{"stream_name":"stderr","time":666.531886036,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2678.40it/s]\n"}
+,{"stream_name":"stderr","time":666.670560075,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2863.40it/s]\n"}
+,{"stream_name":"stdout","time":667.324745313,"data":"[d8 run w0] 48 jobs\n"}
+,{"stream_name":"stdout","time":667.380742861,"data":"[d8 run w1] 48 jobs\n"}
+,{"stream_name":"stdout","time":1046.25827324,"data":"[d8 run] H COVER-rtr2-r0-clip seed 301: plain 2.7604 PP2 2.7412  379s\n"}
+,{"stream_name":"stdout","time":1060.326109439,"data":"[d8 run] H COVER-rtr2-r0-clip seed 302: plain 2.7481 PP2 2.7378  393s\n"}
+,{"stream_name":"stdout","time":1428.489342321,"data":"[d8 run] H COVER-rtr2-r0-clip seed 303: plain 2.7730 PP2 2.7582  382s\n"}
+,{"stream_name":"stdout","time":1455.21024757,"data":"[d8 run] H COVER-rtr2-r0-clip seed 304: plain 2.7730 PP2 2.7665  395s\n"}
+,{"stream_name":"stdout","time":1807.993878521,"data":"[d8 run] H COVER-rtr2-r0-clip seed 305: plain 2.7385 PP2 2.7314  380s\n"}
+,{"stream_name":"stdout","time":1838.500138952,"data":"[d8 run] H COVER-rtr2-r0-clip seed 306: plain 2.7491 PP2 2.7393  383s\n"}
+,{"stream_name":"stdout","time":2183.375666473,"data":"[d8 run] H COVER-rtr2-r0-clip seed 307: plain 2.7858 PP2 2.7456  375s\n"}
+,{"stream_name":"stdout","time":2231.875835713,"data":"[d8 run] H COVER-rtr2-r0-clip seed 308: plain 2.8008 PP2 2.7824  393s\n"}
+,{"stream_name":"stdout","time":2557.980910942,"data":"[d8 run] H COVER-rtr2-r0-clip seed 309: plain 2.7457 PP2 2.7411  375s\n"}
+,{"stream_name":"stdout","time":2614.310256679,"data":"[d8 run] H COVER-rtr2-r0-clip seed 310: plain 2.7745 PP2 2.7633  382s\n"}
+,{"stream_name":"stdout","time":2936.583372214,"data":"[d8 run] H COVER-rtr2-r0-clip seed 311: plain 2.7505 PP2 2.7442  379s\n"}
+,{"stream_name":"stdout","time":3011.154376968,"data":"[d8 run] H COVER-rtr2-r0-clip seed 312: plain 2.7457 PP2 2.7324  397s\n"}
+,{"stream_name":"stdout","time":3315.688171684,"data":"[d8 run] H COVER-rtr2-r0-clip seed 313: plain 2.7678 PP2 2.7503  379s\n"}
+,{"stream_name":"stdout","time":3400.091000639,"data":"[d8 run] H COVER-rtr2-r0-clip seed 314: plain 2.7473 PP2 2.7336  389s\n"}
+,{"stream_name":"stdout","time":3692.582719087,"data":"[d8 run] H COVER-rtr2-r0-clip seed 315: plain 2.7485 PP2 2.7493  377s\n"}
+,{"stream_name":"stdout","time":3789.776936822,"data":"[d8 run] H COVER-rtr2-r0-clip seed 316: plain 2.7661 PP2 2.7547  390s\n"}
+,{"stream_name":"stdout","time":4070.961941222,"data":"[d8 run] H FedNova-clip seed 301: plain 2.7398 PP2 2.7376  378s\n"}
+,{"stream_name":"stdout","time":4182.109026217,"data":"[d8 run] H FedNova-clip seed 302: plain 2.7348 PP2 2.7356  392s\n"}
+,{"stream_name":"stdout","time":4452.479448035,"data":"[d8 run] H FedNova-clip seed 303: plain 2.7623 PP2 2.7517  382s\n"}
+,{"stream_name":"stdout","time":4575.795946753,"data":"[d8 run] H FedNova-clip seed 304: plain 2.7682 PP2 2.7691  394s\n"}
+,{"stream_name":"stdout","time":4830.875564266,"data":"[d8 run] H FedNova-clip seed 305: plain 2.7309 PP2 2.7310  378s\n"}
+,{"stream_name":"stdout","time":4957.918824242,"data":"[d8 run] H FedNova-clip seed 306: plain 2.7329 PP2 2.7331  382s\n"}
+,{"stream_name":"stdout","time":5204.953306989,"data":"[d8 run] H FedNova-clip seed 307: plain 2.7377 PP2 2.7393  374s\n"}
+,{"stream_name":"stdout","time":5350.574045087,"data":"[d8 run] H FedNova-clip seed 308: plain 2.7775 PP2 2.7773  393s\n"}
+,{"stream_name":"stdout","time":5579.124853874,"data":"[d8 run] H FedNova-clip seed 309: plain 2.7477 PP2 2.7472  374s\n"}
+,{"stream_name":"stdout","time":5732.71738984,"data":"[d8 run] H FedNova-clip seed 310: plain 2.7736 PP2 2.7635  382s\n"}
+,{"stream_name":"stdout","time":5957.417834732,"data":"[d8 run] H FedNova-clip seed 311: plain 2.7370 PP2 2.7390  378s\n"}
+,{"stream_name":"stdout","time":6129.474773624,"data":"[d8 run] H FedNova-clip seed 312: plain 2.7313 PP2 2.7314  397s\n"}
+,{"stream_name":"stdout","time":6335.64724821,"data":"[d8 run] H FedNova-clip seed 313: plain 2.7638 PP2 2.7533  378s\n"}
+,{"stream_name":"stdout","time":6517.663888288,"data":"[d8 run] H FedNova-clip seed 314: plain 2.7195 PP2 2.7201  388s\n"}
+,{"stream_name":"stdout","time":6712.097496337,"data":"[d8 run] H FedNova-clip seed 315: plain 2.7455 PP2 2.7452  376s\n"}
+,{"stream_name":"stdout","time":6907.65373617,"data":"[d8 run] H FedNova-clip seed 316: plain 2.7474 PP2 2.7506  390s\n"}
+,{"stream_name":"stdout","time":7088.102515166,"data":"[d8 run] H FedAvg-n seed 301: plain 2.7474 PP2 2.7482  376s\n"}
+,{"stream_name":"stdout","time":7296.000315432,"data":"[d8 run] H FedAvg-n seed 302: plain 2.7476 PP2 2.7488  388s\n"}
+,{"stream_name":"stdout","time":7464.261123542,"data":"[d8 run] H FedAvg-n seed 303: plain 2.7638 PP2 2.7626  376s\n"}
+,{"stream_name":"stdout","time":7685.364874607,"data":"[d8 run] H FedAvg-n seed 304: plain 2.7739 PP2 2.7762  389s\n"}
+,{"stream_name":"stdout","time":7835.632236752,"data":"[d8 run] H FedAvg-n seed 305: plain 2.7385 PP2 2.7406  371s\n"}
+,{"stream_name":"stdout","time":8066.340402783,"data":"[d8 run] H FedAvg-n seed 306: plain 2.7440 PP2 2.7410  381s\n"}
+,{"stream_name":"stdout","time":8205.901744534,"data":"[d8 run] H FedAvg-n seed 307: plain 2.7461 PP2 2.7467  370s\n"}
+,{"stream_name":"stdout","time":8453.412371018,"data":"[d8 run] H FedAvg-n seed 308: plain 2.7872 PP2 2.7861  387s\n"}
+,{"stream_name":"stdout","time":8576.60254549,"data":"[d8 run] H FedAvg-n seed 309: plain 2.7529 PP2 2.7532  371s\n"}
+,{"stream_name":"stdout","time":8831.29095921,"data":"[d8 run] H FedAvg-n seed 310: plain 2.7752 PP2 2.7730  378s\n"}
+,{"stream_name":"stdout","time":8952.338983078,"data":"[d8 run] H FedAvg-n seed 311: plain 2.7481 PP2 2.7499  376s\n"}
+,{"stream_name":"stdout","time":9224.219675041,"data":"[d8 run] H FedAvg-n seed 312: plain 2.7378 PP2 2.7407  393s\n"}
+,{"stream_name":"stdout","time":9327.975926776,"data":"[d8 run] H FedAvg-n seed 313: plain 2.7614 PP2 2.7602  376s\n"}
+,{"stream_name":"stdout","time":9609.246371489,"data":"[d8 run] H FedAvg-n seed 314: plain 2.7252 PP2 2.7281  385s\n"}
+,{"stream_name":"stdout","time":9702.179226911,"data":"[d8 run] H FedAvg-n seed 315: plain 2.7576 PP2 2.7578  374s\n"}
+,{"stream_name":"stdout","time":9996.347444554,"data":"[d8 run] H FedAvg-n seed 316: plain 2.7541 PP2 2.7547  387s\n"}
+,{"stream_name":"stdout","time":10080.854561128,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 301: plain 2.7635 PP2 2.7395  379s\n"}
+,{"stream_name":"stdout","time":10389.356466095,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 302: plain 2.7714 PP2 2.7607  393s\n"}
+,{"stream_name":"stdout","time":10462.831296682,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 303: plain 2.7565 PP2 2.7233  382s\n"}
+,{"stream_name":"stdout","time":10783.956561651,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 304: plain 2.7169 PP2 2.7146  395s\n"}
+,{"stream_name":"stdout","time":10842.206548677,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 305: plain 2.7582 PP2 2.7491  379s\n"}
+,{"stream_name":"stdout","time":11166.808409483,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 306: plain 2.7253 PP2 2.7174  383s\n"}
+,{"stream_name":"stdout","time":11217.380167815,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 307: plain 2.7744 PP2 2.7538  375s\n"}
+,{"stream_name":"stdout","time":11560.330697751,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 308: plain 2.7497 PP2 2.7476  394s\n"}
+,{"stream_name":"stdout","time":11592.034716637,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 309: plain 2.7461 PP2 2.7378  375s\n"}
+,{"stream_name":"stdout","time":11943.202177286,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 310: plain 2.7483 PP2 2.7426  383s\n"}
+,{"stream_name":"stdout","time":11970.951727574,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 311: plain 2.7480 PP2 2.7508  379s\n"}
+,{"stream_name":"stdout","time":12340.033433504,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 312: plain 2.7606 PP2 2.7569  397s\n"}
+,{"stream_name":"stdout","time":12349.945566887,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 313: plain 2.7689 PP2 2.7417  379s\n"}
+,{"stream_name":"stdout","time":12726.720234455,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 315: plain 2.7554 PP2 2.7524  377s\n"}
+,{"stream_name":"stdout","time":12728.670757155,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 314: plain 2.8227 PP2 2.7819  389s\n"}
+,{"stream_name":"stdout","time":13104.998587192,"data":"[d8 run] S1 FedNova-clip seed 301: plain 2.7367 PP2 2.7345  378s\n"}
+,{"stream_name":"stdout","time":13118.705856358,"data":"[d8 run] S1 COVER-rtr2-r0-clip seed 316: plain 2.7752 PP2 2.7669  390s\n"}
+,{"stream_name":"stdout","time":13486.622748692,"data":"[d8 run] S1 FedNova-clip seed 303: plain 2.7196 PP2 2.7118  382s\n"}
+,{"stream_name":"stdout","time":13511.065720995,"data":"[d8 run] S1 FedNova-clip seed 302: plain 2.7520 PP2 2.7524  392s\n"}
+,{"stream_name":"stdout","time":13865.655516377,"data":"[d8 run] S1 FedNova-clip seed 305: plain 2.7435 PP2 2.7438  379s\n"}
+,{"stream_name":"stdout","time":13905.318938155,"data":"[d8 run] S1 FedNova-clip seed 304: plain 2.7047 PP2 2.7089  394s\n"}
+,{"stream_name":"stdout","time":14240.444405681,"data":"[d8 run] S1 FedNova-clip seed 307: plain 2.7481 PP2 2.7537  375s\n"}
+,{"stream_name":"stdout","time":14288.145346463,"data":"[d8 run] S1 FedNova-clip seed 306: plain 2.7084 PP2 2.7092  383s\n"}
+,{"stream_name":"stdout","time":14615.137500902,"data":"[d8 run] S1 FedNova-clip seed 309: plain 2.7275 PP2 2.7278  375s\n"}
+,{"stream_name":"stdout","time":14681.295273391,"data":"[d8 run] S1 FedNova-clip seed 308: plain 2.7286 PP2 2.7333  393s\n"}
+,{"stream_name":"stdout","time":14993.809213425,"data":"[d8 run] S1 FedNova-clip seed 311: plain 2.7301 PP2 2.7303  379s\n"}
+,{"stream_name":"stdout","time":15063.556686065,"data":"[d8 run] S1 FedNova-clip seed 310: plain 2.7392 PP2 2.7380  382s\n"}
+,{"stream_name":"stdout","time":15372.352537728,"data":"[d8 run] S1 FedNova-clip seed 313: plain 2.7432 PP2 2.7364  379s\n"}
+,{"stream_name":"stdout","time":15460.34467351,"data":"[d8 run] S1 FedNova-clip seed 312: plain 2.7453 PP2 2.7482  397s\n"}
+,{"stream_name":"stdout","time":15748.507088089,"data":"[d8 run] S1 FedNova-clip seed 315: plain 2.7432 PP2 2.7440  376s\n"}
+,{"stream_name":"stdout","time":15849.005679879,"data":"[d8 run] S1 FedNova-clip seed 314: plain 2.7606 PP2 2.7629  389s\n"}
+,{"stream_name":"stdout","time":16124.502166318,"data":"[d8 run] S1 FedAvg-n seed 301: plain 2.7244 PP2 2.7270  376s\n"}
+,{"stream_name":"stdout","time":16239.206381025,"data":"[d8 run] S1 FedNova-clip seed 316: plain 2.7478 PP2 2.7517  390s\n"}
+,{"stream_name":"stdout","time":16500.351040434,"data":"[d8 run] S1 FedAvg-n seed 303: plain 2.7075 PP2 2.7059  376s\n"}
+,{"stream_name":"stdout","time":16626.88130834,"data":"[d8 run] S1 FedAvg-n seed 302: plain 2.7459 PP2 2.7465  388s\n"}
+,{"stream_name":"stdout","time":16871.571459213,"data":"[d8 run] S1 FedAvg-n seed 305: plain 2.7345 PP2 2.7354  371s\n"}
+,{"stream_name":"stdout","time":17015.751517121,"data":"[d8 run] S1 FedAvg-n seed 304: plain 2.6977 PP2 2.6998  389s\n"}
+,{"stream_name":"stdout","time":17241.564444666,"data":"[d8 run] S1 FedAvg-n seed 307: plain 2.7391 PP2 2.7394  370s\n"}
+,{"stream_name":"stdout","time":17396.145678214,"data":"[d8 run] S1 FedAvg-n seed 306: plain 2.7036 PP2 2.7010  380s\n"}
+,{"stream_name":"stdout","time":17611.99647292,"data":"[d8 run] S1 FedAvg-n seed 309: plain 2.7247 PP2 2.7249  370s\n"}
+,{"stream_name":"stdout","time":17783.258495041,"data":"[d8 run] S1 FedAvg-n seed 308: plain 2.7231 PP2 2.7248  387s\n"}
+,{"stream_name":"stdout","time":17987.541713484,"data":"[d8 run] S1 FedAvg-n seed 311: plain 2.7210 PP2 2.7232  376s\n"}
+,{"stream_name":"stdout","time":18160.656923005,"data":"[d8 run] S1 FedAvg-n seed 310: plain 2.7264 PP2 2.7255  377s\n"}
+,{"stream_name":"stdout","time":18363.66204731,"data":"[d8 run] S1 FedAvg-n seed 313: plain 2.7295 PP2 2.7276  376s\n"}
+,{"stream_name":"stdout","time":18553.784680018,"data":"[d8 run] S1 FedAvg-n seed 312: plain 2.7373 PP2 2.7397  393s\n"}
+,{"stream_name":"stdout","time":18737.86695314,"data":"[d8 run] S1 FedAvg-n seed 315: plain 2.7374 PP2 2.7380  374s\n"}
+,{"stream_name":"stdout","time":18938.943136555,"data":"[d8 run] S1 FedAvg-n seed 314: plain 2.7485 PP2 2.7511  385s\n"}
+,{"stream_name":"stdout","time":19325.22843646,"data":"[d8 run] S1 FedAvg-n seed 316: plain 2.7467 PP2 2.7485  386s\n"}
+,{"stream_name":"stdout","time":19326.595653152,"data":"exit codes [0, 0]\n"}
+,{"stream_name":"stdout","time":19326.736560408,"data":"RUN ['/usr/bin/python3', 'code/lm/d8_run.py', 'run', '--tag', 'd8r', '--node', 'r', '--worlds', 'H', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '301']\n"}
+,{"stream_name":"stdout","time":19326.742387627,"data":"RUN ['/usr/bin/python3', 'code/lm/d8_run.py', 'probe', '--tag', 'd8q', '--node', 'p', '--worlds', 'X', 'H', 'S1', '--seeds', '60..69', '100..101', '170..189', '--workers', '2', '--worker', '1']\n"}
+,{"stream_name":"stderr","time":19335.522200216,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2604.76it/s]\n"}
+,{"stream_name":"stderr","time":19335.669554955,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2876.21it/s]\n"}
+,{"stream_name":"stdout","time":19336.314950977,"data":"[d8 probe w1] 48 jobs\n"}
+,{"stream_name":"stdout","time":19336.367519739,"data":"[d8 run w0] 1 jobs\n"}
+,{"stream_name":"stdout","time":19347.894268174,"data":"[d8 probe] X seed 61: R 2.224 G 4.413 R_top 1.324 -\u003e COVER-rtr2-r0-clip  12s\n"}
+,{"stream_name":"stdout","time":19359.32662551,"data":"[d8 probe] X seed 63: R 1.950 G 4.050 R_top 1.320 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19370.944642148,"data":"[d8 probe] X seed 65: R 2.185 G 4.509 R_top 1.346 -\u003e COVER-rtr2-r0-clip  12s\n"}
+,{"stream_name":"stdout","time":19382.492470932,"data":"[d8 probe] X seed 67: R 2.064 G 4.270 R_top 1.357 -\u003e COVER-rtr2-r0-clip  12s\n"}
+,{"stream_name":"stdout","time":19393.890833163,"data":"[d8 probe] X seed 69: R 2.118 G 4.103 R_top 1.331 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19405.23695991,"data":"[d8 probe] X seed 101: R 2.015 G 4.055 R_top 1.373 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19416.52464214,"data":"[d8 probe] X seed 171: R 2.101 G 4.416 R_top 1.308 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19427.835502345,"data":"[d8 probe] X seed 173: R 2.065 G 4.186 R_top 1.376 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19439.179490235,"data":"[d8 probe] X seed 175: R 2.103 G 4.261 R_top 1.348 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19450.564173564,"data":"[d8 probe] X seed 177: R 2.052 G 4.326 R_top 1.290 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19461.975230716,"data":"[d8 probe] X seed 179: R 1.944 G 4.218 R_top 1.317 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19473.350622982,"data":"[d8 probe] X seed 181: R 2.116 G 4.293 R_top 1.283 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19484.739009,"data":"[d8 probe] X seed 183: R 2.101 G 4.079 R_top 1.363 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19496.123006246,"data":"[d8 probe] X seed 185: R 1.930 G 3.967 R_top 1.355 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19507.47670665,"data":"[d8 probe] X seed 187: R 1.908 G 4.001 R_top 1.327 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19518.843771,"data":"[d8 probe] X seed 189: R 2.145 G 4.383 R_top 1.369 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19530.191215078,"data":"[d8 probe] H seed 61: R 0.635 G 1.456 R_top 0.401 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19541.528547537,"data":"[d8 probe] H seed 63: R 0.621 G 1.118 R_top 0.334 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19552.892016252,"data":"[d8 probe] H seed 65: R 0.415 G 0.888 R_top 0.320 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19564.295041975,"data":"[d8 probe] H seed 67: R 0.668 G 1.264 R_top 0.283 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19575.690543858,"data":"[d8 probe] H seed 69: R 0.580 G 1.207 R_top 0.412 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19587.044179867,"data":"[d8 probe] H seed 101: R 0.447 G 0.850 R_top 0.269 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19598.428126322,"data":"[d8 probe] H seed 171: R 0.665 G 1.124 R_top 0.448 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19609.791969273,"data":"[d8 probe] H seed 173: R 0.374 G 0.787 R_top 0.287 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19621.178735799,"data":"[d8 probe] H seed 175: R 0.522 G 0.916 R_top 0.298 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19632.567426163,"data":"[d8 probe] H seed 177: R 0.473 G 0.886 R_top 0.271 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19643.970057605,"data":"[d8 probe] H seed 179: R 0.496 G 0.957 R_top 0.348 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19655.34505248,"data":"[d8 probe] H seed 181: R 0.499 G 0.922 R_top 0.334 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19666.741420634,"data":"[d8 probe] H seed 183: R 0.503 G 0.911 R_top 0.293 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19678.128932473,"data":"[d8 probe] H seed 185: R 0.597 G 1.153 R_top 0.333 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19689.483027184,"data":"[d8 probe] H seed 187: R 0.531 G 0.928 R_top 0.277 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19700.845160891,"data":"[d8 probe] H seed 189: R 0.455 G 0.758 R_top 0.291 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19705.512868129,"data":"[d8 run] H COVER-rtr2-r0-clip seed 301: plain 2.7604 PP2 2.7412  369s\n"}
+,{"stream_name":"stdout","time":19706.831778061,"data":"RUN ['/usr/bin/python3', 'code/lm/d8_run.py', 'run', '--tag', 'd8r', '--node', 'r', '--worlds', 'S1', '--arms', 'FedAvg-n', '--seeds', '301']\n"}
+,{"stream_name":"stdout","time":19712.232560555,"data":"[d8 probe] S1 seed 61: R -0.029 G 0.109 R_top -0.018 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stderr","time":19715.481368261,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2749.67it/s]\n"}
+,{"stream_name":"stdout","time":19716.066659286,"data":"[d8 run w0] 1 jobs\n"}
+,{"stream_name":"stdout","time":19723.615897578,"data":"[d8 probe] S1 seed 63: R 0.086 G 0.090 R_top 0.015 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19734.966716126,"data":"[d8 probe] S1 seed 65: R -0.028 G -0.089 R_top 0.005 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19746.328420735,"data":"[d8 probe] S1 seed 67: R 0.059 G 0.200 R_top 0.006 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19757.67444129,"data":"[d8 probe] S1 seed 69: R 0.023 G 0.038 R_top 0.003 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19769.051297028,"data":"[d8 probe] S1 seed 101: R 0.016 G 0.087 R_top 0.005 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19780.410215205,"data":"[d8 probe] S1 seed 171: R 0.013 G 0.048 R_top 0.003 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19791.792520723,"data":"[d8 probe] S1 seed 173: R 0.020 G 0.062 R_top -0.005 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19803.159082666,"data":"[d8 probe] S1 seed 175: R 0.063 G -0.006 R_top -0.014 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19814.538840622,"data":"[d8 probe] S1 seed 177: R 0.020 G 0.144 R_top 0.001 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19825.895518312,"data":"[d8 probe] S1 seed 179: R 0.007 G -0.004 R_top 0.002 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19837.273368692,"data":"[d8 probe] S1 seed 181: R 0.386 G 0.583 R_top 0.037 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19848.648616035,"data":"[d8 probe] S1 seed 183: R 0.018 G 0.001 R_top 0.008 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19860.004750056,"data":"[d8 probe] S1 seed 185: R 0.004 G 0.027 R_top -0.003 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19871.365218589,"data":"[d8 probe] S1 seed 187: R 0.032 G 0.061 R_top 0.002 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19882.721983907,"data":"[d8 probe] S1 seed 189: R 0.010 G -0.010 R_top 0.003 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":19884.064920509,"data":"RUN ['/usr/bin/python3', 'code/lm/d8_run.py', 'probe', '--tag', 'd8q', '--node', 'p', '--worlds', 'X', 'QX', '--seeds', '238..257', '--workers', '2', '--worker', '1']\n"}
+,{"stream_name":"stderr","time":19892.781501203,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2725.76it/s]\n"}
+,{"stream_name":"stdout","time":19893.373232587,"data":"[d8 probe w1] 20 jobs\n"}
+,{"stream_name":"stdout","time":19904.91024704,"data":"[d8 probe] X seed 239: R 2.176 G 4.234 R_top 1.349 -\u003e COVER-rtr2-r0-clip  12s\n"}
+,{"stream_name":"stdout","time":19916.279869469,"data":"[d8 probe] X seed 241: R 2.090 G 4.236 R_top 1.318 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19927.726216008,"data":"[d8 probe] X seed 243: R 2.097 G 4.231 R_top 1.325 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19939.198673268,"data":"[d8 probe] X seed 245: R 2.060 G 4.122 R_top 1.296 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19950.637506775,"data":"[d8 probe] X seed 247: R 2.116 G 4.465 R_top 1.348 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19962.018954448,"data":"[d8 probe] X seed 249: R 1.980 G 4.241 R_top 1.355 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19973.383997886,"data":"[d8 probe] X seed 251: R 2.087 G 4.268 R_top 1.322 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19984.737644896,"data":"[d8 probe] X seed 253: R 2.012 G 4.249 R_top 1.339 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":19996.102985534,"data":"[d8 probe] X seed 255: R 1.982 G 4.247 R_top 1.300 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20007.469332258,"data":"[d8 probe] X seed 257: R 2.054 G 4.103 R_top 1.396 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20018.855167177,"data":"[d8 probe] QX seed 239: R 2.141 G 4.159 R_top 1.335 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20030.258978243,"data":"[d8 probe] QX seed 241: R 2.120 G 4.259 R_top 1.322 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20041.643707717,"data":"[d8 probe] QX seed 243: R 2.069 G 4.092 R_top 1.337 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20053.028268866,"data":"[d8 probe] QX seed 245: R 2.089 G 4.207 R_top 1.293 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20064.393509479,"data":"[d8 probe] QX seed 247: R 2.138 G 4.262 R_top 1.350 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20075.766557484,"data":"[d8 probe] QX seed 249: R 1.968 G 4.088 R_top 1.328 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20087.132898668,"data":"[d8 probe] QX seed 251: R 2.076 G 4.425 R_top 1.361 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20092.746515039,"data":"[d8 run] S1 FedAvg-n seed 301: plain 2.7244 PP2 2.7270  377s\n"}
+,{"stream_name":"stdout","time":20094.087699702,"data":"RUN ['/usr/bin/python3', 'code/lm/d8_run.py', 'probe', '--tag', 'd8q', '--node', 'p', '--worlds', 'X', 'H', 'S1', '--seeds', '60..69', '100..101', '170..189', '--workers', '2', '--worker', '0']\n"}
+,{"stream_name":"stdout","time":20098.512770372,"data":"[d8 probe] QX seed 253: R 2.001 G 4.224 R_top 1.307 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stderr","time":20102.784909089,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 4266.20it/s]\n"}
+,{"stream_name":"stdout","time":20103.362152864,"data":"[d8 probe w0] 48 jobs\n"}
+,{"stream_name":"stdout","time":20109.878253363,"data":"[d8 probe] QX seed 255: R 1.990 G 4.074 R_top 1.309 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20114.646155904,"data":"[d8 probe] X seed 60: R 2.147 G 4.102 R_top 1.364 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20121.222852836,"data":"[d8 probe] QX seed 257: R 2.065 G 4.096 R_top 1.311 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20125.640206519,"data":"[d8 probe] X seed 62: R 2.024 G 4.004 R_top 1.331 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20136.646422256,"data":"[d8 probe] X seed 64: R 1.988 G 4.276 R_top 1.322 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20147.735989313,"data":"[d8 probe] X seed 66: R 2.077 G 3.990 R_top 1.349 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20158.9752264,"data":"[d8 probe] X seed 68: R 2.141 G 4.119 R_top 1.362 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20170.328848415,"data":"[d8 probe] X seed 100: R 2.066 G 4.229 R_top 1.344 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20181.596031073,"data":"[d8 probe] X seed 170: R 2.105 G 4.198 R_top 1.320 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20192.810151539,"data":"[d8 probe] X seed 172: R 1.983 G 4.086 R_top 1.330 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20203.946371057,"data":"[d8 probe] X seed 174: R 2.210 G 4.343 R_top 1.392 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20215.068098767,"data":"[d8 probe] X seed 176: R 2.054 G 4.196 R_top 1.326 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20226.218070894,"data":"[d8 probe] X seed 178: R 2.338 G 4.570 R_top 1.384 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20237.361759655,"data":"[d8 probe] X seed 180: R 2.130 G 4.142 R_top 1.367 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20248.545049513,"data":"[d8 probe] X seed 182: R 1.980 G 4.110 R_top 1.259 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20259.748036221,"data":"[d8 probe] X seed 184: R 2.051 G 4.119 R_top 1.307 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20270.940210849,"data":"[d8 probe] X seed 186: R 2.064 G 4.135 R_top 1.365 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20282.139377571,"data":"[d8 probe] X seed 188: R 2.280 G 4.609 R_top 1.369 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20293.312066344,"data":"[d8 probe] H seed 60: R 0.481 G 1.016 R_top 0.328 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20304.472531532,"data":"[d8 probe] H seed 62: R 0.524 G 1.023 R_top 0.280 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20315.63451453,"data":"[d8 probe] H seed 64: R 0.407 G 1.018 R_top 0.289 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20326.798334735,"data":"[d8 probe] H seed 66: R 0.521 G 1.035 R_top 0.370 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20337.977098221,"data":"[d8 probe] H seed 68: R 0.572 G 1.236 R_top 0.294 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20349.136356635,"data":"[d8 probe] H seed 100: R 0.555 G 1.006 R_top 0.363 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20360.28720718,"data":"[d8 probe] H seed 170: R 0.566 G 1.313 R_top 0.345 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20371.480899662,"data":"[d8 probe] H seed 172: R 0.453 G 1.006 R_top 0.274 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20382.659261766,"data":"[d8 probe] H seed 174: R 0.622 G 1.151 R_top 0.335 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20393.852089501,"data":"[d8 probe] H seed 176: R 0.495 G 0.848 R_top 0.341 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20405.066348059,"data":"[d8 probe] H seed 178: R 0.594 G 1.199 R_top 0.395 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20416.25777076,"data":"[d8 probe] H seed 180: R 0.567 G 1.508 R_top 0.411 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20427.451732447,"data":"[d8 probe] H seed 182: R 0.572 G 1.199 R_top 0.369 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20438.630862393,"data":"[d8 probe] H seed 184: R 0.427 G 0.851 R_top 0.363 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20449.784560708,"data":"[d8 probe] H seed 186: R 0.710 G 1.411 R_top 0.407 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20460.976958014,"data":"[d8 probe] H seed 188: R 0.542 G 1.047 R_top 0.306 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20472.162549083,"data":"[d8 probe] S1 seed 60: R -0.001 G -0.010 R_top 0.006 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20483.363175292,"data":"[d8 probe] S1 seed 62: R 0.017 G 0.000 R_top 0.001 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20494.552607657,"data":"[d8 probe] S1 seed 64: R 0.053 G 0.077 R_top -0.008 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20505.732126768,"data":"[d8 probe] S1 seed 66: R 0.121 G 0.091 R_top 0.021 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20516.920635013,"data":"[d8 probe] S1 seed 68: R 0.040 G -0.034 R_top 0.016 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20528.111868073,"data":"[d8 probe] S1 seed 100: R 0.033 G 0.021 R_top 0.006 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20539.283671957,"data":"[d8 probe] S1 seed 170: R 0.005 G 0.050 R_top -0.004 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20550.445854784,"data":"[d8 probe] S1 seed 172: R 0.062 G 0.032 R_top 0.013 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20561.627725554,"data":"[d8 probe] S1 seed 174: R 0.061 G 0.151 R_top -0.009 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20572.804073403,"data":"[d8 probe] S1 seed 176: R 0.027 G 0.009 R_top 0.031 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20583.977320433,"data":"[d8 probe] S1 seed 178: R -0.002 G 0.012 R_top -0.005 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20595.137511369,"data":"[d8 probe] S1 seed 180: R 0.030 G 0.064 R_top 0.021 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20606.310102956,"data":"[d8 probe] S1 seed 182: R 0.005 G -0.005 R_top 0.006 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20617.510301555,"data":"[d8 probe] S1 seed 184: R 0.005 G 0.030 R_top 0.007 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20628.696826753,"data":"[d8 probe] S1 seed 186: R 0.065 G 0.064 R_top 0.035 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20639.892851149,"data":"[d8 probe] S1 seed 188: R 0.049 G 0.202 R_top -0.008 -\u003e FedAvg-n  11s\n"}
+,{"stream_name":"stdout","time":20641.288580651,"data":"RUN ['/usr/bin/python3', 'code/lm/d8_run.py', 'probe', '--tag', 'd8q', '--node', 'p', '--worlds', 'X', 'QX', '--seeds', '238..257', '--workers', '2', '--worker', '0']\n"}
+,{"stream_name":"stderr","time":20649.691369288,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2665.68it/s]\n"}
+,{"stream_name":"stdout","time":20650.261195154,"data":"[d8 probe w0] 20 jobs\n"}
+,{"stream_name":"stdout","time":20661.644298654,"data":"[d8 probe] X seed 238: R 2.137 G 4.330 R_top 1.335 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20672.852701623,"data":"[d8 probe] X seed 240: R 2.147 G 4.246 R_top 1.345 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20684.232409963,"data":"[d8 probe] X seed 242: R 2.014 G 4.147 R_top 1.288 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20695.579548638,"data":"[d8 probe] X seed 244: R 2.069 G 4.340 R_top 1.339 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20706.806816967,"data":"[d8 probe] X seed 246: R 2.131 G 4.219 R_top 1.396 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20717.972012691,"data":"[d8 probe] X seed 248: R 1.994 G 4.212 R_top 1.337 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20729.075524283,"data":"[d8 probe] X seed 250: R 1.943 G 4.110 R_top 1.347 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20740.203693993,"data":"[d8 probe] X seed 252: R 2.085 G 4.248 R_top 1.331 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20751.345934819,"data":"[d8 probe] X seed 254: R 1.827 G 3.877 R_top 1.269 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20762.53138964,"data":"[d8 probe] X seed 256: R 2.129 G 4.217 R_top 1.382 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20773.767204386,"data":"[d8 probe] QX seed 238: R 2.062 G 4.249 R_top 1.307 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20784.965409074,"data":"[d8 probe] QX seed 240: R 2.162 G 4.409 R_top 1.363 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20796.142004423,"data":"[d8 probe] QX seed 242: R 2.040 G 3.957 R_top 1.337 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20807.323629405,"data":"[d8 probe] QX seed 244: R 1.976 G 4.127 R_top 1.328 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20818.486257163,"data":"[d8 probe] QX seed 246: R 2.050 G 4.297 R_top 1.335 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20829.668029584,"data":"[d8 probe] QX seed 248: R 1.994 G 4.071 R_top 1.281 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20840.850289442,"data":"[d8 probe] QX seed 250: R 1.948 G 4.280 R_top 1.327 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20852.034186977,"data":"[d8 probe] QX seed 252: R 2.051 G 4.160 R_top 1.347 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20863.202254624,"data":"[d8 probe] QX seed 254: R 1.983 G 3.979 R_top 1.314 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20874.355560721,"data":"[d8 probe] QX seed 256: R 2.078 G 4.120 R_top 1.358 -\u003e COVER-rtr2-r0-clip  11s\n"}
+,{"stream_name":"stdout","time":20875.729318884,"data":"exit codes [0, 0]\n"}
+,{"stream_name":"stdout","time":20875.844588131,"data":"total 131064\n"}
+,{"stream_name":"stdout","time":20875.844611184,"data":"drwxr-xr-x 3 root root  12288 Dec 13 00:21 .\n"}
+,{"stream_name":"stdout","time":20875.844615746,"data":"drwxr-xr-x 8 root root   4096 Dec 12 18:33 ..\n"}
+,{"stream_name":"stdout","time":20875.844619379,"data":"-rw-r--r-- 1 root root 165548 Dec 13 00:21 d8f_wf0.jsonl\n"}
+,{"stream_name":"stdout","time":20875.844623236,"data":"-rw-r--r-- 1 root root 165340 Dec 13 00:21 d8f_wf1.jsonl\n"}
+,{"stream_name":"stdout","time":20875.844626868,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_100.npy\n"}
+,{"stream_name":"stdout","time":20875.844630706,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_101.npy\n"}
+,{"stream_name":"stdout","time":20875.844634512,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_170.npy\n"}
+,{"stream_name":"stdout","time":20875.844637839,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_171.npy\n"}
+,{"stream_name":"stdout","time":20875.844641206,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_172.npy\n"}
+,{"stream_name":"stdout","time":20875.844644532,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_173.npy\n"}
+,{"stream_name":"stdout","time":20875.844647953,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_174.npy\n"}
+,{"stream_name":"stdout","time":20875.844651281,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_175.npy\n"}
+,{"stream_name":"stdout","time":20875.844654616,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_176.npy\n"}
+,{"stream_name":"stdout","time":20875.844657979,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_177.npy\n"}
+,{"stream_name":"stdout","time":20875.844661176,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_178.npy\n"}
+,{"stream_name":"stdout","time":20875.844665921,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_179.npy\n"}
+,{"stream_name":"stdout","time":20875.844674373,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_180.npy\n"}
+,{"stream_name":"stdout","time":20875.844676896,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_181.npy\n"}
+,{"stream_name":"stdout","time":20875.844679194,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_182.npy\n"}
+,{"stream_name":"stdout","time":20875.844681495,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_183.npy\n"}
+,{"stream_name":"stdout","time":20875.844684607,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_184.npy\n"}
+,{"stream_name":"stdout","time":20875.844688151,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_185.npy\n"}
+,{"stream_name":"stdout","time":20875.844690686,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_186.npy\n"}
+,{"stream_name":"stdout","time":20875.844692914,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_187.npy\n"}
+,{"stream_name":"stdout","time":20875.844695278,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_188.npy\n"}
+,{"stream_name":"stdout","time":20875.844697573,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_189.npy\n"}
+,{"stream_name":"stdout","time":20875.844699864,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_301.npy\n"}
+,{"stream_name":"stdout","time":20875.844702055,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_302.npy\n"}
+,{"stream_name":"stdout","time":20875.844712136,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_303.npy\n"}
+,{"stream_name":"stdout","time":20875.844714479,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_304.npy\n"}
+,{"stream_name":"stdout","time":20875.844716673,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_305.npy\n"}
+,{"stream_name":"stdout","time":20875.844718847,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_306.npy\n"}
+,{"stream_name":"stdout","time":20875.844721149,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_307.npy\n"}
+,{"stream_name":"stdout","time":20875.844723376,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_308.npy\n"}
+,{"stream_name":"stdout","time":20875.84472655,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_309.npy\n"}
+,{"stream_name":"stdout","time":20875.844728843,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_310.npy\n"}
+,{"stream_name":"stdout","time":20875.844731105,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_311.npy\n"}
+,{"stream_name":"stdout","time":20875.844733289,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_312.npy\n"}
+,{"stream_name":"stdout","time":20875.844735566,"data":"-rw-r--r-- 1 root root 614528 Dec 13 00:21 d8gram_H_313.npy\n"}
+,{"stream_name":"stderr","time":20877.959064605,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":20877.959110255,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":20878.173301368,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":20878.173326534,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":20879.12856453,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":20880.067007973,"data":"[NbConvertApp] Writing 299307 bytes to __results__.html\n"}
+]

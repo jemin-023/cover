@@ -1,0 +1,15 @@
+{
+  "id": "pandeyysurabhi/iitb-d10-k1",
+  "title": "iitb-d10-k1",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "pandeyysurabhi/iitb-d10-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

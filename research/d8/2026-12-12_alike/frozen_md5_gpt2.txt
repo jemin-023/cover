@@ -1,0 +1,8 @@
+53d7b9e53695802431e8c74d80b588c4 *code/lm/d8_run.py
+5baad3415e187a7dd8ac665dd8b287ab *code/lm/analyze_d8.py
+dc497aa41cd3d8188c5e67514cf52143 *code/lm/make_d8.py
+a93c850ca8dea4200fed26384dc49361 *code/lm/kaggle_d8/kernel.py
+e5e4be071253ae2d732dcbc2b375e8f0 *code/lm/fedlora.py
+58f75c3274d1f036b9f8a2ad42fd00bc *code/lm/fedlora_dc.py
+047ac69c5048b6fe4c697c5f7d18bc07 *code/lm/dc_arms.py
+7bbd1f32604cdc6d5d65a8508c2d778f *research/d8/2026-12-12_alike/prereg_nr_gpt2.md

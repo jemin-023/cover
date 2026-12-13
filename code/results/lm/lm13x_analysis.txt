@@ -1,0 +1,17 @@
+D7 extension [exploratory, unregistered]. d = xent(COVER, LM11 rows) - xent(baseline); d < 0: COVER better.
+QX FedAdam-tau0.01 hp=(0.03, 0.9) lr0=0.02: n=15 mean d=-0.2832 (se 0.0032) COVER better on 15/15  one-sided Wilcoxon p=3.05e-05  baseline mean xent=3.1073
+QX FedAdam-tau0.01+PP2 hp=(0.03, 0.9) lr0=0.02: n=15 mean d=-0.2888 (se 0.0029) COVER better on 15/15  one-sided Wilcoxon p=3.05e-05  baseline mean xent=3.1052
+QX FedProx-mu0.1  hp=(1.0, 0.0) lr0=0.02: n=15 mean d=-0.2905 (se 0.0029) COVER better on 15/15  one-sided Wilcoxon p=3.05e-05  baseline mean xent=3.1146
+QX FedProx-mu0.1+PP2 hp=(1.0, 0.0) lr0=0.02: n=15 mean d=-0.2962 (se 0.0026) COVER better on 15/15  one-sided Wilcoxon p=3.05e-05  baseline mean xent=3.1126
+QX MIFA           hp=(1.0, 0.0) lr0=0.02: n=15 mean d=-0.2759 (se 0.0028) COVER better on 15/15  one-sided Wilcoxon p=3.05e-05  baseline mean xent=3.1000
+QX MIFA+PP2       hp=(1.0, 0.0) lr0=0.02: n=15 mean d=-0.2831 (se 0.0025) COVER better on 15/15  one-sided Wilcoxon p=3.05e-05  baseline mean xent=3.0994
+QX TrimMean       hp=(1.0, 0.0) lr0=0.02: n=15 mean d=-0.2284 (se 0.0028) COVER better on 15/15  one-sided Wilcoxon p=3.05e-05  baseline mean xent=3.0526
+QX TrimMean+PP2   hp=(1.0, 0.0) lr0=0.02: n=15 mean d=-0.2425 (se 0.0020) COVER better on 15/15  one-sided Wilcoxon p=3.05e-05  baseline mean xent=3.0589
+X FedAdam-tau0.01 hp=(0.1, 0.9) lr0=0.00632: n=20 mean d=-0.2530 (se 0.0027) COVER better on 20/20  one-sided Wilcoxon p=9.54e-07  baseline mean xent=3.0733
+X FedAdam-tau0.01+PP2 hp=(0.1, 0.9) lr0=0.00632: n=20 mean d=-0.2615 (se 0.0019) COVER better on 20/20  one-sided Wilcoxon p=9.54e-07  baseline mean xent=3.0714
+X FedProx-mu0.1  hp=(3.1623, 0.0) lr0=0.00632: n=20 mean d=-0.2612 (se 0.0024) COVER better on 20/20  one-sided Wilcoxon p=9.54e-07  baseline mean xent=3.0815
+X FedProx-mu0.1+PP2 hp=(3.1623, 0.0) lr0=0.00632: n=20 mean d=-0.2699 (se 0.0019) COVER better on 20/20  one-sided Wilcoxon p=9.54e-07  baseline mean xent=3.0798
+X MIFA           hp=(3.1623, 0.0) lr0=0.00632: n=20 mean d=-0.2472 (se 0.0026) COVER better on 20/20  one-sided Wilcoxon p=9.54e-07  baseline mean xent=3.0675
+X MIFA+PP2       hp=(3.1623, 0.0) lr0=0.00632: n=20 mean d=-0.2585 (se 0.0020) COVER better on 20/20  one-sided Wilcoxon p=9.54e-07  baseline mean xent=3.0684
+X TrimMean       hp=(3.1623, 0.0) lr0=0.00632: n=20 mean d=-0.2264 (se 0.0026) COVER better on 20/20  one-sided Wilcoxon p=9.54e-07  baseline mean xent=3.0466
+X TrimMean+PP2   hp=(3.1623, 0.0) lr0=0.00632: n=20 mean d=-0.2447 (se 0.0018) COVER better on 20/20  one-sided Wilcoxon p=9.54e-07  baseline mean xent=3.0547

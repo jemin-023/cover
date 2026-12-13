@@ -27,3 +27,5 @@ import Audit.D1Bounce
 import Audit.D2PartialWork
 import Audit.D3Guard
 import Audit.D3Cert
+import Audit.D8Gate
+import Audit.D10SecureClip

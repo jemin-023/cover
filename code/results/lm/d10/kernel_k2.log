@@ -1,0 +1,163 @@
+[{"stream_name":"stdout","time":4.288737867,"data":"fedlora.py md5 e5e4be071253ae2d732dcbc2b375e8f0\n"}
+,{"stream_name":"stdout","time":4.28881534,"data":"fedlora_dc.py md5 58f75c3274d1f036b9f8a2ad42fd00bc\n"}
+,{"stream_name":"stdout","time":4.288911866,"data":"dc_arms.py md5 047ac69c5048b6fe4c697c5f7d18bc07\n"}
+,{"stream_name":"stdout","time":4.289092506,"data":"lm13_run.py md5 b37c9250b95765cc6f8a294b96cdc964\n"}
+,{"stream_name":"stdout","time":4.289206773,"data":"d10_run.py md5 20458bfc8216ae93a956bf2d1c13e759\n"}
+,{"stream_name":"stdout","time":4.320788291,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":4.320808888,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":4.320874535,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":17.136592924,"data":"selftest ok [SA round]: order statistics == numpy on 2000 random sets (rel 1e-12); server_round_sa == frozen server_round (COVER-rtr2-r0-clip, 2 hps, 5 rounds, partial participation, one outlier client) max rel diff 0.0e+00\n"}
+,{"stream_name":"stdout","time":17.261496253,"data":"selftest ok [range finder]: pass-1 linearity, exact subspace on a rank-6 matrix (overlap 0.999945)\n"}
+,{"stream_name":"stdout","time":17.261814489,"data":"selftest: all checks passed\n"}
+,{"stream_name":"stdout","time":21.232290907,"data":"[d10 w0] 2 of 2 jobs to run\n"}
+,{"stream_name":"stderr","time":45.56471612,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":50.258483666,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2480.61it/s]\n"}
+,{"stream_name":"stdout","time":216.099338944,"data":"[d10 w0] X COVER-rtr2-r0-clip seed 100 hp (1.0, 0.5): plain 3.0280 PP2 2.9560  165s\n"}
+,{"stream_name":"stdout","time":366.387978318,"data":"[d10 w0] X FedAvg-n seed 100 hp (1.0, 0.0): plain 3.1704 PP2 3.1472  150s\n"}
+,{"stream_name":"stdout","time":369.356684119,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":376.18646272,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2626.78it/s]\n"}
+,{"stream_name":"stdout","time":446.613408616,"data":"[d10 w0] X COVER-SA seed 100 hp (1.0, 0.5): plain 3.0466 PP2 2.9532  70s\n"}
+,{"stream_name":"stdout","time":447.795424635,"data":"smoke secs 428\n"}
+,{"stream_name":"stdout","time":447.79920868,"data":"SMOKE COVER-rtr2-r0-clip 3.027973434808686 [200, 60, 40, 8, 1] 165.06501746177673\n"}
+,{"stream_name":"stdout","time":447.799426507,"data":"SMOKE FedAvg-n 3.1704489207830955 [200, 60, 40, 12, 2] 150.28458189964294\n"}
+,{"stream_name":"stdout","time":447.799668363,"data":"SMOKE COVER-SA 3.0465942498154526 [200, 60, 40, 8, 1] 69.8428099155426\n"}
+,{"stream_name":"stdout","time":447.79976211,"data":"SMOKE ok; SA overlap mean 0.9831891666666669\n"}
+,{"stream_name":"stdout","time":449.220517851,"data":"GPUs 2\n"}
+,{"stream_name":"stdout","time":449.316745806,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a0', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '351', '--attack']\n"}
+,{"stream_name":"stdout","time":449.317107418,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a1', '--arms', 'FedAvg-n', '--seeds', '351', '--attack']\n"}
+,{"stream_name":"stdout","time":451.115636403,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stdout","time":451.142736471,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":457.969737793,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2674.88it/s]\n"}
+,{"stream_name":"stderr","time":458.173080993,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2916.89it/s]\n"}
+,{"stream_name":"stdout","time":999.063355199,"data":"[d10 w0] X FedAvg-n seed 351 hp (1.0, 0.0): plain 3.2750 PP2 3.2002  540s\n"}
+,{"stream_name":"stdout","time":1000.26407094,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a1', '--arms', 'FedAvg-n', '--seeds', '352', '--attack']\n"}
+,{"stream_name":"stdout","time":1002.154565605,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":1009.638268948,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2552.91it/s]\n"}
+,{"stream_name":"stdout","time":1037.295226785,"data":"[d10 w0] X COVER-rtr2-r0-clip seed 351 hp (1.0, 0.5): plain 2.8185 PP2 2.7972  578s\n"}
+,{"stream_name":"stdout","time":1038.507199325,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2b0', '--arms', 'COVER-SA', '--seeds', '351']\n"}
+,{"stream_name":"stdout","time":1040.238870065,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":1047.290883836,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2589.92it/s]\n"}
+,{"stream_name":"stdout","time":1446.012432604,"data":"[d10 w0] X COVER-SA seed 351 hp (1.0, 0.5): plain 2.8176 PP2 2.7968  398s\n"}
+,{"stream_name":"stdout","time":1447.265604045,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a0', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '352', '--attack']\n"}
+,{"stream_name":"stdout","time":1448.991436579,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":1455.995093412,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2650.53it/s]\n"}
+,{"stream_name":"stdout","time":1547.458714066,"data":"[d10 w0] X FedAvg-n seed 352 hp (1.0, 0.0): plain 3.2692 PP2 3.1924  537s\n"}
+,{"stream_name":"stdout","time":1548.696048274,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a1', '--arms', 'FedAvg-n', '--seeds', '353', '--attack']\n"}
+,{"stream_name":"stdout","time":1550.401588392,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":1557.354832153,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2588.71it/s]\n"}
+,{"stream_name":"stdout","time":2031.645772997,"data":"[d10 w0] X COVER-rtr2-r0-clip seed 352 hp (1.0, 0.5): plain 2.8416 PP2 2.8208  575s\n"}
+,{"stream_name":"stdout","time":2032.809656331,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2b0', '--arms', 'COVER-SA', '--seeds', '352']\n"}
+,{"stream_name":"stdout","time":2034.466425336,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":2041.302129774,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2919.46it/s]\n"}
+,{"stream_name":"stdout","time":2097.383474521,"data":"[d10 w0] X FedAvg-n seed 353 hp (1.0, 0.0): plain 3.2488 PP2 3.2075  539s\n"}
+,{"stream_name":"stdout","time":2098.565970245,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a1', '--arms', 'FedAvg-n', '--seeds', '354', '--attack']\n"}
+,{"stream_name":"stdout","time":2100.235975458,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":2107.829210729,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2590.06it/s]\n"}
+,{"stream_name":"stdout","time":2434.345031807,"data":"[d10 w0] X COVER-SA seed 352 hp (1.0, 0.5): plain 2.8405 PP2 2.8242  392s\n"}
+,{"stream_name":"stdout","time":2435.563969651,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a0', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '353', '--attack']\n"}
+,{"stream_name":"stdout","time":2437.238307847,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":2444.172439875,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2592.02it/s]\n"}
+,{"stream_name":"stdout","time":2628.949503125,"data":"[d10 w0] X FedAvg-n seed 354 hp (1.0, 0.0): plain 3.4168 PP2 3.2781  521s\n"}
+,{"stream_name":"stdout","time":2630.16948007,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a1', '--arms', 'FedAvg-n', '--seeds', '355', '--attack']\n"}
+,{"stream_name":"stdout","time":2631.925850032,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":2638.924160226,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2692.22it/s]\n"}
+,{"stream_name":"stdout","time":3014.562150256,"data":"[d10 w0] X COVER-rtr2-r0-clip seed 353 hp (1.0, 0.5): plain 2.8212 PP2 2.7975  570s\n"}
+,{"stream_name":"stdout","time":3015.748230756,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2b0', '--arms', 'COVER-SA', '--seeds', '353']\n"}
+,{"stream_name":"stdout","time":3017.477160844,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":3024.452312225,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2622.76it/s]\n"}
+,{"stream_name":"stdout","time":3188.071373538,"data":"[d10 w0] X FedAvg-n seed 355 hp (1.0, 0.0): plain 3.2613 PP2 3.1612  549s\n"}
+,{"stream_name":"stdout","time":3189.260055017,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a1', '--arms', 'FedAvg-n', '--seeds', '356', '--attack']\n"}
+,{"stream_name":"stdout","time":3191.02663871,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":3198.030059735,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2505.68it/s]\n"}
+,{"stream_name":"stdout","time":3412.973313942,"data":"[d10 w0] X COVER-SA seed 353 hp (1.0, 0.5): plain 2.8179 PP2 2.7983  388s\n"}
+,{"stream_name":"stdout","time":3414.139232011,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a0', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '354', '--attack']\n"}
+,{"stream_name":"stdout","time":3415.815440802,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":3422.704011479,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2388.28it/s]\n"}
+,{"stream_name":"stdout","time":3745.153823633,"data":"[d10 w0] X FedAvg-n seed 356 hp (1.0, 0.0): plain 3.3074 PP2 3.2030  547s\n"}
+,{"stream_name":"stdout","time":3746.320446909,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2b1', '--arms', 'COVER-SA', '--seeds', '356']\n"}
+,{"stream_name":"stdout","time":3747.970618481,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":3754.777805472,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2625.51it/s]\n"}
+,{"stream_name":"stdout","time":3979.263972735,"data":"[d10 w0] X COVER-rtr2-r0-clip seed 354 hp (1.0, 0.5): plain 2.8532 PP2 2.8446  556s\n"}
+,{"stream_name":"stdout","time":3980.465986351,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2b0', '--arms', 'COVER-SA', '--seeds', '354']\n"}
+,{"stream_name":"stdout","time":3982.181688001,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":3989.048771437,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2706.90it/s]\n"}
+,{"stream_name":"stdout","time":4146.085944161,"data":"[d10 w0] X COVER-SA seed 356 hp (1.0, 0.5): plain 2.8222 PP2 2.8197  391s\n"}
+,{"stream_name":"stdout","time":4147.25299816,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a1', '--arms', 'FedAvg-n', '--seeds', '357', '--attack']\n"}
+,{"stream_name":"stdout","time":4148.92614807,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":4155.796135536,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2499.74it/s]\n"}
+,{"stream_name":"stdout","time":4372.844218307,"data":"[d10 w0] X COVER-SA seed 354 hp (1.0, 0.5): plain 2.8551 PP2 2.8423  383s\n"}
+,{"stream_name":"stdout","time":4374.023569188,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a0', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '355', '--attack']\n"}
+,{"stream_name":"stdout","time":4375.818332225,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":4382.706450494,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2862.79it/s]\n"}
+,{"stream_name":"stdout","time":4693.524121761,"data":"[d10 w0] X FedAvg-n seed 357 hp (1.0, 0.0): plain 3.3102 PP2 3.2349  537s\n"}
+,{"stream_name":"stdout","time":4694.699528913,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2b1', '--arms', 'COVER-SA', '--seeds', '357']\n"}
+,{"stream_name":"stdout","time":4696.416308759,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":4703.269439759,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2830.90it/s]\n"}
+,{"stream_name":"stdout","time":4963.72470237,"data":"[d10 w0] X COVER-rtr2-r0-clip seed 355 hp (1.0, 0.5): plain 2.8298 PP2 2.7899  580s\n"}
+,{"stream_name":"stdout","time":4964.877167242,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2b0', '--arms', 'COVER-SA', '--seeds', '355']\n"}
+,{"stream_name":"stdout","time":4966.537655699,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":4973.358615665,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2790.21it/s]\n"}
+,{"stream_name":"stdout","time":5088.997015553,"data":"[d10 w0] X COVER-SA seed 357 hp (1.0, 0.5): plain 2.8304 PP2 2.8086  385s\n"}
+,{"stream_name":"stdout","time":5090.207189986,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a1', '--arms', 'FedAvg-n', '--seeds', '358', '--attack']\n"}
+,{"stream_name":"stdout","time":5091.889530298,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":5098.876987754,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2592.87it/s]\n"}
+,{"stream_name":"stdout","time":5368.994113143,"data":"[d10 w0] X COVER-SA seed 355 hp (1.0, 0.5): plain 2.8214 PP2 2.7944  395s\n"}
+,{"stream_name":"stdout","time":5370.203901661,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a0', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '356', '--attack']\n"}
+,{"stream_name":"stdout","time":5371.969193216,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":5378.959770241,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2818.87it/s]\n"}
+,{"stream_name":"stdout","time":5632.621035423,"data":"[d10 w0] X FedAvg-n seed 358 hp (1.0, 0.0): plain 3.2878 PP2 3.2006  533s\n"}
+,{"stream_name":"stdout","time":5633.782410482,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2b1', '--arms', 'COVER-SA', '--seeds', '358']\n"}
+,{"stream_name":"stdout","time":5635.446877682,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":5642.254051291,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2994.59it/s]\n"}
+,{"stream_name":"stdout","time":5960.055782311,"data":"[d10 w0] X COVER-rtr2-r0-clip seed 356 hp (1.0, 0.5): plain 2.8175 PP2 2.8161  581s\n"}
+,{"stream_name":"stdout","time":5961.282479439,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a0', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '357', '--attack']\n"}
+,{"stream_name":"stdout","time":5962.961739442,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":5969.802113544,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 3027.76it/s]\n"}
+,{"stream_name":"stdout","time":6028.366428618,"data":"[d10 w0] X COVER-SA seed 358 hp (1.0, 0.5): plain 2.8476 PP2 2.8352  386s\n"}
+,{"stream_name":"stdout","time":6029.577264526,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a1', '--arms', 'FedAvg-n', '--seeds', '359', '--attack']\n"}
+,{"stream_name":"stdout","time":6031.324133417,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":6038.186384702,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2714.63it/s]\n"}
+,{"stream_name":"stdout","time":6552.520559864,"data":"[d10 w0] X COVER-rtr2-r0-clip seed 357 hp (1.0, 0.5): plain 2.8186 PP2 2.8054  582s\n"}
+,{"stream_name":"stdout","time":6553.698406974,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a0', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '358', '--attack']\n"}
+,{"stream_name":"stdout","time":6555.401375725,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":6562.525997757,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2972.83it/s]\n"}
+,{"stream_name":"stdout","time":6588.415202496,"data":"[d10 w0] X FedAvg-n seed 359 hp (1.0, 0.0): plain 3.2787 PP2 3.2021  550s\n"}
+,{"stream_name":"stdout","time":6589.633612494,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2b1', '--arms', 'COVER-SA', '--seeds', '359']\n"}
+,{"stream_name":"stdout","time":6591.438692871,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":6598.268796731,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2631.52it/s]\n"}
+,{"stream_name":"stdout","time":6984.823987417,"data":"[d10 w0] X COVER-SA seed 359 hp (1.0, 0.5): plain 2.8299 PP2 2.8242  386s\n"}
+,{"stream_name":"stdout","time":6985.99608027,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a1', '--arms', 'FedAvg-n', '--seeds', '360', '--attack']\n"}
+,{"stream_name":"stdout","time":6987.664790628,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":6994.428668883,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2790.25it/s]\n"}
+,{"stream_name":"stdout","time":7123.28103521,"data":"[d10 w0] X COVER-rtr2-r0-clip seed 358 hp (1.0, 0.5): plain 2.8415 PP2 2.8287  560s\n"}
+,{"stream_name":"stdout","time":7124.485613126,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a0', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '359', '--attack']\n"}
+,{"stream_name":"stdout","time":7126.220847831,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":7133.332336078,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2485.51it/s]\n"}
+,{"stream_name":"stdout","time":7520.705035803,"data":"[d10 w0] X FedAvg-n seed 360 hp (1.0, 0.0): plain 3.2686 PP2 3.1842  526s\n"}
+,{"stream_name":"stdout","time":7521.881838202,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2b1', '--arms', 'COVER-SA', '--seeds', '360']\n"}
+,{"stream_name":"stdout","time":7523.557918391,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":7530.459898428,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2618.03it/s]\n"}
+,{"stream_name":"stdout","time":7714.476507849,"data":"[d10 w0] X COVER-rtr2-r0-clip seed 359 hp (1.0, 0.5): plain 2.8413 PP2 2.8241  581s\n"}
+,{"stream_name":"stdout","time":7715.663730895,"data":"RUN ['/usr/bin/python3', 'code/lm/d10_run.py', 'run', '--tag', 'd10', '--node', 'k2a0', '--arms', 'COVER-rtr2-r0-clip', '--seeds', '360', '--attack']\n"}
+,{"stream_name":"stdout","time":7717.403576149,"data":"[d10 w0] 1 of 1 jobs to run\n"}
+,{"stream_name":"stderr","time":7724.196130622,"data":"\rLoading weights:   0%|          | 0/148 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 148/148 [00:00\u003c00:00, 2574.89it/s]\n"}
+,{"stream_name":"stdout","time":7910.409698434,"data":"[d10 w0] X COVER-SA seed 360 hp (1.0, 0.5): plain 2.8341 PP2 2.8090  379s\n"}
+,{"stream_name":"stdout","time":8281.64510428,"data":"[d10 w0] X COVER-rtr2-r0-clip seed 360 hp (1.0, 0.5): plain 2.8326 PP2 2.8071  557s\n"}
+,{"stream_name":"stdout","time":8282.839746254,"data":"exit codes [0, 0]\n"}
+,{"stream_name":"stdout","time":8282.86118421,"data":"total 2312\n"}
+,{"stream_name":"stdout","time":8282.861211645,"data":"drwxr-xr-x 3 root root    4096 Dec 12 23:24 .\n"}
+,{"stream_name":"stdout","time":8282.861217225,"data":"drwxr-xr-x 8 root root    4096 Dec 12 22:18 ..\n"}
+,{"stream_name":"stdout","time":8282.861223542,"data":"-rw-r--r-- 1 root root  126331 Dec 13 00:36 d10s_ws0.jsonl\n"}
+,{"stream_name":"stdout","time":8282.861231475,"data":"-rw-r--r-- 1 root root    2582 Dec 13 00:36 d10s_ws20.jsonl\n"}
+,{"stream_name":"stdout","time":8282.861243116,"data":"-rw-r--r-- 1 root root 1145957 Dec 13 00:36 d10_wk2a00.jsonl\n"}
+,{"stream_name":"stdout","time":8282.861245825,"data":"-rw-r--r-- 1 root root 1024777 Dec 13 00:36 d10_wk2a10.jsonl\n"}
+,{"stream_name":"stdout","time":8282.861248194,"data":"-rw-r--r-- 1 root root   24347 Dec 13 00:36 d10_wk2b00.jsonl\n"}
+,{"stream_name":"stdout","time":8282.861250562,"data":"-rw-r--r-- 1 root root   24334 Dec 13 00:36 d10_wk2b10.jsonl\n"}
+,{"stream_name":"stdout","time":8282.861252968,"data":"drwxr-xr-x 3 root root    4096 Dec 12 22:18 iitb\n"}
+,{"stream_name":"stderr","time":8285.449976867,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8285.45001415,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8285.696466172,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8285.696510682,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8286.519179154,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8287.597977557,"data":"[NbConvertApp] Writing 300932 bytes to __results__.html\n"}
+]

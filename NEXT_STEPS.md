@@ -162,3 +162,8 @@ Claimed and queued on d1 (`code/lm/d1queue/`, launched 03:46 IST 11 Dec): **604-
 (COVER+AG attack probe, exploratory; block **281-300 claimed for D3 GPT-2**, 285-300 unused). LM12-E reuses 238-240 as
 preregistered. Seed 100 used for smoke (T = 5). Seeds the queue had not reached when it was stopped remain unused (check
 `jobs.py status`). Next fresh GPT-2/TinyLlama seed outside these blocks: **301**.
+
+## D10 privacy seed note (2026-12-13)
+Small-net seeds (numpy, `research/d10/2026-12-12_privacy/d10_smallnet.py`): **7000-7009 dev**, **7100-7139 confirmatory**
+(COVER-SA prereg, ALL PASS); block 7000-7999 claimed for D10. GPT-2: **341-360** used by `iitb-d10-k1/k2` (prereg
+`prereg_sa_gpt2.md`), seed 100 smoke (T = 5); **361-380** remain claimed for D10, unused.

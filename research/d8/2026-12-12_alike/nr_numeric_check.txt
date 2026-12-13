@@ -1,0 +1,24 @@
+(a) unbiasedness (true tau2 = (1/K) sum ||mu_k - mu_bar||^2; sigma = per-coordinate minibatch noise sd)
+  true ratio 0.0 sigma 3: true tau2       0.0 | mean cross-fit       1.7 (+- 2.0) | mean plug-in    1801.5 (bias +1801.5)
+  true ratio 0.5 sigma 3: true tau2    1997.0 | mean cross-fit    1999.9 (+- 2.9) | mean plug-in    3797.4 (bias +1800.4)
+  true ratio 2.0 sigma 3: true tau2    7988.0 | mean cross-fit    7988.1 (+- 4.5) | mean plug-in    9788.7 (bias +1800.6)
+  true ratio 0.5 sigma 8: true tau2    1997.0 | mean cross-fit    2005.3 (+- 15.3) | mean plug-in   14803.8 (bias +12806.8)
+(b) gate decision error at kappa = 1.0 (P(open) by true ratio), sigma = 3 and 8
+  sigma 3 true ratio 0.00: R mean -0.001 sd 0.006  P(open) 0.000
+  sigma 3 true ratio 0.25: R mean 0.224 sd 0.008  P(open) 0.000
+  sigma 3 true ratio 0.50: R mean 0.449 sd 0.011  P(open) 0.000
+  sigma 3 true ratio 0.75: R mean 0.673 sd 0.012  P(open) 0.000
+  sigma 3 true ratio 0.90: R mean 0.809 sd 0.014  P(open) 0.000
+  sigma 3 true ratio 1.10: R mean 0.989 sd 0.016  P(open) 0.215
+  sigma 3 true ratio 1.50: R mean 1.350 sd 0.017  P(open) 1.000
+  sigma 3 true ratio 2.00: R mean 1.794 sd 0.023  P(open) 1.000
+  sigma 8 true ratio 0.00: R mean 0.002 sd 0.026  P(open) 0.000
+  sigma 8 true ratio 0.25: R mean 0.138 sd 0.028  P(open) 0.000
+  sigma 8 true ratio 0.50: R mean 0.275 sd 0.030  P(open) 0.000
+  sigma 8 true ratio 0.75: R mean 0.416 sd 0.033  P(open) 0.000
+  sigma 8 true ratio 0.90: R mean 0.502 sd 0.034  P(open) 0.000
+  sigma 8 true ratio 1.10: R mean 0.612 sd 0.034  P(open) 0.000
+  sigma 8 true ratio 1.50: R mean 0.834 sd 0.036  P(open) 0.000
+  sigma 8 true ratio 2.00: R mean 1.111 sd 0.040  P(open) 1.000
+(c) NR4 margin lemma coverage: whenever |That - T| + kappa |Mhat - M| < |T - kappa M|, the decision is the true one
+  cases inside the margin: 198; wrong decisions among them: 0 (lemma predicts 0)

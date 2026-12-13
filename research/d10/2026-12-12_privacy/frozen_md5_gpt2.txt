@@ -1,0 +1,11 @@
+# D10 GPT-2 prereg freeze, written 2026-12-13 00:28 IST before any kernel push of iitb-d10-k1/k2
+4b0f00b6a24aaa9fcf525ed7018115c6  research/d10/2026-12-12_privacy/prereg_sa_gpt2.md
+fce5da3d0a96791c25646973814fe7c7  research/d10/2026-12-12_privacy/analyze_sa_gpt2.py
+20458bfc8216ae93a956bf2d1c13e759  code/lm/d10_run.py
+616ac9bf5d9146d1172cee7e09c490f1  code/lm/make_d10.py
+7e9e81c2d1b84496f1980d58bc99201f  code/lm/kaggle_d10_k1/kernel.py
+66ff297a6b3207003c7fa877dcd09ebe  code/lm/kaggle_d10_k2/kernel.py
+b37c9250b95765cc6f8a294b96cdc964  code/lm/lm13_run.py
+e5e4be071253ae2d732dcbc2b375e8f0  code/lm/fedlora.py
+58f75c3274d1f036b9f8a2ad42fd00bc  code/lm/fedlora_dc.py
+047ac69c5048b6fe4c697c5f7d18bc07  code/lm/dc_arms.py

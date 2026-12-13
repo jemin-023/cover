@@ -1,0 +1,6 @@
+1d8455c9d2284a1c3bd2375035e94323 *d8_smallnet.py
+ec10c3e7157709eb7b0430ccb1e7d15f *rules_nr.py
+2d42fce9c8226bb53df6b991a50687d5 *prereg_nr_smallnet.md
+a437cf51b3b804d8b7fb0e6d98df837d *../../../code/smallnet.py
+4ef2876eb8a48843e95f98c7b8b9790d *../../../code/harness.py
+63120b5c8a216bae6791c83cfc69121b *../../../code/kill/dfc_smallnet.py

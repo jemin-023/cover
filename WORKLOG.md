@@ -1,5 +1,65 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-13 (17:00 local) - D8, D10, D7 GPT-2 results fetched; D8 ALL PRIMARY PASS, D10 G1-G6 PASS / G7 FAIL, D7 COVER wins 20/20 everywhere
+
+- D8 COVER+NR (prereg, seeds 301-316, alibabawan/iitb-d8-nr): P0, P1, P3 PASS. NR - FedAvg-n = 0.0000 in H and S1 (bit-identical when gate closed); NR - SAFE2 = 0.0000 in X, QX (20 seeds each); removed cost in S1 = +0.0309 [+0.0232, +0.0385]. P2 caveat: H cost +0.0071 is below the 0.008 bar, so H shows only 'no added cost'. NR gives up SAFE2+PP2 lead in H (+0.0060). code/results/lm/d8_analysis.txt.
+- D10 COVER-SA (prereg, seeds 341-360, 20 of 20): G1 +0.0003 nats (upper +0.0023), G2-G6 PASS, G7 FAIL (released-model MIA client 0 AUC 0.795 > 0.60). Needs DP, not SecAgg. research/d10/2026-12-12_privacy/final_analysis.txt. Lean D10SecureClip v4 rc 0, standard axioms.
+- D7 extension, unregistered [exploratory]: COVER better than FedProx, MIFA, FedAdam, TrimMean at lr0 0.00632 (X, 20/20 each, d -0.226 to -0.261, p 9.5e-7) and at lr0 0.02 on QX seeds 243-257 (15/15 each, d -0.228 to -0.291, p 3.1e-5). code/results/lm/lm13x_analysis.txt, rows in lm13x/k1-k3.
+- Mistake caught: copying k2's rows over k1's (same file names) lost k1 rows in the repo; restored from the fetch dirs into per-kernel folders k1/k2/k3.
+- Verdict: D8 BAR MET, D10 BAR MET with preregistered G7 negative, D7 extends P2. Consequence: round 2 not required; D10 DP arm optional.
+
+## 2026-12-13 (03:40 local) - D7 extension k1 (FedProx, MIFA at lr0 0.00632, X seeds 238-257) done [exploratory, unregistered]
+
+- Tried: alibabawan/iitb-d7x-k1 COMPLETE (re-tune on seeds 236-237 picked server step 3.1623 for both; final 20 seeds each). Rows in code/results/lm/lm13x/, script code/lm/analyze_d7x.py, output code/results/lm/lm13x_analysis.txt.
+- Numbers: COVER (LM11 rows) better than FedProx-mu0.1 by d = -0.2612 (se 0.0024, 20/20 seeds) and MIFA by -0.2472 (se 0.0026, 20/20), both one-sided Wilcoxon p 9.5e-7. P2's inherited-lr0 result (d about -0.25) holds when the baselines are tuned at lr0 0.00632.
+- Caveat: the +PP2 rows in the output pair plain COVER with baseline+PP2; ignore them (not a like-for-like comparison). k2 (FedAdam, TrimMean) and k3 (QX 243-257) still running; D10 and D8 reports are in their own entries above.
+- Verdict: [exploratory] extends P2, no new claim; consequence: the 'baselines under-tuned' objection is answered for FedProx and MIFA, pending k2.
+
+## 2026-12-13 (03:45 local) - D10 COVER-SA: GPT-2 k1 done (interim n 10: G1-G6 PASS, G7 FAIL), Lean D10SecureClip proved
+- **GPT-2, k1 (seeds 341-350):** pandeyysurabhi/iitb-d10-k1 COMPLETE, 30/30 runs, smoke ok. Rows are in `code/results/lm/d10/`; frozen-analysis output in `research/d10/2026-12-12_privacy/interim_k1_analysis.txt`. Results are INTERIM: the prereg's final is all 20 seeds, and iiitpune/iitb-d10-k2 (351-360) was still QUEUED at 03:20.
+  - G1 PASS: COVER-SA − COVER +0.0004 nats, UB +0.0024.
+  - G2 PASS: order statistics exact; range-finder overlap 0.988.
+  - G3 PASS, per-client domain inference 0.966. G4 PASS, single-round SecAgg 0.278. G5 PASS, cross-round differencing 0.923.
+  - G6 PASS, weak-client batch MIA 0.732→0.696 and 0.873→0.854.
+  - **G7 FAIL**: global-model MIA for client 0 is 0.801 (FedAvg-n 0.911).
+  - Descriptive: COVER's weak clients are far more exposed than FedAvg-n's (client 4 SecAgg-view batch MIA 0.854 vs 0.563; TPR@1%FPR 0.220 vs 0.021). Init-sketch membership is 0.85-1.00 per-client and 0.67-0.80 from the secure sum.
+- **Lean:** `D10SecureClip` builds, rc 0, 18 theorems, standard axioms only. It was built as v4 on pandeyysurabhi/iitb-d10-lean after k1 finished. Log `lean/axioms_2026-12-13_d10.log`. Import, Axioms and STATUS rows appended. SA1-SA7 are now [proved, Lean]. It has not yet been through a full `lake build Audit`.
+- **Verdict:** BAR (2) met: the defence costs +0.0004 nats and is Lean-proved. Its effect is only single-round attribution, 0.97→0.28.
+- **Consequence:** the privacy story must say three things:
+  - COVER-SA hides who sent what within a round, at no utility cost.
+  - It does not stop cross-round differencing, release-model MIA, or the init sketch's exposure.
+  - COVER's weak-client full-depth updates are its specific privacy cost.
+- **Open:** fetch k2 when it finishes and run `analyze_sa_gpt2.py` on all 20 seeds. That is the final prereg verdict.
+
+## 2026-12-13 (00:40 local) - D10 COVER-SA (deployed COVER under secure aggregation) + leakage of both server views: small-net prereg ALL PASS, GPT-2 kernels pushed, Lean pending
+- **Tried:** COVER-SA (`research/d10/2026-12-12_privacy/COVER_SA.md`). It obtains the clip median and the round-0 trust-region minimum, COVER's only per-client order statistics, by bisection on secure sums of 1-bit counts #{k: ‖y_k‖ ≤ x}. The 226 MB per-client init upload is replaced by a range-finder sketch built from 4 secure sums (3.24 M floats, 17.4× smaller). Leakage of the per-client view (no SecAgg) and the aggregate view (SecAgg) is scored in the same runs. Attacks: update-alignment membership (shard and batch level), domain inference (per-client, single-round sum, cross-round participation differencing), base-calibrated global-model MIA, init-sketch membership.
+- **Small net [preregistered, passed]** (`prereg_sa_smallnet.md`, seeds 7100-7139, n 40, `conf_sa_rules.txt`): H1-H5 ALL PASS.
+  - COVER-SA == COVER exactly (max |dF| 0).
+  - Domain inference: per-client 0.892 → single-round SecAgg 0.264, **but** cross-round differencing on the secure sums gives 0.944.
+  - Weak-client batch MIA: 0.584 → 0.566 (p 2.8e-9).
+  - Shard-level membership and the global MIA are at chance. COVER's weak clients leak more per report than FedAvg-n's (0.573/0.595 vs 0.524/0.550, descriptive).
+- **GPT-2** (`prereg_sa_gpt2.md`, md5s frozen 00:28 in `frozen_md5_gpt2.txt`, seeds 341-360): pandeyysurabhi/iitb-d10-k1 and iiitpune/iitb-d10-k2 pushed 00:30.
+  - Pre-push CPU checks: attack hook neutral; COVER-SA row == COVER row; range-finder overlap vs exact top-8 mean 0.983, worst layer 0.913 (G1 risk).
+  - The dry-run found 2 analysis bugs (G1 missing at low n; failed SA runs excluded instead of failing). Both fixed before the freeze.
+- **Lean:** `lean/Audit/D10SecureClip.lean` (18 theorems), built on a Kaggle CPU kernel (WSL cache still stalled).
+  - v1-v3 errors were proof-script and API only (noncomputable, shadowed name, `Matrix.transpose_sum` missing, a `rw` pattern). No statement changed.
+  - In v3 only `rf_power` failed. v4 is staged in `code/lean_kaggle_d10/` but not pushed: a second extra kernel on iiitpune breaks ledger rule 1.
+  - SA1-SA7 stay [derived, Lean pending]. No Audit.lean/Axioms/STATUS rows yet.
+- **Verdict:** small-net leg done. GPT-2 pending, Lean pending. **Consequence:** the judge sentence must say SecAgg removes single-round attribution but not cross-round differencing at K = 5. A malicious server is out of scope.
+
+## 2026-12-13 (00:30 local) - D8 COVER+NR (no extra cost when data are alike): Lean core proved, small-net prereg ALL PASS, GPT-2 kernel running
+- **Tried:** COVER+NR = one-shot step-0 gate (`research/d8/2026-12-12_alike/COVER_NR.md`). Cross-fitted heterogeneity ratio R from the frozen `fedlora.tau2` probe (16 full-depth minibatch grads/client at B = 0, lower 10 blocks); R > kappa → SAFE2 unchanged, else FedAvg-n. The probe uses its own RNG stream, so the NR run equals the chosen arm's run, bit for bit (checked).
+- **Lean:** `lean/Audit/D8Gate.lean`, 13 theorems (selection, paired-cost decomposition, margin lemma, cross-fit algebra, impossibility g1g2/(g1+g2)), standard axioms only, built as ONE module on Kaggle CPU (`alibabawan/iitb-d8-lean`; WSL cache stalled at 38 %). v1 had two proof-script errors (noncomputable def, implicit K); fixed, no maths change. Log `lean/axioms_2026-12-13_d8.log`; import, Axioms and STATUS rows appended. Not yet in a full `lake build Audit`. The expectation step (cross terms mean 0) is numerically checked only (`nr_numeric_check.txt`).
+- **Small net [preregistered, passed]** (`prereg_nr_smallnet.md`, kappa_s 0.04 from dev seeds 6010-6019 with a fixed base net; confirmatory seeds 6100-6139, n 40). H1 S1 NR − FedAvg-n +0.0004 [−0.0004, +0.0012]. H2 NR − SAFE2: A1 +0.0036 [−0.0019, +0.0092], S2 and W8 exactly 0. ALL 4 PASS. Caveats: the small-net cost being removed was small (SAFE2 − FedAvg-n in S1 +0.0025, CI includes 0). Under PP2, NR gives up SAFE2+PP2's S1 lead (+0.0114). With a per-seed base net (dev1), R did not separate the worlds.
+- **GPT-2 (prereg `prereg_nr_gpt2.md`, md5s frozen; seeds 301-316):** kernel `alibabawan/iitb-d8-nr` pushed 00:05 and RUNNING (~10-11 T4-h). Probes X/H/S1/Q/QX plus H, S1 × {SAFE2, FedNova-clip, FedAvg-n}. Analysis `code/lm/analyze_d8.py`; secondary nb=8/4 probe cost `code/lm/d8_nb_secondary.py`.
+- **Verdict:** Lean core and small net done; GPT-2 BAR leg pending. **Consequence:** fetch with `--file-pattern` into a NEW dir outside the repo (a Lean kernel's full output was 2 GB). Copy the rows to `code/results/lm/d8/` and run `analyze_d8.py`.
+
+## 2026-12-12 (23:05 local) - D7 extension launched WITHOUT preregistration (user decision); D8 and D10 research agents dispatched
+- **Tried:** machine is now a Windows laptop (no Python on PATH, no Lean, no kaggle CLI before today). Installed `kaggle` 2.2.5 (`pip --user`), credentials for the three attached accounts stored outside the repo (`%USERPROFILE%\.kaggle\accounts\`), wrapper `tools/kg.ps1`; Lean set up in WSL Ubuntu (`tools/lean_wsl_setup.sh`, helper `tools/lean_wsl_chk.sh`; Mathlib cache download was still running at 23:15). The user's main account (`tarunahujawork`) has no credentials on this laptop: not usable.
+- **D7 (exploratory, NO prereg, user's instruction "D7 no preregistration"):** closes limits 3 and 6 of `prereg_lm13_p2.md` with frozen code (`lm13_run.py` b37c9250 unchanged) and no new seeds. Generator `code/lm/make_d7x.py`. K1 `alibabawan/iitb-d7x-k1` FedProx + MIFA, K2 `pandeyysurabhi/iitb-d7x-k2` FedAdam + TrimMean: lr0 0.00632 (LM13-A FedAvg-n winner), server step re-tuned on seeds 236-237 (2 configs per family), then X seeds 238-257 (48 runs each). K3 `iiitpune/iitb-d7x-k3`: the four P2 baselines at their P2 configs (lr0 0.02), QX seeds 243-257 (60 runs). Pushed ~23:05; K1 running, K2/K3 queued at 23:15. Results will be labelled **[exploratory]** (a post-hoc re-tune is not a confirmatory claim); COVER reference rows are the LM11 C1 rows. No analysis script written yet.
+- **Agents:** two Opus (medium) agents dispatched 23:25 with `research/AGENT_BRIEF_D8_D10_2026-12-12.md`: D10 (privacy; accounts pandeyysurabhi + iiitpune, seeds 341-380, small-net 7000-7999) and D8 (alike-world cost; account alibabawan, seeds 301-340, small-net 6000-6999). Quota ledger `research/KAGGLE_LEDGER_2026-12-12.md`.
+- **Verdict:** nothing measured yet. **Consequence:** fetch D7 with `tools\kg.ps1 <acct> kernels output <acct>/<slug> -p <NEW dir>`; analyse paired against LM11 COVER rows.
+
 ## 2026-12-11 - SCALE3 (TinyLlama-1.1B) fetched: all primary rules pass
 - **Tried:** prereg `code/results/lm/prereg_scale3.md` (frozen 10 Dec), seeds 271-280. TinyLlama-1.1B-Chat, LoRA r = 8
   on q/k/v/o, FFA-LoRA, world X, fp32, T = 30. COVER-rtr2-r0-clip vs FedNova-clip vs FedAvg-n. 30 runs on 3 Kaggle

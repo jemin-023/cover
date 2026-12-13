@@ -1,0 +1,15 @@
+{
+  "id": "pandeyysurabhi/iitb-d7x-k2",
+  "title": "iitb-d7x-k2",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "pandeyysurabhi/iitb-lm13-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

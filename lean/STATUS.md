@@ -346,3 +346,34 @@ Full rebuild after adding it: `lake build Audit` exit 0, 5796 jobs; **404 theore
 |---|---|---|
 | CERT1: buffers agree before s, differ by β^j c δ at s+1+j | `D3Cert.hb_eq_before`, `hb_single` | aggregates equal at every round ≠ s (open loop, doc states it) |
 | CERT2: Σ_{j<N} ‖Δb_{s+1+j}‖ ≤ c‖δ‖/(1−β) | `D3Cert.cert_path` | 0 ≤ β < 1, c ≥ 0 |
+
+## 2026-12-13 D8Gate: COVER+NR no-regret step-0 gate (`research/d8/2026-12-12_alike/COVER_NR.md`, `lean/Audit/D8Gate.lean`)
+Built as ONE module on the Kaggle CPU Lean kernel `alibabawan/iitb-d8-lean` (Lean 4.36.0 + Mathlib v4.36.0, `lake build Audit.D8Gate` rc 0; the
+WSL Mathlib cache was stalled at 38 %): **13 theorems, standard axioms only** (log `lean/axioms_2026-12-13_d8.log`), no sorry/admit/axiom/
+native_decide. First build: two errors (`gated` needed `noncomputable`; implicit K in `tauHat_const`), proof-script only, no maths change.
+Not yet part of a full `lake build Audit` run (import and Axioms lines added; next full build should confirm).
+
+| Doc item | Lean theorem | Hypotheses added beyond the doc |
+|---|---|---|
+| NR1: R ≤ κ ⇒ NR run (every iterate) = baseline run; R > κ ⇒ = COVER run | `D8Gate.gated_closed`, `gated_open`, `gated_traj_closed` | none (decision taken once, as the doc states) |
+| NR2: Σ_s (F_NR − F_B) = Σ_{open s} (F_C − F_B); weighted (expected) form; no open seed ⇒ 0 | `D8Gate.paired_cost`, `paired_cost_w`, `cost_zero_of_closed` | none |
+| NR3: cost ≤ #open × max per-seed COVER cost | `D8Gate.cost_le_card` | per-seed cost ≤ g on the open seeds |
+| NR4: plug-in decision = true decision when error < margin | `D8Gate.decision_open_margin`, `decision_closed_margin` | κ ≥ 0, μ̂² > 0 (doc states both) |
+| NR5: identical half-means ⇒ τ̂² = 0; τ̂² bilinear (signal + cross terms) | `D8Gate.tauHat_const`, `cmean_add`, `tauHat_add` | K > 0. E[cross terms] = 0 is NOT in Lean: numerically checked (`nr_numeric_check.txt`) |
+| NR6: same probe law, opposite gaps g1, g2 > 0 ⇒ max regret ≥ g1g2/(g1+g2) | `D8Gate.pretest_lower` | none (doc's p ∈ [0,1] not needed) |
+
+## 2026-12-13 D10SecureClip: COVER-SA, the deployed COVER under secure aggregation (`research/d10/2026-12-12_privacy/COVER_SA.md`, `lean/Audit/D10SecureClip.lean`)
+Built as ONE module on a Kaggle CPU Lean kernel (v4 = `pandeyysurabhi/iitb-d10-lean`; Lean 4.36.0 + Mathlib v4.36.0, `lake build Audit.D10SecureClip`
+rc 0; WSL Mathlib cache stalled): **18 theorems, standard axioms only** (log `lean/axioms_2026-12-13_d10.log`), no sorry/admit/axiom/native_decide.
+Builds v1-v3 failed on proof-script/API issues only (noncomputable defs, a shadowed name, `Matrix.transpose_sum` absent, a `rw` pattern); no
+statement changed. Not yet part of a full `lake build Audit` run (import and Axioms lines added; next full build should confirm).
+
+| Doc item | Lean theorem | Hypotheses added beyond the doc |
+|---|---|---|
+| SA1: count c(x) monotone, ≤ K, invariant under relabelling clients | `D10SecureClip.cnt_mono`, `cnt_le`, `cnt_perm`, `cnt_at_max` | none |
+| SA2: j-th order statistic is determined by counts | `D10SecureClip.orderstat_count` | 1 ≤ j ≤ K (doc states it) |
+| SA3: bisection keeps the bracket, width (hi−lo)/2^N, upper end within that of an order statistic; transcript permutation-invariant | `D10SecureClip.bis_bracket`, `bis_orderstat`, `bis_perm` | starting bracket c(lo) < j ≤ c(hi) (doc's step 2) |
+| SA4: clip 1-Lipschitz in the cap; median error w ⇒ clipped report error ≤ κw; even-n median error ≤ w | `D10SecureClip.clip_lipschitz`, `secure_clip_error`, `median_avg_err` | κ ≥ 0 (added to doc) |
+| SA5: range-finder passes from secure sums equal passes on the pooled gradient | `D10SecureClip.rf_range`, `rf_power`, `rf_project` | none. Subspace accuracy NOT in Lean: measured (overlap 0.988 on GPT-2) |
+| SA6: message sizes 56,623,104 → 3,244,032 floats, ratio in (17, 18) | `D10SecureClip.sketch_full_size`, `rf_size`, `rf_ratio` | none |
+| SA7: a secure sum over one reporter is that reporter's vector | `D10SecureClip.single_reporter` | none |

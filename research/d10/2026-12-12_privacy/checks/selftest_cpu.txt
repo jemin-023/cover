@@ -1,0 +1,5 @@
+selftest ok [SA round]: order statistics == numpy on 2000 random sets (rel 1e-12); server_round_sa == frozen server_round (COVER-rtr2-r0-clip, 2 hps, 5 rounds, partial participation, one outlier client) max rel diff 0.0e+00
+selftest ok [range finder]: pass-1 linearity, exact subspace on a rank-6 matrix (overlap 0.999945)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  11%|#         | 16/148 [00:00<00:00, 152.30it/s]Loading weights:  22%|##1       | 32/148 [00:00<00:00, 141.87it/s]Loading weights:  32%|###1      | 47/148 [00:00<00:00, 108.33it/s]Loading weights:  40%|###9      | 59/148 [00:00<00:00, 91.89it/s] Loading weights: 100%|##########| 148/148 [00:00<00:00, 252.31it/s]
+  COVER-rtr2-r0-clip: attack on == off (xent 3.01296); U rounds 2, D rounds 2  (1112s)
+(model check stopped by the agent after the COVER neutrality line at 00:12 to free the CPU for the range-finder check; FedAvg-n neutrality and the COVER-SA clip path are covered by the model-free check and the Kaggle smoke gate)

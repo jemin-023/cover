@@ -1,0 +1,240 @@
+{"world": "S1", "arm": "PROBE", "seed": 6000, "R": 0.015633346706305347, "G": 0.020644390050759014, "tau2": 0.0020710616501379126, "mu2": 0.1324771777307669, "mu2x": 0.13214451867734628}
+{"world": "S1", "arm": "PROBE", "seed": 6001, "R": 0.06018923950977093, "G": 0.03195158213283489, "tau2": 0.0022134114648626607, "mu2": 0.036774205537242956, "mu2x": 0.03623363628620815}
+{"world": "S1", "arm": "FAN", "seed": 6000, "x0": 3.928396267306875, "ran": "FAN", "kappa_g": null, "F_plain": 0.9217602372180236, "blow_plain": false, "F_PP2": 0.916093886557505, "blow_PP2": false}
+{"world": "S1", "arm": "FAN", "seed": 6001, "x0": 3.662856145258881, "ran": "FAN", "kappa_g": null, "F_plain": 1.2681280703591866, "blow_plain": false, "F_PP2": 1.2594566656141262, "blow_PP2": false}
+{"world": "S1", "arm": "FNC", "seed": 6000, "x0": 3.928396267306875, "ran": "FNC", "kappa_g": null, "F_plain": 0.9642543773360703, "blow_plain": false, "F_PP2": 0.964026328319523, "blow_PP2": false}
+{"world": "S1", "arm": "SAFE2", "seed": 6000, "x0": 3.928396267306875, "ran": "SAFE2", "kappa_g": null, "F_plain": 0.9416953469521718, "blow_plain": false, "F_PP2": 0.9260695031353822, "blow_PP2": false}
+{"world": "S1", "arm": "SAFE2", "seed": 6001, "x0": 3.662856145258881, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.2813854262812587, "blow_plain": false, "F_PP2": 1.244296218423769, "blow_PP2": false}
+{"world": "S1", "arm": "FNC", "seed": 6001, "x0": 3.662856145258881, "ran": "FNC", "kappa_g": null, "F_plain": 1.2920724873541198, "blow_plain": false, "F_PP2": 1.267545556189345, "blow_PP2": false}
+{"world": "S1", "arm": "PROBE", "seed": 6002, "R": 0.0494185733709745, "G": 0.058488400183168934, "tau2": 0.0018072945991698072, "mu2": 0.03657116091965745, "mu2x": 0.036053733041735654}
+{"world": "S1", "arm": "SAFE2", "seed": 6002, "x0": 2.9505044621515095, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.1654338799413793, "blow_plain": false, "F_PP2": 1.1384037573782166, "blow_PP2": false}
+{"world": "S1", "arm": "FNC", "seed": 6002, "x0": 2.9505044621515095, "ran": "FNC", "kappa_g": null, "F_plain": 1.1658939011555247, "blow_plain": false, "F_PP2": 1.148590478298498, "blow_PP2": false}
+{"world": "S1", "arm": "PROBE", "seed": 6003, "R": 0.05503941533329105, "G": 0.07030080534509008, "tau2": 0.0017915733227050318, "mu2": 0.032550733176509306, "mu2x": 0.03200560084215827}
+{"world": "S1", "arm": "PROBE", "seed": 6004, "R": 0.022334424926073806, "G": 0.049636147975242746, "tau2": 0.001320868413258319, "mu2": 0.059140471161910325, "mu2x": 0.05841268602321491}
+{"world": "S1", "arm": "FAN", "seed": 6002, "x0": 2.9505044621515095, "ran": "FAN", "kappa_g": null, "F_plain": 1.153479326177329, "blow_plain": false, "F_PP2": 1.1426364682844778, "blow_PP2": false}
+{"world": "S1", "arm": "SAFE2", "seed": 6003, "x0": 3.510710385362708, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.2585949231210258, "blow_plain": false, "F_PP2": 1.2431329935069635, "blow_PP2": false}
+{"world": "S1", "arm": "FAN", "seed": 6003, "x0": 3.510710385362708, "ran": "FAN", "kappa_g": null, "F_plain": 1.262168826516176, "blow_plain": false, "F_PP2": 1.249132049884592, "blow_PP2": false}
+{"world": "S1", "arm": "FNC", "seed": 6003, "x0": 3.510710385362708, "ran": "FNC", "kappa_g": null, "F_plain": 1.2891762008829062, "blow_plain": false, "F_PP2": 1.2716796150902059, "blow_PP2": false}
+{"world": "S1", "arm": "SAFE2", "seed": 6004, "x0": 4.073907847300488, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.1937546916743733, "blow_plain": false, "F_PP2": 1.1578010431216097, "blow_PP2": false}
+{"world": "S1", "arm": "PROBE", "seed": 6005, "R": 0.0164645123038215, "G": 0.029601033072690148, "tau2": 0.0020311757452656587, "mu2": 0.12336689406792889, "mu2x": 0.12298007671319625}
+{"world": "S1", "arm": "FNC", "seed": 6004, "x0": 4.073907847300488, "ran": "FNC", "kappa_g": null, "F_plain": 1.1734540070379682, "blow_plain": false, "F_PP2": 1.1652678531270921, "blow_PP2": false}
+{"world": "S1", "arm": "FAN", "seed": 6004, "x0": 4.073907847300488, "ran": "FAN", "kappa_g": null, "F_plain": 1.1759423471838417, "blow_plain": false, "F_PP2": 1.1591206044094313, "blow_PP2": false}
+{"world": "S1", "arm": "SAFE2", "seed": 6005, "x0": 4.004036303718874, "ran": "SAFE2", "kappa_g": null, "F_plain": 0.896507919384391, "blow_plain": false, "F_PP2": 0.882064117286494, "blow_PP2": false}
+{"world": "S1", "arm": "PROBE", "seed": 6006, "R": 0.03183168548963015, "G": 0.048768473461732284, "tau2": 0.001626164062070694, "mu2": 0.051086332283612555, "mu2x": 0.05079163672964263}
+{"world": "S1", "arm": "FNC", "seed": 6005, "x0": 4.004036303718874, "ran": "FNC", "kappa_g": null, "F_plain": 0.9137022995652672, "blow_plain": false, "F_PP2": 0.9008923126761847, "blow_PP2": false}
+{"world": "S1", "arm": "FAN", "seed": 6005, "x0": 4.004036303718874, "ran": "FAN", "kappa_g": null, "F_plain": 0.8874705906005959, "blow_plain": false, "F_PP2": 0.8818572211323364, "blow_PP2": false}
+{"world": "S1", "arm": "SAFE2", "seed": 6006, "x0": 3.1172660265371084, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.1655221975294099, "blow_plain": false, "F_PP2": 1.138451016218397, "blow_PP2": false}
+{"world": "S1", "arm": "PROBE", "seed": 6007, "R": 0.08069548026782913, "G": 0.20942509075272472, "tau2": 0.0022932863034027034, "mu2": 0.028419017964714535, "mu2x": 0.028146927924920913}
+{"world": "S1", "arm": "FAN", "seed": 6006, "x0": 3.1172660265371084, "ran": "FAN", "kappa_g": null, "F_plain": 1.1590018723156632, "blow_plain": false, "F_PP2": 1.1482902775094037, "blow_PP2": false}
+{"world": "S1", "arm": "FNC", "seed": 6006, "x0": 3.1172660265371084, "ran": "FNC", "kappa_g": null, "F_plain": 1.2140105408533728, "blow_plain": false, "F_PP2": 1.1549935146564245, "blow_PP2": false}
+{"world": "S1", "arm": "SAFE2", "seed": 6007, "x0": 2.7548932702742186, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.1780630585117284, "blow_plain": false, "F_PP2": 1.1521876866640075, "blow_PP2": false}
+{"world": "S1", "arm": "PROBE", "seed": 6008, "R": 0.045187857160715626, "G": 0.08899193306911025, "tau2": 0.0017612638880988066, "mu2": 0.03897648613508439, "mu2x": 0.03859994233913429}
+{"world": "S1", "arm": "FAN", "seed": 6007, "x0": 2.7548932702742186, "ran": "FAN", "kappa_g": null, "F_plain": 1.192195175757017, "blow_plain": false, "F_PP2": 1.180660784466036, "blow_PP2": false}
+{"world": "S1", "arm": "FNC", "seed": 6007, "x0": 2.7548932702742186, "ran": "FNC", "kappa_g": null, "F_plain": 1.2353983832541775, "blow_plain": false, "F_PP2": 1.2119859213926218, "blow_PP2": false}
+{"world": "S1", "arm": "PROBE", "seed": 6009, "R": 0.05210444153813546, "G": 0.029385751311726018, "tau2": 0.002469108599605449, "mu2": 0.04738767995043758, "mu2x": 0.04704229505514573}
+{"world": "S1", "arm": "SAFE2", "seed": 6008, "x0": 3.000789155151583, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.3395061204541456, "blow_plain": false, "F_PP2": 1.3059273258586872, "blow_PP2": false}
+{"world": "S1", "arm": "FNC", "seed": 6008, "x0": 3.000789155151583, "ran": "FNC", "kappa_g": null, "F_plain": 1.3318292065677269, "blow_plain": false, "F_PP2": 1.3090241626678356, "blow_PP2": false}
+{"world": "S1", "arm": "FAN", "seed": 6008, "x0": 3.000789155151583, "ran": "FAN", "kappa_g": null, "F_plain": 1.3118382090999707, "blow_plain": false, "F_PP2": 1.3022306518968243, "blow_PP2": false}
+{"world": "S1", "arm": "SAFE2", "seed": 6009, "x0": 3.038712412252643, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.033757789740581, "blow_plain": false, "F_PP2": 1.0063307722738009, "blow_PP2": false}
+{"world": "A1", "arm": "PROBE", "seed": 6000, "R": 0.027673253134294525, "G": 0.058198324234961414, "tau2": 0.00382637994633215, "mu2": 0.13826997237235716, "mu2x": 0.13768705197995385}
+{"world": "S1", "arm": "FNC", "seed": 6009, "x0": 3.038712412252643, "ran": "FNC", "kappa_g": null, "F_plain": 1.0436784006882305, "blow_plain": false, "F_PP2": 1.024503569356804, "blow_PP2": false}
+{"world": "S1", "arm": "FAN", "seed": 6009, "x0": 3.038712412252643, "ran": "FAN", "kappa_g": null, "F_plain": 1.0478203056888087, "blow_plain": false, "F_PP2": 1.0299600123419688, "blow_PP2": false}
+{"world": "A1", "arm": "PROBE", "seed": 6001, "R": 0.08698882832539813, "G": 0.0792620188325917, "tau2": 0.003614284831481509, "mu2": 0.041548839098758686, "mu2x": 0.04107072191260168}
+{"world": "A1", "arm": "SAFE2", "seed": 6000, "x0": 4.014868132649432, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.040150179841133, "blow_plain": false, "F_PP2": 1.0184619425146595, "blow_PP2": false}
+{"world": "A1", "arm": "FNC", "seed": 6000, "x0": 4.014868132649432, "ran": "FNC", "kappa_g": null, "F_plain": 1.1108711634094042, "blow_plain": false, "F_PP2": 1.0867342814790564, "blow_PP2": false}
+{"world": "A1", "arm": "FAN", "seed": 6000, "x0": 4.014868132649432, "ran": "FAN", "kappa_g": null, "F_plain": 1.076983319895102, "blow_plain": false, "F_PP2": 1.0643072683158088, "blow_PP2": false}
+{"world": "A1", "arm": "PROBE", "seed": 6002, "R": 0.12686019974029908, "G": 0.12639437369306025, "tau2": 0.004679220099668739, "mu2": 0.036884855212649593, "mu2x": 0.03633727899437407}
+{"world": "A1", "arm": "SAFE2", "seed": 6001, "x0": 3.76230238915864, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.3975537883380675, "blow_plain": false, "F_PP2": 1.363193310172218, "blow_PP2": false}
+{"world": "A1", "arm": "FAN", "seed": 6001, "x0": 3.76230238915864, "ran": "FAN", "kappa_g": null, "F_plain": 1.441289669482828, "blow_plain": false, "F_PP2": 1.4270730069957391, "blow_PP2": false}
+{"world": "A1", "arm": "FNC", "seed": 6001, "x0": 3.76230238915864, "ran": "FNC", "kappa_g": null, "F_plain": 1.3927319714622868, "blow_plain": false, "F_PP2": 1.3765666567541441, "blow_PP2": false}
+{"world": "A1", "arm": "SAFE2", "seed": 6002, "x0": 3.1326251782928605, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.345541270507408, "blow_plain": false, "F_PP2": 1.3075030072158587, "blow_PP2": false}
+{"world": "A1", "arm": "PROBE", "seed": 6003, "R": 0.13334695429668214, "G": 0.18096767162821542, "tau2": 0.004750726672827901, "mu2": 0.03562681051010781, "mu2x": 0.035151150470977305}
+{"world": "A1", "arm": "FAN", "seed": 6002, "x0": 3.1326251782928605, "ran": "FAN", "kappa_g": null, "F_plain": 1.371366524340727, "blow_plain": false, "F_PP2": 1.3596870895491242, "blow_PP2": false}
+{"world": "A1", "arm": "FNC", "seed": 6002, "x0": 3.1326251782928605, "ran": "FNC", "kappa_g": null, "F_plain": 1.3515652110874972, "blow_plain": false, "F_PP2": 1.3302779295552507, "blow_PP2": false}
+{"world": "A1", "arm": "PROBE", "seed": 6004, "R": 0.05469153677200434, "G": 0.04077301529424426, "tau2": 0.0035035673362894927, "mu2": 0.06406050264952344, "mu2x": 0.06328559271011765}
+{"world": "A1", "arm": "SAFE2", "seed": 6003, "x0": 3.9339651046341744, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.4690913765887172, "blow_plain": false, "F_PP2": 1.4476787208466613, "blow_PP2": false}
+{"world": "A1", "arm": "FNC", "seed": 6003, "x0": 3.9339651046341744, "ran": "FNC", "kappa_g": null, "F_plain": 1.4720247044322279, "blow_plain": false, "F_PP2": 1.457843125531363, "blow_PP2": false}
+{"world": "A1", "arm": "FAN", "seed": 6003, "x0": 3.9339651046341744, "ran": "FAN", "kappa_g": null, "F_plain": 1.5093636624651379, "blow_plain": false, "F_PP2": 1.49297891427851, "blow_PP2": false}
+{"world": "A1", "arm": "SAFE2", "seed": 6004, "x0": 4.31720549287345, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.3904085055955244, "blow_plain": false, "F_PP2": 1.2971236567446451, "blow_PP2": false}
+{"world": "A1", "arm": "PROBE", "seed": 6005, "R": 0.02237131059236511, "G": 0.033768346490047986, "tau2": 0.0024358871355560172, "mu2": 0.10888441808086727, "mu2x": 0.10858976327940058}
+{"world": "A1", "arm": "FNC", "seed": 6004, "x0": 4.31720549287345, "ran": "FNC", "kappa_g": null, "F_plain": 1.3429538576030766, "blow_plain": false, "F_PP2": 1.3015415575368898, "blow_PP2": false}
+{"world": "A1", "arm": "FAN", "seed": 6004, "x0": 4.31720549287345, "ran": "FAN", "kappa_g": null, "F_plain": 1.355020661154419, "blow_plain": false, "F_PP2": 1.3367084134378833, "blow_PP2": false}
+{"world": "A1", "arm": "SAFE2", "seed": 6005, "x0": 3.959244050923009, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.0266472240193967, "blow_plain": false, "F_PP2": 0.9982072919426062, "blow_PP2": false}
+{"world": "A1", "arm": "PROBE", "seed": 6006, "R": 0.12024677165612485, "G": 0.09932390029885889, "tau2": 0.0050549712270439905, "mu2": 0.04203831136107272, "mu2x": 0.041749643803249636}
+{"world": "A1", "arm": "FNC", "seed": 6005, "x0": 3.959244050923009, "ran": "FNC", "kappa_g": null, "F_plain": 1.0564542202325469, "blow_plain": false, "F_PP2": 1.0246137978038417, "blow_PP2": false}
+{"world": "A1", "arm": "FAN", "seed": 6005, "x0": 3.959244050923009, "ran": "FAN", "kappa_g": null, "F_plain": 1.0793898163193394, "blow_plain": false, "F_PP2": 1.0596420687038899, "blow_PP2": false}
+{"world": "A1", "arm": "PROBE", "seed": 6007, "R": 0.1316945314133784, "G": 0.251574751919948, "tau2": 0.003925080374040232, "mu2": 0.029804429477179466, "mu2x": 0.029480315407233722}
+{"world": "A1", "arm": "SAFE2", "seed": 6006, "x0": 3.1880882784121867, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.4571559363111035, "blow_plain": false, "F_PP2": 1.3719949842650352, "blow_PP2": false}
+{"world": "A1", "arm": "FNC", "seed": 6006, "x0": 3.1880882784121867, "ran": "FNC", "kappa_g": null, "F_plain": 1.4973296036408394, "blow_plain": false, "F_PP2": 1.4224433722158243, "blow_PP2": false}
+{"world": "A1", "arm": "FAN", "seed": 6006, "x0": 3.1880882784121867, "ran": "FAN", "kappa_g": null, "F_plain": 1.496721526660004, "blow_plain": false, "F_PP2": 1.4881872688683582, "blow_PP2": false}
+{"world": "A1", "arm": "SAFE2", "seed": 6007, "x0": 2.9081587585915405, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.3275066740133075, "blow_plain": false, "F_PP2": 1.2988977092764653, "blow_PP2": false}
+{"world": "A1", "arm": "FNC", "seed": 6007, "x0": 2.9081587585915405, "ran": "FNC", "kappa_g": null, "F_plain": 1.397678724318572, "blow_plain": false, "F_PP2": 1.3645723189340015, "blow_PP2": false}
+{"world": "A1", "arm": "PROBE", "seed": 6008, "R": 0.25995598105508616, "G": 0.5662448175003583, "tau2": 0.008995273443136498, "mu2": 0.03460306397501332, "mu2x": 0.034187401317096314}
+{"world": "A1", "arm": "FAN", "seed": 6007, "x0": 2.9081587585915405, "ran": "FAN", "kappa_g": null, "F_plain": 1.3527435026767272, "blow_plain": false, "F_PP2": 1.345845238903606, "blow_PP2": false}
+{"world": "A1", "arm": "PROBE", "seed": 6009, "R": 0.18947103248205846, "G": 0.3116368702569126, "tau2": 0.008025015563932215, "mu2": 0.04235484157554335, "mu2x": 0.04201092125097948}
+{"world": "A1", "arm": "SAFE2", "seed": 6008, "x0": 3.227309074292947, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.6523203741170547, "blow_plain": false, "F_PP2": 1.5739336074151749, "blow_PP2": false}
+{"world": "A1", "arm": "FNC", "seed": 6008, "x0": 3.227309074292947, "ran": "FNC", "kappa_g": null, "F_plain": 1.6628595711671172, "blow_plain": false, "F_PP2": 1.591221504577723, "blow_PP2": false}
+{"world": "A1", "arm": "FAN", "seed": 6008, "x0": 3.227309074292947, "ran": "FAN", "kappa_g": null, "F_plain": 1.733034929413352, "blow_plain": false, "F_PP2": 1.706156070268029, "blow_PP2": false}
+{"world": "A2", "arm": "PROBE", "seed": 6000, "R": 0.052731165159063724, "G": 0.13030273913939253, "tau2": 0.006916759323858076, "mu2": 0.1311702349643451, "mu2x": 0.1307811084832171}
+{"world": "A1", "arm": "SAFE2", "seed": 6009, "x0": 3.0735795409645705, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.2425299013526339, "blow_plain": false, "F_PP2": 1.201211886755469, "blow_PP2": false}
+{"world": "A1", "arm": "FNC", "seed": 6009, "x0": 3.0735795409645705, "ran": "FNC", "kappa_g": null, "F_plain": 1.3109963498913828, "blow_plain": false, "F_PP2": 1.2801262977954457, "blow_PP2": false}
+{"world": "A1", "arm": "FAN", "seed": 6009, "x0": 3.0735795409645705, "ran": "FAN", "kappa_g": null, "F_plain": 1.3333967754626654, "blow_plain": false, "F_PP2": 1.3192403091729585, "blow_PP2": false}
+{"world": "A2", "arm": "SAFE2", "seed": 6000, "x0": 4.379911781510986, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.2688242580558247, "blow_plain": false, "F_PP2": 1.2215089266557326, "blow_PP2": false}
+{"world": "A2", "arm": "PROBE", "seed": 6001, "R": 0.31292879865312395, "G": 0.4052167214856824, "tau2": 0.013688901861196636, "mu2": 0.04374446174374172, "mu2x": 0.04328265599501174}
+{"world": "A2", "arm": "FNC", "seed": 6000, "x0": 4.379911781510986, "ran": "FNC", "kappa_g": null, "F_plain": 1.4565902867312053, "blow_plain": false, "F_PP2": 1.3727553249808728, "blow_PP2": false}
+{"world": "A2", "arm": "FAN", "seed": 6000, "x0": 4.379911781510986, "ran": "FAN", "kappa_g": null, "F_plain": 1.4142276780382073, "blow_plain": false, "F_PP2": 1.3909917084835364, "blow_PP2": false}
+{"world": "A2", "arm": "PROBE", "seed": 6002, "R": 0.3515164842372024, "G": 0.3733639106942637, "tau2": 0.015428609437578709, "mu2": 0.04389156733590771, "mu2x": 0.04332914105993778}
+{"world": "A2", "arm": "SAFE2", "seed": 6001, "x0": 4.268862538463556, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.775986667720902, "blow_plain": false, "F_PP2": 1.7308640240617865, "blow_PP2": false}
+{"world": "A2", "arm": "FAN", "seed": 6001, "x0": 4.268862538463556, "ran": "FAN", "kappa_g": null, "F_plain": 2.0096730232142352, "blow_plain": false, "F_PP2": 1.9909391537757655, "blow_PP2": false}
+{"world": "A2", "arm": "FNC", "seed": 6001, "x0": 4.268862538463556, "ran": "FNC", "kappa_g": null, "F_plain": 1.9621437614328667, "blow_plain": false, "F_PP2": 1.729284367115695, "blow_PP2": false}
+{"world": "A2", "arm": "SAFE2", "seed": 6002, "x0": 3.800702662558867, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.7628952444145738, "blow_plain": false, "F_PP2": 1.7255818345797644, "blow_PP2": false}
+{"world": "A2", "arm": "PROBE", "seed": 6003, "R": 0.26242157570290425, "G": 0.2698390424070813, "tau2": 0.011630206054200311, "mu2": 0.04431878751984644, "mu2x": 0.04388539978003527}
+{"world": "A2", "arm": "FNC", "seed": 6002, "x0": 3.800702662558867, "ran": "FNC", "kappa_g": null, "F_plain": 1.787365900299089, "blow_plain": false, "F_PP2": 1.7338451685023049, "blow_PP2": false}
+{"world": "A2", "arm": "FAN", "seed": 6002, "x0": 3.800702662558867, "ran": "FAN", "kappa_g": null, "F_plain": 1.9229871666195366, "blow_plain": false, "F_PP2": 1.9150882481841012, "blow_PP2": false}
+{"world": "A2", "arm": "SAFE2", "seed": 6003, "x0": 4.800626975698755, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.7689763476031812, "blow_plain": false, "F_PP2": 1.7265684610430734, "blow_PP2": false}
+{"world": "A2", "arm": "PROBE", "seed": 6004, "R": 0.19383409556850248, "G": 0.15714836063753784, "tau2": 0.011803751913477111, "mu2": 0.060896159052190965, "mu2x": 0.060022974616365084}
+{"world": "A2", "arm": "FNC", "seed": 6003, "x0": 4.800626975698755, "ran": "FNC", "kappa_g": null, "F_plain": 1.8281814834636199, "blow_plain": false, "F_PP2": 1.766017109319284, "blow_PP2": false}
+{"world": "A2", "arm": "FAN", "seed": 6003, "x0": 4.800626975698755, "ran": "FAN", "kappa_g": null, "F_plain": 1.9167921701698076, "blow_plain": false, "F_PP2": 1.8937275226174934, "blow_PP2": false}
+{"world": "A2", "arm": "SAFE2", "seed": 6004, "x0": 4.86500860601874, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.7459271829674883, "blow_plain": false, "F_PP2": 1.6730520100544797, "blow_PP2": false}
+{"world": "A2", "arm": "PROBE", "seed": 6005, "R": 0.0803349701195094, "G": 0.11226469579409962, "tau2": 0.006870751535217369, "mu2": 0.08552628481713723, "mu2x": 0.08515533384319374}
+{"world": "A2", "arm": "FNC", "seed": 6004, "x0": 4.86500860601874, "ran": "FNC", "kappa_g": null, "F_plain": 1.8487244233202822, "blow_plain": false, "F_PP2": 1.7179069520261623, "blow_PP2": false}
+{"world": "A2", "arm": "FAN", "seed": 6004, "x0": 4.86500860601874, "ran": "FAN", "kappa_g": null, "F_plain": 1.98232182580507, "blow_plain": false, "F_PP2": 1.9642173841573074, "blow_PP2": false}
+{"world": "A2", "arm": "SAFE2", "seed": 6005, "x0": 4.048299566796183, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.3729873410547213, "blow_plain": false, "F_PP2": 1.358334822744384, "blow_PP2": false}
+{"world": "A2", "arm": "PROBE", "seed": 6006, "R": 0.5415543054999263, "G": 0.48863398890404647, "tau2": 0.021412095504938198, "mu2": 0.03953822412171942, "mu2x": 0.03903600297763335}
+{"world": "A2", "arm": "FNC", "seed": 6005, "x0": 4.048299566796183, "ran": "FNC", "kappa_g": null, "F_plain": 1.4594513309349588, "blow_plain": false, "F_PP2": 1.4275000942105396, "blow_PP2": false}
+{"world": "A2", "arm": "FAN", "seed": 6005, "x0": 4.048299566796183, "ran": "FAN", "kappa_g": null, "F_plain": 1.6027685606545434, "blow_plain": false, "F_PP2": 1.5610239443386158, "blow_PP2": false}
+{"world": "A2", "arm": "PROBE", "seed": 6007, "R": 0.5285239023130017, "G": 0.547193268240605, "tau2": 0.011151441038515595, "mu2": 0.02109921801022256, "mu2x": 0.020690353436278664}
+{"world": "A2", "arm": "SAFE2", "seed": 6006, "x0": 4.013157901033038, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.934450988057967, "blow_plain": false, "F_PP2": 1.8622027054389736, "blow_PP2": false}
+{"world": "A2", "arm": "FNC", "seed": 6006, "x0": 4.013157901033038, "ran": "FNC", "kappa_g": null, "F_plain": 2.2445901184332198, "blow_plain": true, "F_PP2": 1.956976577962454, "blow_PP2": false}
+{"world": "A2", "arm": "FAN", "seed": 6006, "x0": 4.013157901033038, "ran": "FAN", "kappa_g": null, "F_plain": 2.289053400645652, "blow_plain": false, "F_PP2": 2.276902206200773, "blow_PP2": false}
+{"world": "A2", "arm": "SAFE2", "seed": 6007, "x0": 3.4163573348381986, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.6308527904991803, "blow_plain": false, "F_PP2": 1.5998649892469308, "blow_PP2": false}
+{"world": "A2", "arm": "PROBE", "seed": 6008, "R": 0.7997503442170998, "G": 1.866742306726284, "tau2": 0.02800866592522621, "mu2": 0.03502176163818317, "mu2x": 0.03475082182939536}
+{"world": "A2", "arm": "FNC", "seed": 6007, "x0": 3.4163573348381986, "ran": "FNC", "kappa_g": null, "F_plain": 1.7643890727033837, "blow_plain": false, "F_PP2": 1.7315961984804353, "blow_PP2": false}
+{"world": "A2", "arm": "FAN", "seed": 6007, "x0": 3.4163573348381986, "ran": "FAN", "kappa_g": null, "F_plain": 1.8243202877426725, "blow_plain": false, "F_PP2": 1.8224398607401022, "blow_PP2": false}
+{"world": "A2", "arm": "SAFE2", "seed": 6008, "x0": 4.0537927868309875, "ran": "SAFE2", "kappa_g": null, "F_plain": 2.127587535138415, "blow_plain": false, "F_PP2": 2.1034113570146067, "blow_PP2": false}
+{"world": "A2", "arm": "PROBE", "seed": 6009, "R": 0.8309425319525706, "G": 1.332135408693171, "tau2": 0.028645317634295037, "mu2": 0.03447328369024933, "mu2x": 0.03398066341044674}
+{"world": "A2", "arm": "FNC", "seed": 6008, "x0": 4.0537927868309875, "ran": "FNC", "kappa_g": null, "F_plain": 2.299651687224377, "blow_plain": false, "F_PP2": 2.1744662252444398, "blow_PP2": false}
+{"world": "A2", "arm": "FAN", "seed": 6008, "x0": 4.0537927868309875, "ran": "FAN", "kappa_g": null, "F_plain": 2.6037402556164535, "blow_plain": false, "F_PP2": 2.5991198660050614, "blow_PP2": false}
+{"world": "A2", "arm": "SAFE2", "seed": 6009, "x0": 3.6974519815650297, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.740148881780224, "blow_plain": false, "F_PP2": 1.6418504940052339, "blow_PP2": false}
+{"world": "S2", "arm": "PROBE", "seed": 6000, "R": 0.05437181522627313, "G": 0.12684119729963517, "tau2": 0.007013681212340611, "mu2": 0.12899479598303928, "mu2x": 0.1286215687142242}
+{"world": "A2", "arm": "FNC", "seed": 6009, "x0": 3.6974519815650297, "ran": "FNC", "kappa_g": null, "F_plain": 1.8880527578767312, "blow_plain": false, "F_PP2": 1.804425095480184, "blow_PP2": false}
+{"world": "A2", "arm": "FAN", "seed": 6009, "x0": 3.6974519815650297, "ran": "FAN", "kappa_g": null, "F_plain": 1.9664620252656715, "blow_plain": false, "F_PP2": 1.980500368866341, "blow_PP2": false}
+{"world": "S2", "arm": "SAFE2", "seed": 6000, "x0": 4.531587358989673, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.3883117592693068, "blow_plain": false, "F_PP2": 1.3390549664242344, "blow_PP2": false}
+{"world": "S2", "arm": "PROBE", "seed": 6001, "R": 0.5150598462736103, "G": 0.7886023516636917, "tau2": 0.019486949777317623, "mu2": 0.037834340840784075, "mu2x": 0.0372509046506186}
+{"world": "S2", "arm": "FNC", "seed": 6000, "x0": 4.531587358989673, "ran": "FNC", "kappa_g": null, "F_plain": 1.5976910127002424, "blow_plain": false, "F_PP2": 1.4935672415960979, "blow_PP2": false}
+{"world": "S2", "arm": "FAN", "seed": 6000, "x0": 4.531587358989673, "ran": "FAN", "kappa_g": null, "F_plain": 1.5593979713434707, "blow_plain": false, "F_PP2": 1.541494711796053, "blow_PP2": false}
+{"world": "S2", "arm": "SAFE2", "seed": 6001, "x0": 4.465151417230009, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.9581096891172347, "blow_plain": false, "F_PP2": 1.9152545473447289, "blow_PP2": false}
+{"world": "S2", "arm": "PROBE", "seed": 6002, "R": 0.4843883197300036, "G": 0.649764515618117, "tau2": 0.019948705767849368, "mu2": 0.04118329232003098, "mu2x": 0.04052110074749703}
+{"world": "S2", "arm": "FNC", "seed": 6001, "x0": 4.465151417230009, "ran": "FNC", "kappa_g": null, "F_plain": 2.669699855849891, "blow_plain": false, "F_PP2": 1.9391469890104553, "blow_PP2": false}
+{"world": "S2", "arm": "FAN", "seed": 6001, "x0": 4.465151417230009, "ran": "FAN", "kappa_g": null, "F_plain": 2.3498557879118307, "blow_plain": false, "F_PP2": 2.3301585703315726, "blow_PP2": false}
+{"world": "S2", "arm": "SAFE2", "seed": 6002, "x0": 4.092079527597623, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.7951257149714843, "blow_plain": false, "F_PP2": 1.7644066047230975, "blow_PP2": false}
+{"world": "S2", "arm": "PROBE", "seed": 6003, "R": 0.24258143240248659, "G": 0.31656702836596257, "tau2": 0.011976624303636026, "mu2": 0.04937156230393031, "mu2x": 0.04894071238922625}
+{"world": "S2", "arm": "FNC", "seed": 6002, "x0": 4.092079527597623, "ran": "FNC", "kappa_g": null, "F_plain": 1.8066111101087927, "blow_plain": false, "F_PP2": 1.775988270028686, "blow_PP2": false}
+{"world": "S2", "arm": "FAN", "seed": 6002, "x0": 4.092079527597623, "ran": "FAN", "kappa_g": null, "F_plain": 2.0201462285074467, "blow_plain": false, "F_PP2": 2.010031147283563, "blow_PP2": false}
+{"world": "S2", "arm": "SAFE2", "seed": 6003, "x0": 5.122754834878949, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.8504235566666545, "blow_plain": false, "F_PP2": 1.8115230272989802, "blow_PP2": false}
+{"world": "S2", "arm": "PROBE", "seed": 6004, "R": 0.22302258131883615, "G": 0.22186279178391383, "tau2": 0.01297102947054515, "mu2": 0.05816016205104176, "mu2x": 0.057327173993227655}
+{"world": "S2", "arm": "FNC", "seed": 6003, "x0": 5.122754834878949, "ran": "FNC", "kappa_g": null, "F_plain": 1.9150090155716224, "blow_plain": false, "F_PP2": 1.8511330018393748, "blow_PP2": false}
+{"world": "S2", "arm": "FAN", "seed": 6003, "x0": 5.122754834878949, "ran": "FAN", "kappa_g": null, "F_plain": 1.9603780753999278, "blow_plain": false, "F_PP2": 1.9454757440909223, "blow_PP2": false}
+{"world": "S2", "arm": "SAFE2", "seed": 6004, "x0": 5.192395979597682, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.9712643555380471, "blow_plain": false, "F_PP2": 1.9131992935075135, "blow_PP2": false}
+{"world": "S2", "arm": "PROBE", "seed": 6005, "R": 0.11816647649592985, "G": 0.20338309212599417, "tau2": 0.009294635559899216, "mu2": 0.07865712709322735, "mu2x": 0.07830373652183811}
+{"world": "S2", "arm": "FNC", "seed": 6004, "x0": 5.192395979597682, "ran": "FNC", "kappa_g": null, "F_plain": 2.1844360507945786, "blow_plain": false, "F_PP2": 2.010593216024585, "blow_PP2": false}
+{"world": "S2", "arm": "FAN", "seed": 6004, "x0": 5.192395979597682, "ran": "FAN", "kappa_g": null, "F_plain": 2.331338830728256, "blow_plain": false, "F_PP2": 2.3234572770629955, "blow_PP2": false}
+{"world": "S2", "arm": "SAFE2", "seed": 6005, "x0": 4.177094911403696, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.5439698138505074, "blow_plain": false, "F_PP2": 1.521181832604107, "blow_PP2": false}
+{"world": "S2", "arm": "PROBE", "seed": 6006, "R": 0.5617165289636196, "G": 0.3964722893562991, "tau2": 0.023947725862942935, "mu2": 0.04263311586562543, "mu2x": 0.04215171826586528}
+{"world": "S2", "arm": "FNC", "seed": 6005, "x0": 4.177094911403696, "ran": "FNC", "kappa_g": null, "F_plain": 1.7071407715314693, "blow_plain": false, "F_PP2": 1.5757593612545078, "blow_PP2": false}
+{"world": "S2", "arm": "FAN", "seed": 6005, "x0": 4.177094911403696, "ran": "FAN", "kappa_g": null, "F_plain": 1.809907520724013, "blow_plain": false, "F_PP2": 1.7682427853817062, "blow_PP2": false}
+{"world": "S2", "arm": "SAFE2", "seed": 6006, "x0": 4.435849303208586, "ran": "SAFE2", "kappa_g": null, "F_plain": 2.1923707581284493, "blow_plain": false, "F_PP2": 2.0724357181031783, "blow_PP2": false}
+{"world": "S2", "arm": "PROBE", "seed": 6007, "R": 0.6952325935327321, "G": 0.5904430090820136, "tau2": 0.01570376661465353, "mu2": 0.022587788260698374, "mu2x": 0.022168293413420363}
+{"world": "S2", "arm": "FNC", "seed": 6006, "x0": 4.435849303208586, "ran": "FNC", "kappa_g": null, "F_plain": 2.380573996991124, "blow_plain": true, "F_PP2": 2.129791112465119, "blow_PP2": false}
+{"world": "S2", "arm": "FAN", "seed": 6006, "x0": 4.435849303208586, "ran": "FAN", "kappa_g": null, "F_plain": 2.6416946887795083, "blow_plain": false, "F_PP2": 2.6347969550826154, "blow_PP2": false}
+{"world": "S2", "arm": "SAFE2", "seed": 6007, "x0": 3.7104937476496502, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.8106987581020941, "blow_plain": false, "F_PP2": 1.7776567151558558, "blow_PP2": false}
+{"world": "S2", "arm": "PROBE", "seed": 6008, "R": 0.9491655395774526, "G": 2.1782698456509264, "tau2": 0.032718138996466826, "mu2": 0.03447042442252193, "mu2x": 0.03423106111060104}
+{"world": "S2", "arm": "FNC", "seed": 6007, "x0": 3.7104937476496502, "ran": "FNC", "kappa_g": null, "F_plain": 1.9281811390631405, "blow_plain": false, "F_PP2": 1.8708656256414997, "blow_PP2": false}
+{"world": "S2", "arm": "FAN", "seed": 6007, "x0": 3.7104937476496502, "ran": "FAN", "kappa_g": null, "F_plain": 2.1173833520141168, "blow_plain": false, "F_PP2": 2.1218913199247798, "blow_PP2": false}
+{"world": "S2", "arm": "SAFE2", "seed": 6008, "x0": 4.413861085212733, "ran": "SAFE2", "kappa_g": null, "F_plain": 2.3635881264777776, "blow_plain": false, "F_PP2": 2.2804611535044477, "blow_PP2": false}
+{"world": "S2", "arm": "PROBE", "seed": 6009, "R": 1.0133999573671157, "G": 1.0866104568223456, "tau2": 0.033961917102905345, "mu2": 0.033512846390028266, "mu2x": 0.03299136038244557}
+{"world": "S2", "arm": "FNC", "seed": 6008, "x0": 4.413861085212733, "ran": "FNC", "kappa_g": null, "F_plain": 2.4616950020810924, "blow_plain": false, "F_PP2": 2.3151632683836536, "blow_PP2": false}
+{"world": "S2", "arm": "FAN", "seed": 6008, "x0": 4.413861085212733, "ran": "FAN", "kappa_g": null, "F_plain": 2.881037996448351, "blow_plain": false, "F_PP2": 2.883831219882623, "blow_PP2": false}
+{"world": "S2", "arm": "SAFE2", "seed": 6009, "x0": 4.173559951773764, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.964012655909018, "blow_plain": false, "F_PP2": 1.8434308717562655, "blow_PP2": false}
+{"world": "W8", "arm": "PROBE", "seed": 6000, "R": 0.05174414427713568, "G": 0.1299078575483521, "tau2": 0.00782119206849197, "mu2": 0.15115124962937962, "mu2x": 0.1506205507982832}
+{"world": "S2", "arm": "FNC", "seed": 6009, "x0": 4.173559951773764, "ran": "FNC", "kappa_g": null, "F_plain": 2.050943200236205, "blow_plain": false, "F_PP2": 1.96345142812943, "blow_PP2": false}
+{"world": "S2", "arm": "FAN", "seed": 6009, "x0": 4.173559951773764, "ran": "FAN", "kappa_g": null, "F_plain": 2.312236380187376, "blow_plain": false, "F_PP2": 2.327901041960309, "blow_PP2": false}
+{"world": "W8", "arm": "SAFE2", "seed": 6000, "x0": 4.597584686796521, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.3185637910660448, "blow_plain": false, "F_PP2": 1.2630105777767116, "blow_PP2": false}
+{"world": "W8", "arm": "PROBE", "seed": 6001, "R": 0.7367338140991755, "G": 1.1346168264106085, "tau2": 0.024784701935527613, "mu2": 0.0336413253487388, "mu2x": 0.033082913512538864}
+{"world": "W8", "arm": "FAN", "seed": 6000, "x0": 4.597584686796521, "ran": "FAN", "kappa_g": null, "F_plain": 1.481273561749624, "blow_plain": false, "F_PP2": 1.4584479291261379, "blow_PP2": false}
+{"world": "W8", "arm": "FNC", "seed": 6000, "x0": 4.597584686796521, "ran": "FNC", "kappa_g": null, "F_plain": 1.5208951236064863, "blow_plain": false, "F_PP2": 1.4242430965967297, "blow_PP2": false}
+{"world": "W8", "arm": "SAFE2", "seed": 6001, "x0": 4.563203923928558, "ran": "SAFE2", "kappa_g": null, "F_plain": 2.14528653462007, "blow_plain": false, "F_PP2": 2.0733268447911244, "blow_PP2": false}
+{"world": "W8", "arm": "PROBE", "seed": 6002, "R": 0.45348769372183717, "G": 0.9702076849138446, "tau2": 0.017251216986776223, "mu2": 0.03804120205598759, "mu2x": 0.03728938793465363}
+{"world": "W8", "arm": "FNC", "seed": 6001, "x0": 4.563203923928558, "ran": "FNC", "kappa_g": null, "F_plain": 2.5279686509764114, "blow_plain": false, "F_PP2": 2.148711927385183, "blow_PP2": false}
+{"world": "W8", "arm": "FAN", "seed": 6001, "x0": 4.563203923928558, "ran": "FAN", "kappa_g": null, "F_plain": 2.4513809298584217, "blow_plain": false, "F_PP2": 2.4186045662474744, "blow_PP2": false}
+{"world": "W8", "arm": "SAFE2", "seed": 6002, "x0": 4.06903432459585, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.7051014687429946, "blow_plain": false, "F_PP2": 1.689861287997232, "blow_PP2": false}
+{"world": "W8", "arm": "PROBE", "seed": 6003, "R": 0.3086948739408405, "G": 0.5698361564684996, "tau2": 0.015298770065020176, "mu2": 0.04955952092664841, "mu2x": 0.04918802128726436}
+{"world": "W8", "arm": "FNC", "seed": 6002, "x0": 4.06903432459585, "ran": "FNC", "kappa_g": null, "F_plain": 1.870729970756215, "blow_plain": false, "F_PP2": 1.8140366209073404, "blow_PP2": false}
+{"world": "W8", "arm": "FAN", "seed": 6002, "x0": 4.06903432459585, "ran": "FAN", "kappa_g": null, "F_plain": 1.8834895163005996, "blow_plain": false, "F_PP2": 1.8797030916332949, "blow_PP2": false}
+{"world": "W8", "arm": "SAFE2", "seed": 6003, "x0": 5.045975265237322, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.9632427699283475, "blow_plain": false, "F_PP2": 1.896961217310693, "blow_PP2": false}
+{"world": "W8", "arm": "PROBE", "seed": 6004, "R": 0.2067188304949119, "G": 0.3271610395235282, "tau2": 0.012328938893572332, "mu2": 0.05964110218723297, "mu2x": 0.05876834412412068}
+{"world": "W8", "arm": "FNC", "seed": 6003, "x0": 5.045975265237322, "ran": "FNC", "kappa_g": null, "F_plain": 2.0558134461697293, "blow_plain": false, "F_PP2": 1.9582321176800894, "blow_PP2": false}
+{"world": "W8", "arm": "FAN", "seed": 6003, "x0": 5.045975265237322, "ran": "FAN", "kappa_g": null, "F_plain": 2.143595177530415, "blow_plain": false, "F_PP2": 2.1281874747055927, "blow_PP2": false}
+{"world": "W8", "arm": "SAFE2", "seed": 6004, "x0": 5.312449382977233, "ran": "SAFE2", "kappa_g": null, "F_plain": 2.1304793949761254, "blow_plain": false, "F_PP2": 2.057717036939809, "blow_PP2": false}
+{"world": "W8", "arm": "PROBE", "seed": 6005, "R": 0.16830685092545386, "G": 0.3962950833221625, "tau2": 0.013139031432126422, "mu2": 0.07806593350110232, "mu2x": 0.0776704885929093}
+{"world": "W8", "arm": "FNC", "seed": 6004, "x0": 5.312449382977233, "ran": "FNC", "kappa_g": null, "F_plain": 2.362983072083236, "blow_plain": false, "F_PP2": 2.1793450940560595, "blow_PP2": false}
+{"world": "W8", "arm": "FAN", "seed": 6004, "x0": 5.312449382977233, "ran": "FAN", "kappa_g": null, "F_plain": 2.555165578089828, "blow_plain": false, "F_PP2": 2.532486988450354, "blow_PP2": false}
+{"world": "W8", "arm": "SAFE2", "seed": 6005, "x0": 4.306565832207125, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.603680272610756, "blow_plain": false, "F_PP2": 1.5809136366349166, "blow_PP2": false}
+{"world": "W8", "arm": "PROBE", "seed": 6006, "R": 0.5687174733902256, "G": 0.6365585496438824, "tau2": 0.024165381638386545, "mu2": 0.04249101314635618, "mu2x": 0.04212525139504375}
+{"world": "W8", "arm": "FNC", "seed": 6005, "x0": 4.306565832207125, "ran": "FNC", "kappa_g": null, "F_plain": 2.2908161663032387, "blow_plain": false, "F_PP2": 1.6388213002091558, "blow_PP2": false}
+{"world": "W8", "arm": "FAN", "seed": 6005, "x0": 4.306565832207125, "ran": "FAN", "kappa_g": null, "F_plain": 1.8126444151220582, "blow_plain": false, "F_PP2": 1.8042851642691013, "blow_PP2": false}
+{"world": "W8", "arm": "SAFE2", "seed": 6006, "x0": 4.653697075073934, "ran": "SAFE2", "kappa_g": null, "F_plain": 2.2846308012278786, "blow_plain": false, "F_PP2": 2.120757100909988, "blow_PP2": false}
+{"world": "W8", "arm": "PROBE", "seed": 6007, "R": 1.0351904238583616, "G": 1.29439965405812, "tau2": 0.020251262117134062, "mu2": 0.01956283757113359, "mu2x": 0.01922125642050941}
+{"world": "W8", "arm": "FAN", "seed": 6006, "x0": 4.653697075073934, "ran": "FAN", "kappa_g": null, "F_plain": 2.824813903468181, "blow_plain": false, "F_PP2": 2.8316665635757112, "blow_PP2": false}
+{"world": "W8", "arm": "FNC", "seed": 6006, "x0": 4.653697075073934, "ran": "FNC", "kappa_g": null, "F_plain": 2.4642585044857883, "blow_plain": false, "F_PP2": 2.2750526371840283, "blow_PP2": false}
+{"world": "W8", "arm": "SAFE2", "seed": 6007, "x0": 3.9172554787927263, "ran": "SAFE2", "kappa_g": null, "F_plain": 2.0126306638932796, "blow_plain": false, "F_PP2": 1.9631873609165087, "blow_PP2": false}
+{"world": "W8", "arm": "PROBE", "seed": 6008, "R": 0.6833249111775581, "G": 1.941228878683576, "tau2": 0.02024609812836288, "mu2": 0.029628801463528153, "mu2x": 0.02929258200804093}
+{"world": "W8", "arm": "FNC", "seed": 6007, "x0": 3.9172554787927263, "ran": "FNC", "kappa_g": null, "F_plain": 2.102590089684404, "blow_plain": false, "F_PP2": 2.001438694746334, "blow_PP2": false}
+{"world": "W8", "arm": "SAFE2", "seed": 6008, "x0": 4.161104152506037, "ran": "SAFE2", "kappa_g": null, "F_plain": 2.3607505521531094, "blow_plain": false, "F_PP2": 2.2565267683461077, "blow_PP2": false}
+{"world": "W8", "arm": "PROBE", "seed": 6009, "R": 0.8566655657784218, "G": 0.7329875010418918, "tau2": 0.030058555629204453, "mu2": 0.035087853218299145, "mu2x": 0.034640090215275525}
+{"world": "W8", "arm": "FAN", "seed": 6007, "x0": 3.9172554787927263, "ran": "FAN", "kappa_g": null, "F_plain": 2.316439666901076, "blow_plain": false, "F_PP2": 2.3195540762552636, "blow_PP2": false}
+{"world": "W8", "arm": "SAFE2", "seed": 6009, "x0": 4.112298001014056, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.9799351991981142, "blow_plain": false, "F_PP2": 1.8987852117667798, "blow_PP2": false}
+{"world": "W8", "arm": "FNC", "seed": 6008, "x0": 4.161104152506037, "ran": "FNC", "kappa_g": null, "F_plain": 2.608116721658189, "blow_plain": false, "F_PP2": 2.344550960920726, "blow_PP2": false}
+{"world": "W8", "arm": "FAN", "seed": 6008, "x0": 4.161104152506037, "ran": "FAN", "kappa_g": null, "F_plain": 2.6852757061109056, "blow_plain": false, "F_PP2": 2.6774184341545952, "blow_PP2": false}
+{"world": "W5", "arm": "PROBE", "seed": 6000, "R": 0.0367748411278523, "G": 0.08965522338523346, "tau2": 0.005336232224741102, "mu2": 0.1451055140167439, "mu2x": 0.144535408152469}
+{"world": "W8", "arm": "FAN", "seed": 6009, "x0": 4.112298001014056, "ran": "FAN", "kappa_g": null, "F_plain": 2.4881201816526497, "blow_plain": false, "F_PP2": 2.4846007167385338, "blow_PP2": false}
+{"world": "W8", "arm": "FNC", "seed": 6009, "x0": 4.112298001014056, "ran": "FNC", "kappa_g": null, "F_plain": 2.0978884730175533, "blow_plain": false, "F_PP2": 1.954348773962387, "blow_PP2": false}
+{"world": "W5", "arm": "PROBE", "seed": 6001, "R": 0.43976537687548184, "G": 0.5765500495611106, "tau2": 0.016595004858553957, "mu2": 0.03773604228796024, "mu2x": 0.037283854359602124}
+{"world": "W5", "arm": "SAFE2", "seed": 6000, "x0": 4.413286548957641, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.2305054365309203, "blow_plain": false, "F_PP2": 1.179171049302654, "blow_PP2": false}
+{"world": "W5", "arm": "FNC", "seed": 6000, "x0": 4.413286548957641, "ran": "FNC", "kappa_g": null, "F_plain": 1.390817640950799, "blow_plain": false, "F_PP2": 1.3072906394474995, "blow_PP2": false}
+{"world": "W5", "arm": "FAN", "seed": 6000, "x0": 4.413286548957641, "ran": "FAN", "kappa_g": null, "F_plain": 1.3607530529059337, "blow_plain": false, "F_PP2": 1.334496376121046, "blow_PP2": false}
+{"world": "W5", "arm": "PROBE", "seed": 6002, "R": 0.3089533404271977, "G": 0.4999530121068402, "tau2": 0.012789964007238785, "mu2": 0.041397720411612236, "mu2x": 0.040719937036161766}
+{"world": "W5", "arm": "SAFE2", "seed": 6001, "x0": 4.2928618633042115, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.873359483774725, "blow_plain": false, "F_PP2": 1.7938827576671923, "blow_PP2": false}
+{"world": "W5", "arm": "FNC", "seed": 6001, "x0": 4.2928618633042115, "ran": "FNC", "kappa_g": null, "F_plain": 2.134848458078046, "blow_plain": false, "F_PP2": 1.8564490625593875, "blow_PP2": false}
+{"world": "W5", "arm": "FAN", "seed": 6001, "x0": 4.2928618633042115, "ran": "FAN", "kappa_g": null, "F_plain": 2.0468461524799997, "blow_plain": false, "F_PP2": 2.021536975412226, "blow_PP2": false}
+{"world": "W5", "arm": "PROBE", "seed": 6003, "R": 0.23343723129923655, "G": 0.381636906011175, "tau2": 0.010413784799967966, "mu2": 0.044610642192799276, "mu2x": 0.04418116398695774}
+{"world": "W5", "arm": "SAFE2", "seed": 6002, "x0": 3.6240349310932047, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.6106272146358207, "blow_plain": false, "F_PP2": 1.5960907889335583, "blow_PP2": false}
+{"world": "W5", "arm": "FNC", "seed": 6002, "x0": 3.6240349310932047, "ran": "FNC", "kappa_g": null, "F_plain": 1.7309742153816232, "blow_plain": false, "F_PP2": 1.6811632257615203, "blow_PP2": false}
+{"world": "W5", "arm": "FAN", "seed": 6002, "x0": 3.6240349310932047, "ran": "FAN", "kappa_g": null, "F_plain": 1.7362375516311834, "blow_plain": false, "F_PP2": 1.7322982704226828, "blow_PP2": false}
+{"world": "W5", "arm": "SAFE2", "seed": 6003, "x0": 4.613165732054981, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.7747819016396258, "blow_plain": false, "F_PP2": 1.7237685641172553, "blow_PP2": false}
+{"world": "W5", "arm": "PROBE", "seed": 6004, "R": 0.1355695658386141, "G": 0.11795921728824488, "tau2": 0.009021228007826768, "mu2": 0.06654316514198988, "mu2x": 0.06567338802321944}
+{"world": "W5", "arm": "FAN", "seed": 6003, "x0": 4.613165732054981, "ran": "FAN", "kappa_g": null, "F_plain": 1.907215444519839, "blow_plain": false, "F_PP2": 1.8879910156562976, "blow_PP2": false}
+{"world": "W5", "arm": "FNC", "seed": 6003, "x0": 4.613165732054981, "ran": "FNC", "kappa_g": null, "F_plain": 1.861649524868456, "blow_plain": false, "F_PP2": 1.786772538449204, "blow_PP2": false}
+{"world": "W5", "arm": "SAFE2", "seed": 6004, "x0": 4.888636348392901, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.7727677869867726, "blow_plain": false, "F_PP2": 1.6901776847067425, "blow_PP2": false}
+{"world": "W5", "arm": "PROBE", "seed": 6005, "R": 0.09414173169062538, "G": 0.23580932606396873, "tau2": 0.008058748869069463, "mu2": 0.08560230117237107, "mu2x": 0.08517625177543553}
+{"world": "W5", "arm": "FNC", "seed": 6004, "x0": 4.888636348392901, "ran": "FNC", "kappa_g": null, "F_plain": 1.8567928097879214, "blow_plain": false, "F_PP2": 1.7759772566848542, "blow_PP2": false}
+{"world": "W5", "arm": "FAN", "seed": 6004, "x0": 4.888636348392901, "ran": "FAN", "kappa_g": null, "F_plain": 1.9412148800788365, "blow_plain": false, "F_PP2": 1.9260463361718552, "blow_PP2": false}
+{"world": "W5", "arm": "PROBE", "seed": 6006, "R": 0.38696860846661785, "G": 0.6162719725469262, "tau2": 0.015990745402659903, "mu2": 0.041323107489323274, "mu2x": 0.04095091718487512}
+{"world": "W5", "arm": "SAFE2", "seed": 6005, "x0": 4.129460182386705, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.4046059764543095, "blow_plain": false, "F_PP2": 1.380725444654824, "blow_PP2": false}
+{"world": "W5", "arm": "FNC", "seed": 6005, "x0": 4.129460182386705, "ran": "FNC", "kappa_g": null, "F_plain": 1.7422543110320392, "blow_plain": false, "F_PP2": 1.4287000410962178, "blow_PP2": false}
+{"world": "W5", "arm": "FAN", "seed": 6005, "x0": 4.129460182386705, "ran": "FAN", "kappa_g": null, "F_plain": 1.5520608565006397, "blow_plain": false, "F_PP2": 1.5368316919130196, "blow_PP2": false}
+{"world": "W5", "arm": "SAFE2", "seed": 6006, "x0": 4.124464852382031, "ran": "SAFE2", "kappa_g": null, "F_plain": 2.0609489740863864, "blow_plain": false, "F_PP2": 1.8985179007095438, "blow_PP2": false}
+{"world": "W5", "arm": "PROBE", "seed": 6007, "R": 0.39448149660591186, "G": 0.43696630872584347, "tau2": 0.009268681382655177, "mu2": 0.023495858392350952, "mu2x": 0.02316873815957266}
+{"world": "W5", "arm": "FAN", "seed": 6006, "x0": 4.124464852382031, "ran": "FAN", "kappa_g": null, "F_plain": 2.5274459859737153, "blow_plain": false, "F_PP2": 2.5202084142259618, "blow_PP2": false}
+{"world": "W5", "arm": "FNC", "seed": 6006, "x0": 4.124464852382031, "ran": "FNC", "kappa_g": null, "F_plain": 2.4193181963377275, "blow_plain": false, "F_PP2": 2.1513932493607886, "blow_PP2": false}
+{"world": "W5", "arm": "SAFE2", "seed": 6007, "x0": 3.3963305784450575, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.7001344196584698, "blow_plain": false, "F_PP2": 1.6615985797349329, "blow_PP2": false}
+{"world": "W5", "arm": "PROBE", "seed": 6008, "R": 0.5571295172048989, "G": 1.3000916209854452, "tau2": 0.016366030289904535, "mu2": 0.029375629516117528, "mu2x": 0.028998758972202384}
+{"world": "W5", "arm": "FNC", "seed": 6007, "x0": 3.3963305784450575, "ran": "FNC", "kappa_g": null, "F_plain": 1.772291964029638, "blow_plain": false, "F_PP2": 1.736747828882426, "blow_PP2": false}
+{"world": "W5", "arm": "FAN", "seed": 6007, "x0": 3.3963305784450575, "ran": "FAN", "kappa_g": null, "F_plain": 1.8230166049480068, "blow_plain": false, "F_PP2": 1.8219674270262174, "blow_PP2": false}
+{"world": "W5", "arm": "SAFE2", "seed": 6008, "x0": 3.8232572408555967, "ran": "SAFE2", "kappa_g": null, "F_plain": 2.114373503299368, "blow_plain": false, "F_PP2": 2.0840925047448082, "blow_PP2": false}
+{"world": "W5", "arm": "PROBE", "seed": 6009, "R": 0.5722655022536784, "G": 0.6306566696667382, "tau2": 0.01971503025958461, "mu2": 0.03445084524917801, "mu2x": 0.03399735453817511}
+{"world": "W5", "arm": "FNC", "seed": 6008, "x0": 3.8232572408555967, "ran": "FNC", "kappa_g": null, "F_plain": 2.304905607621034, "blow_plain": false, "F_PP2": 2.171301756997991, "blow_PP2": false}
+{"world": "W5", "arm": "FAN", "seed": 6008, "x0": 3.8232572408555967, "ran": "FAN", "kappa_g": null, "F_plain": 2.420183808788718, "blow_plain": false, "F_PP2": 2.4023604636279563, "blow_PP2": false}
+{"world": "W5", "arm": "SAFE2", "seed": 6009, "x0": 3.600169279945523, "ran": "SAFE2", "kappa_g": null, "F_plain": 1.6981059858802035, "blow_plain": false, "F_PP2": 1.6276779319415484, "blow_PP2": false}
+{"world": "W5", "arm": "FNC", "seed": 6009, "x0": 3.600169279945523, "ran": "FNC", "kappa_g": null, "F_plain": 1.7288374266726516, "blow_plain": false, "F_PP2": 1.657717480088518, "blow_PP2": false}
+{"world": "W5", "arm": "FAN", "seed": 6009, "x0": 3.600169279945523, "ran": "FAN", "kappa_g": null, "F_plain": 1.9777829734292696, "blow_plain": false, "F_PP2": 1.9693826906464498, "blow_PP2": false}

@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  11%|#         | 16/148 [00:00<00:00, 148.63it/s]Loading weights:  23%|##2       | 34/148 [00:00<00:00, 164.38it/s]Loading weights:  34%|###4      | 51/148 [00:00<00:00, 104.12it/s]Loading weights: 100%|##########| 148/148 [00:00<00:00, 308.93it/s]
+COVER-rtr2-r0-clip 100 3.3545374832754065
+FedAvg-n 100 3.356901634396531
+COVER-SA 100 3.3545374832754065

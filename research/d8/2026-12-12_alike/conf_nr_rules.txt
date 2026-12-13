@@ -1,0 +1,25 @@
+D8 small-net rules (prereg_nr_smallnet.md); 480 rows; kappa_g in NR rows: {0.04}
+  S1: NR rows 40, R min 0.012 median 0.024 max 0.045, gate open (SAFE2) 1/40; blow-ups NR 0
+  A1: NR rows 40, R min 0.024 median 0.057 max 0.130, gate open (SAFE2) 33/40; blow-ups NR 0
+  S2: NR rows 40, R min 0.079 median 0.320 max 0.720, gate open (SAFE2) 40/40; blow-ups NR 0
+  W8: NR rows 40, R min 0.080 median 0.342 max 0.828, gate open (SAFE2) 40/40; blow-ups NR 0
+H1 [S1: NR - FAN <= 0.5 x dev SAFE2 cost +0.0024, CI upper < +0.0048] n=40 mean +0.0004 95%CI [-0.0004, +0.0012] wins 0/40 p(<0) 8.41e-01 -> PASS
+   context: S1 SAFE2 - FAN on the same seeds n=40 mean +0.0025 95%CI [-0.0020, +0.0069] wins 15/40 p(<0) 8.73e-01 (cost present)
+H2-A1 [NR - SAFE2: mean <= +0.01 and CI upper < +0.02] n=40 mean +0.0036 95%CI [-0.0019, +0.0092] wins 2/40 p(<0) 8.82e-01 -> PASS
+H2-S2 [NR - SAFE2: mean <= +0.01 and CI upper < +0.02] n=40 mean +0.0000 95%CI [+0.0000, +0.0000] wins 0/40 p(<0) 1.00e+00 -> PASS
+H2-W8 [NR - SAFE2: mean <= +0.01 and CI upper < +0.02] n=40 mean +0.0000 95%CI [+0.0000, +0.0000] wins 0/40 p(<0) 1.00e+00 -> PASS
+secondary (PP2 deployment, no claim):
+   S1 PP2 NR - FAN: n=40 mean -0.0003 95%CI [-0.0009, +0.0003] wins 1/40 p(<0) 1.59e-01
+   S1 PP2 NR - SAFE2: n=40 mean +0.0114 95%CI [+0.0078, +0.0151] wins 6/40 p(<0) 1.00e+00
+   S1 PP2 SAFE2 - FAN: n=40 mean -0.0117 95%CI [-0.0153, -0.0082] wins 34/40 p(<0) 2.53e-08
+   A1 PP2 NR - FAN: n=40 mean -0.0707 95%CI [-0.0861, -0.0553] wins 33/40 p(<0) 2.69e-07
+   A1 PP2 NR - SAFE2: n=40 mean +0.0086 95%CI [+0.0016, +0.0155] wins 0/40 p(<0) 9.91e-01
+   A1 PP2 SAFE2 - FAN: n=40 mean -0.0793 95%CI [-0.0918, -0.0667] wins 40/40 p(<0) 9.09e-13
+   S2 PP2 NR - FAN: n=40 mean -0.3716 95%CI [-0.4177, -0.3255] wins 40/40 p(<0) 9.09e-13
+   S2 PP2 NR - SAFE2: n=40 mean +0.0000 95%CI [+0.0000, +0.0000] wins 0/40 p(<0) 1.00e+00
+   S2 PP2 SAFE2 - FAN: n=40 mean -0.3716 95%CI [-0.4177, -0.3255] wins 40/40 p(<0) 9.09e-13
+   W8 PP2 NR - FAN: n=40 mean -0.4099 95%CI [-0.4595, -0.3603] wins 40/40 p(<0) 9.09e-13
+   W8 PP2 NR - SAFE2: n=40 mean +0.0000 95%CI [+0.0000, +0.0000] wins 0/40 p(<0) 1.00e+00
+   W8 PP2 SAFE2 - FAN: n=40 mean -0.4099 95%CI [-0.4595, -0.3603] wins 40/40 p(<0) 9.09e-13
+PRIMARY: {'H1': True, 'H2-A1': True, 'H2-S2': True, 'H2-W8': True}
+VERDICT: ALL PRIMARY RULES PASS

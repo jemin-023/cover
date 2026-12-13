@@ -1,0 +1,4 @@
+4b4615388a769ee50dc191c62cb3979f *prereg_sa_smallnet.md
+e59746b5ec1c23c8766682cfa5b66326 *d10_smallnet.py
+dc7b37db18c34d89f87cbf26ed178bb9 *rules_sa.py
+Sat Dec 12 23:46:36 IST 2026

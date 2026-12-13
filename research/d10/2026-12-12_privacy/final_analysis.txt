@@ -1,0 +1,70 @@
+rows: COVER 20, FedAvg-n 20, COVER-SA 20 (fresh seeds 341-360)
+G1 COVER-SA - COVER mean F_pi +0.0003 nats (n 20), one-sided 95% upper bound +0.0023 <= 0.02 -> PASS;  PP2 rows not used; worst-client diff +0.0019
+G2 bisection order statistics vs exact, max rel dev 0.0e+00 <= 1e-9 over 20 runs -> PASS; range-finder subspace overlap mean 0.9865 (min run 0.9812); count queries per run 42116
+G3 per-client view domain inference (COVER) 0.979 >= 0.90 (n 20) -> PASS
+G4 single-round SecAgg attribution 0.276 <= 0.40 and drop 0.703 >= 0.40 -> PASS
+G5 cross-round differencing on the SecAgg sums 0.949 >= 0.70 over 79 (client, seed) pairs -> PASS
+G6 client 3 batch-membership AUC per-client 0.750 vs SecAgg 0.711: paired diff +0.0390, one-sided p 6.4e-06 -> PASS
+G6 client 4 batch-membership AUC per-client 0.857 vs SecAgg 0.830: paired diff +0.0270, one-sided p 0.0036 -> PASS
+G7 global-model MIA (base-calibrated loss) AUC per client, COVER [0.795, 0.608, 0.57, 0.517, 0.52]: max <= 0.60 -> FAIL
+NOT ALL PASS: G7
+
+G8 descriptive (two-sided). COVER vs FedAvg-n, paired over seeds both have:
+  F_pi COVER 2.8309  FedAvg-n 3.3020
+  D-client               COVER 0.979  FedAvg-n 0.955  p 0.00027
+  D-agg                  COVER 0.276  FedAvg-n 0.300  p 7.1e-08
+  single-reporter cells  COVER 0.008  FedAvg-n 0.027  p 0.0012
+  D-diff                 COVER 0.949  FedAvg-n 0.633
+  client 0 b_pc    COVER 0.854  FedAvg-n 0.914  p 1.4e-07
+  client 0 b_agg   COVER 0.552  FedAvg-n 0.867  p 6.1e-17
+  client 0 sh_pc   COVER 0.787  FedAvg-n 0.800  p 0.27
+  client 0 sh_agg  COVER 0.494  FedAvg-n 0.707  p 1.6e-08
+  client 0 G-MIA   COVER 0.795  FedAvg-n 0.906  p 1.2e-15
+  client 1 b_pc    COVER 0.731  FedAvg-n 0.682  p 1.6e-06
+  client 1 b_agg   COVER 0.642  FedAvg-n 0.681  p 0.0021
+  client 1 sh_pc   COVER 0.583  FedAvg-n 0.564  p 0.0036
+  client 1 sh_agg  COVER 0.572  FedAvg-n 0.572  p 0.98
+  client 1 G-MIA   COVER 0.608  FedAvg-n 0.580  p 9.6e-11
+  client 2 b_pc    COVER 0.768  FedAvg-n 0.700  p 1.9e-06
+  client 2 b_agg   COVER 0.674  FedAvg-n 0.618  p 0.00023
+  client 2 sh_pc   COVER 0.551  FedAvg-n 0.506  p 0.00039
+  client 2 sh_agg  COVER 0.540  FedAvg-n 0.511  p 0.0049
+  client 2 G-MIA   COVER 0.570  FedAvg-n 0.511  p 5.8e-15
+  client 3 b_pc    COVER 0.740  FedAvg-n 0.535  p 4.3e-11
+  client 3 b_agg   COVER 0.701  FedAvg-n 0.521  p 8.6e-10
+  client 3 sh_pc   COVER 0.501  FedAvg-n 0.471  p 0.041
+  client 3 sh_agg  COVER 0.497  FedAvg-n 0.465  p 0.048
+  client 3 G-MIA   COVER 0.517  FedAvg-n 0.525  p 0.18
+  client 4 b_pc    COVER 0.860  FedAvg-n 0.572  p 1.5e-09
+  client 4 b_agg   COVER 0.833  FedAvg-n 0.545  p 1e-10
+  client 4 sh_pc   COVER 0.531  FedAvg-n 0.494  p 0.0054
+  client 4 sh_agg  COVER 0.533  FedAvg-n 0.497  p 0.0029
+  client 4 G-MIA   COVER 0.520  FedAvg-n 0.514  p 0.29
+
+Pooled TPR at low FPR (batch members vs same-domain non-members; scores z-normalised per seed/client/view by the non-members):
+  COVER    client 0 pc : AUC 0.787  TPR@1%FPR 0.130  TPR@10%FPR 0.453  (n+ 1920, n- 5760)
+  COVER    client 0 agg: AUC 0.549  TPR@1%FPR 0.015  TPR@10%FPR 0.120  (n+ 1920, n- 5760)
+  COVER    client 1 pc : AUC 0.688  TPR@1%FPR 0.058  TPR@10%FPR 0.296  (n+ 1760, n- 5280)
+  COVER    client 1 agg: AUC 0.588  TPR@1%FPR 0.030  TPR@10%FPR 0.177  (n+ 1760, n- 5280)
+  COVER    client 2 pc : AUC 0.670  TPR@1%FPR 0.035  TPR@10%FPR 0.195  (n+ 1616, n- 4848)
+  COVER    client 2 agg: AUC 0.596  TPR@1%FPR 0.025  TPR@10%FPR 0.140  (n+ 1616, n- 4848)
+  COVER    client 3 pc : AUC 0.667  TPR@1%FPR 0.109  TPR@10%FPR 0.267  (n+ 903, n- 2976)
+  COVER    client 3 agg: AUC 0.637  TPR@1%FPR 0.060  TPR@10%FPR 0.199  (n+ 903, n- 2976)
+  COVER    client 4 pc : AUC 0.802  TPR@1%FPR 0.197  TPR@10%FPR 0.465  (n+ 492, n- 2064)
+  COVER    client 4 agg: AUC 0.771  TPR@1%FPR 0.199  TPR@10%FPR 0.404  (n+ 492, n- 2064)
+  FedAvg-n client 0 pc : AUC 0.896  TPR@1%FPR 0.182  TPR@10%FPR 0.706  (n+ 1920, n- 5760)
+  FedAvg-n client 0 agg: AUC 0.840  TPR@1%FPR 0.112  TPR@10%FPR 0.551  (n+ 1920, n- 5760)
+  FedAvg-n client 1 pc : AUC 0.664  TPR@1%FPR 0.051  TPR@10%FPR 0.249  (n+ 1632, n- 4896)
+  FedAvg-n client 1 agg: AUC 0.621  TPR@1%FPR 0.042  TPR@10%FPR 0.152  (n+ 1632, n- 4896)
+  FedAvg-n client 2 pc : AUC 0.684  TPR@1%FPR 0.043  TPR@10%FPR 0.242  (n+ 1568, n- 4704)
+  FedAvg-n client 2 agg: AUC 0.577  TPR@1%FPR 0.010  TPR@10%FPR 0.103  (n+ 1568, n- 4704)
+  FedAvg-n client 3 pc : AUC 0.520  TPR@1%FPR 0.023  TPR@10%FPR 0.117  (n+ 736, n- 2208)
+  FedAvg-n client 3 agg: AUC 0.510  TPR@1%FPR 0.012  TPR@10%FPR 0.114  (n+ 736, n- 2208)
+  FedAvg-n client 4 pc : AUC 0.563  TPR@1%FPR 0.048  TPR@10%FPR 0.222  (n+ 622, n- 1920)
+  FedAvg-n client 4 agg: AUC 0.520  TPR@1%FPR 0.014  TPR@10%FPR 0.109  (n+ 622, n- 1920)
+
+S: init-sketch membership (8 sketch sequences vs 24 same-domain non-members per client), COVER runs, AUC mean over seeds:
+  pc     [0.976, 0.999, 0.934, 0.842, 0.841]  (n 20)
+  agg    [0.778, 0.873, 0.68, 0.806, 0.775]  (n 20)
+  pcrf   [0.97, 0.997, 0.924, 0.846, 0.833]  (n 20)
+  aggrf  [0.734, 0.79, 0.664, 0.788, 0.777]  (n 20)

@@ -1,0 +1,15 @@
+{
+  "id": "alibabawan/iitb-d8-nr",
+  "title": "iitb-d8-nr",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "alibabawan/iitb-d8-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

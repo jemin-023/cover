@@ -1,0 +1,19 @@
+module Audit.D8Gate
+build rc 0
+axioms rc 0
+'Audit.D8Gate.gated_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.gated_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.gated_traj_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.paired_cost_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.paired_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.cost_zero_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.cost_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.decision_open_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.decision_closed_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.tauHat_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.cmean_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.tauHat_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.D8Gate.pretest_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+scan:
+(none)
