@@ -13,6 +13,8 @@ const STATUS = {
 const COMPOSE_CPUS = [2.0, 1.5, 1.0, 0.75, 0.5];
 const STALL_S = 90;                    // a normal round takes ~25 s; a failed device costs one deadline (40-80 s)
 const KILL_CMD = "docker kill coverdemo-client2-1";
+const desk = window.cover || null;      // the desktop app's bridge (Electron preload); null in a browser
+let dstate = null;                      // its last state: driver, cue, stack, view
 
 const st = {
   runs: new Map(), status: { live_run_id: null, age_s: null }, statusAt: 0, connected: false,
@@ -428,5 +430,50 @@ if (q.get("theme") === "dark") setTheme(true);
 ["nodes", "coverage", "gain", "timeline", "influence"].forEach((id) => tipsFor($(id)));
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 120); });
 setInterval(() => renderBadge(), 1000);
+// ------------------------------------------------------------------ desktop console (Electron only)
+const STATE_TEXT = {
+  idle: "Ready", starting: "Starting the stack…", running: "Run in progress", done: "Run finished",
+  dead: "Run stopped: see the driver log", failed: "Preflight failed: see the driver log",
+  stopping: "Stopping the stack…", stopped: "Stack stopped",
+};
+function command(cmd) {
+  if (!desk) return;
+  if (cmd === "start") desk.start({ seed: $("c-seed").value, autoCue: $("c-auto").checked });
+  else if (cmd === "kill") desk.cue("k");
+  else if (cmd === "restart") desk.cue("r");
+  else desk.run(cmd);                       // stop, live, recorded
+}
+function deskState(d) {
+  dstate = d;
+  $("c-start").disabled = ["starting", "running", "stopping"].includes(d.driver);
+  $("c-kill").disabled = d.cue !== "k";
+  $("c-restart").disabled = d.cue !== "r";
+  $("c-live").setAttribute("aria-pressed", d.view === "live");
+  $("c-rec").setAttribute("aria-pressed", d.view === "recorded");
+  const cs = $("c-state");
+  cs.textContent = d.cue === "k" ? "Kill now: press K" : d.cue === "r" ? "Restart now: press R"
+    : `${STATE_TEXT[d.driver] ?? d.driver} · stack ${d.stack}`;
+  cs.dataset.k = d.cue ? "cue" : d.driver === "dead" || d.driver === "failed" ? "bad" : "";
+}
+function deskLog(lines) {
+  if (!lines.length) return;
+  const box = $("log"), atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 4;
+  box.append(lines.join("\n") + "\n");
+  if (atEnd) box.scrollTop = box.scrollHeight;
+}
+if (desk) {
+  $("console").hidden = false; $("logpanel").hidden = false;
+  $("console").addEventListener("click", (e) => { const b = e.target.closest("[data-cmd]"); if (b && !b.disabled) command(b.dataset.cmd); });
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.altKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (k === "k" && dstate?.cue === "k") command("kill");
+    if (k === "r" && dstate?.cue === "r") command("restart");
+  });
+  desk.snapshot().then(({ state, log }) => { deskState(state); deskLog(log); });
+  desk.onState(deskState);
+  desk.onLog(deskLog);
+}
+
 loadReplays();
 connect();

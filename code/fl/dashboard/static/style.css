@@ -8,8 +8,9 @@
   --a: #c2410c;            /* baseline (FedAvg) */
   --b: #0f6b6b;            /* method (COVER) */
   --heat: 15, 107, 107;    /* coverage cells, rgb of --b */
-  --ok: #0f6b6b; --warn: #b7791f; --bad: #c0262d; --live: #138a3d;
-  --focus: #1d4ed8;
+  /* one green for everything good: COVER, trained, better, live, rejoined; red only for failures */
+  --ok: var(--b); --warn: #b7791f; --bad: #c0262d; --live: var(--b);
+  --focus: var(--b);
   --mono: "Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace;
   --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --r: 6px;
@@ -19,7 +20,7 @@
   --bg: #111315; --surface: #181b1e; --sunk: #1f2327; --rule: #2a2f34; --rule2: #3a4046;
   --ink: #eceef0; --ink2: #b3b9c0; --ink3: #858c94;
   --a: #f0803c; --b: #3fb6ad; --heat: 63, 182, 173;
-  --ok: #3fb6ad; --warn: #e0a43a; --bad: #ef5a5f; --live: #3ccf6e; --focus: #7aa2ff;
+  --ok: var(--b); --warn: #e0a43a; --bad: #ef5a5f; --live: var(--b); --focus: var(--b);
 }
 :root[data-big] { font-size: 19px; }
 
@@ -89,6 +90,25 @@ input[type="range"] { width: 100%; accent-color: var(--ink); margin: 0; height: 
 .field.grow select { flex: 1; min-width: 0; }
 .player { display: flex; gap: .7rem; align-items: center; flex: 1 1 380px; flex-wrap: wrap; }
 .scrub { flex: 1 1 140px; }
+
+/* desktop console row (shown only inside the COVER desktop app) */
+.console { background: var(--surface); }
+.check { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink2); font-size: .9rem; white-space: nowrap; }
+.check input { accent-color: var(--b); width: 16px; height: 16px; margin: 0; }
+.divider { width: 1px; align-self: stretch; background: var(--rule); margin: .2rem .1rem; }
+button.primary { background: var(--b); border-color: var(--b); color: #fff; }
+button.primary:hover { filter: brightness(1.1); border-color: var(--b); }
+button:disabled { opacity: .45; cursor: default; }
+button.cue:not(:disabled) { background: var(--b); border-color: var(--b); color: #fff; animation: cue 1.2s ease-in-out infinite; }
+button.cue.kill:not(:disabled) { background: var(--bad); border-color: var(--bad); }
+@keyframes cue { 50% { opacity: .72; } }
+kbd { font-family: var(--mono); font-size: .78rem; padding: 0 .3rem; margin-left: .35rem; border: 1px solid currentColor; border-radius: 3px; opacity: .8; }
+.cstate { margin-left: auto; font-weight: 600; color: var(--ink2); white-space: nowrap; }
+.cstate[data-k="cue"] { color: var(--ink); }
+.cstate[data-k="bad"] { color: var(--bad); }
+.log { margin: 0; max-height: 320px; overflow: auto; padding: .7rem .85rem; background: var(--sunk); border: 1px solid var(--rule);
+  border-radius: var(--r); font: .84rem/1.45 var(--mono); white-space: pre-wrap; color: var(--ink2); }
+@media (prefers-reduced-motion: reduce) { button.cue { animation: none !important; } }
 
 .notice { margin: 1rem 1.5rem 0; padding: .6rem .9rem; border: 1px solid var(--rule2); border-left: 4px solid var(--warn); border-radius: var(--r); background: var(--surface); }
 .notice[data-k="bad"] { border-left-color: var(--bad); }

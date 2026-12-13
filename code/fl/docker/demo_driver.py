@@ -59,10 +59,24 @@ def banner(text):
 
 # ------------------------------------------------------------------ keys (non-blocking, so the watchdog keeps running)
 class Keys:
-    def __init__(self):
-        self.ok = sys.stdin is not None and sys.stdin.isatty()
+    """Cue keys. From the terminal by default; with lines=True from stdin, one key per line (the desktop
+    console writes "k" or "r" when its button is pressed)."""
+    def __init__(self, lines=False):
         self.win = os.name == "nt"
         self._old = None
+        self._q = None
+        if lines:
+            import queue
+            import threading
+            self.ok, self._q = sys.stdin is not None, queue.Queue()
+
+            def pump():
+                for line in sys.stdin:
+                    if line.strip():
+                        self._q.put(line.strip()[0].lower())
+            threading.Thread(target=pump, daemon=True).start()
+            return
+        self.ok = sys.stdin is not None and sys.stdin.isatty()
         if self.ok and not self.win:
             import termios
             import tty
@@ -76,6 +90,11 @@ class Keys:
     def get(self):
         if not self.ok:
             return None
+        if self._q is not None:
+            try:
+                return self._q.get_nowait()
+            except Exception:
+                return None
         if self.win:
             import msvcrt
             return msvcrt.getwch().lower() if msvcrt.kbhit() else None
@@ -275,6 +294,7 @@ def main(argv=None):
     ap.add_argument("--round-s", type=float, default=25.0, help="measured time of a normal round (s)")
     ap.add_argument("--slot-start", metavar="HH:MM", help="print when to start the driver for this slot, then exit")
     ap.add_argument("--auto-cue", action="store_true", help="kill and restart without waiting for k / r")
+    ap.add_argument("--cues-stdin", action="store_true", help="read the k / r cues as lines on stdin (the desktop console)")
     ap.add_argument("--no-kill", action="store_true", help="no cues (T-60 warm-up)")
     ap.add_argument("--attach", action="store_true", help="do not touch the stack; only follow it and give the cues")
     ap.add_argument("--replay", action="store_true", help="start only the dashboard (recordings, no training)")
@@ -336,7 +356,7 @@ def main(argv=None):
         say("stack up - open a fresh tab on http://127.0.0.1:8501 and press Ctrl+F5")
         say(f"arm {arm}, world {a.world}, seed {a.seed}, T {a.T}, timeout {a.timeout:g} s, victim client {a.victim}")
 
-    keys = Keys()
+    keys = Keys(lines=a.cues_stdin)
     if not keys.ok and not (a.auto_cue or a.no_kill):
         say("no keyboard here (stdin is not a terminal): use --auto-cue, or kill/start the container by hand")
     killed_at = restarted_at = first_ok_at = None

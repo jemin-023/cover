@@ -9,7 +9,9 @@ this page is the short version.
   share (2, 1.5, 1, 0.75, 0.5).
 - The dashboard on **http://127.0.0.1:8501**. It shows the live COVER run beside the FedAvg-n recording in
   `code\fl\dashboard\stage\`.
-- `demo_driver.py` starts the stack, follows the run in the terminal and tells you when to kill and restart client 2.
+- `demo_driver.py` starts the stack, follows the run and tells you when to kill and restart client 2.
+- **The COVER desktop console** (`code\fl\desktop\`), runs the driver for you and shows the
+  dashboard in one window, with Kill and Restart buttons. The terminal route below does the same without it.
 
 ## Once, before the day
 
@@ -17,7 +19,21 @@ this page is the short version.
 2. The image is already built: `docker image inspect cover-fl:cpu` must print JSON. **Never build on stage.**
 3. `code\fl\dashboard\stage\` holds exactly one `X_FedAvg-n_s<seed>.jsonl` for the seed you will show.
 
-## Start it
+## Start it: desktop console (recommended)
+
+Double-click `code\fl\desktop\dist\COVER-Console.exe` (build it once with the commands in
+`code\fl\desktop\README.md`), or from `code\fl\desktop` run `npm start`.
+
+1. The window opens on the live dashboard if the stack is up, otherwise on the recorded runs.
+2. Seed **416**, leave **Auto cues** off, press **Start demo run**. The console runs the driver (preflight, then the
+   stack) and switches to the live view by itself when the stack is up.
+3. After round 2 the **Kill client 2** button flashes red: press it (or the K key). The dialog tile turns red.
+4. At the first failed round **Restart client 2** flashes: press it (or R). About two rounds later the dialog tile shows
+   REJOINED.
+5. The **Driver log** panel (bottom of the page) shows everything the driver prints. **Recorded** switches to the fallback (rung 2)
+   in one click; **Stop stack** runs `docker compose down`.
+
+## Start it: terminal
 
 ```powershell
 py code\fl\docker\demo_driver.py --seed 416
@@ -69,7 +85,7 @@ To show only recordings, for development or a rehearsal:
 py code\fl\dashboard\server.py --port 8502 --replays code\fl\dashboard\recordings
 ```
 
-Options in the address bar: `?theme=dark`, `?big=1` (larger type for the projector).
+Options in the address bar: `?big=1` (larger type for the projector; also View → Large text).
 
 ## Measured on this laptop (14 Dec, demo profile, kill after round 2)
 

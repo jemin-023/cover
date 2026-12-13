@@ -30,3 +30,7 @@ code/results/dfc/worldcache/
 
 # dropout_check / demo_driver outputs (timelines, raw event dumps)
 code/fl/docker/out/
+
+# desktop console (Electron): dependencies and packaged builds
+code/fl/desktop/node_modules/
+code/fl/desktop/dist/

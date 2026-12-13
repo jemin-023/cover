@@ -1,0 +1,38 @@
+{
+  "name": "cover-central-station",
+  "productName": "COVER",
+  "version": "1.0.0",
+  "description": "Desktop control console for the COVER federated LoRA demo: runs the stage driver and shows the dashboard.",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron make-icon.js",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "in.iitb.cover.centralstation",
+    "productName": "COVER",
+    "files": [
+      "main.js",
+      "preload.js",
+      "splash.html",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "COVER-Console.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}
