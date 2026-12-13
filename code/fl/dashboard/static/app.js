@@ -224,11 +224,10 @@ function kpis(A, B) {
     return [label, signed(d), word, dir(d)];
   };
   const trained = (x) => x ? S.K - S.coverage(x.rounds).filter((row) => row.some((n) => n === 0)).length : null;
-  const ended = A?.run.end && B?.run.end && st.cursor == null && A.run.end.ok && B.run.end.ok;
-  const fin = ended ? B.run.end.summary.xent - A.run.end.summary.xent : null;
+  // all three loss cards compare the same evaluation round. run_end's summary.xent (mean of the last 4
+  // evaluations) is not used: with eval every 3 rounds it reaches back to round 3, just after the kill.
   const items = [
-    ended ? ["Final loss difference, nats/token", signed(fin), `${B.label} ${fin < 0 ? "lower (better)" : "higher (worse)"}; mean of the last 4 evaluations, one seed`, dir(fin)]
-      : diff("mean", "Loss difference, all devices"),
+    diff("mean", "Loss difference, all devices"),
     diff("weak", "Loss difference, weak devices"),
     diff("worst", "Loss difference, worst device"),
     ["Devices that reached every layer", ...(B ? [`${trained(B)} vs ${trained(A)}`, `of 5: ${B.label} vs ${A.label}, after ${B.rounds.length} rounds`] : [String(trained(A)), `of 5: ${A.label}, after ${A.rounds.length} rounds`]), ""],
