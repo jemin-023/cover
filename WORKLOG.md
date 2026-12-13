@@ -1,5 +1,20 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-14 (03:40 local) - Overnight QA: code review, two live test rounds, bugs fixed [demo software, not evidence]
+
+- Tests: the full pytest suite in cover-fl:cpu with the working tree mounted: 59 passed (25 min). Dashboard tests (store.js and unittest) OK after every change.
+- Bugs found and fixed:
+  1. Dashboard during a live run: the baseline recording was counted over all 12 rounds while the live run was at round N, so layer counts, cost totals, the gain chart and the slider compared different moments. Every side is now cut to the live round; the gain chart uses the last round both methods evaluated.
+  2. `demo_driver --attach`, the recovery path after a driver crash: it forgot an earlier kill, would cue a second KILL on a dead container and never cue RESTART. It now works out what already happened. Simulated with the victim already restarted, and with it still down.
+  3. Desktop app: a spawn of py or docker that failed, or a cue written after the driver exited, crashed the main process. Handlers added; tested with no Python on PATH.
+  4. Desktop status line said "stack down" during a live run, because Docker was read only at start and at exit. It is now read every 10 s and at "stack up".
+  5. demo_driver copied the run out about a second before the server wrote its validated archive, so out/<time>/ lacked X_COVER-clip_s<seed>.jsonl. It now waits up to 30 s.
+  6. dropout_check local backend did not pass the arm_hp server step that compose_server.py passes (Q, QX and L would raise KeyError there).
+  7. Small things: the loss cards had no names when no baseline was loaded; symbols were left in the influence callout; "client0" and "client 0" were both used.
+- Live round 1: desktop app at s416, kill r2, fail r3 and r4, rejoin r5, K 95 s, round-12 xent 3.6548 / weak 3.3533 / worst 4.4604 (same as G2). Button tour (Recorded, Live, Stop stack): all containers removed, state "stopped". Terminal --auto-cue at s100: kill r2, fail r3 and r4, rejoin r5, K 92 s, xent 3.7563. A single-method live session (s100, no baseline) rendered every tab without errors. The server refuses path traversal and sends its CSP. Preflight refuses an unknown seed or world (exit 3).
+- dropout_check (CI kill test, base compose only): FAIL. Client 3 never rejoined after its restart, (b) and (d) failed, and (e) matched the reference exactly. Cause: cover-fl:cpu bakes older core.py, deploy.py and flower_apps.py (md5 differs from the working tree). The same test with the stage override, which mounts the current code: PASS, (e) diff 0.00e+00. The stage path always uses the override, so it is not affected. Open: rebuild the image (a decision for the user, because the G0 tar and its sha256 would change).
+- Live round 2: the packaged exe at s416, identical result (K 96 s), the archive saved, and the status line "stack up (7 containers)". Final pytest: 59 passed again.
+
 ## 2026-12-14 (02:35 local) - Light sage background; header, dropdowns, Play and round slider restyled (user request)
 
 - Page background is now #eef4f1, a light tint of the COVER green; cards stay white and the control row is #f6faf8.
