@@ -3,8 +3,8 @@
 **Written:** Sun 13 Dec 2026, ~19:30 IST, against HEAD `d67b8cb`. Version 3 applies the round-3 decisions (Changelog, in the Appendix). v2 was 19:10 and v1 18:45 the same day.
 **Finals window:** Tue 15 to Fri 18 Dec 2026 (`problem_statement.md:46`). **Our slot day D is not recorded yet.** Task T0 (tonight): record D and the reporting time. Gates are given by date or relative to D, never by weekday label alone. Mon 14 Dec is a full working day.
 **Freezes** (procedure and tag names in §10.6):
-- **Sun 13 Dec, 23:30:** `core.py`, all protected files and the dashboard code. Tag `finals-freeze-2026-12-13`; cut branch `finals/2026-12`.
-- **Mon 14 Dec, 12:00:** demo scripts (`demo_driver.py` and its wrappers, `compose_server.py`, `dropout_check.py`, Compose override files, `arm_hp.py`). Tag `finals-demo-2026-12-14`. Later G-gate fixes are tagged `-r1`, `-r2`, ...
+- **Sun 13 Dec, 23:30:** `core.py` and all protected files. Tag `finals-freeze-2026-12-13`; cut branch `finals/2026-12`.
+- **Mon 14 Dec, 12:00:** dashboard code (moved from Sun 23:30 by B on Sun 23:10: FE0–FE5 need ~5 h) and demo scripts (`demo_driver.py` and its wrappers, `compose_server.py`, `dropout_check.py`, Compose override files, `arm_hp.py`). Tag `finals-demo-2026-12-14`. Later G-gate fixes are tagged `-r1`, `-r2`, ...
 - Data files in `code/fl/dashboard/stage/` and `code/fl/dashboard/recordings/` are exempt from both freezes.
 **Image rule:** never run Compose (demo, OP1, OP4, dry runs) without the stage override `docker-compose.stage.yml` (E5), which mounts the current `cover_fl` and `docker` code into the server and client0–4. The image likely predates #15/#17 (R25).
 **Go/no-go:** D-1 at 18:00 (Mon 14 Dec if D = Tue 15 Dec).
@@ -117,7 +117,7 @@ The finals rules require a working live build. Recordings are a fallback only.
 ### 1.4 Stretch for the finals (only if the MVP is green)
 - M4a live (gated Mon 14 Dec 11:30).
 - Docs and figures on Mon 14 Dec: FE6 (README), FE10 (results index). FE9 is MVP (it carries PS-R5).
-- FE11 (projector and accessibility polish) is dashboard code, frozen at Sun 23:30. Only as a G3-unblocking commit on `finals/2026-12`, otherwise after the finals.
+- FE11 (projector and accessibility polish) is dashboard code, frozen at Mon 12:00 with the demo scripts.
 
 ### 1.5 Out of scope for the finals (do not build)
 - PP2 / M4b (BE2, BE3), `test_m4_final.py`, any protected change for M4.
@@ -382,11 +382,11 @@ IDs: **BE** = backend, **FE** = frontend (FE1–FE11 keep the frontend report's 
 - Stage lines: §7.1. Show rtr2-r0 replays only with the tag "dev seeds 140/148/159, not evidence".
 
 ### 5.2 Frontend (B)
-All files are in `code/fl/dashboard/`; none is protected. **Tonight, in order: FE0, FE1, FE5, FE3, FE4.** FE2 only if D1 = (a). Dashboard code freezes Sun 23:30. While any Compose stack is up, B's dev dashboard runs with `--port 8502`.
+All files are in `code/fl/dashboard/`; none is protected. **Tonight, in order: FE0, FE1, FE5, FE3, FE4.** FE2 only if D1 = (a). Dashboard code freezes Mon 12:00 (moved from Sun 23:30). While any Compose stack is up, B's dev dashboard runs with `--port 8502`.
 
 | ID | Task | Owner | Effort | Depends on | Acceptance |
 |---|---|---|---|---|---|
-| FE0 | **Two one-line fixes, before 23:30.** `static/app.js:118`: the kill hint reads `docker kill coverdemo-client2-1` (or hide it). `static/app.js:134`: stall notice threshold `age > 15` s → 90 s (rounds take ~25 s, so it flashes every round today). | B | 10 min | — | Hint shows client 2 with the project name; no stall notice in a normal run |
+| FE0 | **Two one-line fixes.** `static/app.js:118`: the kill hint reads `docker kill coverdemo-client2-1` (or hide it). `static/app.js:134`: stall notice threshold `age > 15` s → 90 s (rounds take ~25 s, so it flashes every round today). | B | 10 min | — | Hint shows client 2 with the project name; no stall notice in a normal run |
 | FE1 | **Pull definition.** In the loop at `store.js:77-90`, count absent rounds as s = 0, matching `analyze_lm10.py:58-68`. In each valid round (≥ 1 numeric share) add f = 1/n_rep **for every client**; pull = Σs/Σf. Flag **client 0 only**. Label the 1.25 line "preregistered threshold (LM10 I2)". Retitle "Share of the combined update (not benefit)". Update `test_store.mjs:12` (d[2].pull = 0.2/0.7 ≈ 0.286) and `:19` (d[4].pull null → 0, "0 (never reported)"). | B | 1.5 h | — | `node code/fl/dashboard/tests/test_store.mjs` (repo root) passes; COVER's weak devices are not flagged on Q/QX |
 | FE5 | **Labels.** Arm code, `config.lr0`, profile, engine and **seed** from `run_start.config`. Recordings get "Real Compose run, one seed, demo profile, not evidence". FedAvg-n reads "untuned lr0 0.2". Loss axis "nats/token (lower is better)". | B | 0.5 h | — | No unlabelled "COVER" on screen |
 | FE3 | **Cost columns.** "App-counted upload" (`up_bytes`), "Wire upload, est." (2 × `up_bytes`), "Wire download, est." (`down_bytes` + 1,769,472 B per planned client per round, as §5.4), "One-time init sketch, est.: 226.5 MB per client, sent for every arm". Fix `index.html:76`. `train_s` "not in this recording" where missing. | B | 1 h | — | Numbers match §5.4 |
@@ -660,7 +660,7 @@ The default arms would run FedAvg-n first and the default timeout is 20 s, so al
 | Layer | What | Command / where | Time | Owner |
 |---|---|---|---|---|
 | L0 guard | `git diff` against the SPEC §1.1 list (incl. `deploy.py`, `flwr_app/**`); `md5sum -c` for `fedlora.py` | any machine | < 5 s | author, C |
-| L1 dashboard | `py -m unittest discover -s code/fl/dashboard/tests` (18 tests); `node code/fl/dashboard/tests/test_store.mjs` (repo root, FE1 expectations). Both pass before the Sun 23:30 freeze | laptop, 22:45 slot | < 1 min | B |
+| L1 dashboard | `py -m unittest discover -s code/fl/dashboard/tests` (18 tests); `node code/fl/dashboard/tests/test_store.mjs` (repo root, FE1 expectations). Both pass before the Mon 12:00 freeze | laptop, 22:45 slot | < 1 min | B |
 | L1 ops | `code/fl/docker/tests/` (from v0.2 H3) | any | < 30 s | A |
 | L2 core parity | M1 + M6: `pytest tests/test_m1_core.py tests/test_m6_audit.py -q --durations=10`. Tonight on C's machine only (the laptop host has no `flwr` and no free slot) | C's machine | M1 5–10 min | C |
 | L2b | M4a parity, `code/fl/docker/m4a_parity.py` (§5.1) | C's machine, tonight | ~1 h | C |
@@ -681,7 +681,7 @@ The default arms would run FedAvg-n first and the default timeout is 20 s, so al
 
 ### 10.6 Freeze, tag and branch procedure
 1. **Sun 23:15:** C squash-merges the FE, BE1, OP1 and E5 PRs into main (only C merges). Every untracked file on the laptop (`DEVELOPMENT_PLAN.md`, `DEV_REPORT_2026-12-13.md`, the d8 `.npy` files if they are evidence) goes in by PR or into `.gitignore`, with `code/fl/docker/out/`. `git status` clean. L0 + L1 on the laptop (22:45 slot), L2 on C's machine; logged.
-2. **Sun 23:30:** in C's clone, after pulling main: `git tag -a finals-freeze-2026-12-13 -m "core/protected/dashboard freeze"`; cut branch `finals/2026-12` from it; push both. On the laptop: `git fetch --tags; git switch finals/2026-12`.
+2. **Sun 23:30:** in C's clone, after pulling main: `git tag -a finals-freeze-2026-12-13 -m "core/protected freeze"`; cut branch `finals/2026-12` from it; push both. On the laptop: `git fetch --tags; git switch finals/2026-12`.
 3. Demo-script work goes through short PR branches into `finals/2026-12`; C squash-merges after L0/L1/L1-ops. **No generated Co-Authored-By lines** (SPEC §1.2 rule 6).
 4. **Mon 12:00:** tag `finals-demo-2026-12-14`. After that only G-gate fixes, tagged `finals-demo-2026-12-14-r1`, `-r2`, ... The laptop fetches and switches after each tag.
 5. **USB:** `git bundle create cover-finals.bundle --all` and `git archive` of the demo tag; sha256 of both in the checklist. **Redo after any `-rN` tag.**
@@ -904,3 +904,6 @@ Implementation: `pp.update` every round right after `server_round`, in the same 
 - Late-kill limits recomputed from the §3 schedules: s100 kill after r5 → ok r8; s416 kill after r8 → ok r11 (r9 would leave no hello-miss margin). Matches §5.3.
 - Kill-time window aligned to the §5.3 formula (~0:50–1:15) in START HERE and §7.1.
 - Not verifiable tonight: image `.Created` (Docker off), real K/S/round times (OP1, 23:00 dry run), C: writer (E0).
+
+### Freeze change (Sun 13 Dec, 23:10, B)
+- Dashboard code now freezes with the demo scripts at Mon 14 Dec 12:00 (tag `finals-demo-2026-12-14`), not Sun 23:30. Core and protected files still freeze Sun 23:30. D1 decided: (b), mean/weak/worst headline; no FE2.
