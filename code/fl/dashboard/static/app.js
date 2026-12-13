@@ -54,6 +54,10 @@ function current() {
   if (!s && list.length) { s = list[0]; st.session = s.key; st.cursor = null; }
   if (s) {
     const arms = [...s.arms.keys()];
+    if (arms.length === 1 && arms[0] !== "FedAvg-n") {      // a live run with no baseline recording beside it yet
+      st.b = arms[0]; st.a = null;
+      return { list, s };
+    }
     const pref = ["COVER-rtr2-r0-clip", ...arms.filter((x) => x.startsWith("COVER")), ...arms];
     if (!arms.includes(st.a)) st.a = arms.includes("FedAvg-n") ? "FedAvg-n" : arms[0];
     if (!arms.includes(st.b) || st.b === st.a) st.b = pref.find((x) => arms.includes(x) && x !== st.a) || null;
@@ -101,7 +105,7 @@ function render() {
   options($("session"), list.map((x) => [x.key, sessionName(x)]), s.key);
   const armItems = [...s.arms.keys()].map((x) => [x, S.armLabel(x, s)]);
   options($("armB"), st.b ? armItems.filter(([x]) => x !== st.a) : [["", "next method, not started"]], st.b);
-  options($("armA"), armItems.filter(([x]) => x !== st.b), st.a);
+  options($("armA"), st.a ? armItems.filter(([x]) => x !== st.b) : [["", "no recording loaded"]], st.a);
   const received = Math.max(...sides.map((x) => x.run.rounds.length));
   const max = s.replay ? T : Math.max(received, 1), shown = st.cursor ?? received;
   $("scrub").max = max; $("scrub").value = shown;
@@ -197,6 +201,13 @@ function nodes(x, s) {
 }
 
 function kpis(A, B) {
+  if (!A) {                                        // only the method: nothing to compare against yet
+    const n = S.K - S.coverage(B.rounds).filter((row) => row.some((v) => v === 0)).length;
+    const none = ["Loss difference", "–", "needs the baseline recording (dashboard/stage/)", ""];
+    $("kpis").replaceChildren(...[none, none, none, ["Devices that reached every layer", String(n), `of 5: ${B.label}, after ${B.rounds.length} rounds`, ""]]
+      .map(([l, v, sub, d]) => el("div", { class: "kpi" }, el("div", { class: "l" }, l), el("div", { class: "v", "data-d": d }, v), el("div", { class: "s" }, sub))));
+    return;
+  }
   const last = (x) => x && S.curve(x.run, x.rounds).at(-1);
   // compare at the last round both methods have evaluated
   let pa = last(A), pb = last(B);
