@@ -3,7 +3,8 @@
    the stage laptop is offline. */
 :root {
   color-scheme: light;
-  --bg: #f3f2ee; --surface: #ffffff; --sunk: #f0efea; --rule: #dedcd5; --rule2: #c9c6bd;
+  /* light sage page, white cards: a tint of the COVER green, so the page and the method colour agree */
+  --bg: #eef4f1; --surface: #ffffff; --sunk: #e9f0ed; --rule: #d9e3df; --rule2: #bfcdc7; --tint: #f6faf8;
   --ink: #15171b; --ink2: #464b53; --ink3: #737881;
   --a: #c2410c;            /* baseline (FedAvg) */
   --b: #0f6b6b;            /* method (COVER) */
@@ -17,7 +18,7 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111315; --surface: #181b1e; --sunk: #1f2327; --rule: #2a2f34; --rule2: #3a4046;
+  --bg: #111315; --surface: #181b1e; --sunk: #1f2327; --rule: #2a2f34; --rule2: #3a4046; --tint: #15181b;
   --ink: #eceef0; --ink2: #b3b9c0; --ink3: #858c94;
   --a: #f0803c; --b: #3fb6ad; --heat: 63, 182, 173;
   --ok: var(--b); --warn: #e0a43a; --bad: #ef5a5f; --live: var(--b); --focus: var(--b);
@@ -38,37 +39,81 @@ code { font-family: var(--mono); font-size: .86em; }
 
 /* ------------------------------------------------------------ controls */
 button, select {
-  font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule2); border-radius: var(--r);
-  padding: .45rem .95rem; min-height: 38px; max-width: 100%;
+  font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule2); border-radius: 8px;
+  padding: .5rem 1rem; min-height: 42px; max-width: 100%;
+  box-shadow: 0 1px 2px rgba(20, 40, 35, .06); transition: border-color .15s, box-shadow .15s, background-color .15s;
 }
-button { cursor: pointer; font-weight: 550; }
-button:hover, select:hover { border-color: var(--ink3); }
-button.quiet { background: transparent; border-color: transparent; color: var(--ink2); }
-button.quiet:hover { border-color: var(--rule2); color: var(--ink); }
+button { cursor: pointer; font-weight: 600; }
+button:hover, select:hover { border-color: var(--b); }
+select:focus-visible, button:focus-visible { outline: none; border-color: var(--b); box-shadow: 0 0 0 3px rgba(var(--heat), .22); }
+button.quiet, button.ghost { background: transparent; box-shadow: none; color: var(--ink2); }
+button.quiet { border-color: transparent; }
+button.ghost { border-color: var(--rule2); }
+button.quiet:hover, button.ghost:hover { border-color: var(--b); color: var(--ink); background: var(--tint); }
 select {
-  appearance: none; padding-right: 2rem; text-overflow: ellipsis;
-  /* chevron from two gradients: the server's CSP blocks data: images */
+  appearance: none; padding-right: 3.3rem; text-overflow: ellipsis; cursor: pointer; font-weight: 500;
+  /* chevron from two gradients (the server's CSP blocks data: images), on a divided-off end cap */
   background:
-    linear-gradient(45deg, transparent 50%, var(--ink3) 50%) right 1rem center / 5px 5px no-repeat,
-    linear-gradient(135deg, var(--ink3) 50%, transparent 50%) right calc(1rem - 5px) center / 5px 5px no-repeat,
+    linear-gradient(45deg, transparent 50%, var(--b) 50%) right 1.15rem center / 6px 6px no-repeat,
+    linear-gradient(135deg, var(--b) 50%, transparent 50%) right calc(1.15rem - 6px) center / 6px 6px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) right 2.35rem center / 1px 55% no-repeat,
     var(--surface);
 }
 option { background: var(--surface); color: var(--ink); }
-input[type="range"] { width: 100%; accent-color: var(--ink); margin: 0; height: 28px; cursor: pointer; }
+
+/* Play / Pause: the one filled button in the row */
+.playbtn {
+  display: inline-flex; align-items: center; gap: .6rem; min-width: 7rem; justify-content: center;
+  background: var(--b); border-color: var(--b); color: #fff; padding-inline: 1.15rem 1.35rem;
+  box-shadow: 0 2px 6px rgba(var(--heat), .28);
+}
+.playbtn::before {   /* triangle; two bars while playing */
+  content: ""; width: 11px; height: 13px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.playbtn[data-playing="1"]::before {
+  clip-path: none; width: 11px; background: linear-gradient(90deg, currentColor 0 36%, transparent 36% 64%, currentColor 64%);
+}
+.playbtn:hover { border-color: var(--b); background: color-mix(in srgb, var(--b) 88%, #000); }
+
+/* round slider: thin track filled up to the round on screen, white thumb ringed in green */
+input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; margin: 0; height: 28px; background: transparent; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--b) 0 var(--p, 0%), var(--rule) var(--p, 0%) 100%);
+}
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rule); }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--b); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--b); box-shadow: 0 1px 4px rgba(20, 40, 35, .25); transition: transform .12s;
+}
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--b); }
+input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.12); }
+input[type="range"]:focus-visible { outline: none; }
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(var(--heat), .22); }
 
 /* ------------------------------------------------------------ top bar */
 .bar {
-  display: flex; align-items: center; gap: .5rem 1.5rem; flex-wrap: wrap;
-  padding: 1.15rem 2.5rem; background: var(--surface); border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; gap: 1rem 2rem; flex-wrap: wrap;
+  padding: 1.1rem 2.5rem; background: var(--surface); border-bottom: 1px solid var(--rule);
+  border-top: 3px solid var(--b);
 }
-.brand { display: flex; align-items: baseline; gap: .9rem; flex-wrap: wrap; margin-right: auto; min-width: 0; }
-.brand strong { font-size: 1.35rem; font-weight: 700; letter-spacing: .06em; }
-.brand span { color: var(--ink2); }
-.now { display: flex; align-items: center; gap: 2rem; }
-.round { font-size: 1.05rem; white-space: nowrap; }
-.round .k { color: var(--ink3); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; margin-right: .15rem; }
-.round .num { font-family: var(--mono); font-weight: 600; }
-.badge { font-size: .82rem; font-weight: 700; letter-spacing: .12em; color: var(--ink3); white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: 1rem; margin-right: auto; min-width: 0; }
+.mark { width: 40px; height: 40px; flex: none; border-radius: 9px; }
+.names { display: grid; gap: .1rem; min-width: 0; }
+.names strong { font-size: 1.4rem; font-weight: 750; letter-spacing: .08em; line-height: 1.15; color: var(--ink); }
+.names span { color: var(--ink2); font-size: .9rem; }
+.now { display: flex; align-items: center; gap: 1.25rem; }
+.stat {
+  display: grid; gap: .05rem; padding: .35rem 1.1rem; border-left: 1px solid var(--rule); min-width: 7.5rem;
+}
+.stat .k { color: var(--ink3); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+.round { white-space: nowrap; }
+.round .num { font-family: var(--mono); font-weight: 650; font-size: 1.15rem; }
+.badge { display: inline-block; font-size: 1.05rem; font-weight: 650; color: var(--ink2); white-space: nowrap; text-transform: lowercase; }
+.badge::first-letter { text-transform: uppercase; }
 .badge[data-k="live"] { color: var(--live); animation: beat 2.4s ease-in-out infinite; }
 .badge[data-k="bad"] { color: var(--bad); }
 @keyframes beat { 50% { opacity: .55; } }
@@ -76,12 +121,12 @@ input[type="range"] { width: 100%; accent-color: var(--ink); margin: 0; height: 
 
 .tools {
   display: flex; flex-wrap: wrap; gap: .9rem 1.6rem; align-items: center;
-  padding: 1rem 2.5rem; border-bottom: 1px solid var(--rule); background: var(--bg);
+  padding: 1.1rem 2.5rem; border-bottom: 1px solid var(--rule); background: var(--tint);
 }
-.field { display: flex; align-items: center; gap: .65rem; color: var(--ink2); font-size: .9rem; min-width: 0; }
+.field { display: flex; align-items: center; gap: .7rem; color: var(--ink2); font-size: .88rem; font-weight: 500; min-width: 0; }
 .field.grow { flex: 1 1 340px; }
 .field.grow select { flex: 1; min-width: 0; }
-.player { display: flex; gap: 1.1rem; align-items: center; flex: 1 1 380px; flex-wrap: wrap; }
+.player { display: flex; gap: 1.25rem; align-items: center; flex: 1 1 380px; flex-wrap: wrap; }
 .scrub { flex: 1 1 140px; }
 
 /* desktop console row (shown only inside the COVER desktop app) */

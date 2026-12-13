@@ -11,13 +11,16 @@
 <body>
 <header class="bar">
   <div class="brand">
-    <strong>COVER</strong>
-    <span>Federated LoRA fine-tuning of GPT-2 across five unequal devices</span>
+    <img class="mark" src="icon.svg" alt="" width="40" height="40">
+    <div class="names">
+      <strong>COVER</strong>
+      <span>Federated LoRA fine-tuning of GPT-2 across five unequal devices</span>
+    </div>
   </div>
   <div class="now">
-    <div id="badge" class="badge" role="status" aria-live="polite"></div>
-    <div class="round"><span class="k">Round</span> <span id="roundtext" class="num"></span></div>
-    <button id="theme" type="button" class="quiet" aria-label="Switch to dark theme">Dark</button>
+    <div class="stat"><span class="k">Status</span><span id="badge" class="badge" role="status" aria-live="polite"></span></div>
+    <div class="stat round"><span class="k">Round</span><span id="roundtext" class="num"></span></div>
+    <button id="theme" type="button" class="ghost" aria-label="Switch to dark theme">Dark</button>
   </div>
 </header>
 
@@ -26,7 +29,7 @@
   <label class="field">Method <select id="armB"></select></label>
   <label class="field">Baseline <select id="armA"></select></label>
   <div class="player">
-    <button id="play" type="button">Play</button>
+    <button id="play" type="button" class="playbtn">Play</button>
     <label class="scrub"><span class="sr">Round</span><input id="scrub" type="range" min="0" max="1" value="0"></label>
     <label class="field">Speed <select id="speed"><option value="1000">1x</option><option value="400" selected>2.5x</option><option value="150">7x</option></select></label>
     <button id="follow" type="button" hidden>Latest round</button>
