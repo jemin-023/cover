@@ -50,6 +50,8 @@ async function shot(name, delay = 2500) {
     console.log(`shot ${name}`);
   } catch (e) { console.log(`shot ${name} failed: ${e.message}`); }   // e.g. the page was reloading
 }
+// test exits skip will-quit, so stop the children here first
+async function testExit() { if (rec) await killTree(rec); if (driver) await killTree(driver); app.exit(0); }
 function testHook(ev, line = "") {
   const seed = process.env.COVER_TEST;
   if (!seed || !win || win.isDestroyed()) return;
@@ -77,7 +79,7 @@ function testHook(ev, line = "") {
   if (ev === "line" && line.includes("REJOINED")) shot("rejoined", 4000);
   if (ev === "state" && !tested.ended && ["done", "dead", "failed"].includes(state.driver)) {
     tested.ended = true;
-    shot("end", 4000).then(() => setTimeout(() => app.exit(0), 500));
+    shot("end", 4000).then(() => setTimeout(() => testExit(), 500));
   }
 }
 function say(...lines) {
@@ -245,7 +247,7 @@ function createWindow() {
         await new Promise((r) => setTimeout(r, 900));
         fs.writeFileSync(process.env.COVER_SHOT.replace(/\.png$/, `-${id}.png`), (await win.webContents.capturePage()).toPNG());
       }
-      app.exit(0);
+      testExit();
     }, Number(process.env.COVER_SHOT_DELAY || 3000));
   });
 }
