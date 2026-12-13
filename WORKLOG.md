@@ -1,5 +1,13 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-14 (00:20 local) - First live COVER kill and rejoin on the stage stack (OP1, OP3 dry run) [demo, single seed, not evidence]
+
+- Tried: E0b image checks; `dropout_check.py` (victim 2, kill after r2, restart after r3, timeout 40, demo profile, T 12, eval every round, `--reference`) and `demo_driver.py --seed 100 --auto-cue` (COVER-clip, eval every 3), both with `docker-compose.stage.yml`. Seed 100, not 416: the D11 seed rule is not yet logged in this file, so no s416 run was made.
+- Image `cover-fl:cpu` built 2026-12-01: no `_Roster` in its `cover_fl` (pre-#15); with the stage mount `_Roster` is present. Its `code/lm` md5s equal the repo's (dc_arms 047ac69c, fedlora e5e4be07, fedlora_dc 58f75c32), so `rtr` is in the image. Docker has 12.4 GB, 16 CPUs (plan E2 wants >= 14 GB).
+- OP1: PASS. Client 2 failed in r3 (50.2 s, one deadline) and r4 (24.0 s, the roster refresh runs before the restarted node is up), ok in r5 (24.8 s). Typical round 21.7 s; excess 30.8 s (limit 55). No other client failed. (e) in the image: fail pattern ((2,2),(3,2)), max |pc - reference| = 0.00e+00. Out: `code/fl/docker/out/op1_s100.{json,jsonl,log}` (not committed).
+- Driver: DONE exit 0. S (launch -> run_start) 62.3 s; kill after r2; failed r3, r4; rejoined r5; K (kill -> first ok) 86.6 s. COVER-clip xent 3.8984, weak 3.7672, worst 4.4460 (single seed, demo profile). Dashboard showed LIVE, the failed tile and the REJOINED tag. Out: `code/fl/docker/out/20261214-001321/`.
+- Verdict: the stage rule (kill after r2, restart at the first failed round, rejoin in r5) works live. Consequence: use --S 62 and --K 87 for the start offset until the s416 dry runs; G1 still needs the s416 run after the seed rule is logged; OP4 baseline recording still missing (dashboard shows "no recording loaded").
+
 ## 2026-12-13 (17:00 local) - D8, D10, D7 GPT-2 results fetched; D8 ALL PRIMARY PASS, D10 G1-G6 PASS / G7 FAIL, D7 COVER wins 20/20 everywhere
 
 - D8 COVER+NR (prereg, seeds 301-316, alibabawan/iitb-d8-nr): P0, P1, P3 PASS. NR - FedAvg-n = 0.0000 in H and S1 (bit-identical when gate closed); NR - SAFE2 = 0.0000 in X, QX (20 seeds each); removed cost in S1 = +0.0309 [+0.0232, +0.0385]. P2 caveat: H cost +0.0071 is below the 0.008 bar, so H shows only 'no added cost'. NR gives up SAFE2+PP2 lead in H (+0.0060). code/results/lm/d8_analysis.txt.
