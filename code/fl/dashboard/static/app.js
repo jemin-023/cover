@@ -4,10 +4,11 @@ import * as S from "./store.js";
 const $ = (id) => document.getElementById(id);
 const COLOR = { a: "var(--a)", b: "var(--b)" };
 const METRICS = { mean: "All devices", weak: "Weak devices", worst: "Worst device" };
-// Status is read by shape first (greyscale projectors, colour-blind viewers), colour second.
+// Status cells carry no symbols: each status has its own fill (solid, hatched, outlined, grey, red),
+// so it still reads on a greyscale projector. The label is in the tooltip and the legend.
 const STATUS = {
-  ok: ["●", "trained"], crashed: ["◐", "crashed midway, partial work"], absent: ["○", "absent"],
-  skipped: ["–", "nothing to contribute"], failed: ["✕", "failed or killed"],
+  ok: ["", "trained"], crashed: ["", "crashed midway, partial work"], absent: ["", "absent"],
+  skipped: ["", "nothing to contribute"], failed: ["", "failed or killed"],
 };
 // CPU limits from docker-compose.yml (client0..client4). Shown only for runs from the Compose stack.
 const COMPOSE_CPUS = [2.0, 1.5, 1.0, 0.75, 0.5];
@@ -175,9 +176,10 @@ function ident(sides, s) {
   else cav.replaceChildren(el("strong", {}, "Real Compose run, one seed, demo profile, not evidence. "), "Recorded on this laptop. The preregistered results are in the slides.");
 }
 
-const armHead = (x) => el("div", { class: "armname" }, el("span", { class: "key", style: `background:${x.color}` }), el("h3", {}, x.label),
-  el("code", {}, x.arm), x.arm === "FedAvg-n" ? el("span", { class: "note" }, `untuned lr0 ${x.run.start.config.lr0}`) : null);
-const devName = (c) => el("div", { class: "name" }, c.domain, el("small", {}, ` client${c.cid}${S.WEAK.includes(c.cid) ? ", weak" : ""}`));
+const armHead = (x) => el("div", { class: "armname" }, el("h3", { style: `color:${x.color}` }, x.label),
+  el("span", { class: "note" }, x.arm + (x.arm === "FedAvg-n" ? `, untuned lr0 ${x.run.start.config.lr0}` : "")));
+const devName = (c) => el("div", { class: "name" }, c.domain, el("small", {}, ` client ${c.cid}${S.WEAK.includes(c.cid) ? ", weak" : ""}`));
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const layers = (e) => (e && e.steps > 0 ? (e.lowest === 0 ? "all 12 layers" : `layers ${e.lowest + 1}–12`) : "no layers");
 
 /** The device strip: what each container is doing in the round on screen. */
@@ -191,12 +193,11 @@ function nodes(x, s) {
     const back = S.rejoins(x.rounds, c.cid), justBack = now && back.at(-1) === now.round;
     const status = e?.status ?? "future";
     const spec = [compose ? `${COMPOSE_CPUS[c.cid]} CPU` : null, `${c.tau} local step${c.tau === 1 ? "" : "s"}`, `${c.n_train} texts`].filter(Boolean).join(" · ");
-    return el("div", { class: "node", "data-s": status },
-      el("div", { class: "top" }, el("span", { class: "dom" }, c.domain), el("span", { class: "cid" }, `client ${c.cid}`)),
-      el("div", { class: "spec" }, spec, " ", S.WEAK.includes(c.cid) ? el("span", { class: "tag weak" }, "weak") : null),
-      el("div", { class: "state" }, el("span", { class: "g", "aria-hidden": "true" }, STATUS[status]?.[0] ?? "·"),
-        e ? STATUS[status][1] : "waiting", justBack ? el("span", { class: "tag rejoin" }, "rejoined") : null),
-      el("div", { class: "meta" }, e ? `${layers(e)} this round` : "not started", " · ", `trained ${trained} of ${x.rounds.length}`),
+    return el("div", { class: "node", "data-s": status, "data-back": justBack ? "" : null },
+      el("div", { class: "top" }, el("span", { class: "dom" }, c.domain), el("span", { class: "cid" }, `Client ${c.cid}`)),
+      el("div", { class: "spec" }, spec + (S.WEAK.includes(c.cid) ? " · weak device" : "")),
+      el("div", { class: "state" }, e ? (justBack ? "Back after a failure" : cap(STATUS[status][1])) : "Waiting"),
+      el("div", { class: "meta" }, el("div", {}, e ? cap(`${layers(e)} this round`) : "Not started"), el("div", {}, `Trained in ${trained} of ${x.rounds.length} rounds`)),
       el("div", { class: "bar10", role: "img", "aria-label": `trained in ${trained} of ${s.config.T} rounds` },
         el("i", { style: `width:${(100 * trained / s.config.T).toFixed(1)}%` })));
   }));
@@ -248,7 +249,6 @@ function coverage(x) {
       const v = n[c.cid][l], cur = now?.clients[c.cid], active = cur && cur.steps > 0 && l >= cur.lowest;
       const cell = el("div", { class: "cell" + (v ? "" : " never") + (active ? " now" : ""), "data-tip": `${c.domain}, layer ${l + 1}\nTrained in ${v} of ${x.rounds.length} rounds${active ? "\nTrained this round" : ""}` });
       if (v) cell.style.background = `rgba(var(--heat), ${(0.18 + 0.82 * v / T).toFixed(3)})`;
-      else cell.textContent = "×";
       grid.append(cell);
     }
   }
@@ -274,7 +274,7 @@ function metricButtons() {
   }
   for (const b of $("metric").children) b.setAttribute("aria-pressed", b.dataset.m === st.metric);
 }
-const legend = (sides) => el("div", { class: "legend" }, ...sides.map((x) => el("span", {}, el("span", { class: "key", style: `background:${x.color}` }), x.label)));
+const legend = (sides) => el("div", { class: "legend" }, ...sides.map((x) => el("span", { style: `color:${x.color}`, class: "lkey" }, x.label)));
 
 function lossTable(sides) {
   const cs = sides.map((x) => S.curve(x.run, x.rounds)), rounds = [...new Set(cs.flat().map((p) => p.round))].sort((p, q) => p - q);
@@ -287,7 +287,7 @@ function lossTable(sides) {
 function gain(sides) {
   const cs = sides.map((x) => S.curve(x.run, x.rounds));
   const rows = sides[0].run.start.clients.map((c) => ({
-    label: c.domain, sub: S.WEAK.includes(c.cid) ? "weak device" : `client${c.cid}`,
+    label: c.domain, sub: S.WEAK.includes(c.cid) ? "weak device" : `client ${c.cid}`,
     values: sides.map((x, i) => ({ name: x.label, color: x.color, v: cs[i].length > 1 ? x.run.start.base_eval.ce[c.cid] - cs[i].at(-1).ce[c.cid] : NaN })),
   }));
   gainChart($("gain"), rows, "Loss improvement per device");
@@ -300,7 +300,7 @@ function stCell(status, tip, extra = "") {
 function timeline(sides, T) {
   if (!$("statuslegend").children.length) {
     $("statuslegend").append(...Object.entries(STATUS).map(([k, [, t]]) => el("span", {}, stCell(k), t)),
-      el("span", {}, stCell("ok", null, " rejoin"), "first round back after a failure"));
+      el("span", {}, stCell("ok", null, " rejoin"), "back after a failure"));
   }
   $("timeline").replaceChildren(...sides.map((x) => {
     const g = el("div", { class: "tl", style: `grid-template-columns: max-content repeat(${T}, minmax(0, 1fr))` });
@@ -388,7 +388,7 @@ function devices(sides) {
   const ref = sides[0], now = ref.rounds.at(-1);
   const head = ["Device", "Data", "Step budget", "Available", "Crash chance", `Now (${ref.label})`, ...sides.map((x) => `Rounds trained, ${x.label}`)];
   const rows = ref.run.start.clients.map((c) => [
-    devText(c), `${c.n_train} texts`, `${c.tau} steps`, `${Math.round(c.avail * 100)}%`, `${Math.round(c.middrop * 100)}%`,
+    devText(c), `${c.n_train} texts`, `${c.tau} step${c.tau === 1 ? "" : "s"}`, `${Math.round(c.avail * 100)}%`, `${Math.round(c.middrop * 100)}%`,
     now ? STATUS[now.clients[c.cid].status][1] : "–",
     ...sides.map((x) => { const t = S.tally(x.rounds, c.cid); return `${(t.ok || 0) + (t.crashed || 0)} of ${x.rounds.length}`; }),
   ]);
@@ -397,8 +397,8 @@ function devices(sides) {
 
 function stability(sides) {
   const WORD = {
-    failed: "✕ Stopped: the loss became infinite or undefined.", worse: "⚠ Worse than the untrained model.",
-    ok: "✓ Better than the untrained model.", none: "Not evaluated yet.",
+    failed: "Stopped: the loss became infinite or undefined.", worse: "Worse than the untrained model.",
+    ok: "Better than the untrained model.", none: "Not evaluated yet.",
   };
   $("stability").replaceChildren(el("div", { class: "stab" }, ...sides.map((x) => {
     const h = S.health(x.run, x.rounds, st.cursor), c = S.curve(x.run, x.rounds), peak = c.slice(1).reduce((m, p) => (p.mean > m.mean ? p : m), { mean: -Infinity });
@@ -428,6 +428,26 @@ const q = new URLSearchParams(location.search);
 if (q.get("big") === "1") document.documentElement.dataset.big = "";     // projector scale
 if (q.get("theme") === "dark") setTheme(true);
 ["nodes", "coverage", "gain", "timeline", "influence"].forEach((id) => tipsFor($(id)));
+
+// ------------------------------------------------------------------ tabs
+const tabs = () => [...document.querySelectorAll('#tablist [role="tab"]')].filter((t) => !t.hidden);
+function selectTab(tab, focus = false) {
+  for (const t of tabs()) {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    $(t.getAttribute("aria-controls")).hidden = !on;
+  }
+  if (focus) tab.focus();
+  try { sessionStorage.setItem("cover-tab", tab.id); } catch { /* storage off */ }
+  render();                                // charts measure their container, which was hidden until now
+}
+$("tablist").addEventListener("click", (e) => { const t = e.target.closest('[role="tab"]'); if (t) selectTab(t); });
+$("tablist").addEventListener("keydown", (e) => {
+  const list = tabs(), i = list.indexOf(document.activeElement);
+  const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: list.length - 1 }[e.key];
+  if (i < 0 || j == null) return;
+  e.preventDefault(); selectTab(list[(j + list.length) % list.length], true);
+});
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 120); });
 setInterval(() => renderBadge(), 1000);
 // ------------------------------------------------------------------ desktop console (Electron only)
@@ -462,7 +482,7 @@ function deskLog(lines) {
   if (atEnd) box.scrollTop = box.scrollHeight;
 }
 if (desk) {
-  $("console").hidden = false; $("logpanel").hidden = false;
+  $("console").hidden = false; $("tab-log").hidden = false;
   $("console").addEventListener("click", (e) => { const b = e.target.closest("[data-cmd]"); if (b && !b.disabled) command(b.dataset.cmd); });
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
@@ -475,5 +495,7 @@ if (desk) {
   desk.onLog(deskLog);
 }
 
+{ const saved = (() => { try { return sessionStorage.getItem("cover-tab"); } catch { return null; } })();
+  const t = saved && $(saved); if (t && !t.hidden && t !== $("tab-over")) selectTab(t); }
 loadReplays();
 connect();

@@ -66,7 +66,6 @@ export function lineChart(box, series, T, label, yLabel = "") {
     const pts = s.pts.filter((p) => Number.isFinite(p[1]));
     if (!pts.length) continue;
     g.append(svg("polyline", { points: pts.map((p) => `${X(p[0])},${Y(p[1])}`).join(" "), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-    for (const p of pts) g.append(svg("circle", { cx: X(p[0]), cy: Y(p[1]), r: 4, fill: s.color, stroke: "var(--card)", "stroke-width": 2 }));
     ends.push({ s, x: X(pts.at(-1)[0]), y: Y(pts.at(-1)[1]), v: pts.at(-1)[1] });
   }
   // end labels with leader lines; moved apart when the lines converge
