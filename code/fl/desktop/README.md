@@ -38,9 +38,9 @@ log through `preload.js`, which exposes only those calls. Navigation is limited 
 ## Design
 
 The window is the dashboard itself, in its own design (flat surfaces, hairline rules, Segoe UI), with a normal
-Windows frame. The app adds one toolbar row and a driver-log panel, both hidden in a browser. Colours stay the
+Windows frame. The page is split into tabs (Overview, Participation, Layers, Loss, Influence, Gain and cost, Devices). The app adds one toolbar row and a Driver log tab, both hidden in a browser. Colours stay the
 dashboard's: COVER green for the method and for everything good (trained, better, live, rejoined), orange for the
-FedAvg baseline, red only for failures and the Kill cue. Every status also has its own shape (● ◐ ○ – ✕), so nothing
+FedAvg baseline, red only for failures and the Kill cue. Status cells use no symbols or badges: each status has its own fill (solid, hatched, outlined, grey, red), so nothing
 depends on colour alone.
 
 ## Test mode

@@ -237,6 +237,15 @@ function createWindow() {
       const img = await win.webContents.capturePage();
       fs.writeFileSync(process.env.COVER_SHOT, img.toPNG());
       console.log(`shot ${win.webContents.getURL()} -> ${process.env.COVER_SHOT}`);
+      // COVER_SHOT_TABS=1: also one shot per tab (<file>-<tab>.png), then quit
+      if (!process.env.COVER_SHOT_TABS) return;
+      const ids = await win.webContents.executeJavaScript(`[...document.querySelectorAll('#tablist [role=tab]')].filter(t => !t.hidden).map(t => t.id)`);
+      for (const id of ids) {
+        await win.webContents.executeJavaScript(`document.getElementById(${JSON.stringify(id)}).click()`);
+        await new Promise((r) => setTimeout(r, 900));
+        fs.writeFileSync(process.env.COVER_SHOT.replace(/\.png$/, `-${id}.png`), (await win.webContents.capturePage()).toPNG());
+      }
+      app.exit(0);
     }, Number(process.env.COVER_SHOT_DELAY || 3000));
   });
 }

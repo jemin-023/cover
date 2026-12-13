@@ -30,7 +30,7 @@ Double-click `code\fl\desktop\dist\COVER-Console.exe` (build it once with the co
 3. After round 2 the **Kill client 2** button flashes red: press it (or the K key). The dialog tile turns red.
 4. At the first failed round **Restart client 2** flashes: press it (or R). About two rounds later the dialog tile shows
    REJOINED.
-5. The **Driver log** panel (bottom of the page) shows everything the driver prints. **Recorded** switches to the fallback (rung 2)
+5. The **Driver log** tab shows everything the driver prints. **Recorded** switches to the fallback (rung 2)
    in one click; **Stop stack** runs `docker compose down`.
 
 ## Start it: terminal

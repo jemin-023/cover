@@ -1,5 +1,15 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-14 (02:20 local) - Dashboard split into tabs, decoration removed, more spacing (user request)
+
+- Tabs: Overview (devices, headline numbers), Participation, Layers, Loss, Influence, Gain and cost, Devices, and Driver log (desktop app only). Charts are redrawn when a tab opens, because they size themselves to a container that was hidden until then. The selected tab is remembered for the session.
+- Removed: the status dots and symbols (● ◐ ○ – ✕) in grids, tiles and the legend; the WEAK and REJOINED tags; the dot beside the status label; the colour squares in front of method names; the K/R key caps; the point markers on the loss chart; ✓ ⚠ ✕ in the stability text. What replaces them:
+  - status cells differ by fill: solid green, hatched, outlined, grey, red; rejoin = dark outline;
+  - "weak device" and "Back after a failure" are plain text, and the rejoined tile gets a green border;
+  - method names are written in their own colour.
+- Spacing: the page margins are 2.5 rem, with 1.75 rem between panels, panel padding 1.75-2 rem, and larger grid cells and table rows.
+- Checks: `test_store.mjs` ok and the dashboard unittests OK. Every tab was captured in the desktop app at 1920x1080. Round 3 shows client 2 "Failed or killed"; round 5 shows "Back after a failure" with the green border. The exe was rebuilt.
+
 ## 2026-12-14 (02:10 local) - Desktop console (Electron) on the stage dashboard; G2-style run through it at s416 [demo, not evidence]
 
 - Tried: a "central station" restyle (Windows 2000 grey chrome, black monitor strip). The user rejected it ("keep it new", first green design). Reverted the dashboard's static files to f0b1b89. One change only: `--ok`, `--live` and `--focus` now all use `--b`, the COVER green, so green means COVER or good everywhere and red means only failures.
