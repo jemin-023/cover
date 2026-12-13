@@ -112,8 +112,10 @@ function render() {
   const received = Math.max(...sides.map((x) => x.run.rounds.length));
   const max = s.replay ? T : Math.max(received, 1), shown = st.cursor ?? received;
   $("scrub").max = max; $("scrub").value = shown;
+  $("scrub").style.setProperty("--p", `${max > 0 ? (100 * shown / max).toFixed(2) : 0}%`);   // filled part of the track
   $("scrub").setAttribute("aria-valuetext", `Round ${shown} of ${T}`);
   $("play").textContent = st.playing ? "Pause" : "Play";
+  $("play").dataset.playing = st.playing ? "1" : "";
   $("follow").hidden = s.replay || st.cursor == null;
   const running = sides.find((x) => x.run.run_id === st.status.live_run_id);
   $("roundtext").textContent = `${st.cursor == null && running ? running.run.rounds.length : shown} / ${T}`;

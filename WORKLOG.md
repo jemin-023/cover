@@ -1,5 +1,14 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-14 (02:35 local) - Light sage background; header, dropdowns, Play and round slider restyled (user request)
+
+- Page background is now #eef4f1, a light tint of the COVER green; cards stay white and the control row is #f6faf8.
+- Header: a green top rule; the app icon beside the name with the subtitle under it; Status and Round as two labelled blocks; the theme switch is an outlined button.
+- Dropdowns: 42 px tall, 8 px corners, a green chevron behind a divider, a green border on hover and a green focus ring.
+- Play is the one filled button: green, with a triangle that becomes two bars while it plays.
+- Round slider: a thin track filled in green up to the round on screen, with a white thumb ringed in green.
+- Checks: store and unittests OK; every tab captured in the desktop app; exe rebuilt. The DISCONNECTED in the user's screenshot came from the preview server, which this session had stopped; it was not a fault in the page.
+
 ## 2026-12-14 (02:20 local) - Dashboard split into tabs, decoration removed, more spacing (user request)
 
 - Tabs: Overview (devices, headline numbers), Participation, Layers, Loss, Influence, Gain and cost, Devices, and Driver log (desktop app only). Charts are redrawn when a tab opens, because they size themselves to a container that was hidden until then. The selected tab is remembered for the session.
