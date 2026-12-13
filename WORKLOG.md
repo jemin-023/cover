@@ -1,5 +1,10 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-14 (00:40 local) - Demo seed rule logged (D11), before any s416 run
+
+- Demo seed rule (D11): under COVER, c3 and c4 each train >= 1 round in r1-3, >= 2 in r1-6 and >= 5 of 12, and c2 trains (o or p) in every round r3-r6; scan 100-999; passes 255,326,331,416,631,702,730,769,940; chosen 416; no losses viewed; demo runs non-evidential.
+- Logged by B (Tarun's session) at the user's instruction, in C's place (plan §3). Seed 416 is already in the research block 410-429, so the demo uses no fresh seed.
+
 ## 2026-12-14 (00:20 local) - First live COVER kill and rejoin on the stage stack (OP1, OP3 dry run) [demo, single seed, not evidence]
 
 - Tried: E0b image checks; `dropout_check.py` (victim 2, kill after r2, restart after r3, timeout 40, demo profile, T 12, eval every round, `--reference`) and `demo_driver.py --seed 100 --auto-cue` (COVER-clip, eval every 3), both with `docker-compose.stage.yml`. Seed 100, not 416: the D11 seed rule is not yet logged in this file, so no s416 run was made.
