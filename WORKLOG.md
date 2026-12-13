@@ -1,5 +1,13 @@
 # WORKLOG — what worked, what didn't
 
+## 2026-12-14 (01:15 local) - E2 memory, G0 image tar, G2 rehearsals 2 and 3 at s416 [demo, not evidence]
+
+- C: freed 5.9 GB (pip cache 4.7 GB, temp files older than 1 day); C: free 7.95 GB. Not touched: Downloads (7.9 GB), another session's scratchpad (3 GB).
+- E2: `%UserProfile%\.wslconfig` = memory=14GB, swap=0; `wsl --shutdown`, Docker restarted; `docker info` MemTotal 14,654,533,632 B. Windows Update and Docker auto-update not changed.
+- G0 (part): `docker save cover-fl:cpu` -> `D:\cover-backup\cover-fl_cpu.tar`, 0.94 GB, sha256 4efa73b5f3d2c8af7b08fbaeb8186395016b28361c4018e0aa3e7b4bfa0d9d88, `tar -tf` lists 24 entries. No USB drive attached; second-machine load not done.
+- G2 runs 2 and 3 (`demo_driver.py --seed 416 --auto-cue --S 69`): both exit 0, 6.7 and 6.3 min; S 76 / 74 s; failed r3, r4; rejoined r5; K 98 / 96 s; no DEAD, no unplanned exit. Round-12 eval identical to run 1 (xent 3.6548, weak 3.3533, worst 4.4604): the run is deterministic.
+- Verdict: G2 met (3 runs < 8 min, no manual fixes, with run 1 at 00:42). Consequence: --S 74 for the slot offset; open items are the USB copies and G4 (rung-2 drill), both people tasks.
+
 ## 2026-12-14 (01:00 local) - Seed 416 on the stage stack: FedAvg-n baseline recorded (OP4), COVER kill and rejoin dry run [demo, single seed, not evidence]
 
 - Tried: OP4 commands from plan §5 (FedAvg-n, X, s416, T 12, eval every 3, timeout 40, stage override); then `demo_driver.py --seed 416 --auto-cue --S 62` (COVER-clip, kill client 2 after r2). Seed rule logged first (entry below).

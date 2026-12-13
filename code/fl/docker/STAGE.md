@@ -40,7 +40,7 @@ Useful options:
 |---|---|
 | `--auto-cue` | the driver kills and restarts by itself (rehearsal) |
 | `--no-kill` | a plain run with no kill (warm-up) |
-| `--slot-start 14:05 --S 69` | prints when to start so that the kill lands about 50 s into the slot |
+| `--slot-start 14:05 --S 74` | prints when to start so that the kill lands about 50 s into the slot |
 | `--attach` | follow a stack that is already running (after closing the terminal) |
 | `--seed 100` | fallback seed; then put `X_FedAvg-n_s100.jsonl` in `stage\` instead |
 
@@ -75,7 +75,7 @@ Options in the address bar: `?theme=dark`, `?big=1` (larger type for the project
 
 | Seed | Launch to first round (S) | Kill to rejoin (K) | Whole run |
 |---|---|---|---|
-| 416 | 69 s | 91 s | about 6 min |
+| 416 (3 runs) | 69–76 s | 91–98 s | 6.3–6.7 min |
 | 100 | 62 s | 87 s | about 5 min |
 
-Pass `--S 69` (seed 416) to `--slot-start`. One-time init upload is 226.5 MB per client; the dashboard notes it.
+Pass `--S 74` (seed 416) to `--slot-start`. Docker needs 14 GB of memory (`%UserProfile%\.wslconfig`, set 14 Dec). One-time init upload is 226.5 MB per client; the dashboard notes it.
