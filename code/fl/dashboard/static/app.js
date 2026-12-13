@@ -212,8 +212,8 @@ function nodes(x, s) {
 function kpis(A, B) {
   if (!A) {                                        // only the method: nothing to compare against yet
     const n = S.K - S.coverage(B.rounds).filter((row) => row.some((v) => v === 0)).length;
-    const none = ["Loss difference", "–", "needs the baseline recording (dashboard/stage/)", ""];
-    $("kpis").replaceChildren(...[none, none, none, ["Devices that reached every layer", String(n), `of 5: ${B.label}, after ${B.rounds.length} rounds`, ""]]
+    const none = (what) => [`Loss difference, ${what}`, "–", "needs the baseline recording (dashboard/stage/)", ""];
+    $("kpis").replaceChildren(...[none("all devices"), none("weak devices"), none("worst device"), ["Devices that reached every layer", String(n), `of 5: ${B.label}, after ${B.rounds.length} rounds`, ""]]
       .map(([l, v, sub, d]) => el("div", { class: "kpi" }, el("div", { class: "l" }, l), el("div", { class: "v", "data-d": d }, v), el("div", { class: "s" }, sub))));
     return;
   }

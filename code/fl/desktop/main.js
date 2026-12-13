@@ -52,7 +52,25 @@ async function shot(name, delay = 2500) {
 }
 // test exits skip will-quit, so stop the children here first
 async function testExit() { if (rec) await killTree(rec); if (driver) await killTree(driver); app.exit(0); }
+// COVER_TEST_CLICKS=c-rec,c-live,c-stop (with COVER_TEST_DIR): press these console buttons in turn after the first
+// dashboard load, a shot after each (click-<id>.png), then wait for the stack to stop (if c-stop was pressed) and quit.
+let clicking = false;
+async function clickTour() {
+  const ids = process.env.COVER_TEST_CLICKS.split(",").filter(Boolean), wait = Number(process.env.COVER_TEST_WAIT || 5000);
+  for (const id of ids) {
+    const ok = await win.webContents.executeJavaScript(
+      `(() => { const b = document.getElementById(${JSON.stringify(id)}); if (!b || b.disabled) return false; b.click(); return true; })()`).catch(() => false);
+    console.log(`test: click ${id} ${ok ? "ok" : "NOT CLICKABLE"}`);
+    await new Promise((r) => setTimeout(r, wait));
+    await shot(`click-${id}`, 0);
+  }
+  if (ids.includes("c-stop")) for (let i = 0; i < 120 && state.driver === "stopping"; i++) await new Promise((r) => setTimeout(r, 1000));
+  console.log(`test: final state ${JSON.stringify(state)}`);
+  await shot("click-end", 1500);
+  testExit();
+}
 function testHook(ev, line = "") {
+  if (ev === "loaded" && process.env.COVER_TEST_CLICKS && !clicking) { clicking = true; clickTour(); return; }
   const seed = process.env.COVER_TEST;
   if (!seed || !win || win.isDestroyed()) return;
   // click a console button, retrying while the page (re)loads; gives up after 20 s
@@ -150,7 +168,7 @@ function onDriverLine(line) {
   say(t);
   testHook("line", t);
   if (t.startsWith("stack up")) {
-    state.driver = "running"; emit();
+    state.driver = "running"; emit(); dockerState();
     waitFor(LIVE, 60).then((ok) => (ok ? show("live") : say("The live dashboard did not come up on 8501 within 60 s.")));
   } else if (t.startsWith("KILL NOW")) state.cue = "k";
   else if (t.startsWith("killed client")) state.cue = null;
@@ -281,6 +299,7 @@ else {
     }
     say(`Repository: ${repo}`);
     dockerState();
+    setInterval(dockerState, 10000);                 // the status line follows the containers (kill, restart, down)
     await show("live");
   });
   app.on("window-all-closed", () => app.quit());

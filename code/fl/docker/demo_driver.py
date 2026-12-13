@@ -174,6 +174,12 @@ class Stack:
 
     def copy_archives(self, dst):
         os.makedirs(dst, exist_ok=True)
+        # the server validates and archives the run a moment after run_end: wait up to 30 s for that file
+        for _ in range(60):
+            r = run(["docker", "exec", self.name("server"), "sh", "-c", "ls /events/*.jsonl"])
+            if r.returncode != 0 or any(not p.endswith("/events.jsonl") for p in r.stdout.split()):
+                break
+            time.sleep(0.5)
         r = run(["docker", "exec", self.name("server"), "sh", "-c", "ls /events/*.jsonl"])
         for p in r.stdout.split():
             run(["docker", "cp", f"{self.name('server')}:{p}", dst])
