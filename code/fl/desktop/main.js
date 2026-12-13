@@ -52,7 +52,25 @@ async function shot(name, delay = 2500) {
 }
 // test exits skip will-quit, so stop the children here first
 async function testExit() { if (rec) await killTree(rec); if (driver) await killTree(driver); app.exit(0); }
+// COVER_TEST_CLICKS=c-rec,c-live,c-stop (with COVER_TEST_DIR): press these console buttons in turn after the first
+// dashboard load, a shot after each (click-<id>.png), then wait for the stack to stop (if c-stop was pressed) and quit.
+let clicking = false;
+async function clickTour() {
+  const ids = process.env.COVER_TEST_CLICKS.split(",").filter(Boolean), wait = Number(process.env.COVER_TEST_WAIT || 5000);
+  for (const id of ids) {
+    const ok = await win.webContents.executeJavaScript(
+      `(() => { const b = document.getElementById(${JSON.stringify(id)}); if (!b || b.disabled) return false; b.click(); return true; })()`).catch(() => false);
+    console.log(`test: click ${id} ${ok ? "ok" : "NOT CLICKABLE"}`);
+    await new Promise((r) => setTimeout(r, wait));
+    await shot(`click-${id}`, 0);
+  }
+  if (ids.includes("c-stop")) for (let i = 0; i < 120 && state.driver === "stopping"; i++) await new Promise((r) => setTimeout(r, 1000));
+  console.log(`test: final state ${JSON.stringify(state)}`);
+  await shot("click-end", 1500);
+  testExit();
+}
 function testHook(ev, line = "") {
+  if (ev === "loaded" && process.env.COVER_TEST_CLICKS && !clicking) { clicking = true; clickTour(); return; }
   const seed = process.env.COVER_TEST;
   if (!seed || !win || win.isDestroyed()) return;
   // click a console button, retrying while the page (re)loads; gives up after 20 s
@@ -116,6 +134,7 @@ async function ensureRecorded() {
     rec = spawn(PY, [path.join(dir, "server.py"), "--port", "8502", "--events", path.join(dir, "recordings", "events.jsonl"),
       "--replays", path.join(dir, "recordings")], { cwd: repo, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
     rec.on("exit", () => { rec = null; });
+    rec.on("error", (e) => { say(`Could not start the recorded-runs server: ${e.message}`); rec = null; });   // e.g. py not on PATH
     rec.stderr.on("data", (b) => { const t = b.toString().trim(); if (t && !/HTTP\/1\.\d" 200/.test(t)) say(`[8502] ${t.split("\n").at(-1)}`); });
   }
   return waitFor(REC, 10);
@@ -149,7 +168,7 @@ function onDriverLine(line) {
   say(t);
   testHook("line", t);
   if (t.startsWith("stack up")) {
-    state.driver = "running"; emit();
+    state.driver = "running"; emit(); dockerState();
     waitFor(LIVE, 60).then((ok) => (ok ? show("live") : say("The live dashboard did not come up on 8501 within 60 s.")));
   } else if (t.startsWith("KILL NOW")) state.cue = "k";
   else if (t.startsWith("killed client")) state.cue = null;
@@ -183,6 +202,7 @@ function startDriver({ seed, autoCue }) {
   driver.stdout.on("data", out);
   driver.stderr.on("data", err);
   driver.on("error", (e) => say(`Could not start the driver: ${e.message}`));
+  driver.stdin.on("error", () => {});                // a cue written as the driver exits (EPIPE) must not crash the app
   driver.on("exit", (code) => {
     out.rest(); err.rest();
     driver = null; state.cue = null;
@@ -207,6 +227,7 @@ async function stopStack() {
   say(`> docker ${COMPOSE.join(" ")} down`);
   await show("recorded", "Switching to the recorded runs while the stack stops.");
   const p = spawn("docker", [...COMPOSE, "down"], { cwd: repo, windowsHide: true });
+  p.on("error", (e) => { state.driver = "dead"; say(`Could not run docker: ${e.message}`); emit(); });
   p.stderr.on("data", (b) => b.toString().split(/\r?\n/).filter((x) => x.trim()).forEach((x) => say(x.trim())));
   p.on("exit", (code) => { state.driver = code === 0 ? "stopped" : "dead"; say(`docker compose down exited with code ${code}`); dockerState(); });
 }
@@ -214,7 +235,7 @@ async function stopStack() {
 // ------------------------------------------------------------------ window
 function createWindow() {
   win = new BrowserWindow({
-    width: 1440, height: 900, minWidth: 1024, minHeight: 680, show: false, autoHideMenuBar: true, backgroundColor: "#f3f2ee",
+    width: 1440, height: 900, minWidth: 1024, minHeight: 680, show: false, autoHideMenuBar: true, backgroundColor: "#eef4f1",
     title: "COVER", icon: path.join(__dirname, "build", "icon.png"),
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
   });
@@ -256,7 +277,7 @@ ipcMain.handle("snapshot", () => ({ state: { ...state }, log: log.slice() }));
 ipcMain.on("start", (_e, o) => startDriver({ seed: o?.seed, autoCue: !!o?.autoCue }));
 ipcMain.on("cue", (_e, k) => {
   if ((k !== "k" && k !== "r") || state.cue !== k || !driver) return;
-  driver.stdin.write(k + "\n");
+  if (driver.stdin.writable) driver.stdin.write(k + "\n");
   say(k === "k" ? "Kill pressed." : "Restart pressed.");
 });
 ipcMain.on("run", (_e, cmd) => {
@@ -278,6 +299,7 @@ else {
     }
     say(`Repository: ${repo}`);
     dockerState();
+    setInterval(dockerState, 10000);                 // the status line follows the containers (kill, restart, down)
     await show("live");
   });
   app.on("window-all-closed", () => app.quit());

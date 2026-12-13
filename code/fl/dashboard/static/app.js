@@ -75,7 +75,8 @@ function options(sel, items, value) {
   }
   sel.value = value ?? "";
 }
-const isLive = (s) => !s.replay && [...s.arms.values()].some((r) => r.run_id === st.status.live_run_id);
+const liveOf = (s) => (s.replay ? null : [...s.arms.values()].find((r) => r.run_id === st.status.live_run_id) ?? null);
+const isLive = (s) => liveOf(s) != null;
 /** A Compose run that is not running now: a recording, real but one seed. */
 const isRecording = (s) => !s.replay && !isLive(s);
 function sessionName(x) {
@@ -101,15 +102,18 @@ function render() {
   const { list, s } = current();
   $("main").hidden = !s;
   if (!s) { renderBadge(); return; }
-  const T = s.config.T, side = (arm, id) => arm && {
-    id, arm, run: s.arms.get(arm), label: S.armLabel(arm, s), color: COLOR[id], rounds: S.upto(s.arms.get(arm), st.cursor),
+  // While a run is live and followed, every side is shown up to the live round, so the finished baseline
+  // recording is compared at the same point in time (not its round 12 against the live round 6).
+  const T = s.config.T, liveRun = liveOf(s), cut = st.cursor ?? (liveRun ? liveRun.rounds.length : null);
+  const side = (arm, id) => arm && {
+    id, arm, run: s.arms.get(arm), label: S.armLabel(arm, s), color: COLOR[id], rounds: S.upto(s.arms.get(arm), cut),
   };
   const A = side(st.a, "a"), B = side(st.b, "b"), sides = [B, A].filter(Boolean);
   options($("session"), list.map((x) => [x.key, sessionName(x)]), s.key);
   const armItems = [...s.arms.keys()].map((x) => [x, S.armLabel(x, s)]);
   options($("armB"), st.b ? armItems.filter(([x]) => x !== st.a) : [["", "next method, not started"]], st.b);
   options($("armA"), st.a ? armItems.filter(([x]) => x !== st.b) : [["", "no recording loaded"]], st.a);
-  const received = Math.max(...sides.map((x) => x.run.rounds.length));
+  const received = liveRun ? liveRun.rounds.length : Math.max(...sides.map((x) => x.run.rounds.length));
   const max = s.replay ? T : Math.max(received, 1), shown = st.cursor ?? received;
   $("scrub").max = max; $("scrub").value = shown;
   $("scrub").style.setProperty("--p", `${max > 0 ? (100 * shown / max).toFixed(2) : 0}%`);   // filled part of the track
@@ -208,8 +212,8 @@ function nodes(x, s) {
 function kpis(A, B) {
   if (!A) {                                        // only the method: nothing to compare against yet
     const n = S.K - S.coverage(B.rounds).filter((row) => row.some((v) => v === 0)).length;
-    const none = ["Loss difference", "–", "needs the baseline recording (dashboard/stage/)", ""];
-    $("kpis").replaceChildren(...[none, none, none, ["Devices that reached every layer", String(n), `of 5: ${B.label}, after ${B.rounds.length} rounds`, ""]]
+    const none = (what) => [`Loss difference, ${what}`, "–", "needs the baseline recording (dashboard/stage/)", ""];
+    $("kpis").replaceChildren(...[none("all devices"), none("weak devices"), none("worst device"), ["Devices that reached every layer", String(n), `of 5: ${B.label}, after ${B.rounds.length} rounds`, ""]]
       .map(([l, v, sub, d]) => el("div", { class: "kpi" }, el("div", { class: "l" }, l), el("div", { class: "v", "data-d": d }, v), el("div", { class: "s" }, sub))));
     return;
   }
@@ -287,10 +291,12 @@ function lossTable(sides) {
 }
 
 function gain(sides) {
+  // like the loss cards: every method at the last round all of them have evaluated
   const cs = sides.map((x) => S.curve(x.run, x.rounds));
+  const r = Math.min(...cs.map((c) => c.at(-1).round)), at = cs.map((c) => (r > 0 ? c.find((q) => q.round === r) : null));
   const rows = sides[0].run.start.clients.map((c) => ({
     label: c.domain, sub: S.WEAK.includes(c.cid) ? "weak device" : `client ${c.cid}`,
-    values: sides.map((x, i) => ({ name: x.label, color: x.color, v: cs[i].length > 1 ? x.run.start.base_eval.ce[c.cid] - cs[i].at(-1).ce[c.cid] : NaN })),
+    values: sides.map((x, i) => ({ name: x.label, color: x.color, v: at[i] ? x.run.start.base_eval.ce[c.cid] - at[i].ce[c.cid] : NaN })),
   }));
   gainChart($("gain"), rows, "Loss improvement per device");
   $("gain").append(legend(sides));
@@ -323,7 +329,7 @@ function timeline(sides, T) {
 }
 
 const pct = (v) => (v == null || !Number.isFinite(v) ? "–" : `${fmt(v * 100, Math.abs(v) < 0.0995 ? 1 : 0)}%`);
-const devText = (c) => `${c.domain} (client${c.cid})${S.WEAK.includes(c.cid) ? ", weak" : ""}`;
+const devText = (c) => `${c.domain} (client ${c.cid})${S.WEAK.includes(c.cid) ? ", weak" : ""}`;
 const tableOf = (head, rows, num = () => false) => el("table", {}, el("thead", {}, el("tr", {}, ...head.map((h, i) => el("th", { class: num(i) ? "n" : null }, h)))),
   el("tbody", {}, ...rows.map((r) => el("tr", { class: r.total ? "total" : null }, ...r.map((v, i) => el("td", { class: num(i) ? "n" : null }, v))))));
 /** Why a panel has no numbers for this method, or null when it has them. */
@@ -341,7 +347,7 @@ function influence(sides, s) {
   if (!on.length) return;
   const data = on.map((x) => S.influence(x.rounds)), clients = on[0].run.start.clients;
   const rows = clients.map((c) => ({
-    label: c.domain, sub: c.cid === S.FLAGGED ? "data-rich, tested" : S.WEAK.includes(c.cid) ? "weak device" : `client${c.cid}`,
+    label: c.domain, sub: c.cid === S.FLAGGED ? "data-rich, tested" : S.WEAK.includes(c.cid) ? "weak device" : `client ${c.cid}`,
     values: on.map((x, i) => ({ name: x.label, color: x.color, v: data[i][c.cid].pull ?? NaN, o: data[i][c.cid] })),
   }));
   gainChart($("influence"), rows, "Pull on the combined update per device, 1 = an equal share", {
@@ -354,7 +360,7 @@ function influence(sides, s) {
   $("influencecall").replaceChildren(...on.map((x, i) => {
     const o = data[i][S.FLAGGED], rounds = x.rounds.filter((r) => r.clients.some((c) => c.influence)).length;
     const main = o.pull == null || rounds < 3 ? "too few rounds to judge yet."
-      : o.over ? `⚠ ${rich} is above the threshold (${fmt(o.pull, 3)}x).` : `✓ ${rich} is below the threshold (${fmt(o.pull, 3)}x).`;
+      : o.over ? `${rich} is above the threshold (${fmt(o.pull, 3)}x).` : `${rich} is below the threshold (${fmt(o.pull, 3)}x).`;
     return el("p", { class: "callout" }, `${x.label}: ${main}`);
   }));
   const head = ["Device", ...on.flatMap((x) => ["pull", "share, last round", "mean share when reporting", "mean weight", "strongest clip", "rounds clipped"].map((t) => `${x.label}: ${t}`))];
@@ -416,7 +422,10 @@ function stability(sides) {
 $("session").onchange = (e) => { st.picked = true; pick(e.target.value); render(); };
 $("armA").onchange = (e) => { st.a = e.target.value; render(); };
 $("armB").onchange = (e) => { st.b = e.target.value; render(); };
-$("play").onclick = () => { const s = current().s; if (s) play(s.replay ? s.config.T : Math.max(...[st.a, st.b].filter(Boolean).map((x) => s.arms.get(x).rounds.length))); };
+$("play").onclick = () => {
+  const s = current().s;
+  if (s) play(s.replay ? s.config.T : liveOf(s)?.rounds.length ?? Math.max(...[st.a, st.b].filter(Boolean).map((x) => s.arms.get(x).rounds.length)));
+};
 $("speed").onchange = () => { if (st.playing) { stop(); play(+$("scrub").max); } };
 $("scrub").oninput = (e) => { stop(); st.cursor = +e.target.value; render(); };
 $("follow").onclick = () => { stop(); st.cursor = null; render(); };
