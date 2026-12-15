@@ -1,8 +1,11 @@
 import { el, fmt, signed, bytes, lineChart, gainChart, tipsFor } from "./charts.js";
 import * as S from "./store.js";
+import * as H from "./hood.js";
 
 const $ = (id) => document.getElementById(id);
 const COLOR = { a: "var(--a)", b: "var(--b)" };
+// Further recordings of the same session (stage, 16 Dec: COVER against every other method) on the loss chart only.
+const EXTRA = ["#6d28d9", "#2563eb", "#a16207", "#64748b", "#be185d"];
 const METRICS = { mean: "All devices", weak: "Weak devices", worst: "Worst device" };
 // Status cells carry no symbols: each status has its own fill (solid, hatched, outlined, grey, red),
 // so it still reads on a greyscale projector. The label is in the tooltip and the legend.
@@ -19,7 +22,7 @@ let dstate = null;                      // its last state: driver, cue, stack, v
 
 const st = {
   runs: new Map(), status: { live_run_id: null, age_s: null }, statusAt: 0, connected: false,
-  session: null, picked: false, a: null, b: null, cursor: null, metric: "mean", playing: null,
+  session: null, picked: false, a: null, b: null, cursor: null, metric: "weak", playing: null,
 };
 
 // ------------------------------------------------------------------ data
@@ -130,9 +133,13 @@ function render() {
   timeline(sides, T);
   $("coverage").replaceChildren(...sides.map(coverage));
   metricButtons();
-  const series = sides.map((x) => ({ name: x.label, color: x.color, pts: S.curve(x.run, x.rounds).map((p) => [p.round, p[st.metric]]) }));
+  const extras = [...s.arms.keys()].filter((x) => x !== st.a && x !== st.b).map((arm, i) => ({
+    id: arm, arm, run: s.arms.get(arm), label: S.armLabel(arm, s), color: EXTRA[i % EXTRA.length],
+    rounds: S.upto(s.arms.get(arm), cut) }));
+  const drawn = [...sides, ...extras];
+  const series = drawn.map((x) => ({ name: x.label, color: x.color, pts: S.curve(x.run, x.rounds).map((p) => [p.round, p[st.metric]]) }));
   lineChart($("loss"), series, T, `${METRICS[st.metric]}: loss per round`, "nats/token (lower is better)");
-  $("loss").append(legend(sides));
+  $("loss").append(legend(drawn));
   lossTable(sides);
   gain(sides);
   influence(sides, s);
@@ -198,15 +205,69 @@ function nodes(x, s) {
     const e = now?.clients[c.cid], t = S.tally(x.rounds, c.cid), trained = (t.ok || 0) + (t.crashed || 0);
     const back = S.rejoins(x.rounds, c.cid), justBack = now && back.at(-1) === now.round;
     const status = e?.status ?? "future";
-    const spec = [compose ? `${COMPOSE_CPUS[c.cid]} CPU` : null, `${c.tau} local step${c.tau === 1 ? "" : "s"}`, `${c.n_train} texts`].filter(Boolean).join(" · ");
-    return el("div", { class: "node", "data-s": status, "data-back": justBack ? "" : null },
+    const spec = [`${c.tau} local step${c.tau === 1 ? "" : "s"}`, `${c.n_train} texts`].join(" · ");
+    const w = s.replay ? null : S.work(s.config.profile, e);
+    return el("div", { class: "node", "data-s": status, "data-back": justBack ? "" : null, "data-cid": c.cid },
       el("div", { class: "top" }, el("span", { class: "dom" }, c.domain), el("span", { class: "cid" }, `Client ${c.cid}`)),
-      el("div", { class: "spec" }, spec + (S.WEAK.includes(c.cid) ? " · weak device" : "")),
+      el("div", { class: "spec" }, compose ? el("span", { class: "cpucap" }, `${COMPOSE_CPUS[c.cid]} CPU · `) : null, spec + (S.WEAK.includes(c.cid) ? " · weak device" : "")),
+      el("div", { class: "hw", "data-cid": c.cid, hidden: "" }),
       el("div", { class: "state" }, e ? (justBack ? "Back after a failure" : cap(STATUS[status][1])) : "Waiting"),
       el("div", { class: "meta" }, el("div", {}, e ? cap(`${layers(e)} this round`) : "Not started"), el("div", {}, `Trained in ${trained} of ${x.rounds.length} rounds`)),
       el("div", { class: "bar10", role: "img", "aria-label": `trained in ${trained} of ${s.config.T} rounds` },
-        el("i", { style: `width:${(100 * trained / s.config.T).toFixed(1)}%` })));
+        el("i", { style: `width:${(100 * trained / s.config.T).toFixed(1)}%` })),
+      workBlock(w, s.replay, e));
   }));
+  paintTiles();
+}
+
+/** This round's proof of work for one device, from the events alone: steps, tokens, time, speed, bytes, update norm. */
+function workBlock(w, replay, e) {
+  if (replay) return null;
+  if (!w) return el("div", { class: "work none" }, e ? "No update this round" : "");
+  const row = (k, v) => el("div", {}, el("span", { class: "k" }, k), el("span", { class: "v" }, v));
+  return el("div", { class: "work" },
+    row("Steps", `${w.steps}` + (w.tokens != null ? ` · ${w.tokens.toLocaleString("en-US")} tokens` : "")),
+    row("Train", w.train_s != null ? `${w.train_s.toFixed(1)} s` + (w.tps != null ? ` · ${Math.round(w.tps)} tok/s` : "") : "–"),
+    row("Sent", `${bytes(w.up_bytes)} · norm ${fmt(w.norm, 2)}`));
+}
+
+/** The live hardware part of each tile (telemetry). Hidden for replays, recordings and stale telemetry. */
+function paintTiles() {
+  const { s } = current(), tele = s && !s.replay && isLive(s) ? H.telemetryNow() : null;
+  for (const hw of $("nodes").querySelectorAll(".hw")) {
+    const cid = +hw.dataset.cid, c = tele && H.container(cid), spec = hw.parentElement.querySelector(".cpucap");
+    if (spec) spec.hidden = !!c && c.device === "gpu";
+    if (!tele) {
+      const quiet = s && !s.replay && isLive(s);
+      hw.hidden = !quiet; hw.dataset.off = "1";
+      hw.replaceChildren(quiet && !c ? el("span", { class: "off" }, "telemetry offline") : "");
+      continue;
+    }
+    hw.hidden = false; delete hw.dataset.off;
+    if (!c) { hw.replaceChildren(el("span", { class: "off" }, "no container found")); continue; }
+    const gpu = c.device === "gpu", val = c.cpu_pct == null ? null : gpu ? tele.gpu?.util : c.cpu_pct;
+    const label = gpu ? (val == null ? "GPU" : `GPU ${val.toFixed(0)}%`)
+      : (c.cpu_pct == null ? "CPU" : `CPU ${c.cpu_pct.toFixed(0)}%` + (c.cpu_cap ? ` of ${100 * c.cpu_cap}%` : ""));
+    const memTxt = c.mem_used == null ? null : `RAM ${H.mb(c.mem_used)}` + (c.mem_cap ? ` / ${H.mb(c.mem_cap)}` : "")
+      + (gpu && tele.gpu ? ` · VRAM ${(tele.gpu.mem_used_mb / 1024).toFixed(1)} / ${(tele.gpu.mem_total_mb / 1024).toFixed(1)} GB (shared)` : "");
+    hw.replaceChildren(
+      el("span", { class: "hwbadge", "data-d": c.device, "data-tip": `${c.name} (${c.id})\n${c.image}` }, H.hwLabel(c, tele.gpu)),
+      el("div", { class: "hwrow" }, el("span", { class: "hwval" }, c.state === "running" ? label : c.state),
+        H.spark(H.sparkSeries(tele.history, c), { w: 110, h: 24, max: gpu ? 100 : c.cpu_cap ? 100 * c.cpu_cap : null })),
+      memTxt ? el("div", { class: "hwmem" }, memTxt) : null);
+  }
+  const fp = $("fpline"), items = s ? H.lastRunProof(H.hood.proof, hoodCtx().runId) : [];
+  const own = s && items.length && [...s.arms.values()].some((r) => r.run_id === items.at(-1).run_id);
+  fp.hidden = !own;
+  if (own) {
+    const last = items.at(-1), prev = items.at(-2);
+    fp.replaceChildren("Shared model fingerprint ", el("code", {}, last.fingerprint), ` at round ${last.round}`,
+      ...(prev ? [` (was `, el("code", {}, prev.fingerprint), ` at round ${prev.round}). It changes every time the server updates the shared weights.`] : [". It changes whenever the shared LoRA weights change."]));
+  }
+}
+function hoodCtx() {
+  const { s } = current();
+  return { live: !!s && !s.replay && isLive(s), replay: !!s?.replay, runId: s?.arms.get(st.b)?.run_id ?? null };
 }
 
 function kpis(A, B) {
@@ -451,6 +512,7 @@ function selectTab(tab, focus = false) {
   if (focus) tab.focus();
   try { sessionStorage.setItem("cover-tab", tab.id); } catch { /* storage off */ }
   render();                                // charts measure their container, which was hidden until now
+  H.paint(true);
 }
 $("tablist").addEventListener("click", (e) => { const t = e.target.closest('[role="tab"]'); if (t) selectTab(t); });
 $("tablist").addEventListener("keydown", (e) => {
@@ -510,3 +572,4 @@ if (desk) {
   const t = saved && $(saved); if (t && !t.hidden && t !== $("tab-over")) selectTab(t); }
 loadReplays();
 connect();
+H.start(hoodCtx, paintTiles);

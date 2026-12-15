@@ -37,6 +37,8 @@ PROJECT = "coverdemo"
 IMAGE = "cover-fl:cpu"
 KILL_AFTER = 2                         # stage rule: kill after round 2, restart at the first failed round
 MIN_FREE_GB = 2.0
+TELEMETRY = os.path.join(HERE, "telemetry.py")         # host-side sampler for the dashboard's live hardware view
+TELEMETRY_OUT = os.path.join(os.path.dirname(HERE), "dashboard", "live", "telemetry.json")
 
 # Planned work per client and round (demo profile, T=12, COVER arms; COVER-clip and COVER-rtr2-r0-clip plan alike).
 # o trains, p crashes after partial work, x crashes, - zero steps, . absent. Computed offline from core.ServerLogic's
@@ -46,6 +48,15 @@ _X = {100: ["oooooooooooo", "ooo..ooooooo", "o.oooooox.oo", "x.-.--.x.ooo", ".-.
 SCHEDULE = {("X", s): v for s, v in _X.items()}
 SCHEDULE.update({("QX", s): v for s, v in _X.items()})
 SCHEDULE.update({("L", 100): _X[100][:4] + [".-.-........"], ("L", 416): _X[416][:4] + ["o--........."]})
+# T=40 (stage, 16 Dec): computed the same way from core.ServerLogic (present/drop/frac/U drawn with shape (40, 5), so
+# these are NOT the 12-round rows extended). Glyphs as above; x also covers a crash that does no work.
+_X40 = {416: ["oooooooooooooooooooooooooooooooooooooooo", "oooooooooooo.ooooooo.oooooooooooo.ooooo.",
+              "oooooooxopoooo.oo.pooo.oo.ooooox...oo..o", "-oox-o.oo.xxxxx.oo....o..oo.xx-xox.o.-xo",
+              "xx-.xoxx...oo.oxx..x-.....o-.x...o.o.o--"],
+        100: ["oooooooooooooooooooooooooooooooooooooooo", "ooo..ooxoooooooxooooooooooo.oooooo...ooo",
+              "o.ooooooo.opoooooo.oooo.ooo.ooo.p.oo.ooo", "o.-.--.x.xxo-..-...o-....x-oooo.o--ox.xx",
+              ".x.x.xoo...-o.o.....-...xx.-o.......-..."]}
+SCHEDULES = {12: SCHEDULE, 40: {**{("X", s): v for s, v in _X40.items()}, **{("QX", s): v for s, v in _X40.items()}}}
 
 
 def say(*a):
@@ -248,26 +259,30 @@ def parse(text):
 GLYPH = {"ok": "o", "crashed": "p", "absent": ".", "skipped": "-", "failed": "X"}
 
 
-def victim_check(world, seed, victim, T):
-    """None if the victim trains in every round 3..KILL_AFTER+3 of the hard-coded schedule, else the reason."""
-    if T != 12:
-        return f"no schedule table for T={T} (the table is for T=12)"
-    row = SCHEDULE.get((world, seed))
-    if row is None:
-        return f"no schedule table for world {world}, seed {seed} (tables: X, QX, L x 100, 416)"
-    need = range(KILL_AFTER, KILL_AFTER + 3)            # 0-based rounds 3, 4, 5
-    bad = [t + 1 for t in need if row[victim][t] not in "op"]
-    return f"client {victim} does not train in round(s) {bad} at {world}/s{seed}" if bad else None
-
-
-def last_kill_round(world, seed, victim):
-    """Last round after which a kill still shows a rejoin with one round of margin (kill rN, fail rN+1, rN+2, ok rN+3)."""
-    row = SCHEDULE.get((world, seed))
+def good_kills(world, seed, victim, T):
+    """Rounds n after which a kill shows the whole story: the victim trains in round n+1 (so it fails) and in n+3
+    (kill rN, fail rN+1, restart, rN+2 fails at once, rejoin rN+3). None if there is no schedule table."""
+    row = SCHEDULES.get(T, {}).get((world, seed))
     if row is None:
         return None
-    trains = [t + 1 for t, c in enumerate(row[victim]) if c in "op"]
-    ok = [n for n in range(1, 12) if n + 1 in trains and n + 3 in trains and n + 3 <= 11]
-    return max(ok) if ok else None
+    tr = {t + 1 for t, c in enumerate(row[victim]) if c in "op"}
+    return [n for n in range(1, T - 2) if n + 1 in tr and n + 3 in tr]
+
+
+def victim_check(world, seed, victim, T, kill_after):
+    """None if some good kill round >= kill_after exists in the schedule table, else the reason."""
+    g = good_kills(world, seed, victim, T)
+    if g is None:
+        return f"no schedule table for {world}/s{seed} at T={T} (tables: T=12 X/QX/L x 100/416, T=40 X/QX x 100/416)"
+    if not [n for n in g if n >= kill_after]:
+        return f"client {victim} has no good kill round after round {kill_after} at {world}/s{seed}, T={T}"
+    return None
+
+
+def last_kill_round(world, seed, victim, T=12):
+    """Last round after which a kill still shows a rejoin (see good_kills)."""
+    g = good_kills(world, seed, victim, T)
+    return max(g) if g else None
 
 
 def mmss(s):
@@ -280,19 +295,45 @@ def slot_plan(a):
     h, m = (int(x) for x in a.slot_start.split(":"))
     slot = dt.datetime.combine(dt.date.today(), dt.time(h, m))
     kill_at = max(50.0, 150.0 - a.K)
-    start = slot + dt.timedelta(seconds=kill_at - (a.S + KILL_AFTER * a.round_s))
+    start = slot + dt.timedelta(seconds=kill_at - (a.S + a.kill_after * a.round_s))
     say(f"slot {a.slot_start}; S={a.S:.0f} s launch->run_start, round {a.round_s:.0f} s, K={a.K:.0f} s kill->rejoin")
     say(f"kill at {mmss(kill_at)} into the slot, rejoin ~{mmss(kill_at + a.K)}")
     say(f"START THE DRIVER AT {start:%H:%M:%S}")
 
 
 # ------------------------------------------------------------------ main loop
+def start_telemetry():
+    """telemetry.py (host sampler for the dashboard's hardware view) as a subprocess, if it exists. Never fatal."""
+    if not os.path.exists(TELEMETRY):
+        return None
+    try:
+        return subprocess.Popen([sys.executable, TELEMETRY, "--project", PROJECT, "--out", TELEMETRY_OUT],
+                                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError as e:
+        say(f"telemetry not started: {e}")
+        return None
+
+
+def stop_telemetry(p):
+    if p is None or p.poll() is not None:
+        return
+    p.terminate()
+    try:
+        p.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        p.kill()
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--seed", type=int, default=416)
     ap.add_argument("--world", default="X", choices=["X", "QX", "L"])
     ap.add_argument("--arms", default="COVER-clip", help="live arm (one; the baseline is a recording beside it)")
-    ap.add_argument("--T", type=int, default=12)
+    ap.add_argument("--T", type=int, default=40, help="rounds (stage 16 Dec: 40; the old 12-round show: --T 12)")
+    ap.add_argument("--eval-every", type=int, default=None, help="evaluation period (default 3 at T=12, else 1; the reference rule then evaluates even rounds + the last 4)")
+    ap.add_argument("--kill-after", type=int, default=None,
+                    help="the KILL cue opens after this round (default 2 at T=12, else 24)")
+    ap.add_argument("--manual-cues", action="store_true", help="at T != 12: wait for k / r instead of the automatic kill")
     ap.add_argument("--timeout", type=float, default=40.0, help="COVER_FL_ROUND_TIMEOUT, from OP2")
     ap.add_argument("--victim", type=int, default=2, choices=range(5), metavar="K")
     ap.add_argument("--S", type=float, default=120.0, help="measured launch -> run_start time (s)")
@@ -307,6 +348,12 @@ def main(argv=None):
     ap.add_argument("--simulate", metavar="EVENTS", help=argparse.SUPPRESS)
     ap.add_argument("--simulate-step", type=float, default=0.4, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    if a.eval_every is None:
+        a.eval_every = 3 if a.T == 12 else 1
+    if a.kill_after is None:
+        a.kill_after = KILL_AFTER if a.T == 12 else 24
+    if a.T != 12 and not a.manual_cues:
+        a.auto_cue = True                          # stage show (16 Dec): the driver kills and restarts client 2 itself
     if a.slot_start:
         slot_plan(a)
         return 0
@@ -316,7 +363,7 @@ def main(argv=None):
         return 3
     arm = arms[0]
     env = {"COMPOSE_ARMS": arm, "COMPOSE_WORLD": a.world, "COMPOSE_SEED": str(a.seed), "COMPOSE_T": str(a.T),
-           "COMPOSE_EVAL_EVERY": "3", "COMPOSE_PROFILE": "demo", "COVER_FL_ROUND_TIMEOUT": f"{a.timeout:g}",
+           "COMPOSE_EVAL_EVERY": str(a.eval_every), "COMPOSE_PROFILE": "demo", "COVER_FL_ROUND_TIMEOUT": f"{a.timeout:g}",
            "DASHBOARD_PORT": "8501"}
     stack = SimStack(env, a.simulate, a.simulate_step) if a.simulate else Stack(env)
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -333,12 +380,13 @@ def main(argv=None):
     except KeyError as e:
         problems.append(str(e))
     if not a.no_kill and not a.replay:
-        why = victim_check(a.world, a.seed, a.victim, a.T)
+        why = victim_check(a.world, a.seed, a.victim, a.T, a.kill_after)
         if why:
             problems.append(why)
         else:
-            say(f"  [ok] client {a.victim} trains in rounds 3-5 at {a.world}/s{a.seed}; "
-                f"last kill with margin: after round {last_kill_round(a.world, a.seed, a.victim)}")
+            g = [n for n in good_kills(a.world, a.seed, a.victim, a.T) if n >= a.kill_after]
+            say(f"  [ok] KILL cue opens after round {a.kill_after}; best moments to kill client {a.victim}: "
+                f"right after round {', '.join(map(str, g))} (later still works, the rejoin just comes later)")
     if problems:
         say("PREFLIGHT FAILED: " + "; ".join(problems))
         return 3
@@ -360,8 +408,11 @@ def main(argv=None):
             return 3
         say("")
         say("stack up - open a fresh tab on http://127.0.0.1:8501 and press Ctrl+F5")
-        say(f"arm {arm}, world {a.world}, seed {a.seed}, T {a.T}, timeout {a.timeout:g} s, victim client {a.victim}")
+        say(f"arm {arm}, world {a.world}, seed {a.seed}, T {a.T}, eval every {a.eval_every}, timeout {a.timeout:g} s, victim client {a.victim}")
 
+    tele = None if a.simulate else start_telemetry()
+    if tele is not None:
+        say(f"telemetry sampler started (pid {tele.pid}); it stops at DONE, DEAD or exit")
     keys = Keys(lines=a.cues_stdin)
     if not keys.ok and not (a.auto_cue or a.no_kill):
         say("no keyboard here (stdin is not a terminal): use --auto-cue, or kill/start the container by hand")
@@ -369,7 +420,7 @@ def main(argv=None):
     k_known = True                                 # False when --attach found the kill already done
     kill_round = restart_round = rejoin_round = None
     started_at, last_new, n_seen, printed = None, time.time(), 0, 0
-    last_kill = last_kill_round(a.world, a.seed, a.victim)
+    last_kill = last_kill_round(a.world, a.seed, a.victim, a.T)
     failed_rounds, cue, gone = [], None, set()
     last_log_check, evs = 0.0, []
     recovered = not a.attach                       # --attach: work out once what already happened to the victim
@@ -433,7 +484,7 @@ def main(argv=None):
 
             # ---- cues
             if not a.no_kill:
-                if killed_at is None and len(rounds) >= KILL_AFTER and cue != "k":
+                if killed_at is None and len(rounds) >= a.kill_after and cue != "k":
                     cue = "k"
                     keys.drain()
                     banner("KILL NOW  - press k" if not a.auto_cue else "KILL NOW  (auto)")
@@ -480,6 +531,7 @@ def main(argv=None):
         return 130
     finally:
         keys.close()
+        stop_telemetry(tele)
 
     # ---- DONE
     # the last evaluation, as the dashboard compares it (run_end's summary averages the last 4 evaluations,

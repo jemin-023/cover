@@ -25,6 +25,11 @@ from . import events as EV
 from . import profiles  # noqa: F401  (sets sys.path to code/lm and imports the reference modules)
 from .profiles import FL, DC, FDC  # noqa: F401
 
+try:                      # stage proof side file (fingerprint + text samples); never affects any number, see proof.py
+    from . import proof
+except Exception:
+    proof = None
+
 BASELINE_ARMS = ("FedAvg-n", "FedNova-clip", "COVER-clip")
 
 # Server (eta_s, beta) per (world, arm): the LM2 tuning (`fedlora.pick("lm2t")`, tuning seeds 100-101), used unchanged in
@@ -334,6 +339,8 @@ class ServerLogic:
             },
         }
         self.events.append(ev)
+        if proof:
+            proof.on_eval(self, 0)
         return ev
 
     def _plan_meta(self, t):
@@ -544,6 +551,8 @@ class ServerLogic:
             "down_bytes": _down_bytes,
         }
         self.events.append(ev)
+        if proof and eval_obj is not None:
+            proof.on_eval(self, t + 1)
         return ev
 
     def end(self):

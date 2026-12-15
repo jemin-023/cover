@@ -12,7 +12,7 @@ import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import stream  # noqa: E402
@@ -22,6 +22,8 @@ STATIC = HERE / "static"
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml"}
 HEARTBEAT_S = 2.0
+LIVE = HERE / "live"                                  # telemetry.json written by docker/telemetry.py (git-ignored)
+TAIL_MAX = 2000
 
 
 def static_file(url_path):
@@ -35,7 +37,54 @@ def static_file(url_path):
     return p if ok else None
 
 
-def make_handler(store, replays):
+def tail_lines(path, n):
+    """The last n complete lines of a text file, or [] if it is missing or unreadable. Reads at most ~1 MB from the end."""
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            size = f.tell()
+            f.seek(max(0, size - (1 << 20)))
+            data = f.read()
+    except OSError:
+        return []
+    lines = data.decode("utf-8", errors="replace").splitlines()
+    if size > (1 << 20):
+        lines = lines[1:]                             # the first line is cut
+    return [l for l in lines if l.strip()][-n:]
+
+
+class Telemetry:
+    """Serves the sampler's file. age_s is measured on THIS server's clock from the moment the content last changed,
+    so a container clock that drifts from the host's cannot make live telemetry look stale (or stale look live)."""
+
+    def __init__(self, path, clock=time.monotonic):
+        self.path, self.clock = pathlib.Path(path), clock
+        self.key, self.doc, self.changed = None, None, None
+        self.lock = threading.Lock()
+
+    def get(self):
+        with self.lock:
+            try:
+                st = self.path.stat()
+                key = (st.st_mtime_ns, st.st_size)
+                if key != self.key:
+                    doc = json.loads(self.path.read_text(encoding="utf-8"))
+                    if not isinstance(doc, dict):
+                        raise ValueError("not an object")
+                    self.key, self.doc, self.changed = key, doc, self.clock()
+            except (OSError, ValueError):
+                pass                                  # missing or half-written: keep the last good document, its age grows
+            if self.doc is None:
+                return {"status": {"docker": "offline"}, "offline": True, "age_s": None}
+            return {**self.doc, "age_s": round(self.clock() - self.changed, 2)}
+
+
+def make_handler(store, replays, events_path=None, proof_path=None, live_dir=LIVE):
+    events_path = pathlib.Path(events_path or os.environ.get("COVER_FL_EVENTS", "/events/events.jsonl"))
+    proof_path = pathlib.Path(proof_path or os.environ.get("COVER_FL_PROOF") or events_path.parent / "proof.ndjson")
+    telemetry = Telemetry(pathlib.Path(live_dir) / "telemetry.json")
+    downloads = {"/events/events.jsonl": events_path, "/events/proof.ndjson": proof_path}
+
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
@@ -60,6 +109,29 @@ def make_handler(store, replays):
                     return self._send(200, body, "application/json")
                 if path == "/api/stream":
                     return self._stream()
+                if path == "/api/telemetry":
+                    return self._send(200, json.dumps(telemetry.get(), allow_nan=False).encode(), "application/json")
+                if path == "/api/events_tail":
+                    try:
+                        n = int(parse_qs(urlsplit(self.path).query).get("n", ["50"])[0])
+                    except ValueError:
+                        n = 50
+                    body = json.dumps({"lines": tail_lines(events_path, max(1, min(n, TAIL_MAX)))}, allow_nan=False).encode()
+                    return self._send(200, body, "application/json")
+                if path == "/api/proof":
+                    items = []
+                    for l in tail_lines(proof_path, 200):
+                        try:
+                            items.append(json.loads(l))
+                        except ValueError:
+                            pass
+                    return self._send(200, json.dumps(items, allow_nan=False).encode(), "application/json")
+                if path in downloads:                  # raw files for the download links; the two paths are fixed
+                    try:
+                        body = downloads[path].read_bytes()
+                    except OSError:
+                        return self._send(404, b"not found", "text/plain")
+                    return self._send(200, body, "application/x-ndjson")
                 f = static_file(path)
                 if f is None:
                     return self._send(404, b"not found", "text/plain")
@@ -106,10 +178,11 @@ def main(argv=None):
     ap.add_argument("--replays", default=str(HERE / "replays"))
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8501)
+    ap.add_argument("--live-dir", default=str(LIVE), help="folder holding telemetry.json (docker/telemetry.py --out)")
     a = ap.parse_args(argv)
     store = stream.RunStore(a.events)
     threading.Thread(target=poll_forever, args=(store, 0.5), daemon=True).start()
-    srv = Server((a.host, a.port), make_handler(store, stream.load_replays(a.replays)))
+    srv = Server((a.host, a.port), make_handler(store, stream.load_replays(a.replays), a.events, live_dir=a.live_dir))
     print(f"[dashboard] http://{a.host}:{a.port}  events: {a.events}", flush=True)
     try:
         srv.serve_forever()

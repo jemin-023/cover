@@ -139,8 +139,8 @@ class RunStore:
         with self.cond:
             before = self.version
             for f in sorted(self.live_path.parent.glob("*.jsonl")) if self.live_path.parent.is_dir() else []:
-                if f.name == self.live_path.name:
-                    continue
+                if f.name == self.live_path.name or f.name.startswith("proof"):
+                    continue                          # proof.* is a side file of cover_fl/proof.py, not a run
                 for run in self.archives.setdefault(f, FileRuns(f)).poll(now):
                     self._put(run)
             for run in self.live.poll(now):
