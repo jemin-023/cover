@@ -69,13 +69,19 @@ const num = (v) => typeof v === "number" && Number.isFinite(v);
 export const hasInfluence = (rounds) => rounds.some((r) => r.clients.some((c) => "influence" in c));
 export const hasCost = (rounds) => rounds.some((r) => "down_bytes" in r || r.clients.some((c) => "up_bytes" in c || "train_s" in c));
 
-/** Per device: pull = mean share / mean equal share (1 / reporters of that round), over the rounds where it has a share
- *  (the ratio of prereg_lm10.md). pull 1 = moves the model exactly as much as an equal reporter. */
+/** Device whose pull is tested against PULL_BOUND (LM10 I2: the data-rich device). */
+export const FLAGGED = 0;
+
+/** Per device: pull = mean share / mean equal share over the valid rounds, as rho in analyze_lm10.py:58-68.
+ *  A valid round has at least one numeric share; its equal share is 1 / reporters. A device that did not report
+ *  in a valid round counts share 0 there, so a device that reports rarely pulls less (and one that never reports, 0).
+ *  pull 1 = moves the model exactly as much as an equal reporter in every round. */
 export function influence(rounds) {
   const out = Array.from({ length: K }, (_, cid) => ({ cid, reported: 0, n: 0, share: null, last: null, weight: null, clip: null, capped: 0, pull: null, over: false }));
-  const acc = out.map(() => ({ s: 0, f: 0, w: 0 }));
+  const acc = out.map(() => ({ s: 0, w: 0 }));
+  let f = 0, valid = 0;
   for (const r of rounds) {
-    const rep = r.clients.filter((c) => c.influence), fair = 1 / rep.length;
+    const rep = r.clients.filter((c) => c.influence);
     for (const c of r.clients) out[c.cid].last = null;
     for (const c of rep) {
       const o = out[c.cid], a = acc[c.cid], i = c.influence;
@@ -84,25 +90,49 @@ export function influence(rounds) {
       if (i.clip < 1 - 1e-6) o.capped++;
       o.last = i.share;
       if (!num(i.share)) continue;
-      o.n++; a.s += i.share; a.f += fair;
-      o.share = a.s / o.n; o.pull = a.s / a.f;
+      o.n++; a.s += i.share; o.share = a.s / o.n;
     }
+    if (!rep.some((c) => num(c.influence.share))) continue;   // not a valid round: no device moved the model
+    valid++; f += 1 / rep.length;
   }
-  for (const o of out) o.over = o.n >= FLAG_AFTER && o.pull > PULL_BOUND;
+  for (const o of out) {
+    o.pull = valid ? acc[o.cid].s / f : null;
+    o.over = o.cid === FLAGGED && valid >= FLAG_AFTER && o.pull > PULL_BOUND;
+  }
   return out;
 }
 
-/** Per device totals; null = never reported. down counts only rounds the device answered (a dead device received nothing). */
+/** Bytes of the frozen LoRA-A matrices that every TRAIN message also carries (12 layers x A, fp32); not in down_bytes. */
+export const A_BYTES = 1_769_472;
+
+/** Per device totals; null = never reported. down counts only rounds the device answered (a dead device received nothing).
+ *  Wire estimates (DEVELOPMENT_PLAN 5.4): wup = 2 x up_bytes (report and raw update both travel); wdown = down_bytes + A
+ *  for every round the device was planned (sent a TRAIN message, answered or not). */
 export function cost(rounds) {
   const add = (o, k, v) => { if (num(v)) o[k] = (o[k] ?? 0) + v; };
-  const out = Array.from({ length: K }, (_, cid) => ({ cid, reports: 0, up: null, ups: 0, down: null, secs: null, timed: 0 }));
+  const out = Array.from({ length: K }, (_, cid) => ({ cid, reports: 0, up: null, ups: 0, down: null, wdown: null, secs: null, timed: 0 }));
   for (const r of rounds) for (const c of r.clients) {
     const o = out[c.cid];
     if (c.steps > 0) o.reports++;
     if (c.status === "ok" || c.status === "crashed") add(o, "down", r.down_bytes);
+    if (PLANNED.has(c.status) && num(r.down_bytes)) add(o, "wdown", r.down_bytes + A_BYTES);
     add(o, "up", c.up_bytes); add(o, "secs", c.train_s);
     if (num(c.up_bytes)) o.ups++;
     if (num(c.train_s)) o.timed++;
+  }
+  for (const o of out) o.wup = o.up == null ? null : 2 * o.up;
+  return out;
+}
+const PLANNED = new Set(["ok", "crashed", "failed"]);
+
+/** Round numbers in which a device came back: its first ok or crashed report after a failed round. */
+export function rejoins(rounds, cid) {
+  const out = [];
+  let down = false;
+  for (const r of rounds) {
+    const s = r.clients[cid]?.status;
+    if (s === "failed") down = true;
+    else if (down && (s === "ok" || s === "crashed")) { out.push(r.round); down = false; }
   }
   return out;
 }

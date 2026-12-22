@@ -27,3 +27,7 @@ code/fl/cover_fl/M1_INVESTIGATION.md
 **/.pytest_cache/
 **/.venv*/
 **/*.jsonl
+
+# the desktop console (Electron, node_modules, built exe) and run archives never go into the image
+code/fl/desktop/
+code/fl/docker/out/

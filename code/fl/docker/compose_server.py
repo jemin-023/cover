@@ -16,6 +16,8 @@ import time
 
 from cover_fl import events as EV
 
+import arm_hp  # sys.path[0] is this folder
+
 
 def _wait_for_port(host: str, port: int, timeout_s: float = 60.0) -> None:
     deadline = time.time() + timeout_s
@@ -124,7 +126,9 @@ def main() -> int:
             if os.path.exists(events_path):
                 os.remove(events_path)
 
-            run_cfg = f'world="{world}" arm="{arm}" seed={seed} T={T} eval_every={eval_every} profile="{profile}"'
+            # explicit server step per arm (arm_hp); never for FedAvg-n, which has none
+            run_cfg = (f'world="{world}" arm="{arm}" seed={seed} T={T} eval_every={eval_every} profile="{profile}"'
+                       + arm_hp.run_config(world, arm))
             cmd = ["flwr", "run", "/workspace/code/fl/flwr_app", "local-deployment", "--run-config", run_cfg]
             print(f"[server] submitting {arm}: {' '.join(cmd)}", flush=True)
             res = subprocess.run(cmd, check=False, capture_output=True, text=True)

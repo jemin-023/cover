@@ -1,0 +1,46 @@
+# Stage override for the finals. Always use it on top of docker-compose.yml:
+#   docker compose -p coverdemo -f code\fl\docker\docker-compose.yml -f code\fl\docker\docker-compose.stage.yml up -d
+# Why: the image bakes in code/fl at build time and may predate #15/#17 (client rejoin, influence ledger). This
+# file mounts the working tree's cover_fl and docker code read-only into the server and every client, so the run
+# uses the code at the demo tag, not the image's copy. code/lm is not mounted: check the image has `rtr` (E0b).
+# It also keeps the stack offline (never pull, no Hugging Face lookups) and passes the two server timeouts that
+# docker-compose.yml does not forward. Paths are relative to this folder.
+x-stage-code: &code
+  pull_policy: never
+  volumes:
+    - ../cover_fl:/workspace/code/fl/cover_fl:ro
+    - .:/workspace/code/fl/docker:ro
+
+x-offline: &offline
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+  HF_DATASETS_OFFLINE: "1"
+
+services:
+  server:
+    <<: *code
+    environment:
+      <<: *offline
+      COMPOSE_RUN_TIMEOUT: "${COMPOSE_RUN_TIMEOUT:-1800}"
+      COMPOSE_STARTUP_DELAY: "${COMPOSE_STARTUP_DELAY:-5}"
+  client0:
+    <<: *code
+    environment: *offline
+  client1:
+    <<: *code
+    environment: *offline
+  client2:
+    <<: *code
+    environment: *offline
+  client3:
+    <<: *code
+    environment: *offline
+  client4:
+    <<: *code
+    environment: *offline
+  dashboard:
+    pull_policy: never
+    # Beside the live run, only the baseline recording of the same seed (code/fl/dashboard/stage/). COVER
+    # recordings stay out: they share the live session key and the newest one would be shown instead of the live run.
+    command: ["python", "/workspace/code/fl/dashboard/server.py", "--host", "0.0.0.0", "--port", "8501",
+              "--replays", "/workspace/code/fl/dashboard/stage"]

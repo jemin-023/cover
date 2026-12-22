@@ -4,13 +4,22 @@ import * as S from "./store.js";
 const $ = (id) => document.getElementById(id);
 const COLOR = { a: "var(--a)", b: "var(--b)" };
 const METRICS = { mean: "All devices", weak: "Weak devices", worst: "Worst device" };
+// Status cells carry no symbols: each status has its own fill (solid, hatched, outlined, grey, red),
+// so it still reads on a greyscale projector. The label is in the tooltip and the legend.
 const STATUS = {
   ok: ["", "trained"], crashed: ["", "crashed midway, partial work"], absent: ["", "absent"],
-  skipped: ["–", "nothing to contribute"], failed: ["✕", "failed or killed"],
+  skipped: ["", "nothing to contribute"], failed: ["", "failed or killed"],
 };
+// CPU limits from docker-compose.yml (client0..client4). Shown only for runs from the Compose stack.
+const COMPOSE_CPUS = [2.0, 1.5, 1.0, 0.75, 0.5];
+const STALL_S = 90;                    // a normal round takes ~25 s; a failed device costs one deadline (40-80 s)
+const KILL_CMD = "docker kill coverdemo-client2-1";
+const desk = window.cover || null;      // the desktop app's bridge (Electron preload); null in a browser
+let dstate = null;                      // its last state: driver, cue, stack, view
+
 const st = {
   runs: new Map(), status: { live_run_id: null, age_s: null }, statusAt: 0, connected: false,
-  session: null, picked: false, a: null, b: null, cursor: null, metric: "mean", playing: null, first: true,
+  session: null, picked: false, a: null, b: null, cursor: null, metric: "mean", playing: null,
 };
 
 // ------------------------------------------------------------------ data
@@ -48,6 +57,10 @@ function current() {
   if (!s && list.length) { s = list[0]; st.session = s.key; st.cursor = null; }
   if (s) {
     const arms = [...s.arms.keys()];
+    if (arms.length === 1 && arms[0] !== "FedAvg-n") {      // a live run with no baseline recording beside it yet
+      st.b = arms[0]; st.a = null;
+      return { list, s };
+    }
     const pref = ["COVER-rtr2-r0-clip", ...arms.filter((x) => x.startsWith("COVER")), ...arms];
     if (!arms.includes(st.a)) st.a = arms.includes("FedAvg-n") ? "FedAvg-n" : arms[0];
     if (!arms.includes(st.b) || st.b === st.a) st.b = pref.find((x) => arms.includes(x) && x !== st.a) || null;
@@ -61,6 +74,14 @@ function options(sel, items, value) {
     sel.replaceChildren(...items.map(([v, t]) => el("option", { value: v }, t)));
   }
   sel.value = value ?? "";
+}
+const liveOf = (s) => (s.replay ? null : [...s.arms.values()].find((r) => r.run_id === st.status.live_run_id) ?? null);
+const isLive = (s) => liveOf(s) != null;
+/** A Compose run that is not running now: a recording, real but one seed. */
+const isRecording = (s) => !s.replay && !isLive(s);
+function sessionName(x) {
+  if (x.replay) return `Replay: ${x.title} (world ${x.config.world}, seed ${x.config.seed})`;
+  return `${isLive(x) ? "Live" : "Recorded"}: world ${x.config.world}, seed ${x.config.seed}, ${x.config.profile} profile`;
 }
 
 // ------------------------------------------------------------------ player
@@ -80,68 +101,122 @@ function play(T) {
 function render() {
   const { list, s } = current();
   $("main").hidden = !s;
-  $("caveat").hidden = !s?.replay;
   if (!s) { renderBadge(); return; }
-  const T = s.config.T, side = (arm, id) => arm && {
-    id, arm, run: s.arms.get(arm), label: S.armLabel(arm, s), color: COLOR[id], rounds: S.upto(s.arms.get(arm), st.cursor),
+  // While a run is live and followed, every side is shown up to the live round, so the finished baseline
+  // recording is compared at the same point in time (not its round 12 against the live round 6).
+  const T = s.config.T, liveRun = liveOf(s), cut = st.cursor ?? (liveRun ? liveRun.rounds.length : null);
+  const side = (arm, id) => arm && {
+    id, arm, run: s.arms.get(arm), label: S.armLabel(arm, s), color: COLOR[id], rounds: S.upto(s.arms.get(arm), cut),
   };
   const A = side(st.a, "a"), B = side(st.b, "b"), sides = [B, A].filter(Boolean);
-  const name = (x) => (x.replay ? `Replay: ${x.title}` : `${[...x.arms.values()].some((r) => r.run_id === st.status.live_run_id) ? "Live" : "Finished"}: world ${x.config.world}, seed ${x.config.seed}, ${x.config.profile} profile`)
-    + (x.replay ? ` (world ${x.config.world}, seed ${x.config.seed})` : "");
-  options($("session"), list.map((x) => [x.key, name(x)]), s.key);
+  options($("session"), list.map((x) => [x.key, sessionName(x)]), s.key);
   const armItems = [...s.arms.keys()].map((x) => [x, S.armLabel(x, s)]);
   options($("armB"), st.b ? armItems.filter(([x]) => x !== st.a) : [["", "next method, not started"]], st.b);
-  options($("armA"), armItems.filter(([x]) => x !== st.b), st.a);
-  const received = Math.max(...sides.map((x) => x.run.rounds.length));
+  options($("armA"), st.a ? armItems.filter(([x]) => x !== st.b) : [["", "no recording loaded"]], st.a);
+  const received = liveRun ? liveRun.rounds.length : Math.max(...sides.map((x) => x.run.rounds.length));
   const max = s.replay ? T : Math.max(received, 1), shown = st.cursor ?? received;
   $("scrub").max = max; $("scrub").value = shown;
+  $("scrub").style.setProperty("--p", `${max > 0 ? (100 * shown / max).toFixed(2) : 0}%`);   // filled part of the track
   $("scrub").setAttribute("aria-valuetext", `Round ${shown} of ${T}`);
   $("play").textContent = st.playing ? "Pause" : "Play";
+  $("play").dataset.playing = st.playing ? "1" : "";
   $("follow").hidden = s.replay || st.cursor == null;
   const running = sides.find((x) => x.run.run_id === st.status.live_run_id);
-  $("roundtext").textContent = st.cursor == null && running ? `${running.label}: round ${running.run.rounds.length} of ${T}` : `Round ${shown} of ${T}`;
+  $("roundtext").textContent = `${st.cursor == null && running ? running.run.rounds.length : shown} / ${T}`;
   renderBadge(s);
+  ident(sides, s);
+  nodes(B || A, s);
   kpis(A, B);
+  timeline(sides, T);
   $("coverage").replaceChildren(...sides.map(coverage));
   metricButtons();
   const series = sides.map((x) => ({ name: x.label, color: x.color, pts: S.curve(x.run, x.rounds).map((p) => [p.round, p[st.metric]]) }));
-  lineChart($("loss"), series, T, `${METRICS[st.metric]}: loss per round`);
+  lineChart($("loss"), series, T, `${METRICS[st.metric]}: loss per round`, "nats/token (lower is better)");
   $("loss").append(legend(sides));
   lossTable(sides);
   gain(sides);
-  timeline(sides, T);
   influence(sides, s);
   cost(sides, s);
   devices(sides);
   stability(sides, s);
-  $("killhint").hidden = s.replay;
-  $("killhint").replaceChildren("Drop a device during a live run: ", el("code", {}, "docker compose -f code/fl/docker/docker-compose.yml kill client3"));
+  $("killhint").hidden = !isLive(s);
+  $("killhint").replaceChildren("Drop a device during a live run: ", el("code", {}, KILL_CMD), ". Bring it back: ", el("code", {}, KILL_CMD.replace("kill", "start")), ".");
   const src = [...new Set(sides.map((x) => x.run.start.replay?.source).filter(Boolean))];
   $("foot").textContent = s.replay
     ? `Replay of recorded GPT-2 runs. Losses and device schedule are real; accuracy, norms and timings were not recorded and are not shown. Sources: ${src.join(", ")}.`
-    : `Loss is cross-entropy in nats per token on held-out data, lower is better. One seed. Methods: ${sides.map((x) => x.arm).join(", ")}.`;
+    : `Loss is next-token cross-entropy in nats per token on each device's held-out data; lower is better. One seed. Methods: ${sides.map((x) => x.arm).join(", ")}.`;
 }
 
 function renderBadge(s = current().s) {
   const b = $("badge"), n = $("notice"), live = st.status.live_run_id;
   const age = st.status.age_s == null ? null : st.status.age_s + (performance.now() - st.statusAt) / 1000;
-  const inView = s && live && [...s.arms.values()].some((r) => r.run_id === live);
-  let k = "idle", text = "WAITING FOR A RUN", note = "", nk = "";
+  const inView = s && live && isLive(s);
+  let k = "idle", text = "WAITING", note = "", nk = "";
   if (s?.replay) { k = "replay"; text = "REPLAY"; }
   else if (inView) { k = "live"; text = "LIVE"; }
-  else if (s) { k = "idle"; text = "FINISHED"; }
+  else if (s) { k = "idle"; text = "RECORDED"; }
   if (!st.connected) { if (!s?.replay) { k = "bad"; text = "DISCONNECTED"; } note = "No connection to the dashboard server. Trying again."; nk = "bad"; }
-  else if (inView && age > 15) note = `No new round for ${Math.round(age)} s. The server may be waiting for a device that stopped.`;
+  else if (inView && age > STALL_S) note = `No new round for ${Math.round(age)} s. The server may be waiting for a device that stopped.`;
   else if (live && !inView && s) note = "A live run is in progress. Pick it under Session.";
   else if (!s) note = "Waiting for the first event.";
   const bad = s ? [...s.arms.values()].reduce((x, r) => x + r.n_warnings, 0) : 0;
   if (!note && bad) note = `${bad} event line(s) were invalid and skipped.`;
   b.dataset.k = k;
   if (b.textContent !== text) b.textContent = text;
-  n.hidden = !note; n.dataset.k = nk; n.textContent = note;
+  if (n.textContent !== note) n.textContent = note;
+  n.hidden = !note; n.dataset.k = nk;
+}
+
+/** One line naming exactly what is on screen (FE5): method code, learning rate, profile, engine and seed. */
+function ident(sides, s) {
+  const parts = sides.map((x) => {
+    const c = x.run.start.config;
+    return [el("b", {}, x.label), ` ${x.arm}, lr0 ${c.lr0}${x.arm === "FedAvg-n" ? " (untuned)" : ""}`];
+  });
+  const c = s.config;
+  $("ident").replaceChildren(...parts.flatMap((p, i) => (i ? [" vs ", ...p] : p)),
+    ` · world ${c.world}, seed ${c.seed}, ${c.profile} profile, ${c.T} rounds, ${c.engine ?? "replay"} engine`);
+  const cav = $("caveat");
+  cav.hidden = !s.replay && !isRecording(s);
+  if (s.replay) cav.replaceChildren(el("strong", {}, "Not evidence. "), "Recorded runs on development seeds. The COVER variant was chosen using these same seeds, so these numbers favour it.");
+  else cav.replaceChildren(el("strong", {}, "Real Compose run, one seed, demo profile, not evidence. "), "Recorded on this laptop. The preregistered results are in the slides.");
+}
+
+const armHead = (x) => el("div", { class: "armname" }, el("h3", { style: `color:${x.color}` }, x.label),
+  el("span", { class: "note" }, x.arm + (x.arm === "FedAvg-n" ? `, untuned lr0 ${x.run.start.config.lr0}` : "")));
+const devName = (c) => el("div", { class: "name" }, c.domain, el("small", {}, ` client ${c.cid}${S.WEAK.includes(c.cid) ? ", weak" : ""}`));
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const layers = (e) => (e && e.steps > 0 ? (e.lowest === 0 ? "all 12 layers" : `layers ${e.lowest + 1}–12`) : "no layers");
+
+/** The device strip: what each container is doing in the round on screen. */
+function nodes(x, s) {
+  const now = x.rounds.at(-1), compose = s.config.engine === "flower";
+  $("nodesnote").textContent = compose
+    ? "Five Flower containers on this laptop, each capped to its own CPU share. Raw text never leaves a device; only LoRA updates do."
+    : "Five simulated devices from a recorded GPU run. Raw text never leaves a device; only LoRA updates do.";
+  $("nodes").replaceChildren(...x.run.start.clients.map((c) => {
+    const e = now?.clients[c.cid], t = S.tally(x.rounds, c.cid), trained = (t.ok || 0) + (t.crashed || 0);
+    const back = S.rejoins(x.rounds, c.cid), justBack = now && back.at(-1) === now.round;
+    const status = e?.status ?? "future";
+    const spec = [compose ? `${COMPOSE_CPUS[c.cid]} CPU` : null, `${c.tau} local step${c.tau === 1 ? "" : "s"}`, `${c.n_train} texts`].filter(Boolean).join(" · ");
+    return el("div", { class: "node", "data-s": status, "data-back": justBack ? "" : null },
+      el("div", { class: "top" }, el("span", { class: "dom" }, c.domain), el("span", { class: "cid" }, `Client ${c.cid}`)),
+      el("div", { class: "spec" }, spec + (S.WEAK.includes(c.cid) ? " · weak device" : "")),
+      el("div", { class: "state" }, e ? (justBack ? "Back after a failure" : cap(STATUS[status][1])) : "Waiting"),
+      el("div", { class: "meta" }, el("div", {}, e ? cap(`${layers(e)} this round`) : "Not started"), el("div", {}, `Trained in ${trained} of ${x.rounds.length} rounds`)),
+      el("div", { class: "bar10", role: "img", "aria-label": `trained in ${trained} of ${s.config.T} rounds` },
+        el("i", { style: `width:${(100 * trained / s.config.T).toFixed(1)}%` })));
+  }));
 }
 
 function kpis(A, B) {
+  if (!A) {                                        // only the method: nothing to compare against yet
+    const n = S.K - S.coverage(B.rounds).filter((row) => row.some((v) => v === 0)).length;
+    const none = (what) => [`Loss difference, ${what}`, "–", "needs the baseline recording (dashboard/stage/)", ""];
+    $("kpis").replaceChildren(...[none("all devices"), none("weak devices"), none("worst device"), ["Devices that reached every layer", String(n), `of 5: ${B.label}, after ${B.rounds.length} rounds`, ""]]
+      .map(([l, v, sub, d]) => el("div", { class: "kpi" }, el("div", { class: "l" }, l), el("div", { class: "v", "data-d": d }, v), el("div", { class: "s" }, sub))));
+    return;
+  }
   const last = (x) => x && S.curve(x.run, x.rounds).at(-1);
   // compare at the last round both methods have evaluated
   let pa = last(A), pb = last(B);
@@ -150,27 +225,25 @@ function kpis(A, B) {
     pa = at(A); pb = at(B);
   }
   const ready = pa && pb && pa.round > 0;
+  const dir = (d) => (d == null || Math.abs(d) < 0.005 ? "" : d < 0 ? "better" : "worse");
   const diff = (key, label) => {
     const d = ready ? pb[key] - pa[key] : null;
     const word = d == null ? (A && B && A.rounds.length && B.rounds.length ? "no evaluation yet" : "needs both methods") : Math.abs(d) < 0.005 ? `no real difference, round ${pa.round}`
-      : `${B.label} ${d < 0 ? "better" : "worse"} than ${A.label}, round ${pa.round}`;
-    return [label, signed(d), word];
+      : `${B.label} ${d < 0 ? "lower (better)" : "higher (worse)"} than ${A.label}, round ${pa.round}`;
+    return [label, signed(d), word, dir(d)];
   };
-  const both = (x) => x && `${x.rounds.length} rounds`;
   const trained = (x) => x ? S.K - S.coverage(x.rounds).filter((row) => row.some((n) => n === 0)).length : null;
-  const ended = A?.run.end && B?.run.end && st.cursor == null && A.run.end.ok && B.run.end.ok;
-  const fin = ended ? B.run.end.summary.xent - A.run.end.summary.xent : null;
+  // all three loss cards compare the same evaluation round. run_end's summary.xent (mean of the last 4
+  // evaluations) is not used: with eval every 3 rounds it reaches back to round 3, just after the kill.
   const items = [
-    ended ? ["Final loss difference", signed(fin), `${B.label} ${fin < 0 ? "better" : "worse"}; mean of the last 4 evaluations, one seed`] : diff("mean", "Loss difference, all devices"),
+    diff("mean", "Loss difference, all devices"),
     diff("weak", "Loss difference, weak devices"),
     diff("worst", "Loss difference, worst device"),
-    ["Devices that reached every layer", ...(B ? [`${trained(B)} vs ${trained(A)}`, `of 5: ${B.label} vs ${A.label}, after ${both(B)}`] : [String(trained(A)), `of 5: ${A.label}, after ${both(A)}`])],
+    ["Devices that reached every layer", ...(B ? [`${trained(B)} vs ${trained(A)}`, `of 5: ${B.label} vs ${A.label}, after ${B.rounds.length} rounds`] : [String(trained(A)), `of 5: ${A.label}, after ${A.rounds.length} rounds`]), ""],
   ];
-  $("kpis").replaceChildren(...items.map(([l, v, sub]) => el("div", { class: "kpi" }, el("div", { class: "l" }, l), el("div", { class: "v" }, v), el("div", { class: "s" }, sub))));
+  $("kpis").replaceChildren(...items.map(([l, v, sub, d]) => el("div", { class: "kpi" },
+    el("div", { class: "l" }, l), el("div", { class: "v", "data-d": d }, v), el("div", { class: "s" }, sub))));
 }
-
-const armHead = (x) => el("div", { class: "armname" }, el("span", { class: "key", style: `background:${x.color}` }), el("h3", {}, x.label), el("code", {}, x.arm));
-const devName = (c) => el("div", { class: "name" }, c.domain, el("small", { style: "color:var(--ink3)" }, ` client${c.cid}${S.WEAK.includes(c.cid) ? ", weak" : ""}`));
 
 function coverage(x) {
   const n = S.coverage(x.rounds), T = Math.max(1, x.rounds.length), now = x.rounds.at(-1);
@@ -181,12 +254,11 @@ function coverage(x) {
     for (let l = 0; l < S.L; l++) {
       const v = n[c.cid][l], cur = now?.clients[c.cid], active = cur && cur.steps > 0 && l >= cur.lowest;
       const cell = el("div", { class: "cell" + (v ? "" : " never") + (active ? " now" : ""), "data-tip": `${c.domain}, layer ${l + 1}\nTrained in ${v} of ${x.rounds.length} rounds${active ? "\nTrained this round" : ""}` });
-      if (v) cell.style.background = `rgba(var(--cov), calc(var(--cov-min) + (1 - var(--cov-min)) * ${(v / T).toFixed(3)}))`;
-      else cell.textContent = "×";
+      if (v) cell.style.background = `rgba(var(--heat), ${(0.18 + 0.82 * v / T).toFixed(3)})`;
       grid.append(cell);
     }
   }
-  grid.append(el("div", { class: "name sub" }, "This round"));
+  grid.append(el("div", { class: "name sub" }, "Devices this round"));
   for (let l = 0; l < S.L; l++) {
     const v = now ? now.reporters_per_block[l] : null;
     grid.append(el("div", { class: "n" + (v === 0 ? " zero" : ""), "data-tip": `Layer ${l + 1}: trained by ${v ?? "–"} devices this round` }, v == null ? "–" : String(v)));
@@ -208,38 +280,48 @@ function metricButtons() {
   }
   for (const b of $("metric").children) b.setAttribute("aria-pressed", b.dataset.m === st.metric);
 }
-const legend = (sides) => el("div", { class: "legend" }, ...sides.map((x) => el("span", {}, el("span", { class: "key", style: `background:${x.color}` }), x.label)));
+const legend = (sides) => el("div", { class: "legend" }, ...sides.map((x) => el("span", { style: `color:${x.color}`, class: "lkey" }, x.label)));
 
 function lossTable(sides) {
   const cs = sides.map((x) => S.curve(x.run, x.rounds)), rounds = [...new Set(cs.flat().map((p) => p.round))].sort((p, q) => p - q);
-  const head = el("tr", {}, el("th", {}, "Round"), ...sides.flatMap((x) => Object.values(METRICS).map((t) => el("th", {}, `${x.label}: ${t.toLowerCase()}`))));
+  const head = el("tr", {}, el("th", {}, "Round"), ...sides.flatMap((x) => Object.values(METRICS).map((t) => el("th", { class: "n" }, `${x.label}: ${t.toLowerCase()}`))));
   const rows = rounds.map((r) => el("tr", {}, el("td", {}, r === 0 ? "untrained" : String(r)), ...cs.flatMap((c) => {
-    const p = c.find((q) => q.round === r); return Object.keys(METRICS).map((k) => el("td", {}, fmt(p?.[k], 3))); })));
+    const p = c.find((q) => q.round === r); return Object.keys(METRICS).map((k) => el("td", { class: "n" }, fmt(p?.[k], 3))); })));
   $("losstable").replaceChildren(el("table", {}, el("thead", {}, head), el("tbody", {}, ...rows)));
 }
 
 function gain(sides) {
+  // like the loss cards: every method at the last round all of them have evaluated
   const cs = sides.map((x) => S.curve(x.run, x.rounds));
+  const r = Math.min(...cs.map((c) => c.at(-1).round)), at = cs.map((c) => (r > 0 ? c.find((q) => q.round === r) : null));
   const rows = sides[0].run.start.clients.map((c) => ({
-    label: c.domain, sub: S.WEAK.includes(c.cid) ? "weak device" : `client${c.cid}`,
-    values: sides.map((x, i) => ({ name: x.label, color: x.color, v: cs[i].length > 1 ? x.run.start.base_eval.ce[c.cid] - cs[i].at(-1).ce[c.cid] : NaN })),
+    label: c.domain, sub: S.WEAK.includes(c.cid) ? "weak device" : `client ${c.cid}`,
+    values: sides.map((x, i) => ({ name: x.label, color: x.color, v: at[i] ? x.run.start.base_eval.ce[c.cid] - at[i].ce[c.cid] : NaN })),
   }));
   gainChart($("gain"), rows, "Loss improvement per device");
   $("gain").append(legend(sides));
 }
 
-function stCell(status, tip) {
-  return el("div", { class: `st ${status}`, "data-tip": tip }, STATUS[status]?.[0] ?? "");
+function stCell(status, tip, extra = "") {
+  return el("div", { class: `st ${status}${extra}`, "data-tip": tip }, STATUS[status]?.[0] ?? "");
 }
 function timeline(sides, T) {
-  if (!$("statuslegend").children.length) $("statuslegend").append(...Object.entries(STATUS).map(([k, [, t]]) => el("span", {}, stCell(k), t)));
+  if (!$("statuslegend").children.length) {
+    $("statuslegend").append(...Object.entries(STATUS).map(([k, [, t]]) => el("span", {}, stCell(k), t)),
+      el("span", {}, stCell("ok", null, " rejoin"), "back after a failure"));
+  }
   $("timeline").replaceChildren(...sides.map((x) => {
     const g = el("div", { class: "tl", style: `grid-template-columns: max-content repeat(${T}, minmax(0, 1fr))` });
+    g.append(el("div", { class: "h", style: "text-align:left" }, "Round"));
+    for (let t = 1; t <= T; t++) g.append(el("div", { class: "h" }, String(t)));
     for (const c of x.run.start.clients) {
+      const back = new Set(S.rejoins(x.rounds, c.cid));
       g.append(devName(c));
       for (let t = 0; t < T; t++) {
         const r = x.rounds[t], e = r?.clients[c.cid];
-        g.append(e ? stCell(e.status, `Round ${r.round}, ${c.domain}: ${STATUS[e.status][1]}${e.steps ? `\n${e.steps} local steps on layers ${e.lowest + 1}–12` : ""}`) : stCell("future"));
+        if (!e) { g.append(stCell("future", `Round ${t + 1}: not run yet`)); continue; }
+        const again = back.has(r.round);
+        g.append(stCell(e.status, `Round ${r.round}, ${c.domain}: ${STATUS[e.status][1]}${again ? ", rejoined" : ""}${e.steps ? `\n${e.steps} local steps on ${layers(e)}` : ""}`, again ? " rejoin" : ""));
       }
     }
     return el("div", {}, armHead(x), g);
@@ -247,9 +329,9 @@ function timeline(sides, T) {
 }
 
 const pct = (v) => (v == null || !Number.isFinite(v) ? "–" : `${fmt(v * 100, Math.abs(v) < 0.0995 ? 1 : 0)}%`);
-const devText = (c) => `${c.domain} (client${c.cid})${S.WEAK.includes(c.cid) ? ", weak" : ""}`;
-const tableOf = (head, rows) => el("table", {}, el("thead", {}, el("tr", {}, ...head.map((h) => el("th", {}, h)))),
-  el("tbody", {}, ...rows.map((r) => el("tr", {}, ...r.map((v) => el("td", {}, v))))));
+const devText = (c) => `${c.domain} (client ${c.cid})${S.WEAK.includes(c.cid) ? ", weak" : ""}`;
+const tableOf = (head, rows, num = () => false) => el("table", {}, el("thead", {}, el("tr", {}, ...head.map((h, i) => el("th", { class: num(i) ? "n" : null }, h)))),
+  el("tbody", {}, ...rows.map((r) => el("tr", { class: r.total ? "total" : null }, ...r.map((v, i) => el("td", { class: num(i) ? "n" : null }, v))))));
 /** Why a panel has no numbers for this method, or null when it has them. */
 function missing(x, s, has, what) {
   if (has(x.rounds)) return null;
@@ -265,59 +347,66 @@ function influence(sides, s) {
   if (!on.length) return;
   const data = on.map((x) => S.influence(x.rounds)), clients = on[0].run.start.clients;
   const rows = clients.map((c) => ({
-    label: c.domain, sub: S.WEAK.includes(c.cid) ? "weak device" : `client${c.cid}`,
+    label: c.domain, sub: c.cid === S.FLAGGED ? "data-rich, tested" : S.WEAK.includes(c.cid) ? "weak device" : `client ${c.cid}`,
     values: on.map((x, i) => ({ name: x.label, color: x.color, v: data[i][c.cid].pull ?? NaN, o: data[i][c.cid] })),
   }));
-  gainChart($("influence"), rows, "Pull on the shared model per device, 1 = an equal share", {
+  gainChart($("influence"), rows, "Pull on the combined update per device, 1 = an equal share", {
     zero: "", value: (v) => `${fmt(v)}x`, empty: "No device has reported yet.",
-    refs: [{ v: 1, text: "equal share", anchor: "end" }, { v: S.PULL_BOUND, text: `${S.PULL_BOUND}x limit`, anchor: "start" }],
-    tip: (r, v) => `${r.label}, ${v.name}\n${fmt(v.v)}x the pull of an equal reporter\nMean share ${pct(v.o.share)} over ${v.o.n} rounds`,
+    refs: [{ v: 1, text: "equal share", anchor: "end" }, { v: S.PULL_BOUND, text: `${S.PULL_BOUND}x threshold`, anchor: "start" }],
+    tip: (r, v) => `${r.label}, ${v.name}\n${fmt(v.v)}x the pull of an equal reporter${v.o.n ? `\nMean share ${pct(v.o.share)} over the ${v.o.n} rounds it reported` : "\nNever reported: pull 0"}`,
   });
   $("influence").append(legend(on));
+  const rich = clients[S.FLAGGED].domain;
   $("influencecall").replaceChildren(...on.map((x, i) => {
-    const over = data[i].filter((o) => o.over).map((o) => `${clients[o.cid].domain} (${fmt(o.pull, 3)}x)`);
-    const early = data[i].filter((o) => o.n && !o.over && o.pull > S.PULL_BOUND).map((o) => `${clients[o.cid].domain} (${fmt(o.pull, 3)}x, ${o.n} ${o.n === 1 ? "round" : "rounds"})`);
-    const main = !data[i].some((o) => o.n >= 3) ? "too few rounds to judge yet." : over.length ? `⚠ above the limit: ${over.join(", ")}.`
-      : early.length ? "no device above the limit for 3 rounds or more." : "✓ no device above the limit.";
-    return el("p", { class: "callout" }, `${x.label}: ${main}${early.length ? ` Above it so far, too few rounds to judge: ${early.join(", ")}.` : ""}`);
+    const o = data[i][S.FLAGGED], rounds = x.rounds.filter((r) => r.clients.some((c) => c.influence)).length;
+    const main = o.pull == null || rounds < 3 ? "too few rounds to judge yet."
+      : o.over ? `${rich} is above the threshold (${fmt(o.pull, 3)}x).` : `${rich} is below the threshold (${fmt(o.pull, 3)}x).`;
+    return el("p", { class: "callout" }, `${x.label}: ${main}`);
   }));
-  const head = ["Device", ...on.flatMap((x) => ["share, last round", "mean share", "mean weight", "strongest clip", "rounds clipped"].map((t) => `${x.label}: ${t}`))];
+  const head = ["Device", ...on.flatMap((x) => ["pull", "share, last round", "mean share when reporting", "mean weight", "strongest clip", "rounds clipped"].map((t) => `${x.label}: ${t}`))];
   const body = clients.map((c) => [devText(c), ...data.flatMap((d) => {
     const o = d[c.cid];
-    return [pct(o.last), pct(o.share), fmt(o.weight), o.clip == null ? "–" : o.capped ? `cut to ${pct(o.clip)}` : "none", o.reported ? `${o.capped} of ${o.reported}` : "–"];
+    return [o.pull == null ? "–" : o.n ? `${fmt(o.pull)}x` : "0 (never reported)", pct(o.last), pct(o.share), fmt(o.weight),
+      o.clip == null ? "–" : o.capped ? `cut to ${pct(o.clip)}` : "none", o.reported ? `${o.capped} of ${o.reported}` : "–"];
   })]);
   $("influencetable").replaceChildren(tableOf(head, body));
 }
+
+/** FE3: what the app counts next to what actually travels (DEVELOPMENT_PLAN 5.4). */
 function cost(sides, s) {
   $("cost").replaceChildren(...sides.map((x) => {
     const m = missing(x, s, S.hasCost, "Cost");
     if (m) return el("div", {}, armHead(x), el("p", { class: "sub" }, m[0].toUpperCase() + m.slice(1)));
     const c = S.cost(x.rounds), sum = (k) => (c.some((o) => o[k] != null) ? c.reduce((a, o) => a + (o[k] ?? 0), 0) : null);
+    const timed = c.some((o) => o.timed);
     const rows = x.run.start.clients.map((d) => {
       const o = c[d.cid];
-      return [devText(d), o.ups ? bytes(Math.round(o.up / o.ups)) : "–", bytes(o.up), bytes(o.down), o.timed ? `${fmt(o.secs / o.timed, 1)} s` : "–"];
+      return [devText(d), bytes(o.up), bytes(o.wup), bytes(o.wdown),
+        o.timed ? `${fmt(o.secs / o.timed, 1)} s` : timed ? "–" : "not in this recording"];
     });
-    rows.push(["All devices", "", bytes(sum("up")), bytes(sum("down")), ""]);
-    return el("div", {}, armHead(x), el("div", { class: "scroll" }, tableOf(["Device", "Upload per report", "Uploaded so far", "Downloaded so far", "Training time per report"], rows)),
-      !c.some((o) => o.timed) && sum("reports") ? el("p", { class: "sub" }, "This run does not send training time.") : null);
+    const total = ["All devices", bytes(sum("up")), bytes(sum("wup")), bytes(sum("wdown")), ""];
+    total.total = true;
+    rows.push(total);
+    return el("div", {}, armHead(x), el("div", { class: "scroll" },
+      tableOf(["Device", "App-counted upload", "Wire upload, est.", "Wire download, est.", "Training time per report"], rows, (i) => i > 0 && i < 4)));
   }));
 }
 
 function devices(sides) {
   const ref = sides[0], now = ref.rounds.at(-1);
   const head = ["Device", "Data", "Step budget", "Available", "Crash chance", `Now (${ref.label})`, ...sides.map((x) => `Rounds trained, ${x.label}`)];
-  const rows = ref.run.start.clients.map((c) => el("tr", {}, ...[
-    `${c.domain} (client${c.cid})${S.WEAK.includes(c.cid) ? ", weak" : ""}`, `${c.n_train} texts`, `${c.tau} steps`,
-    `${Math.round(c.avail * 100)}%`, `${Math.round(c.middrop * 100)}%`, now ? STATUS[now.clients[c.cid].status][1] : "–",
+  const rows = ref.run.start.clients.map((c) => [
+    devText(c), `${c.n_train} texts`, `${c.tau} step${c.tau === 1 ? "" : "s"}`, `${Math.round(c.avail * 100)}%`, `${Math.round(c.middrop * 100)}%`,
+    now ? STATUS[now.clients[c.cid].status][1] : "–",
     ...sides.map((x) => { const t = S.tally(x.rounds, c.cid); return `${(t.ok || 0) + (t.crashed || 0)} of ${x.rounds.length}`; }),
-  ].map((v) => el("td", {}, v))));
-  $("devices").replaceChildren(el("table", {}, el("thead", {}, el("tr", {}, ...head.map((h) => el("th", {}, h)))), el("tbody", {}, ...rows)));
+  ]);
+  $("devices").replaceChildren(tableOf(head, rows));
 }
 
 function stability(sides) {
   const WORD = {
-    failed: "✕ Stopped: the loss became infinite or undefined.", worse: "⚠ Worse than the untrained model.",
-    ok: "✓ Better than the untrained model.", none: "Not evaluated yet.",
+    failed: "Stopped: the loss became infinite or undefined.", worse: "Worse than the untrained model.",
+    ok: "Better than the untrained model.", none: "Not evaluated yet.",
   };
   $("stability").replaceChildren(el("div", { class: "stab" }, ...sides.map((x) => {
     const h = S.health(x.run, x.rounds, st.cursor), c = S.curve(x.run, x.rounds), peak = c.slice(1).reduce((m, p) => (p.mean > m.mean ? p : m), { mean: -Infinity });
@@ -333,17 +422,91 @@ function stability(sides) {
 $("session").onchange = (e) => { st.picked = true; pick(e.target.value); render(); };
 $("armA").onchange = (e) => { st.a = e.target.value; render(); };
 $("armB").onchange = (e) => { st.b = e.target.value; render(); };
-$("play").onclick = () => { const s = current().s; if (s) play(s.replay ? s.config.T : Math.max(...[st.a, st.b].filter(Boolean).map((x) => s.arms.get(x).rounds.length))); };
-$("speed").onchange = () => { if (st.playing) { const s = current().s; stop(); play(+$("scrub").max); } };
+$("play").onclick = () => {
+  const s = current().s;
+  if (s) play(s.replay ? s.config.T : liveOf(s)?.rounds.length ?? Math.max(...[st.a, st.b].filter(Boolean).map((x) => s.arms.get(x).rounds.length)));
+};
+$("speed").onchange = () => { if (st.playing) { stop(); play(+$("scrub").max); } };
 $("scrub").oninput = (e) => { stop(); st.cursor = +e.target.value; render(); };
 $("follow").onclick = () => { stop(); st.cursor = null; render(); };
-$("theme").onclick = () => {
-  const dark = document.documentElement.dataset.theme === "dark";
-  document.documentElement.dataset.theme = dark ? "light" : "dark";
-  $("theme").textContent = dark ? "Dark" : "Light";
-};
-["coverage", "gain", "timeline", "influence"].forEach((id) => tipsFor($(id)));
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("theme").textContent = dark ? "Light" : "Dark";
+  $("theme").setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} theme`);
+}
+$("theme").onclick = () => { setTheme(document.documentElement.dataset.theme !== "dark"); render(); };
+const q = new URLSearchParams(location.search);
+if (q.get("big") === "1") document.documentElement.dataset.big = "";     // projector scale
+if (q.get("theme") === "dark") setTheme(true);
+["nodes", "coverage", "gain", "timeline", "influence"].forEach((id) => tipsFor($(id)));
+
+// ------------------------------------------------------------------ tabs
+const tabs = () => [...document.querySelectorAll('#tablist [role="tab"]')].filter((t) => !t.hidden);
+function selectTab(tab, focus = false) {
+  for (const t of tabs()) {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    $(t.getAttribute("aria-controls")).hidden = !on;
+  }
+  if (focus) tab.focus();
+  try { sessionStorage.setItem("cover-tab", tab.id); } catch { /* storage off */ }
+  render();                                // charts measure their container, which was hidden until now
+}
+$("tablist").addEventListener("click", (e) => { const t = e.target.closest('[role="tab"]'); if (t) selectTab(t); });
+$("tablist").addEventListener("keydown", (e) => {
+  const list = tabs(), i = list.indexOf(document.activeElement);
+  const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: list.length - 1 }[e.key];
+  if (i < 0 || j == null) return;
+  e.preventDefault(); selectTab(list[(j + list.length) % list.length], true);
+});
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 120); });
 setInterval(() => renderBadge(), 1000);
+// ------------------------------------------------------------------ desktop console (Electron only)
+const STATE_TEXT = {
+  idle: "Ready", starting: "Starting the stack…", running: "Run in progress", done: "Run finished",
+  dead: "Run stopped: see the driver log", failed: "Preflight failed: see the driver log",
+  stopping: "Stopping the stack…", stopped: "Stack stopped",
+};
+function command(cmd) {
+  if (!desk) return;
+  if (cmd === "start") desk.start({ seed: $("c-seed").value, autoCue: $("c-auto").checked });
+  else if (cmd === "kill") desk.cue("k");
+  else if (cmd === "restart") desk.cue("r");
+  else desk.run(cmd);                       // stop, live, recorded
+}
+function deskState(d) {
+  dstate = d;
+  $("c-start").disabled = ["starting", "running", "stopping"].includes(d.driver);
+  $("c-kill").disabled = d.cue !== "k";
+  $("c-restart").disabled = d.cue !== "r";
+  $("c-live").setAttribute("aria-pressed", d.view === "live");
+  $("c-rec").setAttribute("aria-pressed", d.view === "recorded");
+  const cs = $("c-state");
+  cs.textContent = d.cue === "k" ? "Kill now: press K" : d.cue === "r" ? "Restart now: press R"
+    : `${STATE_TEXT[d.driver] ?? d.driver} · stack ${d.stack}`;
+  cs.dataset.k = d.cue ? "cue" : d.driver === "dead" || d.driver === "failed" ? "bad" : "";
+}
+function deskLog(lines) {
+  if (!lines.length) return;
+  const box = $("log"), atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 4;
+  box.append(lines.join("\n") + "\n");
+  if (atEnd) box.scrollTop = box.scrollHeight;
+}
+if (desk) {
+  $("console").hidden = false; $("tab-log").hidden = false;
+  $("console").addEventListener("click", (e) => { const b = e.target.closest("[data-cmd]"); if (b && !b.disabled) command(b.dataset.cmd); });
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.altKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (k === "k" && dstate?.cue === "k") command("kill");
+    if (k === "r" && dstate?.cue === "r") command("restart");
+  });
+  desk.snapshot().then(({ state, log }) => { deskState(state); deskLog(log); });
+  desk.onState(deskState);
+  desk.onLog(deskLog);
+}
+
+{ const saved = (() => { try { return sessionStorage.getItem("cover-tab"); } catch { return null; } })();
+  const t = saved && $(saved); if (t && !t.hidden && t !== $("tab-over")) selectTab(t); }
 loadReplays();
 connect();

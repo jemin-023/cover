@@ -9,84 +9,150 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="top">
-  <div class="brand"><strong>COVER</strong><span>federated fine-tuning across weak devices</span></div>
-  <div id="badge" class="badge" role="status"></div>
-  <div id="roundtext" class="roundtext"></div>
-  <button id="theme" type="button" class="ghost">Dark</button>
+<header class="bar">
+  <div class="brand">
+    <img class="mark" src="icon.svg" alt="" width="40" height="40">
+    <div class="names">
+      <strong>COVER</strong>
+      <span>Federated LoRA fine-tuning of GPT-2 across five unequal devices</span>
+    </div>
+  </div>
+  <div class="now">
+    <div class="stat"><span class="k">Status</span><span id="badge" class="badge" role="status" aria-live="polite"></span></div>
+    <div class="stat round"><span class="k">Round</span><span id="roundtext" class="num"></span></div>
+    <button id="theme" type="button" class="ghost" aria-label="Switch to dark theme">Dark</button>
+  </div>
 </header>
 
-<section class="controls" aria-label="Run selection">
-  <label>Session <select id="session"></select></label>
-  <label>Compare <select id="armB"></select></label>
-  <label>against <select id="armA"></select></label>
+<section class="tools" aria-label="Run selection">
+  <label class="field grow">Session <select id="session"></select></label>
+  <label class="field">Method <select id="armB"></select></label>
+  <label class="field">Baseline <select id="armA"></select></label>
   <div class="player">
-    <button id="play" type="button">Play</button>
+    <button id="play" type="button" class="playbtn">Play</button>
     <label class="scrub"><span class="sr">Round</span><input id="scrub" type="range" min="0" max="1" value="0"></label>
-    <label id="speedwrap">Speed <select id="speed"><option value="1000">1x</option><option value="400" selected>2.5x</option><option value="150">7x</option></select></label>
-    <button id="follow" type="button" hidden>Latest</button>
+    <label class="field">Speed <select id="speed"><option value="1000">1x</option><option value="400" selected>2.5x</option><option value="150">7x</option></select></label>
+    <button id="follow" type="button" hidden>Latest round</button>
   </div>
 </section>
 
-<div id="notice" class="notice" hidden></div>
+<section class="tools console" id="console" aria-label="Demo controls" hidden>
+  <button type="button" id="c-start" class="primary" data-cmd="start">Start demo run</button>
+  <label class="field">Seed <select id="c-seed"><option value="416" selected>416</option><option value="100">100</option></select></label>
+  <label class="check"><input type="checkbox" id="c-auto"> Auto cues</label>
+  <span class="divider" aria-hidden="true"></span>
+  <button type="button" id="c-kill" class="cue kill" data-cmd="kill" title="Shortcut: K" aria-keyshortcuts="K" disabled>Kill client 2</button>
+  <button type="button" id="c-restart" class="cue" data-cmd="restart" title="Shortcut: R" aria-keyshortcuts="R" disabled>Restart client 2</button>
+  <span class="divider" aria-hidden="true"></span>
+  <button type="button" id="c-stop" data-cmd="stop">Stop stack</button>
+  <div class="seg" role="group" aria-label="Dashboard shown">
+    <button type="button" id="c-live" data-cmd="live">Live</button><button type="button" id="c-rec" data-cmd="recorded">Recorded</button>
+  </div>
+  <span id="c-state" class="cstate" role="status" aria-live="polite"></span>
+</section>
+
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+<nav class="tabbar" aria-label="Views">
+  <div role="tablist" id="tablist" aria-label="Views">
+    <button role="tab" id="tab-over" aria-controls="t-over" aria-selected="true">Overview</button>
+    <button role="tab" id="tab-part" aria-controls="t-part" aria-selected="false" tabindex="-1">Participation</button>
+    <button role="tab" id="tab-cov" aria-controls="t-cov" aria-selected="false" tabindex="-1">Layers</button>
+    <button role="tab" id="tab-loss" aria-controls="t-loss" aria-selected="false" tabindex="-1">Loss</button>
+    <button role="tab" id="tab-inf" aria-controls="t-inf" aria-selected="false" tabindex="-1">Influence</button>
+    <button role="tab" id="tab-gain" aria-controls="t-gain" aria-selected="false" tabindex="-1">Gain and cost</button>
+    <button role="tab" id="tab-dev" aria-controls="t-dev" aria-selected="false" tabindex="-1">Devices</button>
+    <button role="tab" id="tab-log" aria-controls="t-log" aria-selected="false" tabindex="-1" hidden>Driver log</button>
+  </div>
+</nav>
+
 <main id="main">
-  <p id="caveat" class="caveat" hidden><strong>Not evidence.</strong> Recorded runs on development seeds. The COVER variant was chosen using these same seeds, so these numbers favour it.</p>
-  <section id="kpis" class="kpis" aria-label="Headline numbers"></section>
-
-  <section class="card">
-    <div class="cardhead"><h2>Which layers did each device train?</h2>
-      <p>Stronger colour = trained in more rounds so far. A crossed cell = never trained.</p></div>
-    <div id="coverage" class="two"></div>
-  </section>
-
-  <div class="two">
-    <section class="card">
-      <div class="cardhead"><h2>Loss of the shared model</h2>
-        <div class="seg" id="metric" role="group" aria-label="Loss shown"></div></div>
-      <div id="loss"></div>
-      <details><summary>Table</summary><div id="losstable" class="scroll"></div></details>
-    </section>
-    <section class="card">
-      <div class="cardhead"><h2>What each device gained</h2>
-        <p>Drop in loss on the device's own data since the untrained model. Left of zero = worse than untrained.</p></div>
-      <div id="gain"></div>
-    </section>
+  <div class="context">
+    <p id="ident" class="ident"></p>
+    <p id="caveat" class="caveat" hidden></p>
   </div>
 
-  <section class="card">
-    <div class="cardhead"><h2>Who took part, round by round</h2><div id="statuslegend" class="legend"></div></div>
-    <div id="timeline"></div>
-    <p id="killhint" class="hint" hidden></p>
+  <section role="tabpanel" id="t-over" aria-labelledby="tab-over" class="view">
+    <section class="panel" aria-labelledby="h-nodes">
+      <div class="phead"><h2 id="h-nodes">Devices</h2>
+        <p id="nodesnote">Five containers on this laptop. Raw text never leaves a device; only LoRA updates do.</p></div>
+      <div id="nodes" class="nodes"></div>
+    </section>
+    <section id="kpis" class="kpis" aria-label="Headline numbers"></section>
   </section>
 
-  <section class="card">
-    <div class="cardhead"><h2>Does any device dominate the shared model?</h2>
-      <p>Each device's pull on the combined update, compared with an equal share among the devices that reported that round. A device that sends fewer layers pulls less for that reason alone.</p></div>
-    <p id="influencenote" class="sub"></p>
-    <div id="influencebody">
-      <div id="influence"></div>
-      <div id="influencecall"></div>
-      <p class="hint">The 1.25x limit was fixed before measuring, for the data-rich device over 20 seeds (LM10). Here it is a live indicator for one run, not a test.</p>
-      <details><summary>Table</summary><div id="influencetable" class="scroll"></div></details>
-    </div>
+  <section role="tabpanel" id="t-part" aria-labelledby="tab-part" class="view" hidden>
+    <section class="panel" aria-labelledby="h-tl">
+      <div class="phead"><h2 id="h-tl">Who took part, round by round</h2></div>
+      <div id="statuslegend" class="legend" aria-label="Status legend"></div>
+      <div id="timeline" class="stack"></div>
+      <p id="killhint" class="hint" hidden></p>
+    </section>
   </section>
 
-  <section class="card">
-    <div class="cardhead"><h2>What it costs each device</h2>
-      <p>Model updates only. The one-time setup before round 1 is not counted.</p></div>
-    <div id="cost" class="two"></div>
+  <section role="tabpanel" id="t-cov" aria-labelledby="tab-cov" class="view" hidden>
+    <section class="panel" aria-labelledby="h-cov">
+      <div class="phead"><h2 id="h-cov">Which layers did each device train?</h2>
+        <p>GPT-2 has 12 layers. Darker means trained in more rounds so far; an outlined cell was never trained.</p></div>
+      <div id="coverage" class="stack"></div>
+    </section>
   </section>
 
-  <div class="two wide">
-    <section class="card">
-      <div class="cardhead"><h2>Devices</h2></div>
+  <section role="tabpanel" id="t-loss" aria-labelledby="tab-loss" class="view" hidden>
+    <section class="panel" aria-labelledby="h-loss">
+      <div class="phead"><h2 id="h-loss">Loss of the shared model</h2>
+        <div class="seg" id="metric" role="group" aria-label="Loss shown"></div></div>
+      <div id="loss" class="chart"></div>
+      <details><summary>Show as a table</summary><div id="losstable" class="scroll"></div></details>
+    </section>
+  </section>
+
+  <section role="tabpanel" id="t-inf" aria-labelledby="tab-inf" class="view" hidden>
+    <section class="panel" aria-labelledby="h-inf">
+      <div class="phead"><h2 id="h-inf">Share of the combined update (not benefit)</h2>
+        <p>Each device's pull on the combined update; 1 means an equal share in every round. A round a device sat out counts as share 0.</p></div>
+      <p id="influencenote" class="sub"></p>
+      <div id="influencebody">
+        <div id="influence" class="chart"></div>
+        <div id="influencecall"></div>
+        <p class="hint">Preregistered threshold (LM10 I2): 1.25x, for the data-rich device (news, client 0) over 20 seeds. Here it is a live indicator for one run, not a test.</p>
+        <details><summary>Show as a table</summary><div id="influencetable" class="scroll"></div></details>
+      </div>
+    </section>
+  </section>
+
+  <section role="tabpanel" id="t-gain" aria-labelledby="tab-gain" class="view" hidden>
+    <section class="panel" aria-labelledby="h-gain">
+      <div class="phead"><h2 id="h-gain">What each device gained</h2>
+        <p>Drop in loss on the device's own data since the untrained model, at the latest round both methods have evaluated. Left of zero means worse than untrained.</p></div>
+      <div id="gain" class="chart"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-cost">
+      <div class="phead"><h2 id="h-cost">What it costs each device</h2>
+        <p>Bytes on the wire per device, so far. Estimates are computed from tensor shapes.</p></div>
+      <div id="cost" class="stack"></div>
+      <p class="hint">One-time setup before round 1, est.: 226.5 MB per device (the data sketch), sent for every method and not counted above.</p>
+    </section>
+  </section>
+
+  <section role="tabpanel" id="t-dev" aria-labelledby="tab-dev" class="view" hidden>
+    <section class="panel" aria-labelledby="h-dev">
+      <div class="phead"><h2 id="h-dev">Device settings</h2></div>
       <div id="devices" class="scroll"></div>
     </section>
-    <section class="card">
-      <div class="cardhead"><h2>Stability</h2></div>
+    <section class="panel" aria-labelledby="h-stab">
+      <div class="phead"><h2 id="h-stab">Stability</h2></div>
       <div id="stability"></div>
     </section>
-  </div>
+  </section>
+
+  <section role="tabpanel" id="t-log" aria-labelledby="tab-log" class="view" hidden>
+    <section class="panel" aria-labelledby="h-log">
+      <div class="phead"><h2 id="h-log">Driver log</h2><p>What the demo driver prints: preflight, rounds, cues and the end summary.</p></div>
+      <pre id="log" class="log" tabindex="0"></pre>
+    </section>
+  </section>
+
   <footer id="foot" class="foot"></footer>
 </main>
 <div id="tip" class="tip" hidden></div>

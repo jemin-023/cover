@@ -45,9 +45,9 @@ function niceTicks(lo, hi, n = 5) {
 const width = (box) => Math.max(280, Math.round(box.clientWidth || 600));
 
 /** series: [{name, color, pts: [[round, value]]}] */
-export function lineChart(box, series, T, label) {
+export function lineChart(box, series, T, label, yLabel = "") {
   const W = width(box), H = Math.round(Math.min(330, Math.max(230, W * 0.5)));
-  const narrow = W < 480, m = { l: 44, r: narrow ? 18 : 128, t: 12, b: 38 };
+  const narrow = W < 480, m = { l: 44, r: narrow ? 18 : 128, t: yLabel ? 26 : 12, b: 38 };
   const all = series.flatMap((s) => s.pts.map((p) => p[1])).filter(Number.isFinite);
   if (!all.length) { box.replaceChildren(el("p", { class: "empty" }, "No evaluation yet.")); return; }
   let lo = Math.min(...all), hi = Math.max(...all);
@@ -60,12 +60,12 @@ export function lineChart(box, series, T, label) {
   g.append(svg("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "axis" }));
   for (const r of niceTicks(0, T, narrow ? 4 : 8).filter(Number.isInteger)) g.append(txt(X(r), H - m.b + 18, r, { "text-anchor": "middle" }));
   g.append(txt((m.l + W - m.r) / 2, H - 3, "Round", { "text-anchor": "middle" }));
+  if (yLabel) g.append(txt(m.l - 40, 11, yLabel));
   const ends = [];
   for (const s of series) {
     const pts = s.pts.filter((p) => Number.isFinite(p[1]));
     if (!pts.length) continue;
     g.append(svg("polyline", { points: pts.map((p) => `${X(p[0])},${Y(p[1])}`).join(" "), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-    for (const p of pts) g.append(svg("circle", { cx: X(p[0]), cy: Y(p[1]), r: 4, fill: s.color, stroke: "var(--card)", "stroke-width": 2 }));
     ends.push({ s, x: X(pts.at(-1)[0]), y: Y(pts.at(-1)[1]), v: pts.at(-1)[1] });
   }
   // end labels with leader lines; moved apart when the lines converge

@@ -31,3 +31,9 @@ code/results/dfc/worldcache/
 # generated dataset staging folders written by code/lm/make_*.py (copies of tracked sources and data)
 code/lm/kaggle_*_data/
 code/lm/launchers/*_data/
+# dropout_check / demo_driver outputs (timelines, raw event dumps)
+code/fl/docker/out/
+
+# desktop console (Electron): dependencies and packaged builds
+code/fl/desktop/node_modules/
+code/fl/desktop/dist/
