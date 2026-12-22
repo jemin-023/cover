@@ -27,3 +27,7 @@ swarm/gpu.lock/
 
 # dfc_jax world/bases cache
 code/results/dfc/worldcache/
+
+# generated dataset staging folders written by code/lm/make_*.py (copies of tracked sources and data)
+code/lm/kaggle_*_data/
+code/lm/launchers/*_data/

@@ -29,7 +29,7 @@
 | R3 | "stable even when devices **drop out mid-run**" | partial work is usable; the aggregate changes little when a device disappears (participation sensitivity) | `02_math/03` §4, `02_math/04` Thm 4 |
 | R4 | "one data-rich device can't **quietly** dominate" | (a) influence is explicit and auditable each round; (b) a client's influence has a ceiling independent of its data size | `02_math/02` Thm 2, `02_math/04` Thm 1 |
 | R5 | "shared model converges despite heterogeneity" | convergence to a stationary point of the *intended* objective F_π, not a surrogate | `02_math/04` Thm 5 |
-| R6 | "compare a smarter aggregation strategy against naive averaging" | FedAvg/FedIT vs FedNova, MIFA, CHORUS (+ ablations) | `WORKLOG.md`, `code/` |
+| R6 | "compare a smarter aggregation strategy against naive averaging" | FedAvg/FedIT vs FedNova, MIFA, CHORUS (+ ablations) | `docs/RESULTS.md`, `code/` |
 
 ### The word "quietly"
 Dominance in FedAvg is not just about the `n_k/n` weight anyone can see. It also comes in through
@@ -37,21 +37,3 @@ three channels nobody configured: more local steps, higher availability, and lar
 `02_math/02` shows these multiply, which makes the effective weight roughly quadratic in data share.
 "Quiet" dominance means dominance through these unconfigured channels; the fix is to make every
 channel explicit.
-
-## Constraints agreed with the user
-- No large-model training; validate on toy problems and small nets (numpy). The math is the deliverable.
-- Keep `WORKLOG.md` updated with what worked and what didn't.
-
-## Competition rules that bind the finals (from `Perceptron_Hackathon_by_optive_PS.pdf`, added 2026-11-26)
-- **Round 2 = finals, in person at Techfest IIT Bombay, 15–18 Dec 2026.** Verbatim: "Teams must bring a working code /
-  prototype demonstrating their Minimum Viable scope (and any stretch goals attempted). Round 1 was plan-only, but
-  Round 2 requires an actual functioning build to present and demo to the judges."
-- **Midway check, 1 Dec 2026:** a 1-page progress report submitted on the Techfest website by the Team Leader only. It is not
-  scored; it confirms the team "has not stalled or pivoted away from its stated plan".
-- Judges: a joint panel from Optiver and IIT Bombay professors. Scores are normalised across all ~30 finalist teams; the top 3
-  overall win.
-- Round-1 criteria (the published rubric; assume the finals look at the same things): problem understanding 20 %,
-  technical soundness & feasibility 25 %, innovation beyond the starter baseline 20 %, clarity 10 %, rigour of the
-  evaluation (metrics/baselines that "actually prove the claim") 15 %, team fit & milestones 10 %. Scale 1–5.
-- General rule 4: "Solutions must be original and not protected by patents, copyrights, or publications."
-- Team: max 3 members. Queries only through the Techfest portal Doubt section.

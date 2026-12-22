@@ -1,8 +1,6 @@
 # D8 report: COVER+NR, no extra cost when devices hold alike data (2026-12-13)
 
 Status: BAR MET (13 Dec, after fetching alibabawan/iitb-d8-nr). Lean core, small-net prereg and GPT-2 prereg all pass. One caveat on P2 (see Final result).
-Saved by the orchestrator from the D8 agent's hand-back (the agent could not write this file).
-
 ## What was built
 COVER+NR is a one-shot step-0 gate. Before round 0, each client computes 16 full-depth minibatch gradients of the
 LoRA-B blocks at B=0 (the frozen `fedlora.tau2` probe). The server forms R, a cross-fitted between-client

@@ -1,4 +1,4 @@
-"""PROTECTED FILE (Jemin). CLI: one run -> JSONL event stream (code/fl/SPEC.md section 8). run_one() is also used by
+"""CLI: one run -> JSONL event stream (code/fl/SPEC.md section 8). run_one() is also used by
 compare.py (M3)."""
 import argparse, importlib.util, json, os, sys
 

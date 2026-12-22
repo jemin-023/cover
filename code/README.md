@@ -1,4 +1,17 @@
-# code/ — small, CPU-only, numpy-only
+# code/
+
+| Folder | What it is | Needs |
+|---|---|---|
+| [`fl/`](fl) | The Flower implementation of COVER: server, clients, Docker Compose, live dashboard, tests | Python 3.12, PyTorch CPU |
+| [`lm/`](lm) | GPT-2 and TinyLlama federated LoRA harness, baselines, campaigns and analyses | GPU for the campaigns |
+| this folder and [`kill/`](kill) | NumPy simulators and small-network experiments | NumPy, CPU |
+| [`results/`](results) | Stored outputs | — |
+
+## NumPy testbed
+
+The first stage of the work: the method was designed and tested on small networks before moving to language models.
+`chorus.py` and the CHORUS arms belong to the first aggregator that was tried; a tuned FedNova with momentum ties it, so
+it is kept as a baseline.
 
 | file | purpose | runtime |
 |---|---|---|
@@ -24,15 +37,32 @@
 | `kill/floor_slack.py small` / `deep` | WP3b: lower-block slack and stationarity gap at the end of training (Prop 7.6) | ~8 / ~12 min |
 | `kill/confirm_c3_ckpt.py`, `kill/analyze_c3.py` | C3: coverage via activation checkpointing at equal expected FLOPs, seeds 50–59 | ~25 min |
 | `kill/diag_L.py`, `kill/r4_weights.py`, `kill/k13_i4_unprecondition.py` | D1 world-L diagnosis; R4 effective weights; WP6 I4 toy | seconds–1 min |
-| `results/` | saved outputs referenced by `WORKLOG.md` | — |
+| `results/` | saved outputs of every experiment | — |
 
-Setup: `python3 -m venv venv && ./venv/bin/pip install numpy` (only dependency; tested with numpy 2.5.4).
+Setup (NumPy is the only dependency):
 
+```bash
+pip install numpy
 ```
+
+```bash
+cd code
+```
+
+```bash
 python check_identities.py
-python toy_sim.py --T 400 --seeds 5 [--scenarios ABDC]
+```
+
+```bash
+python toy_sim.py --T 400 --seeds 5
+```
+
+```bash
 python smallnet.py --exp a --seeds 3
-python smallnet.py --exp b --seeds 3 --T 200 [--methods FedAvg-n,FedNova-pi,MIFA-pi,CHORUS,CHORUS-noMem]
+```
+
+```bash
+python smallnet.py --exp b --seeds 3 --T 200 --methods FedAvg-n,FedNova-pi,MIFA-pi,CHORUS,CHORUS-noMem
 ```
 
 Method variants (`--methods` in smallnet, all listed in toy_sim): `CHORUS`, `CHORUS-perRound` (c = 1),
@@ -47,18 +77,3 @@ agg = ChorusAggregator(block_sizes=[r*r]*num_blocks, target_weights=pi)
 g_hat, diag = agg.aggregate({client: {block: (y, sigma2, q)}}, theta_blocks, eta_eff=lr * tau_eff)
 theta_blocks = [th - lr * tau_eff * g for th, g in zip(theta_blocks, g_hat)]
 ```
-
-## lm/ — GPT-2 federated LoRA (GPU)
-
-| file | purpose |
-|---|---|
-| `lm/fedlora.py` | federated FFA-LoRA harness on GPT-2: COVER and baselines, worlds X/H/S1, paired seeds |
-| `lm/prep_data.py` | builds the per-client domain data in `lm/data/` (not committed) |
-| `lm/bench_cost.py` | FLOPs/memory benchmark behind the top/full cost ratio ρ |
-| `lm/separability.py` | D2 block-separability / cross-block predictability check |
-| `lm/analyze_lm.py`, `lm/analyze_lm2.py` | statistics for the LM1 / LM2 runs |
-| `lm/run_lm1*.sh`, `lm/laptop_lm2*.sh` | launchers (laptop GPU); wrap with `tools/memguard.sh` |
-| `lm/kaggle_*.sh`, `lm/pinggy_renew.sh` | launchers for the Kaggle 2×T4 box |
-| `results/lm/` | stored LM results (adapter checkpoints are not committed) |
-
-Setup: `.venv-lm` with torch, transformers 5.20.2, peft 0.21.2.

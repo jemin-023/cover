@@ -1,3 +1,0 @@
-Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 29467.25it/s]
-W1204 04:42:18.641000 880008 torch/_inductor/utils.py:1806] [0/3] Not enough SMs to use max_autotune_gemm mode
-[w0] L FedAvg-n seed 189 hp (1.0, 0.0): plain 3.2960 PP2 3.2169  550s

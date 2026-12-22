@@ -1,4 +1,4 @@
-# Lean wishlist from this pass (for Jemin; no Lean toolchain on this machine)
+# Lean wishlist from this pass (statements to formalise)
 
 Every item stays **[derived, Lean pending]** until it builds under `lean/Audit/`, with an entry in `Axioms.lean` and a
 row in `lean/STATUS.md`.

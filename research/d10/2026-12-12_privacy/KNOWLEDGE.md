@@ -36,7 +36,7 @@ small-net harness research/d1/2026-12-11_stability/sc_smallnet.py, code/smallnet
 - NO leakage measurement on GPT-2 at the real profile (T = 40, BATCH 8, N_SKETCH 8). No SecAgg-view measurement anywhere.
 
 ## 3. Open items (verified in code)
-1. Shard isolation in Docker (all shards baked into every image): Surabhi's item, not ours.
+1. Shard isolation in Docker (all shards baked into every image): out of scope here.
 2. Median clip + r0 min need per-client norms: COVER-rtr2-r0-clip is NOT SecAgg-compatible as deployed (verified in
    dc_arms.server_round lines 396-413).
 3. client_sketch: 226 MB per client, most exposed message.

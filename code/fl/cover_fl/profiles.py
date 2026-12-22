@@ -1,4 +1,4 @@
-"""PROTECTED FILE (owned by the research lead; CI fails if a PR changes it). See code/fl/SPEC.md section 3.
+"""Run-size profiles. See code/fl/SPEC.md section 3.
 
 Run-size profiles. A profile overrides module constants of the frozen reference (code/lm/fedlora.py) and of the two
 modules that copy them at import (code/lm/dc_arms.py, code/lm/fedlora_dc.py), so the reference and the Flower code

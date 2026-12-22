@@ -1,4 +1,4 @@
-"""PROTECTED FILE (Jemin). Flower 1.45 runtime for the COVER core (code/fl/SPEC.md sections 5 and 7).
+"""Flower 1.45 runtime for the COVER core (code/fl/SPEC.md sections 5 and 7).
 
 Moves messages only: every number comes from cover_fl.core. ServerApp = custom loop (hello -> sketch round -> T fit
 rounds) over grid.send_and_receive; ClientApp = stateless query/train handlers. run_flower() runs each simulation in a

@@ -116,4 +116,4 @@ Each `numpy` array inside `ArrayRecord(numpy_ndarrays=...)` is stored with a `12
 ## 7. Limitations and Unresolved Questions
 
 - **gRPC/protobuf framing overhead:** Exact wire bytes including Flower `Message` protobuf headers and `ConfigRecord` serialization were not captured via packet inspection (`unknown` beyond `ArrayRecord` `.npy` payload sizes).
-- **Sketch leakage mitigation:** `fedlora.py:163-171` supports `reach=True` (`--sketch reach`, where weak clients sketch only `LOWEST[k]..11`), but `core.py:270` hardcodes `"lowest": 0` in `sketch_instructions()`. Whether `N_SKETCH` or `client_sketch` noise/clipping should be evaluated in D10 is an open question for Owner C.
+- **Sketch leakage mitigation:** `fedlora.py:163-171` supports `reach=True` (`--sketch reach`, where weak clients sketch only `LOWEST[k]..11`), but `core.py:270` hardcodes `"lowest": 0` in `sketch_instructions()`. Whether `N_SKETCH` or `client_sketch` noise/clipping should be evaluated in D10 is an open question.

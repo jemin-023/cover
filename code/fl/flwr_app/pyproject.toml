@@ -1,5 +1,5 @@
 # Flower app for deployment mode (docker compose): `flwr run code/fl/flwr_app local-deployment --run-config "..."`.
-# PROTECTED (code/fl/SPEC.md section 10). The app is only a shim: the real code is the cover_fl package, which must be
+# See code/fl/SPEC.md section 10. The app is only a shim: the real code is the cover_fl package, which must be
 # importable in every container (PYTHONPATH=/workspace/code/fl, set in the image). Do not put cover_fl in this folder:
 # Flower unpacks the app elsewhere, where cover_fl would not find ../../lm (the frozen reference).
 [build-system]

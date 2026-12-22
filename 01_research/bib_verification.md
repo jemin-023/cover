@@ -90,7 +90,7 @@ Checked 2026-10-25. Scope: 65 of the 71 entries; the other 6 were verified in th
 | ye2024openfedllm | verified | https://arxiv.org/abs/2402.06954 ; https://doi.org/10.1145/3637528.3671582 | – (KDD 2024) |
 | kuang2024fsllm | **fixed** | https://doi.org/10.1145/3637528.3671573 ; https://arxiv.org/abs/2309.00363 | title "FederatedScope-LLM" → "FederatedScope-LLM: A Comprehensive Package for Fine-tuning Large Language Models in Federated Learning"; KDD 2024 confirmed |
 
-## Works cited in SUBMISSION.md §7 and NOVELTY.md
+## Works cited in docs/TECHNICAL_REPORT.md §7 and NOVELTY.md
 
 **None of the ~20 priority works is in `references.bib`.** They are cited in prose only, so they have no bib entry to correct. Their IDs, venues and years as stated in the two documents were checked directly. Nothing stated there needed changing, so neither document was edited.
 
@@ -103,7 +103,7 @@ Checked 2026-10-25. Scope: 65 of the 71 entries; the other 6 were verified in th
 | TimelyFL (2304.06947) | verified | https://arxiv.org/abs/2304.06947 | Zhang, Gao, Lee; arXiv journal-ref "CVPR 2023 FedVision Workshop" |
 | FedPLT (2605.02337) | verified | https://arxiv.org/abs/2605.02337 ; https://arxiv.org/html/2605.02337 | Dabaja & El-Azouzi, May 2026; the paper says it extends a PIMRC 2025 conference version (doi 10.1109/PIMRC62392.2025.11274718), as NOVELTY.md says |
 | InCo (ICLR'24; 2308.11464) | verified | https://arxiv.org/abs/2308.11464 ; https://iclr.cc/virtual/2024/papers.html | Chan et al.; arXiv comment "ICLR 2024" and the title is in the ICLR 2024 list |
-| DepthFL | verified | https://iclr.cc/virtual/2023/papers.html | "DepthFL: Depthwise Federated Learning for Heterogeneous Clients" is in the ICLR 2023 list. SUBMISSION.md §7 and NOVELTY.md still call its final venue "unverified"; that line can now be dropped (not edited here) |
+| DepthFL | verified | https://iclr.cc/virtual/2023/papers.html | "DepthFL: Depthwise Federated Learning for Heterogeneous Clients" is in the ICLR 2023 list. docs/TECHNICAL_REPORT.md §7 and NOVELTY.md still call its final venue "unverified"; that line can now be dropped (not edited here) |
 | FedRevive (NeurIPS'26; 2511.00655) | verified (author-stated) | https://arxiv.org/abs/2511.00655 | arXiv comment "Accepted to NeurIPS 2026"; NeurIPS 2026 proceedings are not public yet, so the acceptance rests on the authors' statement |
 | Belkin–Hsu–Xu 2020 (SIAM J. Math. Data Sci.) | verified | https://arxiv.org/abs/1903.07571 ; https://doi.org/10.1137/20M1336072 | "Two models of double descent for weak features", SIMODS 2(4):1167–1180, 2020 |
 | Riley 2009 (JRSS-A) | verified (title not given in the documents) | https://doi.org/10.1111/j.1467-985x.2008.00593.x | Riley, "Multivariate meta-analysis: the effect of ignoring within-study correlation", JRSS-A 172(4):789–811, 2009. This is the Riley 2009 JRSS-A paper I found; the documents give no title, so confirm it is the one intended |
@@ -134,4 +134,4 @@ None. Every entry in `references.bib` and every work in the table above was loca
 
 1. The priority works above have no `references.bib` entries. Say if you want them added; they were not, because the task limited changes to correcting existing entries.
 2. Newer venues exist for `singhal2025fedsb` (TMLR), `fedlodrop2025` (JSAC 2026), `zorba2026` (INFOCOM 2026), `survey2025fedft` (TMLR) and `ponkshe2024lorasb` (workshop only). They are cited as preprints, which is still correct.
-3. The "DepthFL's final venue" caveat in SUBMISSION.md §7 and NOVELTY.md can be removed (ICLR 2023 confirmed).
+3. The "DepthFL's final venue" caveat in docs/TECHNICAL_REPORT.md §7 and NOVELTY.md can be removed (ICLR 2023 confirmed).

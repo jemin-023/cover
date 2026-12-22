@@ -1,4 +1,4 @@
-# PROTECTED (code/fl/SPEC.md §1.1). Gate for the Flower implementation PRs.
+# Tests for the Flower implementation (code/fl) and its frozen reference.
 name: flower
 on:
   pull_request:
@@ -18,21 +18,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - name: Protected files unchanged (only the research lead may change them)
-        if: github.event_name == 'pull_request'
-        env:
-          AUTHOR: ${{ github.event.pull_request.user.login }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          if [ "$AUTHOR" = "jemin-023" ]; then echo "lead PR: guard skipped"; exit 0; fi
-          changed=$(git diff --name-only "$BASE"..."$HEAD_SHA")
-          echo "$changed"
-          bad=$(echo "$changed" | grep -E '^(code/fl/SPEC\.md|code/fl/tests/|code/fl/cover_fl/profiles\.py|code/fl/cover_fl/events\.py|code/fl/requirements\.txt|code/fl/cover_fl/flower_apps\.py|code/fl/cover_fl/run\.py|\.github/|code/lm/fedlora\.py|code/lm/dc_arms\.py|code/lm/fedlora_dc\.py)' || true)
-          if [ -n "$bad" ]; then
-            echo "::error::This PR changes protected files (code/fl/SPEC.md §1.1). Revert them; ask in the issue instead:"
-            echo "$bad"; exit 1
-          fi
       - name: Reference is the frozen version
         run: |
           echo "e5e4be071253ae2d732dcbc2b375e8f0  code/lm/fedlora.py" | md5sum -c -

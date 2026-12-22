@@ -1,4 +1,4 @@
-"""PROTECTED FILE. Issue M3: real client failures, departures, and the comparison demo (compare.py).
+"""M3: real client failures, departures, and the comparison demo (compare.py).
 
 Run:  cd code/fl && python -m pytest tests/test_m3_robust.py -q
 """

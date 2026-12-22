@@ -33,7 +33,7 @@ COPY --chown=appuser:appuser code/lm/data/*.npy /workspace/code/lm/data/
 # check_frozen() in fedlora_dc.py verifies the raw-byte MD5 of fedlora.py against the
 # LF-normalized frozen hash (e5e4be07…).  Windows Git checkouts may produce CRLF endings,
 # causing the MD5 check to fail.  This step converts CRLF→LF on the copy inside the image
-# only; the protected source file on the host is never touched.
+# only; the source file on the host is never touched.
 RUN python -c "\
 import pathlib, hashlib; \
 p = pathlib.Path('/workspace/code/lm/fedlora.py'); \

@@ -125,7 +125,7 @@ bookkeeping. "Fix" says whether it needs CPU time only or GPU time.
 - R4 wording (#3, #5): "COVER removes FedAvg's quiet dominance (weak clients no longer end worse than untrained). It trades a small loss for the data-rich client (≈ 0.02 nats) for large weak-domain gains, because its weights scale with 1/steps." Do not claim a per-client influence cap.
 - Theory wording (#8–#12): cite LM5; D2 inconclusive; T1 "M0 only"; relabel [proved] → [derived, Lean pending]; two-regime floor statement.
 - Novelty (#7): the deck statement in `priorart.md`, plus the missing citations.
-- Dashboard (Tarun): use the `analyze_lm10.py` definition of pull (absent rounds count as 0), or show both with labels; mark the 1.25 line "preregistered threshold, not derived".
+- Dashboard: use the `analyze_lm10.py` definition of pull (absent rounds count as 0), or show both with labels; mark the 1.25 line "preregistered threshold, not derived".
 
 **P1: GPU, about 12–15 T4-h total (preregister each; fresh seeds from the registry)**
 1. Tuned FedAvg-n in X and L (about 2 T4-h). This turns "beats naive" into a fair claim.
@@ -134,7 +134,7 @@ bookkeeping. "Fix" says whether it needs CPU time only or GPU time.
 4. COVER-lowmask and `full-same`/`NoWeak` in X (about 3 T4-h). This isolates the coverage mechanism, the floor's actual prediction.
 5. Optional: X-perm world (budgets swapped) and S1 at T = 120.
 
-**P1: Flower/demo (Surabhi and Jemin)**
+**P1: Flower/demo**
 - M4 with rtr2-r0.
 - Weak demo devices ≥ 1 step.
 - A client-side deadline that returns partial steps, so "partial work is used" holds for real failures.

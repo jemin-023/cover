@@ -148,7 +148,7 @@ META = {"id": "{ACC}/iitb-lm12{K}", "title": "iitb-lm12{K}", "code_file": "kerne
         "competition_sources": [], "kernel_sources": []}
 
 for K, acc in ACCOUNTS.items():
-    d = os.path.join(HERE, f"kaggle_lm12{K}")
+    d = os.path.join(HERE, "launchers", f"kaggle_lm12{K}")
     os.makedirs(d, exist_ok=True)
     code = HEADER.format(K=K, ACC=acc, EXPECT=EXPECT_C if K == "c" else EXPECT) + BODY[K] + 'sh("ls -la /kaggle/working | head -60")\n'
     open(os.path.join(d, "kernel.py"), "w").write(code)
@@ -157,7 +157,7 @@ for K, acc in ACCOUNTS.items():
     compile(code, f"kernel_{K}", "exec")                # syntax check
 
 # dataset staging: frozen .py + lm12_run.py + the 10 GPT-2 data arrays + the LM11 C0 rows (the two lr0 = 0.0632 configs)
-st = os.path.join(HERE, "kaggle_lm12_data")
+st = os.path.join(HERE, "launchers", "kaggle_lm12_data")
 shutil.rmtree(st, ignore_errors=True)
 os.makedirs(st)
 for f in FILES:
@@ -170,7 +170,7 @@ for f in ("lm11c0_wa00.jsonl", "lm11c0_wa10.jsonl"):
 print("staging", len(os.listdir(st)), "files;", {k: v[:8] for k, v in EXPECT.items()})
 
 # kernel c has its own staging dir: frozen .py + lm12_run.py + lm12_c5.py + the 10 data arrays
-stc = os.path.join(HERE, "kaggle_lm12c_data")
+stc = os.path.join(HERE, "launchers", "kaggle_lm12c_data")
 shutil.rmtree(stc, ignore_errors=True)
 os.makedirs(stc)
 for f in FILES_C:

@@ -1,6 +1,6 @@
 # Failure-regime research, Phase 1: verification, merged weakness list, predictions (2026-12-06)
 
-Follows `research/OPUS_GAP_RESEARCH_PROMPT.md`. Branch `research/failure-regimes-2026-12-06` (from
+Branch `research/failure-regimes-2026-12-06` (from
 `research/b-workstream-2026-12-05`). CPU only: numpy/scipy on Windows, no torch, no Lean, no memguard (Linux-only).
 No GPU run, no fetch, no fresh seed. Scripts and kept outputs are in `scripts/`. Rerun any of them with
 `py -3 -I scripts/<name>.py .` from the repo root (`p1_rho_fit.py` and `p1_weak_share.py` take no argument).

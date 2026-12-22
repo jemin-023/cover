@@ -1,6 +1,9 @@
-# COVER-FedLoRA (`cover_fl`)
+# code/fl: COVER on Flower (`cover_fl`)
 
-Federated LoRA implementation built on top of the frozen reference harness in `../lm/` using Flower (`flwr[simulation]`). See [`SPEC.md`](SPEC.md) for the binding design, event schema, and milestones.
+The deployable implementation of COVER: a Flower `ServerApp` and `ClientApp`, Docker images, a Compose stack with one
+server and five resource-limited clients, and a live dashboard. It matches the research harness in [`../lm/`](../lm)
+within a 2e-4 tolerance on the loss. [`SPEC.md`](SPEC.md) gives the design and the event schema. The runtime ships the arms FedAvg-n,
+FedNova-clip and COVER-clip.
 
 ---
 
@@ -228,7 +231,7 @@ On **Docker Desktop for Windows**:
 Ray's object store wants `/dev/shm` larger than Docker's 64 MB default. For `--engine flower` add `--shm-size=2g` to
 `docker run` (and `shm_size: 2gb` per service in Compose), otherwise Ray falls back to `/tmp/ray` and warns.
 
-Verified 2026-11-27 on Arch Linux, Docker 29.9.3, RTX 4050 Laptop (driver 615): CPU image all 33 tests in the container
+Verified on Arch Linux, Docker 29.9.3, RTX 4050 Laptop (driver 615): CPU image all 33 tests in the container
 (`--network none`; the Flower tests were OOM-killed at `--memory=5g` and pass at `--memory=6500m`, so give the container
 ≥ 6.5 GB for the full suite),
 CUDA image `torch.cuda.is_available() == True`, and the tiny profile on `--device cuda` gives identical results with

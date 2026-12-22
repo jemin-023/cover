@@ -1,6 +1,6 @@
 # Literature review: privacy of federated LoRA updates, secure aggregation compatible with clipping, sketches, evaluation protocols
 
-Date: 2026-12-12 (session run 2026-12-12/13)
+Date: 2026-12-12
 Scope: research questions (a)-(e) from the brief. Project: federated fine-tuning of GPT-2 small (124M) with FFA-LoRA (rank 8, A frozen at top-8 singular vectors of a pooled gradient sketch, only B trained and sent), K=5 clients, 100x compute spread, median-based clipping (2x median of report norms, incompatible with plain SecAgg), trust region, and a full-rank init gradient upload (8 sequences, 56.6M floats).
 
 Method: WebSearch and WebFetch only. About 40 searches/fetches in total. Sources were fetched through WebFetch, which returns a small-model extraction of the page, not the raw text. Where a PDF returned binary bytes, I retried the ar5iv HTML version. Where only a search snippet was available, the entry says "snippet only". Several arXiv ids that I first guessed from memory were wrong; the wrong ids are listed in section 6 and were NOT used.

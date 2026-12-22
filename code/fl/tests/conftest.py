@@ -1,6 +1,4 @@
-"""PROTECTED FILE (tests are owned by the research lead; CI fails if a PR changes anything under code/fl/tests/).
-
-Shared fixtures. The reference is the frozen GPT-2 harness: fedlora_dc.run_ref (= fedlora.run for the baseline arms),
+"""Shared fixtures. The reference is the frozen GPT-2 harness: fedlora_dc.run_ref (= fedlora.run for the baseline arms),
 run here on CPU at the tiny profile, in this process, with its own model instance.
 """
 import functools

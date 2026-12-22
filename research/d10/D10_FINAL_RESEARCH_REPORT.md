@@ -1,7 +1,5 @@
-# D10 — Consolidated Privacy Research Report (COVER-FedLoRA)
+# Privacy research report (COVER-FedLoRA)
 
-**Owner:** Owner A (Primary) & Owner C (Theory)  
-**Base Commit (`main`):** `aa63a48e5893cef1709b5ea74db39fe72c09ee2f` (`aa63a48`)  
 **Scope:** Consolidated synthesis of D10 architecture, byte-level communication inventory (A1), empirical CPU privacy probes (A2), and existing SecAgg/DP theory (`02_math/13_privacy_secagg.md`).  
 
 > **Formal guarantee disclaimer:** The empirical results in Sections 5–8 are CPU diagnostic measurements on the `tiny` profile (`T=6`, `SEQ_CUT=32`, `BATCH=2`, `N_SKETCH=2`). They do **not** constitute a formal differential privacy guarantee or cryptographic proof of non-invertibility.
@@ -134,7 +132,7 @@ Single `16`-token sequence (`legal_test.npy[:1, :16]`), `layer-0 c_attn`, `120` 
 
 - **Small-scale CPU scope:** `tiny` profile (`T=6`, `SEQ_CUT=32`, `BATCH=2`, `N_SKETCH=2`); full-profile (`T=40`, `SEQ=128`, `BATCH=8`, `N_SKETCH=8`) GPU runs were not executed.
 - **Controlled B2 assumptions:** Single sequence (`N=1`) with known next-token labels (`target_ids[:, 1:]`) and `layer-0 c_attn` only; multi-sequence blind inversion remains untested.
-- **Unresolved architectural questions (awaiting Jemin & Owner C):**
+- **Unresolved architectural questions :**
   1. Approval for a minimal `core.py` shard-loader hook (e.g., `COVER_FL_CLIENT_SHARD`) + per-client Compose mounts so `clientk` sees only its own `.npy` shard.
   2. Whether `--sketch reach` (`fedlora.py:163`) or sketch-level DP/clipping should be recommended/documented for `client_sketch`.
   3. Confirmation that runtime SecAgg in `flower_apps.py` remains out of scope for the 15 Dec finals.
@@ -143,10 +141,10 @@ Single `16`-token sequence (`legal_test.npy[:1, :16]`), `layer-0 c_attn`, `120` 
 
 ## 12. Recommendations for Further Work
 
-*(Proposals only — require Jemin / Owner C approval before modifying project architecture or source files):*
-1. **Per-container own-shard Compose mounts** (Owner A + Jemin): Mount only `client_k_train.npy` in `clientk` and only `test.npy` + `n_train` metadata in `server`.
-2. **Mitigate `client_sketch` exposure** (Owner C + Owner A): Evaluate `--sketch reach` or sketch clipping/Gaussian noise if `sketch` privacy is probed by judges.
-3. **Optional `full`-profile (`T=40`) MIA check on GPU** (Owner B / Owner C): Verify whether longer training increases `c0`–`c4` global-model MIA beyond `0.604`.
+*(Proposals; not implemented.)*
+1. **Per-container own-shard Compose mounts** : Mount only `client_k_train.npy` in `clientk` and only `test.npy` + `n_train` metadata in `server`.
+2. **Mitigate `client_sketch` exposure** : Evaluate `--sketch reach` or sketch clipping/Gaussian noise if `sketch` privacy is probed by judges.
+3. **Optional `full`-profile (`T=40`) MIA check on GPU** : Verify whether longer training increases `c0`–`c4` global-model MIA beyond `0.604`.
 
 ---
 

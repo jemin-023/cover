@@ -1,7 +1,7 @@
 # D10 report: COVER-SA, COVER under secure aggregation (2026-12-13)
 
 Status: BAR MET (13 Dec) with a preregistered partial negative: G1-G6 pass at the full 20 seeds, G7 fails. Lean v4 built (rc 0, standard axioms only).
-Saved by the orchestrator from the D10 agent's hand-back (the agent could not write this file). Full text: COVER_SA.md section 5.
+Full text: COVER_SA.md section 5.
 
 ## Defence
 COVER-SA runs the deployed COVER-rtr2-r0-clip under secure aggregation. The clip median and the round-0 trust-region minimum

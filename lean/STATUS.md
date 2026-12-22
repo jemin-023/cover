@@ -11,7 +11,7 @@ commit because `git clone` ran at ~50 KB/s here; a normal `lake update && lake e
 
 ## What "formalised" means here
 A Lean theorem proves *the statement written in Lean*. Where the Lean statement had to add a hypothesis the document
-does not state, that is recorded below and, if it matters, in `AUDIT_DISCREPANCIES.md`. Probabilistic content (laws of
+does not state, that is recorded below and, if it matters, in `docs/AUDIT_DISCREPANCIES.md`. Probabilistic content (laws of
 total variance, Gaussian minimax, Wishart moments, stationarity of SGD chains, Monte-Carlo claims) is **not**
 formalised: only the deterministic/algebraic core is. Those parts were checked by hand and by the numeric re-checks in
 `audit/numeric_checks_1.py` and the existing `code/check_*.py` outputs.
@@ -54,7 +54,7 @@ formalised: only the deterministic/algebraic core is. Those parts were checked b
 | theory Lemma 0 (unrolled local run, scalar induction) | `Extra.unroll` | none; step 3 only (recursion ⇒ sum); steps 1, 2, 4, 5 and the matrix form hand-checked |
 
 ## After the 2026-11-22 fix pass — every changed statement checked in Lean
-The documents were corrected (see `AUDIT_DISCREPANCIES.md` §G), then each change was formalised in
+The documents were corrected (see `docs/AUDIT_DISCREPANCIES.md` §G), then each change was formalised in
 `Audit/Fixes1.lean`, `Fixes2.lean`, `Fixes3.lean` (29 new main theorems, plus `example`s for quoted numbers).
 Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 theorems, all on
 `propext, Classical.choice, Quot.sound`; no `sorry`/`admit`/`axiom`/`native_decide`.
@@ -124,7 +124,7 @@ Full `lake build Audit`: exit 0, 5754 jobs; `Audit/Axioms.lean` now prints 80 th
 | 12 S2: capture threshold (rest-noise clamp to 0) | `Audit.Strategic.capture_threshold` | D>0, rest≥0; adds Q ≤ pa(1−pa)Va (not in doc as stated) |
 | 12 S2: DQ capture weight `1/(1+εW)` and linear floor | `Audit.Strategic.dq_capture` | ε>0, W≥0 |
 | 12 S3: strictly decreasing report weight gives strict gain | `Audit.Strategic.report_gain_strict` | w StrictAnti, d>0, r<r0 |
-| 12 S4: capped gain bound | `Audit.Strategic.cap_gain` | adds wa ≤ c·pa (cap hypothesis; not listed among the doc premises, not yet logged in AUDIT_DISCREPANCIES.md) |
+| 12 S4: capped gain bound | `Audit.Strategic.cap_gain` | adds wa ≤ c·pa (cap hypothesis; not listed among the doc premises, not yet logged in docs/AUDIT_DISCREPANCIES.md) |
 | 12 S4(b): DQ τ̂² floor ceiling (Lean variable `t` = τ̂²) | `Audit.Strategic.dq_floor_ceiling` | Σπ=1, π≥0, v≥0, 0<τ_f≤t; Nonempty ι (redundant given a) |
 | 12 S4(c): spread decomposition | `Audit.Strategic.spread_decomp` | Σp=1; 1−p_a≠0 |
 | 12 S4(c): spread lower bound | `Audit.Strategic.spread_lower` | Σp=1; 0≤p_a<1 |
@@ -300,7 +300,7 @@ Built on the laptop (Lean 4.36.0, local Mathlib cache): `lake build Audit` exit 
 - A11: `Optim` `example`: `n_eff(3, 3/2) = 3/7 > (2−x)/x = 1/3`.
 - A12 (boundary c=σ): `Optim2` `example` (pair sum strictly positive at a point); O9 self-check `example` (κ=0 for ±2 noise).
 
-## Not formalised (hand-checked; see `AUDIT_DISCREPANCIES.md` for the outcome)
+## Not formalised (hand-checked; see `docs/AUDIT_DISCREPANCIES.md` for the outcome)
 Thm 3.1 posterior law (total-variance/Gaussian conjugacy), 04 Thm 2(a), 7.1(a)(b) (independence + Gaussian minimax; the orthogonality core of 7.1(a) is `Dec09.offset_floor`),
 7.1s, 7.1′, 7.2 (Gaussian conditioning; the Schur-complement identity is `Dec09.schur_error_identity`), 7.4 (inverse-Wishart moments, Belkin–Hsu–Xu), 7.6 (smoothness /
 PL — trivial given the hypotheses), T1 (mean recursion under random participation), T1b/O3(ii)/O4 (second moments of

@@ -1,64 +1,0 @@
-Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 29092.98it/s]
-[w0] X COVER-rtr2-r0-clip seed 216 hp (1.0, 0.5): plain 2.8478 PP2 2.8273  568s
-[w0] X COVER-rtr2-r0-clip seed 217 hp (1.0, 0.5): plain 2.8352 PP2 2.8131  545s
-[w0] X COVER-rtr2-r0-clip seed 218 hp (1.0, 0.5): plain 2.8379 PP2 2.8247  548s
-[w0] X COVER-rtr2-r0-clip seed 219 hp (1.0, 0.5): plain 2.8163 PP2 2.7986  558s
-[w0] X COVER-rtr2-r0-clip seed 220 hp (1.0, 0.5): plain 2.8507 PP2 2.8300  545s
-[w0] X COVER-rtr2-r0-clip seed 221 hp (1.0, 0.5): plain 2.8113 PP2 2.7971  551s
-[w0] X COVER-rtr2-r0-clip seed 222 hp (1.0, 0.5): plain 2.8858 PP2 2.8644  547s
-[w0] X COVER-rtr2-r0-clip seed 223 hp (1.0, 0.5): plain 2.8153 PP2 2.8128  543s
-[w0] X COVER-rtr2-r0-clip seed 224 hp (1.0, 0.5): plain 2.8277 PP2 2.8158  556s
-[w0] X COVER-rtr2-r0-clip seed 225 hp (1.0, 0.5): plain 2.8303 PP2 2.7943  546s
-Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 32140.26it/s]
-[w0] X COVER-rtr2-r0-clip seed 226 hp (1.0, 0.5): plain 2.8369 PP2 2.8297  569s
-[w0] X COVER-rtr2-r0-clip seed 227 hp (1.0, 0.5): plain 2.8177 PP2 2.8138  538s
-[w0] X COVER-rtr2-r0-clip seed 228 hp (1.0, 0.5): plain 2.8164 PP2 2.8022  547s
-[w0] X COVER-rtr2-r0-clip seed 229 hp (1.0, 0.5): plain 2.8361 PP2 2.8187  542s
-[w0] X COVER-rtr2-r0-clip seed 230 hp (1.0, 0.5): plain 2.8283 PP2 2.8212  547s
-[w0] X COVER-rtr2-r0-clip seed 231 hp (1.0, 0.5): plain 2.8299 PP2 2.8203  560s
-[w0] X COVER-rtr2-r0-clip seed 232 hp (1.0, 0.5): plain 2.8494 PP2 2.8310  558s
-[w0] X COVER-rtr2-r0-clip seed 233 hp (1.0, 0.5): plain 2.8086 PP2 2.7977  561s
-[w0] X COVER-rtr2-r0-clip seed 234 hp (1.0, 0.5): plain 2.8234 PP2 2.8248  560s
-[w0] X COVER-rtr2-r0-clip seed 235 hp (1.0, 0.5): plain 2.8338 PP2 2.8251  548s
-Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 23317.44it/s]
-[w0] H COVER-rtr2-r0-clip seed 216 hp (1.0, 0.5): plain 2.7678 PP2 2.7514  566s
-[w0] H COVER-rtr2-r0-clip seed 217 hp (1.0, 0.5): plain 2.7819 PP2 2.7761  544s
-[w0] H COVER-rtr2-r0-clip seed 218 hp (1.0, 0.5): plain 2.7931 PP2 2.7706  546s
-[w0] H COVER-rtr2-r0-clip seed 219 hp (1.0, 0.5): plain 2.7562 PP2 2.7507  557s
-[w0] H COVER-rtr2-r0-clip seed 220 hp (1.0, 0.5): plain 2.7754 PP2 2.7684  544s
-[w0] H COVER-rtr2-r0-clip seed 221 hp (1.0, 0.5): plain 2.7561 PP2 2.7506  550s
-[w0] H COVER-rtr2-r0-clip seed 222 hp (1.0, 0.5): plain 2.7881 PP2 2.7730  547s
-[w0] H COVER-rtr2-r0-clip seed 223 hp (1.0, 0.5): plain 2.7812 PP2 2.7813  543s
-[w0] H COVER-rtr2-r0-clip seed 224 hp (1.0, 0.5): plain 2.7797 PP2 2.7805  556s
-[w0] H COVER-rtr2-r0-clip seed 225 hp (1.0, 0.5): plain 2.7439 PP2 2.7265  546s
-[w0] H COVER-rtr2-r0-clip seed 226 hp (1.0, 0.5): plain 2.7466 PP2 2.7283  564s
-[w0] H COVER-rtr2-r0-clip seed 227 hp (1.0, 0.5): plain 2.7975 PP2 2.7929  538s
-[w0] H COVER-rtr2-r0-clip seed 228 hp (1.0, 0.5): plain 2.8144 PP2 2.7653  546s
-[w0] H COVER-rtr2-r0-clip seed 229 hp (1.0, 0.5): plain 2.7885 PP2 2.7745  542s
-[w0] H COVER-rtr2-r0-clip seed 230 hp (1.0, 0.5): plain 2.7640 PP2 2.7597  546s
-[w0] H COVER-rtr2-r0-clip seed 231 hp (1.0, 0.5): plain 2.7779 PP2 2.7644  561s
-[w0] H COVER-rtr2-r0-clip seed 232 hp (1.0, 0.5): plain 2.7551 PP2 2.7451  559s
-[w0] H COVER-rtr2-r0-clip seed 233 hp (1.0, 0.5): plain 2.7715 PP2 2.7556  562s
-[w0] H COVER-rtr2-r0-clip seed 234 hp (1.0, 0.5): plain 2.7901 PP2 2.7824  560s
-[w0] H COVER-rtr2-r0-clip seed 235 hp (1.0, 0.5): plain 2.7688 PP2 2.7662  548s
-Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 28988.37it/s]
-[w0] L COVER-rtr2-r0-clip seed 216 hp (1.0, 0.5): plain 2.8710 PP2 2.8554  565s
-[w0] L COVER-rtr2-r0-clip seed 217 hp (1.0, 0.5): plain 2.8506 PP2 2.8282  541s
-[w0] L COVER-rtr2-r0-clip seed 218 hp (1.0, 0.5): plain 2.8721 PP2 2.8529  546s
-[w0] L COVER-rtr2-r0-clip seed 219 hp (1.0, 0.5): plain 2.8348 PP2 2.8164  554s
-[w0] L COVER-rtr2-r0-clip seed 220 hp (1.0, 0.5): plain 2.8668 PP2 2.8662  541s
-[w0] L COVER-rtr2-r0-clip seed 221 hp (1.0, 0.5): plain 2.8381 PP2 2.8140  548s
-[w0] L COVER-rtr2-r0-clip seed 222 hp (1.0, 0.5): plain 2.8942 PP2 2.8728  546s
-[w0] L COVER-rtr2-r0-clip seed 223 hp (1.0, 0.5): plain 2.8489 PP2 2.8377  542s
-[w0] L COVER-rtr2-r0-clip seed 224 hp (1.0, 0.5): plain 2.8603 PP2 2.8407  554s
-[w0] L COVER-rtr2-r0-clip seed 225 hp (1.0, 0.5): plain 2.8235 PP2 2.8122  544s
-[w0] L COVER-rtr2-r0-clip seed 226 hp (1.0, 0.5): plain 2.8571 PP2 2.8550  563s
-[w0] L COVER-rtr2-r0-clip seed 227 hp (1.0, 0.5): plain 2.8535 PP2 2.8411  537s
-[w0] L COVER-rtr2-r0-clip seed 228 hp (1.0, 0.5): plain 2.8573 PP2 2.8353  546s
-[w0] L COVER-rtr2-r0-clip seed 229 hp (1.0, 0.5): plain 2.8674 PP2 2.8453  542s
-[w0] L COVER-rtr2-r0-clip seed 230 hp (1.0, 0.5): plain 2.8514 PP2 2.8405  546s
-[w0] L COVER-rtr2-r0-clip seed 231 hp (1.0, 0.5): plain 2.8642 PP2 2.8515  559s
-[w0] L COVER-rtr2-r0-clip seed 232 hp (1.0, 0.5): plain 2.8636 PP2 2.8446  559s
-[w0] L COVER-rtr2-r0-clip seed 233 hp (1.0, 0.5): plain 2.8330 PP2 2.8167  560s
-[w0] L COVER-rtr2-r0-clip seed 234 hp (1.0, 0.5): plain 2.8884 PP2 2.8704  559s
-[w0] L COVER-rtr2-r0-clip seed 235 hp (1.0, 0.5): plain 2.8634 PP2 2.8521  548s

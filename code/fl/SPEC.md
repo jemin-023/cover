@@ -1,12 +1,6 @@
-# Flower implementation of COVER — specification (binding)
+# Flower implementation of COVER: design specification
 
-Owners:
-- **Surabhi:** M1 (`core.py`) and M3 (failure handling in `core.py`, plus `compare.py`).
-- **Jemin** (research lead): this spec, the tests, the protected files, and the Flower runtime M2 (`flower_apps.py`,
-  `run.py`), which already exists.
-
-Issues: M1, M3, M4 on GitHub (label `flower`). If anything here is unclear or looks wrong, **ask in the issue. Do not guess,
-and do not change a test to make it pass.**
+The design contract of `cover_fl`. Code comments cite its section numbers.
 
 ---
 
@@ -17,64 +11,26 @@ model, (b) dropout mid-training, and (c) a smarter aggregation compared against 
 works in our research harness `code/lm/fedlora.py` (GPT-2 + LoRA, 5 clients). Its results are preregistered and
 confirmed: COVER-clip beats FedNova-clip by −0.145 nats in world X.
 
-This task puts that **same computation** behind the **Flower** framework, so the demo is a real federated system that
-Tarun's dashboard can watch.
+`cover_fl` puts that **same computation** behind the **Flower** framework, so the demo is a real federated system that
+the dashboard can watch.
 
-- **In scope:** the three settled arms `FedAvg-n` (naive averaging, the baseline), `FedNova-clip` and `COVER-clip`
-  (ours); worlds X, H, S1, Q, QX, L; scheduled crashes and absences; real client failures; a per-round JSON event
-  stream; a comparison plot.
-- **Out of scope until M4:** COVER+DC, COVER+DQ, PP2, async. The research is still choosing between them. The design
-  below makes the final arm a drop-in, because aggregation is delegated to `dc_arms.server_round`.
+- **In scope:** the arms `FedAvg-n` (naive averaging, the baseline), `FedNova-clip` and `COVER-clip` (ours); worlds
+  X, H, S1, Q, QX, L; scheduled crashes and absences; real client failures; a per-round JSON event stream; a
+  comparison plot.
+- **Not in the runtime:** the server trust region and iterate averaging of the final research arm
+  (`COVER-rtr2-r0-clip`, PP2), which live in `code/lm/dc_arms.py`. Aggregation is delegated to
+  `dc_arms.server_round`, so adding them is a drop-in.
 
 **The one rule that matters most:** we never re-implement the math. The Flower code moves messages between processes.
 Every number it produces must equal the frozen reference `fedlora_dc.run_ref` (which equals `fedlora.run` for these
-arms). The tests check this on every PR.
+arms). The tests check this.
 
 ---
 
-## 1. Workflow (how we work)
+## 1. Frozen reference
 
-1. Work the issues in order **M1 → M3**. Each has its own branch and its own PR:
-   - `flower/m1-core` from `main`;
-   - `flower/m3-robust` from `flower/m1-core`.
-
-   The Flower runtime (M2: `flower_apps.py`, `run.py`) is already on `main`, written by Jemin. It only calls
-   `core.py`, so it starts working as soon as your M1 is in.
-2. **Do not wait for our review to start M3.** When the M1 PR is open and its CI is green, branch M3 from it and keep
-   going.
-   - When M1 is merged into `main`, run `git rebase main` on the M3 branch (or merge `main` into it) and push. The M3
-     PR then shows only the M3 changes.
-   - We review within ~24 h.
-3. **CI is the gate.** A PR is reviewed only when its CI check `flower-tests` is green. CI runs:
-   - **guard:** fails if the PR touches a protected file (§1.1);
-   - **tests:** `pytest` on `test_m1_core.py`, then `test_m2_flower.py`, then `test_m3_robust.py` (once `compare.py`
-     exists). CPU, tiny profile. Until M1 is implemented, the M1 step fails and the later steps are skipped.
-4. Run the tests locally before pushing (§3). A PR that is red because tests were not run locally wastes a CI cycle.
-5. **Merging:** only Jemin merges, with squash merge, after a joint review. Do not merge your own PR, and never push
-   to `main` directly.
-6. Commit messages: imperative, one line plus an optional body. No generated "Co-Authored-By" lines.
-
-### 1.1 Protected files — never edit (CI rejects the PR)
-
-```
-code/fl/SPEC.md                 code/fl/tests/**               code/fl/cover_fl/profiles.py
-code/fl/cover_fl/events.py      code/fl/requirements.txt       .github/**
-code/fl/cover_fl/flower_apps.py code/fl/cover_fl/run.py
-code/fl/cover_fl/deploy.py      code/fl/flwr_app/**
-code/lm/fedlora.py              code/lm/dc_arms.py             code/lm/fedlora_dc.py
-```
-
-If a test seems wrong, or you need a new event field or dependency, open a comment on the issue. Jemin changes it.
-
-### 1.2 Rules for AI coding agents (opencode, Antigravity, …) — paste this into the agent's instructions
-
-- Read `code/fl/SPEC.md` and the docstrings in `code/fl/cover_fl/core.py` before writing code.
-- Do not edit protected files (§1.1). Do not edit, skip, xfail or delete tests. Do not loosen tolerances.
-- Do not change any public name, signature, return format or dictionary key given in `core.py` or this spec.
-- Do not copy formulas from `fedlora.py` / `dc_arms.py` into new code. Import and call them (§4.2).
-- Do not add dependencies. The environment is `code/fl/requirements.txt`.
-- When a test fails, fix the implementation. If you believe the test is wrong, stop and say so.
-- Keep diffs small and only inside `code/fl/cover_fl/` (plus `code/fl/README.md` if you want).
+The reference harness (`code/lm/fedlora.py`, `dc_arms.py`, `fedlora_dc.py`) is treated as frozen: CI checks the md5 of
+`fedlora.py`, and the tests compare the Flower run with the reference to 1e-6.
 
 ---
 
@@ -82,18 +38,18 @@ If a test seems wrong, or you need a new event field or dependency, open a comme
 
 ```
 code/fl/
-  SPEC.md                 this file (protected)
-  requirements.txt        pinned environment (protected)
+  SPEC.md                 this file
+  requirements.txt        pinned environment
   cover_fl/
     __init__.py           (exists; leave empty)
-    profiles.py           run sizes "full" / "demo" / "tiny" (protected, done)
-    events.py             event schema + validator (protected, done)
+    profiles.py           run sizes "full" / "demo" / "tiny"
+    events.py             event schema + validator
     core.py               M1: framework-free logic. Skeleton with signatures and docstrings is given; fill the bodies
-    flower_apps.py        M2 (Jemin, protected, done): ClientApp, ServerApp factory, run_flower()
-    run.py                M2 (Jemin, protected, done): CLI, one run -> JSONL file
+    flower_apps.py        M2 : ClientApp, ServerApp factory, run_flower()
+    run.py                M2 : CLI, one run -> JSONL file
     compare.py            M3: several arms x seeds -> runs/*.jsonl, summary.json, compare.png
-  tests/                  conftest.py, test_m1_core.py, test_m2_flower.py, test_m3_robust.py (protected)
-code/lm/                  the frozen reference (protected): fedlora.py, dc_arms.py, fedlora_dc.py, data/*.npy
+  tests/                  conftest.py, test_m1_core.py, test_m2_flower.py, test_m3_robust.py
+code/lm/                  the frozen reference : fedlora.py, dc_arms.py, fedlora_dc.py, data/*.npy
 ```
 
 ---
@@ -239,7 +195,7 @@ The exact rules are in `validate_event`. Every stream must pass `validate_stream
 - `wall_s` is the wall time of `aggregate_round`.
 - `run_id` is any unique string, the same in all events of a run.
 
-Tarun builds against this schema. A new field needs a schema change in `events.py`, made by Jemin.
+The dashboard is built against this schema. A new field needs a schema change in `events.py`.
 
 ### 6.1 Influence ledger and cost fields (M6, optional, schema stays `cover-fl/v1`)
 
@@ -344,19 +300,7 @@ Server main:
 
 ---
 
-## 9. Milestones (one issue, one branch, one PR each)
-
-| Issue | Delivers | Done when |
-|---|---|---|
-| **M1 core** | `core.py` bodies | `pytest tests/test_m1_core.py` green |
-| **M2 Flower** (Jemin, done) | `flower_apps.py`, `run.py` | `test_m2_flower.py` green once M1 is in |
-| **M3 robustness + demo** | failure injection (`cfg.fail`) in `core.py` (the Flower side is done), `compare.py` | all three test files green; plus a `full`-profile GPU run of `compare` (X, FedAvg-n vs COVER-clip, 1 seed, T=40) attached to the PR (summary.json + png) |
-| **M4 final method** | the arm chosen by the LM7 campaign (COVER+DC / +DQ / PP2) through the same path | opens after LM7; tests will be added by Jemin |
-| **M6 influence ledger** (Surabhi) | `core.py` `aggregate_round` / `client_fit` / `plan_round` emit the section 6.1 fields (`influence`, `up_bytes`, `train_s`, `down_bytes`); no change to the numbers | `pytest tests/test_m6_audit.py` all pass (not skip), and M1 still green |
-
----
-
-## 10. Mistakes we expect, and how to avoid them
+## 9. Pitfalls
 
 - **Re-writing the aggregation "cleanly".** Don't. Call `DC.server_round`. Any reordering breaks the 1e-6 test.
 - **Using Flower's FedAvg strategy for the "naive" arm.** Don't. FedAvg-n is our arm `"FedAvg-n"` (n-weighted mean of
@@ -382,7 +326,7 @@ Server main:
 ## 10. Deployment mode (M5b) — `cover_fl/deploy.py`, `flwr_app/`
 
 Same `ServerApp` / `ClientApp` as section 7, run by a SuperLink and 5 SuperNodes (separate processes or containers)
-instead of `run_simulation`. Protected; the compose files in `code/fl/docker/` are not.
+instead of `run_simulation`.
 
 | Need | Where |
 |---|---|

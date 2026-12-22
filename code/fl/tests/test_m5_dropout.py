@@ -1,4 +1,4 @@
-"""PROTECTED FILE. Deployment-mode dropout handling and rejoin (SPEC section 10), without Docker.
+"""Deployment-mode dropout handling and rejoin (SPEC section 10), without Docker.
 
 A fake Grid runs the real ClientApp handlers in this process and lets the test take nodes away and bring a restarted
 node (new node id, same partition-id) back. The ServerApp is the real one with COVER_FL_ROUND_TIMEOUT set, so it takes

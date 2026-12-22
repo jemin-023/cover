@@ -1,4 +1,4 @@
-"""PROTECTED FILE. Issue M6: influence ledger + cost fields (SPEC section 6.1).
+"""M6: influence ledger + cost fields (SPEC section 6.1).
 
 Run:  cd code/fl && python -m pytest tests/test_m6_audit.py -q
 

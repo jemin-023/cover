@@ -1,4 +1,4 @@
-"""PROTECTED FILE. Issue M2: the Flower layer (code/fl/cover_fl/flower_apps.py + run.py) == the in-process core.
+"""M2: the Flower layer (code/fl/cover_fl/flower_apps.py + run.py) == the in-process core.
 
 Run:  cd code/fl && python -m pytest tests/test_m2_flower.py -q      (starts a local Ray simulation; ~1-3 min per run)
 """

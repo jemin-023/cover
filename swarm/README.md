@@ -1,4 +1,7 @@
-# swarm/ — method research: simulators and reports
+# swarm/: method research simulators and reports
+
+Simulators and reports on the server side of COVER: how much a Bayesian server can recover, which optimizer suits it,
+and how asynchronous, strategic and private clients change the picture.
 
 | Path | What it is |
 |---|---|
@@ -10,7 +13,11 @@
 | `bayes/bsim.py` | qsim generalised to D coordinates per block, plus the Bayesian rules; `checks_*.py` / `*.out` are its checks |
 | `bayes/exp1.py`, `exp1_*.out`, `diag_*` | Tuned-arm experiments and diagnostics behind the Bayes report |
 | `optim/` | Optimizer fitted to COVER: EB-DFC-W + polynomial iterate averaging (PP2), theorems O1–O9, fresh-seed confirmation (see `optim/README.md`) |
-| `PROGRESS_LOG.md` | Chronological log of the research rounds |
+| `async/` | Asynchronous aggregation |
+| `dq/` | Data-quantity weighting and data-size attacks |
+| `privacy/` | Privacy and secure aggregation |
+| `robust/` | Robust aggregation |
+| `strategic/` | Strategic clients |
 
 Run any simulator through the memory guard, for example:
 `tools/memguard.sh -m 4G python3 swarm/conductor2/t9.py`

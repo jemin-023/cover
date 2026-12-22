@@ -1,4 +1,4 @@
-"""PROTECTED FILE. Issue M1: framework-free core (code/fl/cover_fl/core.py) == the frozen reference.
+"""M1: framework-free core (code/fl/cover_fl/core.py) == the frozen reference.
 
 Run:  cd code/fl && python -m pytest tests/test_m1_core.py -q
 """

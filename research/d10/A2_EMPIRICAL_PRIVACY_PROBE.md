@@ -100,4 +100,4 @@ Summary across `3` seeds (`100, 101, 102`), mean ± std (`research/d10/a2_privac
   1. Global-model MIA risk under `COVER-clip` at `T=6` is near chance (`~0.48–0.54`), lower than `FedAvg-n` on data-rich `c0` (`0.604`).
   2. `client_sketch` is empirically more exposed than `client_fit` on both update-alignment margin (`3.1×`) and controlled token inversion (`18.75%` vs `0%`), motivating `--sketch reach` or sketch-level privacy protection.
   3. Per-client `client_fit` updates still allow candidate-sequence membership alignment (`AUC=1.000` on `N=4`) without SecAgg, matching `02_math/13_privacy_secagg.md`'s recommendation for SecAgg + optional record-level DP-SGD.
-- **Dependencies for Owner C (Jemin):** Align on whether `--sketch reach` (`fedlora.py:163`) or sketch-noise/DP mitigation should be documented as a D10 recommendation alongside per-container own-shard Compose mounts.
+- **Open question:** whether `--sketch reach` (`fedlora.py:163`) or sketch-noise/DP mitigation should be documented as a D10 recommendation alongside per-container own-shard Compose mounts.

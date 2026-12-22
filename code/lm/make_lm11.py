@@ -126,7 +126,7 @@ META = {"id": "{ACC}/iitb-lm11{K}", "title": "iitb-lm11{K}", "code_file": "kerne
         "competition_sources": [], "kernel_sources": []}
 
 for K, acc in ACCOUNTS.items():
-    d = os.path.join(HERE, f"kaggle_lm11{K}")
+    d = os.path.join(HERE, "launchers", f"kaggle_lm11{K}")
     os.makedirs(d, exist_ok=True)
     code = HEADER.format(K=K, ACC=acc) + f"SEEDS_ALL = {SEEDS}\n" + BODY[K] + 'sh("wc -l /kaggle/working/lm11*_w*.jsonl")\n'
     open(os.path.join(d, "kernel.py"), "w").write(code)
@@ -135,7 +135,7 @@ for K, acc in ACCOUNTS.items():
     compile(code, f"kernel_{K}", "exec")                # syntax check
 
 # dataset staging: 5 frozen .py files + the 10 GPT-2 data arrays (same content on every account)
-st = os.path.join(HERE, "kaggle_lm11_data")
+st = os.path.join(HERE, "launchers", "kaggle_lm11_data")
 shutil.rmtree(st, ignore_errors=True)
 os.makedirs(st)
 for f in FILES:

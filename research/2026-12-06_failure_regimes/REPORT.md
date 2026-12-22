@@ -1,6 +1,6 @@
 # Where COVER fails, and what to do about it (Phases 1–2, 2026-12-06; G1/G2 GPT-2 dev probes 2026-12-07)
 
-Follows `research/OPUS_GAP_RESEARCH_PROMPT.md`. Phase 1 (verification, the merged list of 20 weaknesses, predictions)
+Phase 1 (verification, the merged list of 20 weaknesses, predictions)
 is in `PHASE1.md`. Phase 2 was CPU only, plus the approved GPT-2 dev probes G1 + G2 (`regimes/R7`):
 - GPU: 21 GPT-2 runs on the laptop RTX 4050 (bf16), used seeds 170–172, no fresh GPT-2 seed, no fetch;
 - toy seeds 2000–2399 (the proposed toy block);
@@ -144,5 +144,5 @@ Scope tags: [existing GPT-2 rows], [GPT-2 dev rows] (3 used seeds, laptop bf16),
 ## Files
 
 `PHASE1.md` · `regimes/R0`–`R7` · `register.csv` · `prereg_drafts/` (G1–G4, not frozen) · `lean_wishlist.md` ·
-`judge_QA.md` · `scripts/` (every script with its `.out`; rerun with `py -3 -I scripts/<name>.py`, and pass the repo
+`scripts/` (every script with its `.out`; rerun with `py -3 -I scripts/<name>.py`, and pass the repo
 root to the p1_* and p2_lm7x scripts).

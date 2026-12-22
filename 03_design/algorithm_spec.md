@@ -6,7 +6,7 @@ small (measured; checkpointed full depth needs less activation memory than top-o
 model (C3, step budget simulated: F_π −0.03 to −0.08, 8–9/10; worst-client −1 pt for 2-step budgets). Guarded cross-block borrowing for them was tested and is kept only as
 an *experimental* option (it did not reliably help; §3). Math: `02_math/07_coverage_floor.md` (Thm 7.1/7.1′ floor, Thm 7.2 + Prop 7.4 borrowing, Props
 7.3/7.5 equal compute). Reference code (numpy): `code/kill/wp2_scheme.py` (`deep_mem`, `nova_ck_plugin`), on top of
-`code/smallnet.py` (`ADAPTER = "ffa"`). Evidence and every number: `WORKLOG.md` (C2, WP2a, WP2b, WP3), `SUBMISSION.md`.
+`code/smallnet.py` (`ADAPTER = "ffa"`). Evidence for the small-net numbers (C2, WP2a, WP2b, WP3): [`code/results/`](../code/results) and the [technical report](../docs/TECHNICAL_REPORT.md).
 
 ## 1. Model side (PEFT)
 - Each targeted module gets an FFA-LoRA adapter: `y = W₀x + B(Ax)`. **A (r × n) is frozen** and set once to the top-r
@@ -62,7 +62,7 @@ log: per-block objective weights (who the round optimised for), guard decisions,
 median breaks down when weak devices are at least half of a round's reporters: with 2 reporters, max ≤ 2·median always
 holds (Lean: `Audit.TrustRegion.clip_two_vacuous`). GPT-2 X seed 148, round 2: only devices 0 and 3 report, the clip is inactive, and the server step is 12× its
 running median. Test loss goes from 3.1 to 10.5, and the run ends at 3.16 instead of ~2.85. This affected 6 of 20 LM7 X
-seeds (WORKLOG 2026-11-27).
+seeds.
 
 **Rule.** It runs once per round, after the per-block aggregation above and before θ is touched. It uses one global
 norm over all blocks updated this round:
@@ -83,13 +83,13 @@ per run (the state lives on it) and keep calling `dc_arms.server_round(arm, None
 `dc_arms.sg_step`, and `code/lm/check_lm8.py` checks it (existing arms bitwise unchanged). Also in `dc_arms`, as a dev
 knob only, not recommended: `-wu<R>`, a linear server-step warm-up.
 
-**LM8 outcome: not adopted** (P1-X and P1-H failed; WORKLOG 2026-11-27 night). The failures are in the warm-up: (i) round 0
+**Outcome of this first version: not adopted** (the preregistered LM8 rules P1-X and P1-H failed). The failures are in the warm-up: (i) round 0
 has no reference, and (ii) a capped round stores c·ρ_t, so a run of capped rounds raises the reference by c each time
-(H 159: 2.2 → 4.5 → 6.7 → 9.0). §3b is the candidate fix (LM9, dev stage).
+(H 159: 2.2 → 4.5 → 6.7 → 9.0). §3b is the fix that replaced it.
 
-### 3b. Robust server trust region (LM9 candidate, arm `COVER-rtr2-r0-clip`; draft prereg `code/results/lm/prereg_lm9.md`)
-Status: **candidate, not adopted**; dev runs on used seeds pending. Algebraic facts below are Lean-checked
-(`lean/Audit/RobustTR.lean`); the effect on GPT-2 is only an empirical question.
+### 3b. Robust server trust region (final arm `COVER-rtr2-r0-clip`; preregistration `code/results/lm/prereg_lm9.md`)
+Status: **adopted** as the final method (used in LM10 and later campaigns). The algebraic facts below are Lean-checked
+(`lean/Audit/RobustTR.lean`); the effect on GPT-2 is measured, not proved.
 ```
 u   = η_s·‖n_t‖                                   (as §3a)
 ρ_t = median of the last 5 STORED entries; at t = 0 (empty history):
@@ -158,7 +158,7 @@ On the small nets the analytic cost model gives c_full/c_top = 12.5k/6.2k = 2.01
 small-net checkpointing budget (C3) used 6.2k/18.1k = 0.343. Diagnostic passes in the numpy harness (split-batch
 variance, secant) are measurement overhead of the CHORUS-era code, not part of COVER.
 
-## 6. What each requirement maps to (measured numbers in `SUBMISSION.md` §3)
+## 6. What each requirement maps to (measured numbers in the [technical report](../docs/TECHNICAL_REPORT.md) §3)
 - **R2 (weak devices contribute):** coverage puts weak devices' data into *every* block. In the lower blocks their
   objective weight goes from 0 (top-only) to their participation share; see `results/r4_weights.txt`.
 - **R3 (dropout):** partial work is used (FedNova normalisation), and absent devices drop out of the renormalised mean.

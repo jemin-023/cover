@@ -1,98 +1,194 @@
-# COVER — federated LoRA fine-tuning across weak, scattered devices
+# COVER: federated LoRA fine-tuning where weak devices still train every layer
 
-Problem: Theme 1 / Problem 1 (`00_problem/problem_statement.md`). The goal is federated LoRA fine-tuning in which:
-- weak devices contribute meaningfully (R2);
-- training survives dropout (R3);
-- a data-rich device cannot quietly dominate (R4).
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Hugging Face PEFT](https://img.shields.io/badge/HF-PEFT%20LoRA-FFD21E?logo=huggingface&logoColor=black)
+![Flower 1.45](https://img.shields.io/badge/Flower-1.45-6B47DC)
+![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Lean 4](https://img.shields.io/badge/Lean%204-Mathlib-0A0A0A)
 
-**COVER** (FFA-LoRA + FedNova-uniform per-block aggregation + a tuned heavy-ball server):
-- Weak devices give up depth-restricted training. Instead they run *fewer full-depth steps* under the same compute
-  budget, so every layer block is covered by every device.
-- The math (derived, Lean pending for the probabilistic part) shows that a block nobody covers leaves an error floor
-  that no server rule can remove, under the stated independence assumptions (`02_math/07`).
+Several devices hold private text and want to fine-tune one shared language model without moving the data. Some are
+weak, some drop out mid-run, and one holds far more data than the others. A common fix for a weak device is to let it
+train only the top layers, so the lower layers never learn from its data.
 
-## Start here
-| Read | What it is |
+**COVER flips the trade: a weak device runs fewer steps, but at full depth.** Same compute budget, every layer covered
+by every device. Around that idea this repository has the aggregation rule and its safety guards, a Flower + Docker
+runtime with a live dashboard, preregistered experiments up to a 1.1B-parameter model, and proofs in Lean 4.
+
+| 2.1× | −15% | 10 / 10 | 430+ |
+|:---:|:---:|:---:|:---:|
+| the loss reduction of tuned FedAvg (GPT-2) | perplexity against the strongest baseline | seeds won against FedAvg on TinyLlama 1.1B | theorems machine-checked in Lean 4 |
+
+## Training curves
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/training_curves_dark.png">
+  <img alt="Held-out loss by federated round for COVER, FedNova and FedAvg on GPT-2 (20 seeds) and TinyLlama (10 seeds). COVER ends lowest on both." src="docs/assets/training_curves_light.png">
+</picture>
+
+Mean test loss across the five clients at each evaluation round, median over paired seeds.
+
+## Results
+
+### GPT-2 small (124M), five clients with five different domains
+
+Five clients hold news, encyclopedia, dialogue, legal and code text, with 2000 down to 200 training blocks. They run
+40 down to 2 local steps per round, are available 100% down to 50% of rounds and crash mid-round up to 30% of the time.
+The two smallest are the weak devices. 40 federated rounds, 20 paired seeds.
+
+| Method | Held-out loss, nats/token (lower is better) | Next-token accuracy | Seeds where COVER is better |
+|---|---:|---:|:---:|
+| **COVER** | **2.820** | **48.8%** | |
+| FedNova + update clipping | 2.988 | 46.8% | 20 / 20 |
+| TrimmedMean | 3.047 | 46.2% | 20 / 20 |
+| MIFA | 3.067 | 45.9% | 20 / 20 |
+| FedAdam | 3.073 | 45.8% | 20 / 20 |
+| FedProx | 3.081 | 45.7% | 20 / 20 |
+| FedAvg, tuned | 3.082 | 45.7% | 20 / 20 |
+| Drop the weak devices | 3.153 | 44.4% | 20 / 20 |
+| FedAvg, untuned | 3.288 | 42.4% | 20 / 20 |
+
+The reference case, where every device runs all its steps at full depth and each round waits for the slowest one,
+reaches about 2.80. COVER gets within 0.02 of it without waiting.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/improvement_dark.png">
+  <img alt="Loss reduction over the un-adapted model: COVER 0.49, FedNova 0.32, the other baselines 0.23 to 0.26, untuned FedAvg 0.02." src="docs/assets/improvement_light.png">
+</picture>
+
+### Where the gain comes from
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/per_domain_dark.png">
+  <img alt="Loss reduction per domain. COVER is far ahead on the legal and code domains held by the weak devices." src="docs/assets/per_domain_light.png">
+</picture>
+
+On the legal and code domains, held by the two weak devices, COVER reduces the loss by 0.87 and 0.69 nats. FedNova,
+where weak devices train only the top layers, manages 0.36 on each.
+
+### Scale
+
+| Setting (both preregistered, 10 seeds) | Result |
 |---|---|
-| `HANDOFF.md` | **Current state** (updated every session): what is running, what is next, who owns what |
-| `00_problem/problem_statement.md` | Official PS, finals rules (demo 15–18 Dec, midway 1-page report due 1 Dec) |
-| `updates/2026-11-21_session_update.pdf` | Last team update PDF (4 pages): tilt theorem T1, EB-DFC, Bayesian limits, optimizer |
-| `SUBMISSION.md` | Round-1 hand-over: method, R2/R3/R4 numbers, theorems, limitations, how to reproduce |
-| `ROUND1/COVER_Round1_Submission_v4.pdf`, `Trust_the_Gradient/` | Submitted Round-1 papers (full and 2-page) |
-| `WORKLOG.md` | Lab notebook, newest first: what worked and what didn't, with every number |
-| `lean/STATUS.md` | Which claims are Lean-verified (rule: no claim is "proved" without a Lean proof, see `agent.md`) |
+| **TinyLlama 1.1B** | Loss of the deployed (round-averaged) model: COVER **2.096**, FedNova 2.204, FedAvg 2.909. COVER better than FedNova on 9/10 seeds and than FedAvg on 10/10 (FedAvg diverged on some). |
+| **20 clients, 5 sampled per round** | COVER ahead by 0.118 over FedNova, 0.203 over tuned FedAvg and 0.304 over dropping the weak devices, on 10/10 seeds each. |
 
-## Current status (2026-11-28)
-**Finals:** 15–18 Dec at Techfest, IIT Bombay. A working demo of the minimum-viable scope plus stretch goals is
-required. The 1-page midway report is due 1 Dec (`updates/2026-12-01_midway_report.md`).
+### Robustness
 
-**Team split:**
-- Jemin: research, GPT-2 / TinyLlama training, the protected Flower files (runtime, tests, SPEC).
-- Surabhi: Flower implementation (`code/fl/cover_fl`: framework-free core + custom Flower `ServerApp`/`ClientApp`,
-  not a built-in Flower Strategy, see `code/fl/SPEC.md` §7), Docker images and Compose.
-- Tarun: dashboard UI (reads the `cover-fl/v1` event stream), deck and figures.
+| Concern | What was measured |
+|---|---|
+| **Devices drop out** | A device that crashes mid-round still contributes its finished steps. In the live deployment a killed client costs one timeout, is then skipped, and rejoins when restarted. |
+| **One data-rich device dominates** | Its pull on the model relative to an equal share: FedAvg 2.9×, FedNova 0.59×, COVER 0.35× (preregistered bound: at most 1.25×). |
+| **Training blows up** | With update clipping and a server trust region, all 318 stored full-length GPT-2 runs of the final method ended with a lower loss than the untrained model. |
+| **Devices have similar data** | Plain COVER costs up to about 0.03 nats here. A check before round 1 picks the better method, correct in 64 of 64 cases. |
+| **Privacy** | A secure-aggregation variant costs 0.0003 nats and cuts the server's single-round guess of a device's domain from 98% to 28% correct (chance is 20%). |
 
-One method name on stage: **COVER**. Internal arm names (`COVER-clip`, `-tr2`, `-rtr2-r0`, PP2, DC, DQ) are variants
-of it; DC and async were dropped with evidence (below).
+Result rows, logs, preregistrations and analysis scripts are in [`code/results`](code/results). The summary with
+sources is in [`docs/RESULTS.md`](docs/RESULTS.md).
 
-**Settled (preregistered, GPT-2 small, F_π in nats/token, lower is better):**
-- **COVER beats tuned FedNova when devices differ (world X), on typical seeds:** −0.145 (19/20 seeds, LM3, 95% CI
-  [−0.167, −0.116]) at T=40, −0.216 at T=120 (LM6, 12/12). Weak clients −0.387 (20/20). Worst-client CE does *not*
-  improve (+0.004, CI [−0.014, +0.028]): the gain moves loss towards the weak domains (`lm345_analysis.txt`).
-- **When devices are alike (H, S1) COVER costs ~+0.025 at T=40** (0/20 wins; +0.0005 in H at T=120).
-- **Stability is not yet solved.** Plain COVER-clip blows up early on some seeds: 6/20 X seeds in LM7 (seeds 130–149;
-  mean vs FedNova +0.053, CI [−0.27, +0.38]) and 3/20 in LM8 (150, 159, 168). The LM8 server trust region (COVER-tr2)
-  was **not adopted**: its preregistered stability rule P1 failed in X and H. The robust trust region
-  (COVER-rtr2-r0) is under preregistered test now (LM9, seeds 170–189, frozen in ea85741).
-- **Naive FedAvg:** COVER vs FedAvg-n has only dev seeds so far (X: FedAvg-n ~0.45 worse). The confirmatory tests are
-  LM9 P4 (X, L) and LM10 (the other worlds plus the influence audit, `code/results/lm/prereg_lm10.md`).
-- **Data-rich device (world Q):** not yet shown on GPT-2. Plain COVER-clip vs FedNova +0.010 (1/10, LM7 secondary);
-  PP2 deployment −0.0098 vs COVER-clip (10/10). A per-client influence metric is LM10's job.
-- **Departure (world L):** COVER-clip −0.124 vs FedNova (8/10), a *secondary* LM7 result (n=10, no pass rule).
-- **Theory, what is Lean-checked (`lean/STATUS.md`):** the algebraic cores of the theory (180+ main theorems, standard
-  axioms only): equal-compute crossover and heavy-ball horizon (Props 7.3, 7.5), the T1 fixed-point identity, the
-  trust-region and robust-trust-region clamp lemmas, and directions #1–#3 (Async, Strategic, Privacy).
-  **Derived, Lean pending** (hand proof + numerical check only): the coverage floor itself (Thm 7.1, 7.1s, 7.1′:
-  independence, Gaussian minimax, conditioning) and T1's mean recursion under random participation.
-- **Negative results:** COVER+DC does not transfer to GPT-2 (dev pilot, all 5 worlds); async gives no small-net gain
-  (preregistered FAIL); the batched engine was removed (no T4 speed-up, failed fp16 equivalence).
+## How it works
 
-**Flower and demo (2026-11-28):** M1 core, M2 Flower runtime, M3 failures + FedAvg-n vs COVER-clip comparison, M5a
-Docker images, M5b Compose (1 server + 5 SuperNodes with CPU/memory limits) and M5c Windows are merged. Open: M4 (final
-COVER arm in Flower, issue #4), M6 influence/cost event fields (#13), the dashboard (Tarun). The Compose default is
-the `tiny` profile (local steps 4/2/2/2/2, T=5), a systems demo; the evidence is the full-profile GPU campaigns.
+![System diagram: the server sends the model and a shared LoRA basis, each device trains only the B matrices at full depth for a budget-matched number of steps, and the server clips, averages per block and applies momentum.](docs/assets/system_diagram.png)
 
-**Not yet done:** M4, M6, the dashboard, a measured per-client influence on GPT-2, and the theorems tested directly
-on GPT-2 (TODOS item 2).
+1. **Shared frozen basis (FFA-LoRA).** A short gradient sketch picks the LoRA `A` matrices once. Devices train and send
+   only `B`: at most 1.47 MB per round, about 1/340 of the GPT-2 weights.
+2. **Equal compute, full depth.** A weak device that could afford `s` top-layer-only steps runs about `0.70·s` steps
+   over all layers instead. 0.70 is the measured FLOP ratio on GPT-2 (0.52 with activation checkpointing).
+3. **Step-normalised averaging.** Each block is averaged FedNova-style with equal client weights, so more data, more
+   steps or a faster machine do not buy more influence.
+4. **Guards.** Reports are clipped at twice the median norm, the server uses heavy-ball momentum, and a robust trust
+   region stops runaway steps.
 
-All simulator (M0) results are exploratory unless marked pre-registered. The 2026-11-27 research-direction details
-(async, strategic, privacy) are in `WORKLOG.md` and `02_math/11`–`13`.
+The diagram shows the core round; the trust region acts on the server step. Full specification:
+[`03_design/algorithm_spec.md`](03_design/algorithm_spec.md). System design: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-All simulator (M0) results are exploratory unless marked pre-registered.
+## Theory, checked by machine
 
-## Layout
-```
-00_problem/        problem statement and requirements matrix (R1–R6)
-01_research/       literature notes A–G, references.bib, novelty map (sweep/NOVELTY.md)
-02_math/           01 setup · 02 failure modes · 03–04 CHORUS (negative result) · 05 open problems
-                   06 early departure · 07 coverage floor · 08 tilt theorem T1 + EB-DFC · 09 drift-aware memory
-                   10 data quantity (DQ) · 11 async · 12 strategic clients · 13 privacy/SecAgg
-lean/              Lean 4 + Mathlib proofs of the derivations (lean/STATUS.md)
-03_design/         algorithm_spec.md (COVER client/server, PEFT mapping, overhead) · experiment_plan.md
-PROOF_PACKAGE/     notation, assumptions, what is and isn't proved, novelty
-code/              small-net experiments (numpy) and code/lm/ (GPT-2 federated LoRA harness) — see code/README.md
-swarm/             method-research simulators and reports — see swarm/README.md
-ROUND1/, Trust_the_Gradient/   submitted Round-1 papers and figures
-updates/           dated team updates (PDF + LaTeX source)
-tools/memguard.sh  run any job in a memory-capped scope so it cannot crash the laptop
-ARCHITECTURE.md    system architecture notes
-HANDOFF.md         current session state · agent.md: binding rules for every agent
+A result is called *proved* here only when it builds in **Lean 4 + Mathlib** with the standard axioms, with no `sorry`
+and no `native_decide`. Everything else is labelled as derived or measured.
+
+- **Why coverage matters.** If no weak device trains a layer, there is an error floor that no server rule can remove,
+  under stated independence assumptions. The algebraic core is Lean-checked; the probabilistic part is derived by hand
+  and checked numerically.
+- **When full depth wins.** The exact training horizon beyond which fewer full-depth steps beat more top-only steps,
+  including heavy-ball server momentum (proved for a quadratic model).
+- **Server safety and client behaviour.** Lemmas for the trust region and secure clipping, the fixed point under
+  uneven participation, and results on asynchronous, strategic and private clients.
+
+Proofs are in [`lean/`](lean), what each theorem does and does not claim is in [`lean/STATUS.md`](lean/STATUS.md), and
+the mathematics is in [`02_math/`](02_math).
+
+## Run it
+
+Install the two packages the light-weight scripts need:
+
+```bash
+pip install numpy matplotlib
 ```
 
-## Setup
-- **Small nets and simulators:** Python 3 + numpy.
-- **GPT-2:** `.venv-lm` with torch, transformers 5.20.2 and peft 0.21.2 (`code/README.md`).
-- **On a laptop:** run every job through `tools/memguard.sh [-m 5G] <command>`.
+Redraw every figure above from the stored results:
 
-Earlier working material is in git history before commit `2ce5e8a`: the independent audits, proof-swarm drafts and
-reviews, literature search logs, and planning docs. Some older notes still cite those paths.
+```bash
+python docs/assets/make_figures.py
+```
+
+Check the closed forms numerically (seconds):
+
+```bash
+python code/check_identities.py
+```
+
+Run a toy federation with dropouts and a data-rich client (about 2 minutes):
+
+```bash
+python code/toy_sim.py --T 400 --seeds 5
+```
+
+Watch a recorded GPT-2 federated run in the dashboard at http://127.0.0.1:8501 (standard library only):
+
+```bash
+python code/fl/dashboard/server.py --events code/fl/dashboard/recordings/events.jsonl
+```
+
+Start a 1-server, 5-client deployment with CPU and memory limits per client:
+
+```bash
+docker build -f code/fl/docker/Dockerfile.cpu -t cover-fl:cpu .
+```
+
+```bash
+docker compose -f code/fl/docker/docker-compose.yml up -d
+```
+
+Full setup for the Flower runtime, the GPU experiments and the Lean build: [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+
+## Limits and negative results
+
+- When devices hold **similar data**, coverage is not needed and plain COVER is slightly worse than FedAvg.
+- The **worst-off client** is only slightly better off than under FedNova (loss 3.74 against 3.76), and tuned FedAvg
+  does better on the news domain.
+- A data-consistency correction (COVER+DC) that helped on small networks **did not transfer** to GPT-2 and was dropped.
+  Asynchronous aggregation showed no gain.
+- **Privacy:** secure aggregation does not stop differencing across rounds or membership inference on the final model,
+  and COVER's weak devices are more exposed than under FedAvg. Closing that needs differential privacy.
+- Baselines were tuned on small grids, and the clients are simulated from public text domains, not real field devices.
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| [`code/fl/`](code/fl) | Flower server and clients, event stream, Docker/Compose deployment, live dashboard, tests |
+| [`code/lm/`](code/lm) | GPT-2 and TinyLlama federated LoRA harness, baselines, analysis scripts, data preparation |
+| [`code/`](code) | NumPy simulators and small-network experiments |
+| [`code/results/`](code/results) | Stored result rows, logs, preregistrations and analyses |
+| [`02_math/`](02_math), [`lean/`](lean) | Theory write-ups and their Lean 4 proofs |
+| [`03_design/`](03_design) | Algorithm specification and experiment plan |
+| [`00_problem/`](00_problem), [`01_research/`](01_research) | Problem statement and literature review |
+| [`research/`](research), [`swarm/`](swarm) | Focused studies: stability, dropout, influence, allocation, privacy |
+| [`docs/`](docs) | Results summary, reproduction guide, architecture, technical report, short paper |
+
+---
+
+Built by team **Trust the Gradients** for the IITB–Optiver *Perceptron Hackathon 2026*, Theme 1 "Efficient AI at
+Scale", Problem 1: *Cheap fine-tuning across weak, scattered devices*. A 3-page
+[short paper](docs/paper/COVER_short_paper.pdf) covers the first stage of the work.

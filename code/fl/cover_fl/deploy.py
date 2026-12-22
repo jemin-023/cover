@@ -1,4 +1,4 @@
-"""PROTECTED FILE (Jemin). Deployment-mode entry points (code/fl/SPEC.md section 10): the same ServerApp / ClientApp
+"""Deployment-mode entry points (code/fl/SPEC.md section 10): the same ServerApp / ClientApp
 as the simulation, run by a SuperLink and 5 SuperNodes in separate processes or containers, without Ray.
 
   server_app  module-level ServerApp. The run configuration comes from the Flower run config (`flwr run --run-config

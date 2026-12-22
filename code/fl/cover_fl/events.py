@@ -1,6 +1,6 @@
-"""PROTECTED FILE (owned by the research lead; CI fails if a PR changes it). See code/fl/SPEC.md section 6.
+"""See code/fl/SPEC.md section 6.
 
-The per-run event stream: the ONLY interface between the federated run and the dashboard (Tarun). One JSON object per
+The per-run event stream: the ONLY interface between the federated run and the dashboard. One JSON object per
 line (JSONL). A run writes exactly: one run_start, then T round events (round = 1..T in order), then one run_end.
 The same stream is produced by the in-process simulator and by the Flower run.
 
