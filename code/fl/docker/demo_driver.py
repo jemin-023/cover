@@ -6,7 +6,7 @@
     py code\\fl\\docker\\demo_driver.py --attach                        # after a driver crash: tail and cue only
     py code\\fl\\docker\\demo_driver.py --slot-start 14:05 --S 95       # print when to start for a 14:05 slot
 
-What it does (plan 5.3, OP3). Standard library only; it never builds the image and never calls `down` at the end.
+What it does. Standard library only; it never builds the image and never calls `down` at the end.
   1. Preflight: Docker answers, image cover-fl:cpu exists, C: has >= 2 GB free, the stage override exists, the
      victim trains in rounds 3-5 of this world and seed (hard-coded schedule table). Exit 3 if any check fails.
   2. Copies old archives out of the events volume, `down -v`, `up -d` with every COMPOSE_*/COVER_FL_* variable set
@@ -42,7 +42,7 @@ TELEMETRY_OUT = os.path.join(os.path.dirname(HERE), "dashboard", "live", "teleme
 
 # Planned work per client and round (demo profile, T=12, COVER arms; COVER-clip and COVER-rtr2-r0-clip plan alike).
 # o trains, p crashes after partial work, x crashes, - zero steps, . absent. Computed offline from core.ServerLogic's
-# draws (plan OP9); Q and QX equal X; in L client 4 departs from round 5.
+# draws; Q and QX equal X; in L client 4 departs from round 5.
 _X = {100: ["oooooooooooo", "ooo..ooooooo", "o.oooooox.oo", "x.-.--.x.ooo", ".-.-.-oo...-"],
       416: ["oooooooooooo", "oooooooooooo", "oooooooopooo", "-oxo-o.oo.oo", "o--.ooo-...o"]}
 SCHEDULE = {("X", s): v for s, v in _X.items()}
@@ -334,7 +334,7 @@ def main(argv=None):
     ap.add_argument("--kill-after", type=int, default=None,
                     help="the KILL cue opens after this round (default 2 at T=12, else 24)")
     ap.add_argument("--manual-cues", action="store_true", help="at T != 12: wait for k / r instead of the automatic kill")
-    ap.add_argument("--timeout", type=float, default=40.0, help="COVER_FL_ROUND_TIMEOUT, from OP2")
+    ap.add_argument("--timeout", type=float, default=40.0, help="COVER_FL_ROUND_TIMEOUT, in seconds")
     ap.add_argument("--victim", type=int, default=2, choices=range(5), metavar="K")
     ap.add_argument("--S", type=float, default=120.0, help="measured launch -> run_start time (s)")
     ap.add_argument("--K", type=float, default=100.0, help="measured kill -> first-ok time (s)")

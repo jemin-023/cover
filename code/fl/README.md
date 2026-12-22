@@ -5,6 +5,15 @@ server and five resource-limited clients, and a live dashboard. It matches the r
 within a 2e-4 tolerance on the loss. [`SPEC.md`](SPEC.md) gives the design and the event schema. The runtime ships the arms FedAvg-n,
 FedNova-clip and COVER-clip.
 
+| Part | Where |
+|---|---|
+| Runtime (server, clients, events) | [`cover_fl/`](cover_fl), [`flwr_app/`](flwr_app) |
+| Docker images and Compose | [`docker/`](docker) |
+| Live demo with kill and rejoin | [`docker/STAGE.md`](docker/STAGE.md) |
+| Web dashboard | [`dashboard/`](dashboard) |
+| Desktop console | [`desktop/`](desktop) |
+| Tests | [`tests/`](tests) |
+
 ---
 
 ## Requirements
@@ -13,7 +22,7 @@ FedNova-clip and COVER-clip.
 - **RAM (see `SPEC.md` §3):**
   - Each GPT-2 instance uses **~1.5 GB RAM** (weights are ~550 MB, downloaded from Hugging Face on first run and cached locally).
   - **In-process runs (`--engine inprocess` / `test_m1_core.py`):** need ~1.5–3 GB RAM and work on **8 GB RAM** machines (no Ray required).
-  - **Flower/Ray simulation runs (`--engine flower` / `test_m2_flower.py`, `test_m3_robust.py`):** hold ~3 GPT-2 copies concurrently (controller/test process, Flower server, 1 Ray client actor when `max_parallel=1`), needing **~5 GB free RAM**. **16 GB RAM** is recommended for the full suite; on 8 GB machines, run `test_m1_core.py` and `--engine inprocess` locally and let CI run M2/M3.
+  - **Flower/Ray simulation runs (`--engine flower` / `test_m2_flower.py`, `test_m3_robust.py`):** hold ~3 GPT-2 copies concurrently (controller/test process, Flower server, 1 Ray client actor when `max_parallel=1`), needing **~5 GB free RAM**. **16 GB RAM** is recommended for the full suite; on 8 GB machines, run `test_m1_core.py` and `--engine inprocess` only.
 
 ---
 
@@ -297,7 +306,7 @@ What the server does (`cover_fl/flower_apps.py`, class `_Roster`, SPEC section 1
 - Sketch round (before round 1) is not fault tolerant: a client that does not answer it within `max(300 s, 15 x timeout)`
   makes the run stop with an error (it no longer waits forever). From round 1 on, no wait is unbounded.
 
-Automated kill test (`code/fl/docker/dropout_check.py`; CI runs it in the `docker` job): brings the stack up, kills client3
+Automated kill test (`code/fl/docker/dropout_check.py`): brings the stack up, kills client3
 right after round 4 (it is planned in round 5, so the kill hits a planned round), restarts it after round 5, and asserts (a) `run_end` ok, (b) client3 `failed`
 only while it was down, (c) no round waits more than about one timeout for it, (d) client3 reports `ok` again after the
 restart, (e) the numbers equal `simulate_inprocess` with `fail` = the (t, 3) pairs that failed. The round timeline is

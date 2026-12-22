@@ -133,7 +133,8 @@ report (θ − B) / (η · steps run) for every trained layer, plus the step cou
 | `code/fl/cover_fl/flower_apps.py` | Flower `ServerApp` and `ClientApp` (Message API), liveness checks, per-client deadlines, rejoin |
 | `code/fl/cover_fl/events.py` | The `cover-fl/v1` event schema and validator: one JSON event per round |
 | `code/fl/dashboard/` | Live web view of the event stream: losses, per-device status, influence and cost |
-| `code/fl/docker/` | CPU and CUDA images; Compose with one server and five clients under CPU and memory limits; an automated kill-and-rejoin test |
+| `code/fl/docker/` | CPU and CUDA images; Compose with one server and five clients under CPU and memory limits; an automated kill-and-rejoin test; a driver for the live demo |
+| `code/fl/desktop/` | Desktop console (Electron) that runs the live demo and shows the dashboard in one window |
 
 The runtime ships the arms FedAvg, FedNova + clipping and COVER with clipping. The server trust region is implemented
 in the research harness, `code/lm/dc_arms.py`.

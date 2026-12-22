@@ -6,6 +6,7 @@
 ![Flower 1.45](https://img.shields.io/badge/Flower-1.45-6B47DC)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![Lean 4](https://img.shields.io/badge/Lean%204-Mathlib-0A0A0A)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Several devices hold private text and want to fine-tune one shared language model without moving the data. Some are
 weak, some drop out mid-run, and one holds far more data than the others. A common fix for a weak device is to let it
@@ -160,6 +161,9 @@ docker build -f code/fl/docker/Dockerfile.cpu -t cover-fl:cpu .
 docker compose -f code/fl/docker/docker-compose.yml up -d
 ```
 
+The live demo, with a client killed and rejoining mid-run, can also be driven from a **desktop console** (Electron):
+see [`code/fl/docker/STAGE.md`](code/fl/docker/STAGE.md).
+
 Full setup for the Flower runtime, the GPU experiments and the Lean build: [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
 
 ## Limits and negative results
@@ -177,7 +181,7 @@ Full setup for the Flower runtime, the GPU experiments and the Lean build: [`doc
 
 | Path | Contents |
 |---|---|
-| [`code/fl/`](code/fl) | Flower server and clients, event stream, Docker/Compose deployment, live dashboard, tests |
+| [`code/fl/`](code/fl) | Flower server and clients, Docker/Compose deployment, live dashboard, desktop console, tests |
 | [`code/lm/`](code/lm) | GPT-2 and TinyLlama federated LoRA harness, baselines, analysis scripts, data preparation |
 | [`code/`](code) | NumPy simulators and small-network experiments |
 | [`code/results/`](code/results) | Stored result rows, logs, preregistrations and analyses |
@@ -187,8 +191,19 @@ Full setup for the Flower runtime, the GPU experiments and the Lean build: [`doc
 | [`research/`](research), [`swarm/`](swarm) | Focused studies: stability, dropout, influence, allocation, privacy |
 | [`docs/`](docs) | Results summary, reproduction guide, architecture, technical report, short paper |
 
----
+## Team
 
-Built by team **Trust the Gradients** for the IITB–Optiver *Perceptron Hackathon 2026*, Theme 1 "Efficient AI at
-Scale", Problem 1: *Cheap fine-tuning across weak, scattered devices*. A 3-page
-[short paper](docs/paper/COVER_short_paper.pdf) covers the first stage of the work.
+Built by team **Trust the Gradients**:
+
+- **Jemin Morabiya** ([jemin-023](https://github.com/jemin-023))
+- **Surabhi Pandey** ([pandeyysurabhi](https://github.com/pandeyysurabhi))
+- **Tarun Ahuja** ([tarunahuja19](https://github.com/tarunahuja19))
+
+Made for the IITB–Optiver *Perceptron Hackathon 2026*, Theme 1 "Efficient AI at Scale", Problem 1: *Cheap fine-tuning
+across weak, scattered devices*. A 3-page [short paper](docs/paper/COVER_short_paper.pdf) covers the first stage of the
+work.
+
+## License
+
+[MIT](LICENSE). The bundled text samples come from public datasets that keep their own licences (see
+[`code/lm/`](code/lm)).

@@ -16,7 +16,9 @@ seeded, and runs that are compared share seeds, clients and schedules.
 | `bench_cost.py` | FLOPs and memory of top-only, full-depth and checkpointed steps (the 0.70 and 0.52 ratios) |
 | `separability.py` | Can lower-layer updates be predicted from upper layers? |
 
-Some files are frozen: preregistrations list their checksums, so they are left unchanged.
+Some files are frozen: preregistrations list their checksums. One later fix changed `dc_arms.py` after the campaigns: the
+`-s<number>` knob no longer also matches arm names such as `full-same`. It does not change any recorded arm; to match the
+listed checksum, check out the file from before that commit.
 
 ## Campaigns and analyses
 

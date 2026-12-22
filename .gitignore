@@ -7,7 +7,7 @@ __pycache__/
 .agents/shadow/
 
 # derived third-party text (rebuild with code/lm/prep_data.py). The tokenised .npy pools (3.4 MB) ARE tracked:
-# the Flower tests and CI need byte-identical data, and a re-stream is not guaranteed to reproduce it.
+# the Flower tests need byte-identical data, and a re-stream is not guaranteed to reproduce it.
 code/lm/data/*
 !code/lm/data/*.npy
 

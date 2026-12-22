@@ -109,7 +109,7 @@ export function influence(rounds) {
 export const A_BYTES = 1_769_472;
 
 /** Per device totals; null = never reported. down counts only rounds the device answered (a dead device received nothing).
- *  Wire estimates (DEVELOPMENT_PLAN 5.4): wup = 2 x up_bytes (report and raw update both travel); wdown = down_bytes + A
+ *  Wire estimates: wup = 2 x up_bytes (report and raw update both travel); wdown = down_bytes + A
  *  for every round the device was planned (sent a TRAIN message, answered or not). */
 export function cost(rounds) {
   const add = (o, k, v) => { if (num(v)) o[k] = (o[k] ?? 0) + v; };

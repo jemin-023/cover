@@ -14,7 +14,7 @@ const REC = "http://127.0.0.1:8502/";
 const PY = process.env.COVER_PY || (process.platform === "win32" ? "py" : "python3");
 const COMPOSE = ["compose", "-p", "coverdemo", "-f", "code/fl/docker/docker-compose.yml", "-f", "code/fl/docker/docker-compose.stage.yml"];
 const SEEDS = new Set(["416", "100"]);
-const START_OFFSET_S = "74";        // measured launch -> run_start at s416 (WORKLOG 14 Dec)
+const START_OFFSET_S = "74";        // measured launch -> run_start at s416
 const MAX_LOG = 4000;
 
 /** The repo checkout this console drives: COVER_REPO, else the first folder above the app that holds the driver. */
@@ -126,7 +126,7 @@ async function waitFor(base, seconds) {
   return false;
 }
 
-/** The fallback: recorded runs from code/fl/dashboard/recordings on 8502 (plan §7.2, rung 2). */
+/** The fallback: recorded runs from code/fl/dashboard/recordings on 8502. */
 async function ensureRecorded() {
   if (await probe(REC)) return true;
   if (!rec) {

@@ -29,8 +29,8 @@ arms). The tests check this.
 
 ## 1. Frozen reference
 
-The reference harness (`code/lm/fedlora.py`, `dc_arms.py`, `fedlora_dc.py`) is treated as frozen: CI checks the md5 of
-`fedlora.py`, and the tests compare the Flower run with the reference to 1e-6.
+The reference harness (`code/lm/fedlora.py`, `dc_arms.py`, `fedlora_dc.py`) is treated as frozen: the tests compare the
+Flower run with the reference to 1e-6.
 
 ---
 
@@ -61,10 +61,9 @@ code/lm/                  the frozen reference : fedlora.py, dc_arms.py, fedlora
 - **Windows:** use **WSL2 (Ubuntu)** or Kaggle/Colab, not native Windows Python.
   - Ray (Flower's simulation engine) ships Windows wheels only up to Python 3.12, and its Windows support is beta.
   - The M1 tests do not need Ray, but M2/M3 do.
-  - CI runs on Linux, so every PR is tested there anyway.
+  - The test suite was run on Linux.
 - **Memory:** each GPT-2 copy needs ~1.5 GB of RAM. A Flower test run holds 3 copies (the test process, the Flower
-  server, 1 client process), about 5 GB. Close other heavy programs. On 8 GB machines run only `test_m1_core.py`
-  locally and let CI run M2/M3.
+  server, 1 client process), about 5 GB. Close other heavy programs. On 8 GB machines run only `test_m1_core.py`.
 - GPT-2 weights download from the Hugging Face hub on first use (~550 MB, cached in `~/.cache/huggingface`).
 - **Tests:** `cd code/fl && python -m pytest tests/test_m1_core.py -q` (likewise for m2 and m3). Tiny profile, CPU.
   M1 takes ~5–10 min on 2 cores. Each Flower run in M2/M3 takes ~1–3 min.

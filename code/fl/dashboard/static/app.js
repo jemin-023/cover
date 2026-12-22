@@ -174,7 +174,7 @@ function renderBadge(s = current().s) {
   n.hidden = !note; n.dataset.k = nk;
 }
 
-/** One line naming exactly what is on screen (FE5): method code, learning rate, profile, engine and seed. */
+/** One line naming exactly what is on screen: method code, learning rate, profile, engine and seed. */
 function ident(sides, s) {
   const parts = sides.map((x) => {
     const c = x.run.start.config;
@@ -433,7 +433,7 @@ function influence(sides, s) {
   $("influencetable").replaceChildren(tableOf(head, body));
 }
 
-/** FE3: what the app counts next to what actually travels (DEVELOPMENT_PLAN 5.4). */
+/** What the app counts next to what actually travels. */
 function cost(sides, s) {
   $("cost").replaceChildren(...sides.map((x) => {
     const m = missing(x, s, S.hasCost, "Cost");
