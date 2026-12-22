@@ -17,6 +17,8 @@ replays work without any event file.
 | `stream.py` | reads the live file and the archived runs beside it, validates each event with `cover_fl/events.py` |
 | `server.py` | serves the page, `/api/replays` and the live `/api/stream` (GET only) |
 | `static/` | the page: `store.js` (numbers), `charts.js` (SVG), `app.js` (panels) |
+| `live/` | `telemetry.json` written by `docker/telemetry.py` (git-ignored); served at `/api/telemetry` |
+| `static/hood.js` | the "Under the hood" tab and the hardware part of the device tiles |
 | `make_replay.py` | rebuilds `replays/` from recorded GPT-2 rows (needs numpy) |
 
 Replays hold real per-device losses and the real device schedule of development seeds (checked against the recorded
@@ -51,3 +53,12 @@ Stage notes:
 - Run `docker compose ... down -v` between demos. The `events` volume otherwise keeps the previous COVER run, and the
   page would show it as finished while the new FedAvg run is still going.
 - Compose mounts this folder into the container; do not bake it in: `.dockerignore` drops `*.jsonl`, so the replays would vanish.
+
+Under the hood (live hardware and proof, all optional):
+- `py code/fl/docker/telemetry.py --project coverdemo --out code/fl/dashboard/live/telemetry.json` samples Docker and `nvidia-smi`
+  every second. The dashboard shows "telemetry offline" when the file is missing or has not changed for 5 s (measured on the
+  server's clock), and greys the hardware parts for replays and recorded runs.
+- `/api/events_tail?n=60`, `/api/proof`, `/events/events.jsonl` and `/events/proof.ndjson` (download). `proof.ndjson` is written
+  beside `events.jsonl` by `cover_fl/proof.py` (fingerprint of the global LoRA weights and greedy text samples per domain).
+- Rehearse without Docker: `py code/fl/dashboard/tests/fake_live.py --dir <tmp>` and start the server with
+  `--events <tmp>/events.jsonl --live-dir <tmp>/live`. Everything it shows except the replayed events is made up.

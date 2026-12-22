@@ -35,6 +35,8 @@ minibatch-mean gradient, from the two half-batch means: mean((g_a - g_b)^2)/4) c
 PP2 deployment: Sbar_t = sum_s eta_s (s+1)^2 S_s / sum_s eta_s (s+1)^2, evaluated from the same run.
 Not ported: the 1/n offset memory (-g), -W (Prop-W), ageing (-a), -ka, -m, -dqg/-dqa/-dqn/-dqc, -rr.
 """
+import re
+
 import numpy as np
 import torch
 
@@ -95,7 +97,9 @@ class Arm:
         self.dq = "-dq" in base
         self.kr = float(base.split("-k")[1].split("-")[0]) if "-k" in base else None
         # -s<c>: GPT-2 dev knob (not in the small-net spec): the DC correction is multiplied by c (extra shrinkage)
-        self.cs = float(base.split("-s")[1].split("-")[0]) if "-s" in base else 1.0
+        # (16 Dec fix: only "-s<number>" is the knob; "-s" alone also matched "top-same"/"full-same" and crashed them)
+        _m = re.search(r"-s(\d[\d.]*)", base)
+        self.cs = float(_m.group(1)) if _m else 1.0
         if self.dfc:
             assert self.kr is not None, "only the Kalman memory -k<r> is ported"
             assert not self.dq or "-tz" in base, "only the z-spread DQ (-dq-tz) is ported"

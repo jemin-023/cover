@@ -62,6 +62,7 @@
     <button role="tab" id="tab-inf" aria-controls="t-inf" aria-selected="false" tabindex="-1">Influence</button>
     <button role="tab" id="tab-gain" aria-controls="t-gain" aria-selected="false" tabindex="-1">Gain and cost</button>
     <button role="tab" id="tab-dev" aria-controls="t-dev" aria-selected="false" tabindex="-1">Devices</button>
+    <button role="tab" id="tab-hood" aria-controls="t-hood" aria-selected="false" tabindex="-1">Under the hood</button>
     <button role="tab" id="tab-log" aria-controls="t-log" aria-selected="false" tabindex="-1" hidden>Driver log</button>
   </div>
 </nav>
@@ -76,6 +77,7 @@
     <section class="panel" aria-labelledby="h-nodes">
       <div class="phead"><h2 id="h-nodes">Devices</h2>
         <p id="nodesnote">Five containers on this laptop. Raw text never leaves a device; only LoRA updates do.</p></div>
+      <p id="fpline" class="fpline" hidden></p>
       <div id="nodes" class="nodes"></div>
     </section>
     <section id="kpis" class="kpis" aria-label="Headline numbers"></section>
@@ -143,6 +145,31 @@
     <section class="panel" aria-labelledby="h-stab">
       <div class="phead"><h2 id="h-stab">Stability</h2></div>
       <div id="stability"></div>
+    </section>
+  </section>
+
+  <section role="tabpanel" id="t-hood" aria-labelledby="tab-hood" class="view" hidden data-live="0">
+    <p id="hood-status" class="hstatus" role="status" aria-live="off">telemetry offline</p>
+    <section class="panel live" aria-labelledby="h-hc">
+      <div class="phead"><h2 id="h-hc">Real containers</h2><p>Sampled from Docker on this laptop once a second. These are the processes doing the training.</p></div>
+      <div id="hood-containers" class="scroll"></div>
+    </section>
+    <section class="panel live" aria-labelledby="h-hg">
+      <div class="phead"><h2 id="h-hg">GPU</h2><p>Read from nvidia-smi. Clients 0 and 1 train on it; the other three use only their CPU share.</p></div>
+      <div id="hood-gpu"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-hp">
+      <div class="phead"><h2 id="h-hp">The shared model really changes</h2><p>A fingerprint of the global LoRA weights, and what the model writes from one fixed prompt per domain (greedy decoding), at round 0 and at every evaluation.</p></div>
+      <div id="hood-proof"></div>
+    </section>
+    <section class="panel live" aria-labelledby="h-hl">
+      <div class="phead"><h2 id="h-hl">Container logs</h2><p>The last lines each container printed.</p></div>
+      <div id="hood-logs" class="logs"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-he">
+      <div class="phead"><h2 id="h-he">Raw event stream</h2>
+        <p>The last lines of <code>events.jsonl</code>, exactly as the server wrote them. <a href="/events/events.jsonl" download="events.jsonl">Download events.jsonl</a> · <a href="/events/proof.ndjson" download="proof.ndjson">Download proof.ndjson</a></p></div>
+      <pre id="hood-events" class="log events" tabindex="0"></pre>
     </section>
   </section>
 

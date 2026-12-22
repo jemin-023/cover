@@ -19,6 +19,25 @@ this page is the short version.
 2. The image is already built: `docker image inspect cover-fl:cpu` must print JSON. **Never build on stage.**
 3. `code\fl\dashboard\stage\` holds exactly one `X_FedAvg-n_s<seed>.jsonl` for the seed you will show.
 
+## The 15-minute slot (from 16 Dec: 40 rounds, automatic kill)
+
+Defaults now: **40 rounds, evaluation every round** (the reference rule evaluates even rounds plus the last 4, so the
+loss chart has 22 points), text samples every 5 rounds, and the driver **kills and restarts client 2 by itself**
+right after round 24 (`--manual-cues` gives the k / r buttons back). Rehearsal 16 Dec 03:13 (s416): **16 min 21 s**
+from Start to DONE (S 69 s, about 22.8 s per round), killed after r24, failed r25, rejoined r27 (K 98 s);
+round 40: xent 3.455, weak 3.069, worst 4.340. FedAvg-n recording beside it: 3.758, 3.702, 4.234.
+
+- Press **Start demo run about 2 minutes before you start talking** (seed 416, Auto cues does not matter now).
+- Present (about 8 min) while it trains. The kill fires about 10.3 min after Start, i.e. about 8 min into your talk,
+  when you switch to the software. REJOINED shows about 1.5 min later. DONE about 14.5 min into the talk.
+- Proof for the judges: the **Under the hood** tab (real containers, live CPU, raw event stream) and the model's
+  text samples changing every 5 rounds next to plain GPT-2.
+- Before the slot: **pause Windows Update** (Settings, Windows Update, Pause) and check C: has more than 3 GB free.
+  On 16 Dec C: fell by about 4 GB during one run while Windows Update was staging.
+- Backups: the 12-round show is `py code\fl\docker\demo_driver.py --seed 416 --T 12` with
+  `dashboard\stage_T12\X_FedAvg-n_s416.jsonl` copied back into `dashboard\stage\`; the 40-round, eval-every-5
+  baseline is kept in `dashboard\stage_T40_e5\` (use with `--eval-every 5`).
+
 ## Start it: desktop console (recommended)
 
 Double-click `code\fl\desktop\dist\COVER-Console.exe` (build it once with the commands in
@@ -27,7 +46,7 @@ Double-click `code\fl\desktop\dist\COVER-Console.exe` (build it once with the co
 1. The window opens on the live dashboard if the stack is up, otherwise on the recorded runs.
 2. Seed **416**, leave **Auto cues** off, press **Start demo run**. The console runs the driver (preflight, then the
    stack) and switches to the live view by itself when the stack is up.
-3. After round 2 the **Kill client 2** button flashes red: press it (or the K key). The dialog tile turns red.
+3. After round 24 the driver kills client 2 by itself (with `--T 12` or `--manual-cues`: the **Kill client 2** button flashes red, press it or K). The dialog tile turns red.
 4. At the first failed round **Restart client 2** flashes: press it (or R). About two rounds later the dialog tile shows
    REJOINED.
 5. The **Driver log** tab shows everything the driver prints. **Recorded** switches to the fallback (rung 2)
@@ -45,7 +64,7 @@ any fails), then brings the stack up. When it prints **stack up**, open a fresh 
 
 During the run:
 
-- After round 2 it prints **KILL NOW**. Press `k`: the driver kills client 2 (dialog). Its tile turns red.
+- After round 24 it prints **KILL NOW (auto)** and kills client 2 itself (with `--T 12` or `--manual-cues` it waits for `k`). Press `k`: the driver kills client 2 (dialog). Its tile turns red.
 - At the first failed round it prints **RESTART NOW**. Press `r`: client 2 starts again.
 - About two rounds later it prints **REJOINED**: the tile shows the REJOINED tag.
 - At the end it prints **DONE** with the losses and saves everything under `code\fl\docker\out\<time>\`.

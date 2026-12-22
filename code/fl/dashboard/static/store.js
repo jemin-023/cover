@@ -22,6 +22,9 @@ export function sessions(runs) {
 export function armLabel(arm, session) {
   if (arm === "FedAvg-n") return "FedAvg (naive)";
   if (arm.startsWith("FedNova")) return "FedNova";
+  if (arm.startsWith("NoWeak")) return "Weak devices dropped";
+  if (arm.startsWith("top-same")) return "Weak devices top-only";
+  if (arm.startsWith("full-same")) return "Weak devices full depth";
   if (!arm.startsWith("COVER")) return arm;
   const covers = session ? [...session.arms.keys()].filter((a) => a.startsWith("COVER")) : [arm];
   return covers.length > 1 && arm === "COVER-clip" ? "COVER (plain)" : "COVER";
@@ -135,4 +138,21 @@ export function rejoins(rounds, cid) {
     else if (down && (s === "ok" || s === "crashed")) { out.push(r.round); down = false; }
   }
   return out;
+}
+
+// ---- what a client's round cost, from the events alone (the "proof of work" on each device tile)
+/** Batch size and sequence cut of the profiles that cap them (cover_fl/profiles.py: tiny and demo, BATCH=2, SEQ_CUT=32).
+ *  The full profile has no cut and is not listed: tokens are then unknown, not guessed. */
+export const PROFILE_TOKENS = { tiny: [2, 32], demo: [2, 32] };
+/** Tokens a client processed in one round: steps x batch x sequence length, or null if the profile is unknown. */
+export function tokensOf(profile, steps) {
+  const p = PROFILE_TOKENS[profile];
+  return p && Number.isFinite(steps) && steps > 0 ? steps * p[0] * p[1] : null;
+}
+/** Everything the tile shows for one client in one round event (null fields stay null, never 0). */
+export function work(profile, e) {
+  if (!e || !(e.steps > 0) || (e.status !== "ok" && e.status !== "crashed")) return null;
+  const tokens = tokensOf(profile, e.steps), t = Number.isFinite(e.train_s) && e.train_s > 0 ? e.train_s : null;
+  return { steps: e.steps, tokens, train_s: t, tps: tokens != null && t != null ? tokens / t : null,
+    up_bytes: e.up_bytes ?? null, norm: Number.isFinite(e.report_norm) ? e.report_norm : null };
 }
